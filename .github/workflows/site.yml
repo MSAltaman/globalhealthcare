@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 pypdf jsonschema pytest sqlglot duckdb
+      - run: pip install requests beautifulsoup4 pypdf jsonschema pytest sqlglot duckdb markdown
       - name: Unit tests
         run: python -m pytest -q tests --ignore=tests/browser
       - name: Schema and integrity

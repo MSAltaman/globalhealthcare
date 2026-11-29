@@ -255,7 +255,8 @@ approval for supplementary cover) so the comparison is like for like.
 | `data/countries/<ISO3>.json` | One profile per country |
 | `data/indicators/<ISO3>.json` | Machine-pulled statistics |
 | `scripts/` | `fetch_indicators`, `new_profile`, `sourcetext` (fetch), `anchor`, `verify_claims`, `validate`, `build_site_data`; see each file's docstring |
-| `site/` | The static site; reads `data/` at build time |
+| `docs/research/*.md` | Research reports (Track A reviews, Track B investigations) with front matter; `build_site_data.py` renders them onto the site's Research page |
+| `site/` | The static site; reads `data/` and `docs/research/` at build time |
 | `infra/terraform/` | Google Cloud infrastructure as Terraform (see its README) |
 | `infra/` (other) | Earlier Azure Bicep, to be retired |
 

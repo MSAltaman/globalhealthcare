@@ -1,8 +1,8 @@
 ---
 title: Universal Health Accounts (Cato) compared with Singapore
-label: Proposal review
+label: Side review
 date: 2026-11-26
-track: Track A: the ideal system
+track: Side review of one advocacy paper; not part of Track A or Track B
 summary: Cato's accounts share Singapore's account idea and little else. Singapore's protection for people with high costs and low incomes comes from compulsory saving, public catastrophic insurance, hospital subsidies and a safety-net fund, all absent from the proposal.
 ---
 

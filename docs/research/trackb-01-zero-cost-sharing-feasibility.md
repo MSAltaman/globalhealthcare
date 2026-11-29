@@ -1,10 +1,12 @@
 ---
 title: Can zero point-of-care cost fit within today's US spending?
-label: Track B 01
+label: Track B, investigation 1
 date: 2026-11-27
 track: Track B: implementing the best options in the US
 summary: Probably yes, but only if free care comes with lower prices, one set of billing rules and all-payer drug negotiation. Free care on its own would not fit.
 ---
+
+*This is the first of several Track B investigations, one feasibility question, not the finished plan. The policy plan comes after the remaining investigations.*
 
 **Question.** Can the US cover every resident with no cost at the point of care (no deductibles, copays or coinsurance) while staying within today's total national health spending, without cutting clinician pay?
 

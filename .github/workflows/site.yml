@@ -226,13 +226,23 @@ jobs:
               sleep 10
             done
           done
+      # The deploy is already done here, so a failed tag must not fail the run.
+      # GitHub refuses a git push of a tag on a commit that changes workflow
+      # files from the built-in token, so the tag is created through the API,
+      # and the environment's deployment history records every release anyway.
       - name: Tag the release
         if: env.CONFIGURED == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           tag="release-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
-          git tag "$tag" "$GITHUB_SHA"
-          git push origin "$tag"
-          echo "Released $tag" >> "$GITHUB_STEP_SUMMARY"
+          if gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" > /dev/null; then
+            echo "Released $tag" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Deployed ${GITHUB_SHA::7}, but GitHub refused the tag $tag."
+            echo "Deployed ${GITHUB_SHA::7} (no tag: GitHub refused it)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   close_preview:
     if: >-

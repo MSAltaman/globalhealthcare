@@ -11,12 +11,17 @@
 Settings, all from the job's environment:
   GITHUB_TOKEN          required; never logged
   ATLAS_REPO            default MSAltaman/globalhealthcare
-  MAX_BUDGET_USD        per-run spending cap passed to Claude Code (default 15)
+  MAX_BUDGET_USD        per-run spending cap passed to Claude Code (default 8)
+  MONTHLY_CAP_USD       month-to-date cap across all runs (default 40). A run
+                        starts only if month-to-date spend plus its own cap
+                        fits under this. Spend is kept in the ledger below.
   RUN_TIMEOUT_SECONDS   stop Claude this long after start (default 2700), so
                         the usage summary is still logged before the job's own
                         timeout kills the container
   PREFERRED_COUNTRIES   optional ISO3 list, e.g. "MEX ARG"
-  SOURCE_CACHE_BUCKET   bucket for transcripts (skipped when unset)
+  SOURCE_CACHE_BUCKET   bucket for transcripts and the spending ledger
+                        (ledger/<YYYY-MM>.json). Required unless DRY_RUN=1, so
+                        a run can never start without the monthly check.
   DRY_RUN=1             clone and print the command, but don't call Claude
 """
 import datetime
@@ -90,6 +95,45 @@ def upload(local, name):
         return None
 
 
+def month_key():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m")
+
+
+def ledger_blob():
+    from google.cloud import storage
+
+    return storage.Client().bucket(os.environ["SOURCE_CACHE_BUCKET"]).blob(f"ledger/{month_key()}.json")
+
+
+def read_ledger():
+    """(entries, generation) for this month; generation 0 when there is none yet."""
+    blob = ledger_blob()
+    if not blob.exists():
+        return {"runs": []}, 0
+    blob.reload()
+    return json.loads(blob.download_as_text()), blob.generation
+
+
+def record_spend(entry):
+    """Add one run to the ledger, retrying if another run wrote at the same time."""
+    from google.api_core.exceptions import PreconditionFailed
+
+    for _ in range(5):
+        ledger, generation = read_ledger()
+        ledger["runs"].append(entry)
+        try:
+            ledger_blob().upload_from_string(json.dumps(ledger, indent=1), content_type="application/json",
+                                             if_generation_match=generation)
+            return
+        except PreconditionFailed:
+            time.sleep(2)
+    log("ERROR", "could not record this run's spend in the ledger", entry=entry)
+
+
+def month_to_date(ledger):
+    return round(sum(r.get("cost_usd", 0) for r in ledger["runs"]), 2)
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
@@ -104,8 +148,10 @@ def main():
         sh("git", "clone", "--quiet", f"https://github.com/{REPO}.git", str(WORK), env=env)
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=WORK, capture_output=True, text=True).stdout.strip()
 
-    budget = os.environ.get("MAX_BUDGET_USD", "15")
+    budget = os.environ.get("MAX_BUDGET_USD", "8")
+    monthly_cap = float(os.environ.get("MONTHLY_CAP_USD", "40"))
     timeout = int(os.environ.get("RUN_TIMEOUT_SECONDS", "2700"))
+    dry_run = os.environ.get("DRY_RUN") == "1"
     cmd = [
         "claude", "-p", build_prompt(),
         "--model", os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
@@ -114,9 +160,20 @@ def main():
         "--max-budget-usd", budget,
         "--no-session-persistence",
     ]
+    spent = 0.0
+    if not dry_run:
+        if not os.environ.get("SOURCE_CACHE_BUCKET"):
+            log("ERROR", "SOURCE_CACHE_BUCKET is not set, so the monthly cap can't be checked; not running")
+            return 2
+        spent = month_to_date(read_ledger()[0])
+        if spent + float(budget) > monthly_cap:
+            log("ERROR", "monthly cap reached: not starting a research run", month=month_key(),
+                month_to_date_usd=spent, run_cap_usd=float(budget), monthly_cap_usd=monthly_cap)
+            return 0
     log("INFO", "research run starting", repo=REPO, main_head=head, budget_usd=float(budget),
+        month_to_date_usd=spent, monthly_cap_usd=monthly_cap,
         model=cmd[cmd.index("--model") + 1], review_model=os.environ.get("ANTHROPIC_DEFAULT_OPUS_MODEL"))
-    if os.environ.get("DRY_RUN") == "1":
+    if dry_run:
         log("INFO", "dry run: not calling Claude", command=cmd[:1] + ["-p", "<prompt>"] + cmd[3:])
         return 0
 
@@ -159,15 +216,20 @@ def main():
 
     minutes = round((time.time() - started) / 60, 1)
     saved = upload(transcript, transcript.name)
+    # With no result event the cost is unknown, so the ledger books the whole cap.
+    cost = result.get("total_cost_usd") if result and result.get("total_cost_usd") is not None else float(budget)
+    record_spend({"execution": EXECUTION, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                  "cost_usd": round(float(cost), 4), "estimated": not result})
     if result:
         ok = not result.get("is_error") and proc.returncode == 0
         log("INFO" if ok else "ERROR", "research run finished" if ok else "research run ended with an error",
             outcome=result.get("subtype"), minutes=minutes, turns=result.get("num_turns"),
-            cost_usd_estimate=result.get("total_cost_usd"), model_usage=result.get("modelUsage"),
+            cost_usd_estimate=result.get("total_cost_usd"), month_to_date_usd=round(spent + float(cost), 2),
+            model_usage=result.get("modelUsage"),
             final_note=str(result.get("result", ""))[:1000], transcript=saved)
         return 0 if ok else 1
     log("ERROR", "research run stopped before Claude finished", reason=stopped["why"] or f"claude exited {proc.returncode}",
-        minutes=minutes, model_usage=summarise_usage(per_message), transcript=saved)
+        minutes=minutes, model_usage=summarise_usage(per_message), booked_usd=float(budget), transcript=saved)
     return 1
 
 

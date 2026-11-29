@@ -33,7 +33,13 @@ variable "schedule_paused" {
 variable "max_budget_usd" {
   description = "Spending cap per run, enforced by Claude Code (its own estimate at list prices)."
   type        = number
-  default     = 15
+  default     = 8
+}
+
+variable "monthly_cap_usd" {
+  description = "Month-to-date cap across all runs. A run starts only if month-to-date spend plus max_budget_usd fits under it."
+  type        = number
+  default     = 40
 }
 
 variable "deployer_email" {
@@ -83,10 +89,12 @@ resource "google_storage_bucket" "source_cache" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 
-  # Run transcripts and source documents are kept a week, then deleted.
+  # Run transcripts and cached sources are kept a week, then deleted. The
+  # spending ledger (ledger/) is kept: the monthly cap depends on it.
   lifecycle_rule {
     condition {
-      age = 7
+      age            = 7
+      matches_prefix = ["runs/", "cache/"]
     }
     action {
       type = "Delete"
@@ -145,6 +153,10 @@ resource "google_cloud_run_v2_job" "agent" {
         env {
           name  = "MAX_BUDGET_USD"
           value = tostring(var.max_budget_usd)
+        }
+        env {
+          name  = "MONTHLY_CAP_USD"
+          value = tostring(var.monthly_cap_usd)
         }
         env {
           name  = "RUN_TIMEOUT_SECONDS"

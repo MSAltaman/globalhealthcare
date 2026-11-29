@@ -1,6 +1,10 @@
 # Production settings. Project id, sign-in pool and alert email come from the pipeline.
 site_id               = "healthcare-atlas"
-enable_research_agent = false
+enable_research_agent = true
+
+# The research agent's nightly schedule (1:03, 2:03, 3:03 Chicago time) stays
+# paused until a pilot run started by hand looks right. Then set false.
+research_schedule_paused = true
 
 # The live site's address. Firebase issues the SSL certificate once the DNS
 # records from the custom_domain_dns_updates output are in place. Those records

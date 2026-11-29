@@ -2,10 +2,13 @@
 # scheduled task. Off by default (enable_research_agent = false), so nothing
 # here exists until you switch it on.
 #
-#   Cloud Scheduler --(hourly)--> Cloud Run job (container from Artifact Registry)
-#                                  |-- Claude on Vertex AI
-#                                  |-- GitHub app key from Secret Manager
-#                                  '-- source-text cache in Cloud Storage (auto-deleted)
+#   Cloud Scheduler --(3 runs a night)--> Cloud Run job (agent/ image from Artifact Registry)
+#                                          |-- Claude on Vertex AI (Sonnet drafts, Opus reviews)
+#                                          |-- GitHub fine-grained token from Secret Manager
+#                                          '-- transcripts in Cloud Storage (auto-deleted)
+#
+# The pipeline (.github/workflows/agent.yml) builds the image and points the
+# job at it, so Terraform ignores the job's image after creating it.
 
 variable "project_id" {
   type = string
@@ -15,16 +18,27 @@ variable "region" {
   type = string
 }
 
-variable "image_tag" {
-  description = "Agent image tag in Artifact Registry. The pipeline pushes images; Terraform only points the job at one."
+variable "schedule" {
+  description = "Cron schedule for research runs, in time_zone. Default: 1:03, 2:03 and 3:03 each night."
   type        = string
-  default     = "latest"
+  default     = "3 1-3 * * *"
 }
 
-variable "schedule" {
-  description = "Cron schedule for research runs."
+variable "schedule_paused" {
+  description = "Keep the schedule paused (runs only when started by hand). Unpause after a good pilot run."
+  type        = bool
+  default     = true
+}
+
+variable "max_budget_usd" {
+  description = "Spending cap per run, enforced by Claude Code (its own estimate at list prices)."
+  type        = number
+  default     = 15
+}
+
+variable "deployer_email" {
+  description = "The pipeline's account, which pushes images and points the job at them."
   type        = string
-  default     = "3 * * * *"
 }
 
 variable "time_zone" {
@@ -52,11 +66,11 @@ resource "google_artifact_registry_repository" "agent" {
   }
 }
 
-# Secret slot only. You add the value once with `gcloud secrets versions add`,
-# so the key never passes through Terraform or its state.
-resource "google_secret_manager_secret" "github_app_key" {
+# Secret slot only. You add the token with `gcloud secrets versions add`,
+# so it never passes through Terraform or its state.
+resource "google_secret_manager_secret" "github_token" {
   project   = var.project_id
-  secret_id = "github-app-private-key"
+  secret_id = "github-token"
   replication {
     auto {}
   }
@@ -69,7 +83,7 @@ resource "google_storage_bucket" "source_cache" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 
-  # Source documents are kept only long enough to check passages, then deleted.
+  # Run transcripts and source documents are kept a week, then deleted.
   lifecycle_rule {
     condition {
       age = 7
@@ -95,7 +109,7 @@ resource "google_project_iam_member" "agent" {
 
 resource "google_secret_manager_secret_iam_member" "agent" {
   project   = var.project_id
-  secret_id = google_secret_manager_secret.github_app_key.secret_id
+  secret_id = google_secret_manager_secret.github_token.secret_id
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.agent.email}"
 }
@@ -119,19 +133,32 @@ resource "google_cloud_run_v2_job" "agent" {
       timeout         = "3000s" # 50 minutes, so a run ends before the next one starts
       max_retries     = 0       # a failed run is picked up by the next scheduled run
       containers {
-        image = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.agent.repository_id}/research-agent:${var.image_tag}"
+        # Placeholder until the pipeline's first push; see lifecycle below.
+        image = "us-docker.pkg.dev/cloudrun/container/job:latest"
         resources {
-          limits = { cpu = "1", memory = "2Gi" }
+          limits = { cpu = "2", memory = "4Gi" }
+        }
+        env {
+          name  = "ANTHROPIC_VERTEX_PROJECT_ID"
+          value = var.project_id
+        }
+        env {
+          name  = "MAX_BUDGET_USD"
+          value = tostring(var.max_budget_usd)
+        }
+        env {
+          name  = "RUN_TIMEOUT_SECONDS"
+          value = "2700" # Claude stops at 45 minutes, so the usage summary is logged before the job's timeout
         }
         env {
           name  = "SOURCE_CACHE_BUCKET"
           value = google_storage_bucket.source_cache.name
         }
         env {
-          name = "GITHUB_APP_PRIVATE_KEY"
+          name = "GITHUB_TOKEN"
           value_source {
             secret_key_ref {
-              secret  = google_secret_manager_secret.github_app_key.secret_id
+              secret  = google_secret_manager_secret.github_token.secret_id
               version = "latest"
             }
           }
@@ -139,6 +166,49 @@ resource "google_cloud_run_v2_job" "agent" {
       }
     }
   }
+
+  lifecycle {
+    # The pipeline sets the image (gcloud run jobs update --image) and gcloud
+    # stamps client details; neither is Terraform's to undo.
+    ignore_changes = [
+      template[0].template[0].containers[0].image,
+      client,
+      client_version,
+    ]
+  }
+
+  depends_on = [google_secret_manager_secret_iam_member.agent]
+}
+
+# The pipeline's deployer pushes images and points the job at them. To update
+# the job it must also be allowed to run it as the research-agent account.
+resource "google_artifact_registry_repository_iam_member" "deployer" {
+  project    = var.project_id
+  location   = var.region
+  repository = google_artifact_registry_repository.agent.name
+  role       = "roles/artifactregistry.writer"
+  member     = "serviceAccount:${var.deployer_email}"
+}
+
+resource "google_cloud_run_v2_job_iam_member" "deployer" {
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_job.agent.name
+  role     = "roles/run.developer"
+  member   = "serviceAccount:${var.deployer_email}"
+}
+
+# Read-only on Cloud Run, so gcloud can follow the update it started.
+resource "google_project_iam_member" "deployer_run_viewer" {
+  project = var.project_id
+  role    = "roles/run.viewer"
+  member  = "serviceAccount:${var.deployer_email}"
+}
+
+resource "google_service_account_iam_member" "deployer_acts_as_agent" {
+  service_account_id = google_service_account.agent.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${var.deployer_email}"
 }
 
 # Scheduler needs its own identity allowed to start the job.
@@ -162,6 +232,7 @@ resource "google_cloud_scheduler_job" "agent" {
   name      = "research-agent"
   schedule  = var.schedule
   time_zone = var.time_zone
+  paused    = var.schedule_paused
 
   http_target {
     http_method = "POST"
@@ -192,4 +263,8 @@ resource "google_monitoring_alert_policy" "agent_errors" {
   }
 
   notification_channels = [var.notification_channel_id]
+}
+
+output "job_name" {
+  value = google_cloud_run_v2_job.agent.name
 }

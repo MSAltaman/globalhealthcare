@@ -1,0 +1,100 @@
+# Build the research agent image (agent/) and point the Cloud Run job at it.
+#
+#   Pull request -> build the image only, to catch a broken Dockerfile.
+#   Merge to main -> waits in the "production" environment for John's approval,
+#                   pushes the image to Artifact Registry in the prod project
+#                   (tagged with the commit), and updates the research-agent job.
+#   Run by hand  -> the same, and can also start one research run (the pilot).
+#
+# Signs in keylessly as deployer@ in prod, which Terraform allowed to push
+# images, update this one job and start it. Terraform creates the job; this
+# workflow only changes which image it runs.
+name: Research agent image
+
+on:
+  pull_request:
+    paths: ["agent/**", ".github/workflows/agent.yml"]
+  push:
+    branches: [main]
+    paths: ["agent/**", ".github/workflows/agent.yml"]
+  workflow_dispatch:
+    inputs:
+      run_now:
+        description: "Start one research run after publishing"
+        type: boolean
+        default: false
+      countries:
+        description: "Optional preferred ISO3 codes for that run, e.g. MEX ARG"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  REGION: us-central1
+  JOB: research-agent
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -f agent/Dockerfile -t research-agent agent/
+      - name: Check the image's tools
+        run: |
+          docker run --rm --entrypoint sh research-agent -c 'claude --version && gh --version | head -1 && python -c "import duckdb, sqlglot, pypdf, google.cloud.storage"'
+          docker run --rm -e DRY_RUN=1 -e GITHUB_TOKEN=unused research-agent
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.GCP_WIF_PROVIDER != ''
+    runs-on: ubuntu-latest
+    environment: production # waits for John's approval
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: research-agent-image
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: deployer@${{ vars.GCP_PROJECT_PROD }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Wait for Terraform to create the job
+        # On the first merge, the Terraform apply may still be waiting for approval.
+        run: |
+          for i in $(seq 1 30); do
+            if gcloud run jobs describe "$JOB" --region "$REGION" --project "${{ vars.GCP_PROJECT_PROD }}" --format='value(name)' > /dev/null 2>&1; then
+              echo "Job found."; exit 0
+            fi
+            echo "Job not there yet (try $i of 30); waiting 30s"; sleep 30
+          done
+          echo "::error::The research-agent job doesn't exist. Approve and finish the Terraform production apply, then run this workflow again."
+          exit 1
+      - name: Build and push the image
+        id: image
+        run: |
+          image="${REGION}-docker.pkg.dev/${{ vars.GCP_PROJECT_PROD }}/atlas/research-agent"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build -f agent/Dockerfile -t "$image:${GITHUB_SHA::7}" -t "$image:latest" agent/
+          docker push --all-tags "$image"
+          echo "ref=$image:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Point the job at the new image
+        run: |
+          gcloud run jobs update "$JOB" --region "$REGION" --project "${{ vars.GCP_PROJECT_PROD }}" --image "${{ steps.image.outputs.ref }}" --quiet
+          echo "research-agent now runs ${{ steps.image.outputs.ref }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Start a research run
+        if: github.event_name == 'workflow_dispatch' && inputs.run_now
+        env:
+          COUNTRIES: ${{ inputs.countries }}
+        run: |
+          args=()
+          clean=$(echo "$COUNTRIES" | tr -cd 'A-Za-z ' | tr 'a-z' 'A-Z' | xargs)
+          if [ -n "$clean" ]; then args+=(--update-env-vars "PREFERRED_COUNTRIES=$clean"); fi
+          gcloud run jobs execute "$JOB" --region "$REGION" --project "${{ vars.GCP_PROJECT_PROD }}" --async "${args[@]}"
+          echo "Started a research run. Watch it: Cloud Run > Jobs > research-agent > Executions." >> "$GITHUB_STEP_SUMMARY"

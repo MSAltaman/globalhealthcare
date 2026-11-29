@@ -51,3 +51,8 @@ variable "enable_research_agent" {
   type    = bool
   default = false
 }
+
+variable "research_schedule_paused" {
+  type    = bool
+  default = true
+}

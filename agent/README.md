@@ -18,6 +18,13 @@ subagent (`ANTHROPIC_DEFAULT_OPUS_MODEL`), both on Vertex AI's global endpoint a
 billed to `healthcare-atlas-prod`. The job's service account signs in to Vertex; no
 API key exists.
 
+**Provider switch:** `research_model_provider` in `envs/prod/terraform.tfvars`.
+`vertex` bills through Google and needs Vertex AI quota for Claude
+(`research_vertex_region` picks the endpoint: global, us, eu or a region). `anthropic`
+bills through Anthropic with an API key stored by hand in the `anthropic-api-key`
+secret; set a monthly spend limit on the key at console.anthropic.com as well.
+Model IDs and prices are the same either way.
+
 **GitHub:** a fine-grained token limited to this repository (Contents and Pull
 requests: read and write), stored by hand in the `github-token` secret.
 

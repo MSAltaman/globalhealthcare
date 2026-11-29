@@ -10,6 +10,9 @@
 
 Settings, all from the job's environment:
   GITHUB_TOKEN          required; never logged
+  MODEL_PROVIDER        "vertex" (default; Claude on Vertex AI as the job's
+                        service account) or "anthropic" (ANTHROPIC_API_KEY,
+                        from Secret Manager)
   ATLAS_REPO            default MSAltaman/globalhealthcare
   MAX_BUDGET_USD        per-run spending cap passed to Claude Code (default 8)
   MONTHLY_CAP_USD       month-to-date cap across all runs (default 40). A run
@@ -140,6 +143,16 @@ def main():
         log("ERROR", "GITHUB_TOKEN is empty: add a version to the github-token secret")
         return 2
     env = {**os.environ, "GITHUB_TOKEN": token, "GH_TOKEN": token}
+    provider = os.environ.get("MODEL_PROVIDER", "vertex")
+    if provider == "anthropic":
+        if not env.get("ANTHROPIC_API_KEY", "").strip():
+            log("ERROR", "MODEL_PROVIDER is anthropic but ANTHROPIC_API_KEY is empty: add a version to the anthropic-api-key secret")
+            return 2
+        env["ANTHROPIC_API_KEY"] = env["ANTHROPIC_API_KEY"].strip()
+        for name in ("CLAUDE_CODE_USE_VERTEX", "CLOUD_ML_REGION", "ANTHROPIC_VERTEX_PROJECT_ID"):
+            env.pop(name, None)
+    else:
+        env.pop("ANTHROPIC_API_KEY", None)
 
     sh("gh", "auth", "setup-git", env=env)
     sh("git", "config", "--global", "user.name", "Claude")
@@ -171,7 +184,8 @@ def main():
                 month_to_date_usd=spent, run_cap_usd=float(budget), monthly_cap_usd=monthly_cap)
             return 0
     log("INFO", "research run starting", repo=REPO, main_head=head, budget_usd=float(budget),
-        month_to_date_usd=spent, monthly_cap_usd=monthly_cap,
+        month_to_date_usd=spent, monthly_cap_usd=monthly_cap, provider=provider,
+        vertex_region=env.get("CLOUD_ML_REGION") if provider == "vertex" else None,
         model=cmd[cmd.index("--model") + 1], review_model=os.environ.get("ANTHROPIC_DEFAULT_OPUS_MODEL"))
     if dry_run:
         log("INFO", "dry run: not calling Claude", command=cmd[:1] + ["-p", "<prompt>"] + cmd[3:])

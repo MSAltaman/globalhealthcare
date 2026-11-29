@@ -6,6 +6,12 @@ enable_research_agent = true
 # paused until a pilot run started by hand looks right. Then set false.
 research_schedule_paused = true
 
+# Where Claude runs. Google denied Vertex AI quota for Claude on this new
+# billing account (2026-11-29), so runs bill through an Anthropic API key in
+# the anthropic-api-key secret. To move back once Google grants quota:
+#   research_model_provider = "vertex"
+research_model_provider = "anthropic"
+
 # The live site's address. Firebase issues the SSL certificate once the DNS
 # records from the custom_domain_dns_updates output are in place. Those records
 # go into the johnbojanski.com zone by hand (it lives in another project), so

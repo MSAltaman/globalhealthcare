@@ -77,6 +77,17 @@ variable "enable_research_agent" {
   default     = false
 }
 
+variable "research_model_provider" {
+  description = "Where the research agent's Claude runs: vertex or anthropic."
+  type        = string
+  default     = "vertex"
+}
+
+variable "research_vertex_region" {
+  type    = string
+  default = "global"
+}
+
 variable "research_schedule_paused" {
   description = "Keep the research schedule paused; runs start only by hand."
   type        = bool
@@ -162,6 +173,8 @@ module "agent" {
   notification_channel_id = module.monitoring.channel_id
   deployer_email          = module.identity.deployer_email
   schedule_paused         = var.research_schedule_paused
+  model_provider          = var.research_model_provider
+  vertex_region           = var.research_vertex_region
   depends_on              = [module.services]
 }
 

@@ -37,6 +37,8 @@ module "atlas" {
   bigquery_readers      = var.bigquery_readers
   alert_email           = var.alert_email
   enable_research_agent = var.enable_research_agent
+
+  research_schedule_paused = var.research_schedule_paused
 }
 
 output "site_url" {

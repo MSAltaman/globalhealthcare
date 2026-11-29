@@ -77,6 +77,12 @@ variable "enable_research_agent" {
   default     = false
 }
 
+variable "research_schedule_paused" {
+  description = "Keep the research schedule paused; runs start only by hand."
+  type        = bool
+  default     = true
+}
+
 locals {
   labels = { app = "healthcare-atlas", env = var.env, managed-by = "terraform" }
 
@@ -154,6 +160,8 @@ module "agent" {
   project_id              = var.project_id
   region                  = var.region
   notification_channel_id = module.monitoring.channel_id
+  deployer_email          = module.identity.deployer_email
+  schedule_paused         = var.research_schedule_paused
   depends_on              = [module.services]
 }
 

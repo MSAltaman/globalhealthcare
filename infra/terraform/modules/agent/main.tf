@@ -42,6 +42,22 @@ variable "monthly_cap_usd" {
   default     = 40
 }
 
+variable "model_provider" {
+  description = "Where Claude runs: \"vertex\" (billed by Google, needs Vertex AI quota) or \"anthropic\" (billed by Anthropic, API key in the anthropic-api-key secret)."
+  type        = string
+  default     = "vertex"
+  validation {
+    condition     = contains(["vertex", "anthropic"], var.model_provider)
+    error_message = "model_provider must be \"vertex\" or \"anthropic\"."
+  }
+}
+
+variable "vertex_region" {
+  description = "Vertex AI endpoint for Claude: global, us, eu or a region. Each has its own quota."
+  type        = string
+  default     = "global"
+}
+
 variable "deployer_email" {
   description = "The pipeline's account, which pushes images and points the job at them."
   type        = string
@@ -80,6 +96,23 @@ resource "google_secret_manager_secret" "github_token" {
   replication {
     auto {}
   }
+}
+
+# Slot for an Anthropic API key, used only when model_provider = "anthropic".
+# You add the value by hand, like the GitHub token.
+resource "google_secret_manager_secret" "anthropic_api_key" {
+  project   = var.project_id
+  secret_id = "anthropic-api-key"
+  replication {
+    auto {}
+  }
+}
+
+resource "google_secret_manager_secret_iam_member" "agent_anthropic" {
+  project   = var.project_id
+  secret_id = google_secret_manager_secret.anthropic_api_key.secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.agent.email}"
 }
 
 resource "google_storage_bucket" "source_cache" {
@@ -147,8 +180,28 @@ resource "google_cloud_run_v2_job" "agent" {
           limits = { cpu = "2", memory = "4Gi" }
         }
         env {
+          name  = "MODEL_PROVIDER"
+          value = var.model_provider
+        }
+        env {
+          name  = "CLOUD_ML_REGION"
+          value = var.vertex_region
+        }
+        env {
           name  = "ANTHROPIC_VERTEX_PROJECT_ID"
           value = var.project_id
+        }
+        dynamic "env" {
+          for_each = var.model_provider == "anthropic" ? [1] : []
+          content {
+            name = "ANTHROPIC_API_KEY"
+            value_source {
+              secret_key_ref {
+                secret  = google_secret_manager_secret.anthropic_api_key.secret_id
+                version = "latest"
+              }
+            }
+          }
         }
         env {
           name  = "MAX_BUDGET_USD"
@@ -189,7 +242,7 @@ resource "google_cloud_run_v2_job" "agent" {
     ]
   }
 
-  depends_on = [google_secret_manager_secret_iam_member.agent]
+  depends_on = [google_secret_manager_secret_iam_member.agent, google_secret_manager_secret_iam_member.agent_anthropic]
 }
 
 # The pipeline's deployer pushes images and points the job at them. To update

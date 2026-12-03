@@ -39,6 +39,8 @@ module "atlas" {
   enable_research_agent = var.enable_research_agent
 
   research_schedule_paused = var.research_schedule_paused
+  research_model_provider  = var.research_model_provider
+  research_vertex_region   = var.research_vertex_region
 }
 
 output "site_url" {

@@ -56,3 +56,13 @@ variable "research_schedule_paused" {
   type    = bool
   default = true
 }
+
+variable "research_model_provider" {
+  type    = string
+  default = "vertex"
+}
+
+variable "research_vertex_region" {
+  type    = string
+  default = "global"
+}

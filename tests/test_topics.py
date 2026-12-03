@@ -60,7 +60,8 @@ def test_topic_queue_is_valid_and_covers_every_country_once():
     listed = [c for item in cfg["queue"] for c in item["countries"]]
     assert len(listed) == len(set(listed))
     assert set(listed) == validate.known_countries()
-    assert topics.next_item(cfg)["id"] == "access-1"
+    first_open = next(i for i in cfg["queue"] if i["status"] == "open")
+    assert topics.next_item(cfg)["id"] == first_open["id"]
 
 
 def test_eurostat_latest_takes_newest_non_null():

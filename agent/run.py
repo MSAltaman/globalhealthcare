@@ -193,6 +193,7 @@ def main():
 
     transcript = Path("/tmp") / f"{EXECUTION}.jsonl"
     started = time.time()
+    env["RUN_DEADLINE_UTC"] = datetime.datetime.fromtimestamp(started + timeout, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     per_message, result, stopped = {}, None, {"why": None}
     proc = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
 

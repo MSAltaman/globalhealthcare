@@ -5,6 +5,7 @@ cached normalized source (fetching it if needed) and recomputes the hash.
 
   python scripts/verify_claims.py              # all countries, update files
   python scripts/verify_claims.py DEU JPN      # selected countries
+  python scripts/verify_claims.py topic:access-timeliness   # a topic study (data/topics/)
   python scripts/verify_claims.py --check      # CI mode: no writes, no fetching;
                                                # fails if any claim is marked 'fail'
 
@@ -22,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sourcetext  # noqa: E402
+import topics  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTRIES = ROOT / "data" / "countries"
@@ -104,15 +106,16 @@ def verify_profile(profile: dict, fetch_missing: bool, today: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("countries", nargs="*", help="ISO3 codes; default all")
+    ap.add_argument("countries", nargs="*", help="ISO3 codes or topic:<id>; default all countries and topics")
     ap.add_argument("--check", action="store_true", help="CI mode: no writes, no fetching")
     args = ap.parse_args()
 
     today = dt.date.today().isoformat()
-    files = sorted(COUNTRIES.glob("*.json"))
     if args.countries:
-        wanted = {c.upper() for c in args.countries}
-        files = [f for f in files if f.stem in wanted]
+        files = [topics.claim_file(c) for c in args.countries]
+        files = [f for f in files if f.exists()]
+    else:
+        files = sorted(COUNTRIES.glob("*.json")) + sorted(topics.TOPICS.glob("*.json"))
 
     failed = False
     for f in files:

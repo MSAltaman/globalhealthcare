@@ -162,6 +162,76 @@ countries in its prompt (default 3).
    claims and sources per country, statements dropped or corrected in review,
    blocked domains, and open questions for the reviewer.
 
+## Topic runs
+
+A topic run researches **one topic for a batch of countries** (for example
+access and timeliness for 8 countries), instead of one country in depth. The
+queue is `config/topics.json`; findings go in `data/topics/<topic id>.json`.
+Every non-negotiable rule above applies, with "profile" read as "topic study".
+
+**Order of work for a run:** an open backfill item first (step 0 above); then
+the first topic queue item with `status: open`; then new countries (step 1).
+
+T1. **Pick the item.** `python scripts/topics.py next` prints the first open
+    item. It counts as done if the item with the same `id` is `done` on `main`
+    or in `config/topics.json` on its branch (`git show
+    origin/claude/topic-<id>:config/topics.json`). If the branch
+    `claude/topic-<id>` exists with unfinished work, continue it. One item per
+    run.
+T2. **Read the topic's definition** in `config/topics.json`: the question,
+    what to find, preferred sources, the indicators pulled by code, and the
+    claim limits.
+T3. **Statistics first, by code.** The comparable figures (waiting times,
+    unmet need, skipped care for cost) are already in `data/indicators/`
+    (`fetch_indicators.py --stats-only` refreshes OECD and Eurostat entries
+    without model cost). Read them for the batch's countries so research goes
+    to what the numbers can't show: rules, guarantees, rationing, reforms,
+    causes, and who goes without. **Never restate an indicator value as a
+    claim.** If the topic needs a statistic that no indicator covers, say so in
+    the PR as a suggested indicator; do not add indicators in a topic run.
+T4. **Create the topic file** if it doesn't exist:
+    `python scripts/topics.py new <topic id>`. Otherwise add to the existing one.
+    Sources are shared across the topic: reuse an existing `source_id` rather
+    than adding the same document twice.
+T5. **Find and download sources** as in steps 4-5 above, preferring the
+    topic's `preferred_sources`. Comparative sources that cover several
+    countries at once (Commonwealth Fund survey, OECD Health at a Glance,
+    European Observatory profiles) give the most per download. Per run: **at
+    most 12 new sources**.
+T6. **Write and anchor claims.** Sections are keyed by country ISO3, plus
+    `cross_country` for findings from a comparative source that are about
+    several countries together (a ranking, a comparison, a shared pattern).
+    Claim ids: `<ISO3>-<topic id with - as _>-<nnn>`, e.g.
+    `USA-access_timeliness-001`; cross-country ones start with `ALL-`. Anchor
+    with `python scripts/anchor.py topic:<topic id> <claim id> --start ... --end ...`.
+    **Limits:** at most `max_claims_per_country` per country (6 for access) and
+    `max_cross_country_claims` overall (10 for access); `validate.py` enforces
+    both. For each country cover strengths and problems; if no source covers a
+    country on this topic, leave its section out and list it in the PR. Every
+    claim needs `data_year` where the data year differs from publication, and
+    `valence` (strength, weakness or neutral).
+T7. **Support review by Opus,** exactly as step 8 above: claim id, statement
+    and passage only (`anchor.py topic:<id> <claim id> --show`), batches of
+    about 20, one re-review of rewritten claims, delete a claim that fails
+    twice, and leave `supports` pending (and say so) if Opus is unavailable.
+T8. **Verify and validate:** `python scripts/verify_claims.py topic:<topic id>`,
+    `python scripts/validate.py`, `python -m pytest -q tests`. Set the topic
+    file's `updated` date and add a `changelog` entry naming the queue item.
+T9. **Mark the item done** in `config/topics.json` on your branch: `status:
+    done`, `branch`, and the PR number once opened.
+T10. **Pull request** from `claude/topic-<item id>`, titled `topic: <title>,
+    <item id> (<date>)`. Only touch `data/topics/<topic id>.json` and
+    `config/topics.json`. In the body: claims per country and cross-country,
+    sources added, claims the Opus reviewer failed and what happened to them,
+    whether the Opus review ran, countries with no usable source, blocked
+    domains, suggested indicators, and open questions. Do not merge.
+
+**Budget:** a run is capped at about $8 and 45 minutes. Commit and push after
+the sources are downloaded and after each country's claims are anchored, so a
+run that stops loses little; the next run continues the branch. If a batch is
+too big to finish, open the PR with the countries done, list the rest, and
+leave the queue item `open` with a `note` saying which countries remain.
+
 ## Financing section: where the money comes from
 
 Every profile's `financing` section must let a reader see exactly who pays
@@ -249,12 +319,15 @@ approval for supplementary cover) so the comparison is like for like.
 | Path | What it is |
 |---|---|
 | `schema/country.schema.json` | The country data model |
+| `schema/topic.schema.json` | The topic study model (reuses the country claim and source definitions) |
 | `config/countries.json` | Scope definition and the country waves |
-| `config/indicators.json` | Indicators pulled from the World Bank and WHO APIs |
+| `config/indicators.json` | Indicators pulled from the World Bank, WHO, OECD and Eurostat APIs |
+| `config/topics.json` | Topic definitions and the topic-run queue |
 | `config/sources.json` | Source tiers and the search APIs |
 | `data/countries/<ISO3>.json` | One profile per country |
 | `data/indicators/<ISO3>.json` | Machine-pulled statistics |
-| `scripts/` | `fetch_indicators`, `new_profile`, `sourcetext` (fetch), `anchor`, `verify_claims`, `validate`, `build_site_data`; see each file's docstring |
+| `data/topics/<topic id>.json` | One topic study: claims by country plus cross-country, with shared sources |
+| `scripts/` | `fetch_indicators`, `new_profile`, `topics` (topic files and queue), `sourcetext` (fetch), `anchor`, `verify_claims`, `validate`, `build_site_data`; see each file's docstring |
 | `docs/research/*.md` | Research reports (Track A reviews, Track B investigations) with front matter; `build_site_data.py` renders them onto the site's Research page |
 | `site/` | The static site; reads `data/` and `docs/research/` at build time |
 | `infra/terraform/` | Google Cloud infrastructure as Terraform (see its README) |
@@ -264,7 +337,7 @@ approval for supplementary cover) so the comparison is like for like.
 
 The run needs these domains allowed in the cloud environment, in addition to
 the default package registries: `api.worldbank.org`, `ghoapi.azureedge.net`,
-`sdmx.oecd.org`, `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`,
+`sdmx.oecd.org`, `ec.europa.eu` (Eurostat), `api.openalex.org`, `eutils.ncbi.nlm.nih.gov`,
 `www.ebi.ac.uk`, `api.crossref.org`, plus the source sites themselves
 (`eurohealthobservatory.who.int`, `iris.who.int`, `www.who.int`,
 `www.oecd.org`, `www.commonwealthfund.org`, and national ministry domains),

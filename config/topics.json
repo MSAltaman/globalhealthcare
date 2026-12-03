@@ -1,0 +1,158 @@
+{
+  "note": "Topic research. 'topics' defines each topic; 'queue' lists the runs. A run takes the first queue item with status 'open', works on branch claude/topic-<item id>, and sets that item's status to 'done' (with its PR number) in its own pull request. An item counts as done if it is 'done' on main or in config/topics.json on its branch. See 'Topic runs' in CLAUDE.md.",
+  "topics": {
+    "access-timeliness": {
+      "title": "Access and timeliness",
+      "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
+      "blueprint_part": 6,
+      "indicators": [
+        "OECD_WAIT_HIP",
+        "OECD_WAIT_KNEE",
+        "OECD_WAIT_CATARACT",
+        "ESTAT_UNMET_ANY",
+        "ESTAT_UNMET_COST",
+        "ESTAT_UNMET_WAIT",
+        "OECD_SKIP_CONSULT_COST",
+        "OECD_SKIP_MEDS_COST",
+        "SH.MED.PHYS.ZS"
+      ],
+      "find": [
+        "Waiting-time rules: legal maximum waits or guarantees (for example treatment guarantees, referral-to-treatment targets), whether they are met, and what happens when they are not",
+        "Measured waits beyond the OECD procedures: specialist appointments, primary-care appointments, emergency departments, mental health, cancer treatment",
+        "How the system rations or prioritises: waiting lists, gatekeeping, referral rules, private options to skip the queue",
+        "Distance and rural access: travel times, shortages by region",
+        "Unmet need because of cost, and who goes without (income gradient), where national data adds to the comparable figures",
+        "Reforms in the last five years aimed at waiting times or access, and their measured effect"
+      ],
+      "preferred_sources": [
+        "OECD Health at a Glance (latest edition) and OECD waiting-times reports",
+        "Eurostat EU-SILC unmet need, and the European Observatory Country Health Profiles and Health System Summaries",
+        "Commonwealth Fund International Health Policy Survey and Mirror, Mirror 2024 (access and timeliness domain)",
+        "WHO and national ministry or statistics office waiting-time publications",
+        "Peer-reviewed studies on waiting times and access (Europe PMC, PubMed)"
+      ],
+      "max_claims_per_country": 6,
+      "max_cross_country_claims": 10
+    }
+  },
+  "queue": [
+    {
+      "id": "access-1",
+      "topic": "access-timeliness",
+      "countries": [
+        "USA",
+        "CAN",
+        "GBR",
+        "DEU",
+        "FRA",
+        "NLD",
+        "AUS",
+        "SWE"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "note": "Includes the cross-country claims from comparative sources (Commonwealth Fund, OECD); later batches add to them."
+    },
+    {
+      "id": "access-2",
+      "topic": "access-timeliness",
+      "countries": [
+        "CHE",
+        "NOR",
+        "DNK",
+        "FIN",
+        "NZL",
+        "JPN",
+        "KOR",
+        "ITA"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "access-3",
+      "topic": "access-timeliness",
+      "countries": [
+        "ESP",
+        "PRT",
+        "IRL",
+        "BEL",
+        "AUT",
+        "ISL",
+        "LUX",
+        "ISR"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "access-4",
+      "topic": "access-timeliness",
+      "countries": [
+        "POL",
+        "CZE",
+        "HUN",
+        "SVK",
+        "SVN",
+        "EST",
+        "LVA",
+        "LTU"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "access-5",
+      "topic": "access-timeliness",
+      "countries": [
+        "HRV",
+        "ROU",
+        "BGR",
+        "CYP",
+        "MLT",
+        "GRC",
+        "TUR"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "access-6",
+      "topic": "access-timeliness",
+      "countries": [
+        "MEX",
+        "BRA",
+        "CHL",
+        "COL",
+        "CRI",
+        "ARG",
+        "URY"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "access-7",
+      "topic": "access-timeliness",
+      "countries": [
+        "PER",
+        "ECU",
+        "PAN",
+        "DOM",
+        "CUB",
+        "CHN",
+        "THA",
+        "TWN"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    }
+  ]
+}

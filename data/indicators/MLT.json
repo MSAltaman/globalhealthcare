@@ -254,6 +254,66 @@
       "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_WFMI@DF_HEALTH_WFMI,1.0/all"
     },
     {
+      "id": "OECD_WAIT_HIP",
+      "label": "Median wait from specialist assessment to hip replacement",
+      "unit": "days",
+      "group": "timeliness",
+      "value": null,
+      "year": null,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2/all"
+    },
+    {
+      "id": "OECD_WAIT_KNEE",
+      "label": "Median wait from specialist assessment to knee replacement",
+      "unit": "days",
+      "group": "timeliness",
+      "value": null,
+      "year": null,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2/all"
+    },
+    {
+      "id": "OECD_WAIT_CATARACT",
+      "label": "Median wait from specialist assessment to cataract surgery",
+      "unit": "days",
+      "group": "timeliness",
+      "value": null,
+      "year": null,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2/all"
+    },
+    {
+      "id": "ESTAT_UNMET_ANY",
+      "label": "Adults with unmet need for a medical examination because of cost, distance or a waiting list (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "value": 0.1,
+      "year": 2025,
+      "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?geo=MT&unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T&sinceTimePeriod=2014&lang=en"
+    },
+    {
+      "id": "ESTAT_UNMET_COST",
+      "label": "Adults with unmet need for a medical examination because it was too expensive (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "value": 0.0,
+      "year": 2025,
+      "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?geo=MT&unit=PC&quant_inc=TOTAL&reason=TXP&age=Y_GE16&sex=T&sinceTimePeriod=2014&lang=en"
+    },
+    {
+      "id": "ESTAT_UNMET_WAIT",
+      "label": "Adults with unmet need for a medical examination because of a waiting list (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "value": 0.1,
+      "year": 2025,
+      "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?geo=MT&unit=PC&quant_inc=TOTAL&reason=WLIST&age=Y_GE16&sex=T&sinceTimePeriod=2014&lang=en"
+    },
+    {
       "id": "GOV_HEALTH_PC",
       "label": "Government health spending per person (PPP)",
       "unit": "current international $",

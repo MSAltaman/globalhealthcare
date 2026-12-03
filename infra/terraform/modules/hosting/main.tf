@@ -58,8 +58,3 @@ output "default_url" {
 output "site_id" {
   value = google_firebase_hosting_site.atlas.site_id
 }
-
-output "required_dns_updates" {
-  description = "Records Firebase needs for the custom domain. Copy them into dns_records (see README)."
-  value       = try(google_firebase_hosting_custom_domain.atlas[0].required_dns_updates, null)
-}

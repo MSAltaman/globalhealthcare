@@ -54,7 +54,3 @@ output "bigquery_dataset" {
 output "deployer_email" {
   value = module.atlas.deployer_email
 }
-
-output "custom_domain_dns_updates" {
-  value = module.atlas.custom_domain_dns_updates
-}

@@ -113,8 +113,11 @@ formula stopped updating after HashiCorp's 2023 license change).
 
 1. In `envs/prod/terraform.tfvars`, set `custom_domain` (for example
    `atlas.example.org`) and merge.
-2. After production applies, the output `custom_domain_dns_updates` lists the
-   records Firebase needs.
+2. After production applies, the records Firebase needs are shown in the
+   Firebase console (Hosting > the site > the domain), or with
+   `terraform state show 'module.atlas.module.hosting.google_firebase_hosting_custom_domain.atlas[0]'`.
+   (They are not a Terraform output, because Firebase keeps updating them while
+   it issues the certificate, which made the weekly drift check fail.)
 3. Put those records in the `dns` block in the same file (zone name and the
    project that holds your domain's Cloud DNS zone) and merge again. Firebase
    issues the SSL certificate once the records resolve.

@@ -1,0 +1,979 @@
+{
+  "id": "access-timeliness",
+  "title": "Access and timeliness",
+  "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
+  "blueprint_part": 6,
+  "status": "verified",
+  "updated": "2026-12-03",
+  "indicators": [
+    "OECD_WAIT_HIP",
+    "OECD_WAIT_KNEE",
+    "OECD_WAIT_CATARACT",
+    "ESTAT_UNMET_ANY",
+    "ESTAT_UNMET_COST",
+    "ESTAT_UNMET_WAIT",
+    "OECD_SKIP_CONSULT_COST",
+    "OECD_SKIP_MEDS_COST",
+    "SH.MED.PHYS.ZS"
+  ],
+  "sections": {
+    "cross_country": [
+      {
+        "id": "ALL-access_timeliness-001",
+        "statement": "The OECD says some member countries set maximum primary care waiting-time targets, typically between 24 hours and 7 days, alongside prioritising patients with severe conditions.",
+        "valence": "neutral",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "page": 112,
+          "char_start": 338150,
+          "char_end": 338339,
+          "passage_sha256": "376d6a048bba563919f14e5c5a6405d4fbb2a3b57907bd417458b4f472e9277a"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-access_timeliness-002",
+        "statement": "In Commonwealth Fund survey data across ten countries, 18% of people waited more than a week to see a GP or nurse, with the longest waits in Canada, New Zealand and France.",
+        "valence": "neutral",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "page": 112,
+          "char_start": 338013,
+          "char_end": 338610,
+          "passage_sha256": "bcc27a30c5de115bc90f2bf91b6415cb71a7838a9ce6745c549ae112ecc5fbc6"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-access_timeliness-003",
+        "statement": "In Commonwealth Fund survey data, on average just over half of respondents (52%) waited a month or longer for a specialist appointment, and more than 10% in Canada and the United Kingdom reported waiting over a year.",
+        "valence": "neutral",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "page": 112,
+          "char_start": 338013,
+          "char_end": 338847,
+          "passage_sha256": "29491bfeceb6a93b21ee4009255e4656ce7a2ddbafabe1e12fd0086cb49a6f62"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-access_timeliness-004",
+        "statement": "After large pandemic-era increases, waiting times returned or began returning to pre-pandemic levels in most countries, but have kept rising in New Zealand and Slovenia.",
+        "valence": "neutral",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "page": 112,
+          "char_start": 336484,
+          "char_end": 336736,
+          "passage_sha256": "f9d18acc9f998dd8e5f4ee46871035345c855b5a373f7cabc2067fc5bbb7fb53"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "ALL-access_timeliness-005",
+        "statement": "Poland's considerable reductions in waiting times in recent years were attributed to more National Health Fund funding, since 2019, for cataract, hip and knee replacement surgery.",
+        "valence": "strength",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "page": 112,
+          "char_start": 336737,
+          "char_end": 336955,
+          "passage_sha256": "19350640e4e0fe98d5c1b831c821b526221db4447573b99285d2b212e6a6b24d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-access_timeliness-001",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, Germany ranked 3rd of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "DEU-access_timeliness-002",
+        "statement": "Unmet need for mental health care among adults in Germany rose from 4% in 2021 to 10% in 2024 in the Eurofound Living and Working in the EU survey, remaining well above the EU average.",
+        "valence": "weakness",
+        "source_id": "chp-deu-2025",
+        "locator": {
+          "page": 13,
+          "char_start": 84163,
+          "char_end": 84464,
+          "passage_sha256": "87ef3add0432d3195cd2958cbd2491125709454a5652e79913f870dd21bb207d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2024"
+      },
+      {
+        "id": "DEU-access_timeliness-003",
+        "statement": "About 15% of Germans cannot reach an emergency room within 15 minutes by car, but only 0.4% live more than 30 minutes away; the profile adds that urban areas are better served than rural ones.",
+        "valence": "neutral",
+        "source_id": "chp-deu-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 90841,
+          "char_end": 91235,
+          "passage_sha256": "9e10a75452468cf516267ce6aaff46c957f7e4a7566ba090ca3f067e5796da85"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "DEU-access_timeliness-004",
+        "statement": "Unmet need for primary care among adults in Germany fell from 2% in 2021 to 1% in 2023, then rose to 3% in 2024, still below the 2022 peak.",
+        "valence": "neutral",
+        "source_id": "chp-deu-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 88766,
+          "char_end": 89052,
+          "passage_sha256": "361e5fac2493704d33d8ce0bcfb36e800d4b7b20782c0af7782996f7538a3f17"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2024"
+      }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-access_timeliness-001",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, France ranked 6th of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "FRA-access_timeliness-002",
+        "statement": "Access to general practitioners is a challenge in underserved 'medical deserts' in France; responses include financial incentives to settle there, multidisciplinary health centres and more training places, and a 2025 bill to limit new practices in well-served areas was awaiting Senate adoption.",
+        "valence": "weakness",
+        "source_id": "chp-fra-2025",
+        "locator": {
+          "page": 22,
+          "char_start": 134566,
+          "char_end": 135045,
+          "passage_sha256": "3e45ff347f2c5eb4a0a1957e9d91abff981ccb9056e9a35399836e66c4f59db8"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "FRA-access_timeliness-003",
+        "statement": "In France, unmet need is greater for services the statutory insurance covers less fully, such as hearing aids, vision aids and dental care; since 2021 anyone with a complementary insurance contract can get a core package covering eye care, hearing aids and dental care in full without copayment, though some routine care and cosmetic prosthetics are excluded.",
+        "valence": "neutral",
+        "source_id": "chp-fra-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 82383,
+          "char_end": 83035,
+          "passage_sha256": "3fb3916095fc2a577417c12ab1440dde21907934895cafc4cbd00063e5c54c8f"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "NLD": [
+      {
+        "id": "NLD-access_timeliness-001",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, The Netherlands ranked 1st of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "NLD-access_timeliness-002",
+        "statement": "In the Netherlands, 9% of adults needing mental health care reported unmet need in 2024, against 7% across the EU, which the profile attributes to growing demand and limited system capacity.",
+        "valence": "weakness",
+        "source_id": "chp-nld-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 92221,
+          "char_end": 92616,
+          "passage_sha256": "b1a4cfaa998e1a51822323041f433c038f8e47f0dda6632a1c62ad14d027ca9b"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "NLD-access_timeliness-003",
+        "statement": "Waiting times for hip and knee replacement in the Netherlands fell back to close to pre-pandemic levels by 2024, while cataract surgery waits stayed significantly above pre-pandemic levels.",
+        "valence": "neutral",
+        "source_id": "chp-nld-2025",
+        "locator": {
+          "page": 15,
+          "char_start": 102690,
+          "char_end": 103187,
+          "passage_sha256": "066992c05e2b6d007cea61e92b000f7e75e77d4e9d7fae2b4344e8f909c8da46"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "NLD-access_timeliness-004",
+        "statement": "The Netherlands combines a policy shift toward community and primary care with strict gatekeeping at the primary care level.",
+        "valence": "neutral",
+        "source_id": "chp-nld-2025",
+        "locator": {
+          "page": 15,
+          "char_start": 102019,
+          "char_end": 102187,
+          "passage_sha256": "ffff37352388eec3c7a23f0061f6aa584937be7c67b3c2125d2ad890c2865104"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "NLD-access_timeliness-005",
+        "statement": "Income inequalities in access persist in the Netherlands: 4.3% of people at risk of poverty reported unmet medical needs.",
+        "valence": "weakness",
+        "source_id": "chp-nld-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 91868,
+          "char_end": 91993,
+          "passage_sha256": "ccd84b2836c106e2dd5421fade09c6b3366667c2a8464cb0351d3644396c6246"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "SWE": [
+      {
+        "id": "SWE-access_timeliness-001",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, Sweden ranked 4th of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "SWE-access_timeliness-002",
+        "statement": "Since 2021, around 30% of Swedish patients have consistently waited longer than the mandated 90-day limit for a first specialist consultation.",
+        "valence": "weakness",
+        "source_id": "chp-swe-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 87776,
+          "char_end": 88013,
+          "passage_sha256": "c62a0f8cf305f312cab56d2679fe7a4589f19d9a8bee4a300d1e4a5888da1152"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2024"
+      },
+      {
+        "id": "SWE-access_timeliness-003",
+        "statement": "Across all elective surgery in Sweden, the statutory 90-day guarantee was not met: around 45% of patients waited beyond the target between 2021 and 2024.",
+        "valence": "weakness",
+        "source_id": "chp-swe-2025",
+        "locator": {
+          "page": 16,
+          "char_start": 102655,
+          "char_end": 102849,
+          "passage_sha256": "2459a4bceb304706e4f45581099b30ad4db660ae004cfdaccda84cef8b1ef643"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2024"
+      },
+      {
+        "id": "SWE-access_timeliness-004",
+        "statement": "For cataract surgery in Sweden, between August 2023 and August 2024, 41% of patients nationally waited longer than the 90-day benchmark, from 7% in Stockholm to 70% in Västerbotten.",
+        "valence": "weakness",
+        "source_id": "chp-swe-2025",
+        "locator": {
+          "page": 16,
+          "char_start": 102373,
+          "char_end": 102654,
+          "passage_sha256": "cf8d4557af96e561d98964c67ebe119a9875eead460982b3c76e3f3a08a6d17e"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2023-2024"
+      },
+      {
+        "id": "SWE-access_timeliness-005",
+        "statement": "In 2024 Sweden launched an inquiry to reinforce its statutory care guarantee; it proposed one-off performance-based state contributions, shorter time limits and earlier cross-county referrals when local targets are not met, and the national health board was tasked with allocating SEK 497 million to regions in 2025.",
+        "valence": "neutral",
+        "source_id": "chp-swe-2025",
+        "locator": {
+          "page": 16,
+          "char_start": 102850,
+          "char_end": 103231,
+          "passage_sha256": "e2249d03c8c150968262a174f867ac3822fce3383398437d1aee658c6a7c0180"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "SWE-access_timeliness-006",
+        "statement": "In Sweden, 7% of people reported some unmet primary care need and 11% some unmet mental health care need, both above EU averages and continuing an upward trend.",
+        "valence": "weakness",
+        "source_id": "chp-swe-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 88242,
+          "char_end": 88473,
+          "passage_sha256": "738dd21e86af32265863574b39682ca1eaf6943478362aa530b349b018f8da48"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "GBR": [
+      {
+        "id": "GBR-access_timeliness-001",
+        "statement": "Among the 7.4 million waiting pathways in England at the end of August 2026, 113,339 had waited over 52 weeks, and 65.2% had waited up to 18 weeks, short of the 92% standard.",
+        "valence": "weakness",
+        "source_id": "nhse-rtt-aug2026",
+        "locator": {
+          "page": 1,
+          "char_start": 1189,
+          "char_end": 1762,
+          "passage_sha256": "654eb1da94618451a8f5879a6be1691855b9c604223abc86d9ab63328eecacc8"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "GBR-access_timeliness-002",
+        "statement": "For pathways still waiting to start treatment in England at the end of August 2026, the median wait was 12.2 weeks and the 92nd percentile wait 38.8 weeks.",
+        "valence": "weakness",
+        "source_id": "nhse-rtt-aug2026",
+        "locator": {
+          "page": 1,
+          "char_start": 2008,
+          "char_end": 2192,
+          "passage_sha256": "fcb6a8fba3ca12cf2a9c7ae5f4a1be83e643a09b2089ed49958a714ce56923e3"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "GBR-access_timeliness-003",
+        "statement": "The share of English waiting pathways within 18 weeks was 4.2 percentage points higher in August 2026 than a year earlier.",
+        "valence": "strength",
+        "source_id": "nhse-rtt-aug2026",
+        "locator": {
+          "page": 3,
+          "char_start": 3358,
+          "char_end": 3588,
+          "passage_sha256": "912b25bb6103c6bdf30b525afaef88210ac1da6254b8de8f0c324973461f2319"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "GBR-access_timeliness-004",
+        "statement": "In August 2026, English waiting-list performance against 18 weeks varied by specialty: trauma and orthopaedics 61.1% and ophthalmology 72.2% (figures exclude estimates for non-reporting trusts).",
+        "valence": "neutral",
+        "source_id": "nhse-rtt-aug2026",
+        "locator": {
+          "page": 7,
+          "char_start": 4814,
+          "char_end": 5350,
+          "passage_sha256": "a864a00b7b40b4653ba9bc367fe1d3740ddfeb5540c9e4e51baa377355bbff5b"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "GBR-access_timeliness-005",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, The United Kingdom ranked 2nd of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "CAN": [
+      {
+        "id": "CAN-access_timeliness-001",
+        "statement": "In 2024, 68% of Canadian hip replacements and 61% of knee replacements were done within the recommended 6 months and 69% of cataract surgeries within 112 days; these were better than recent years, but hip and knee shares stayed below 2019.",
+        "valence": "neutral",
+        "source_id": "cihi-wait-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 1476,
+          "char_end": 1878,
+          "passage_sha256": "4d4ba9fed5155add9bbcf640fb8e69d5a88e62d2495440c96bcca6390412f10c"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CAN-access_timeliness-002",
+        "statement": "In 2024, 94% of Canadian patients received radiation therapy within 28 days and 83% had hip fracture repair within 48 hours, each 3 percentage points lower than in 2019.",
+        "valence": "weakness",
+        "source_id": "cihi-wait-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 1879,
+          "char_end": 2091,
+          "passage_sha256": "e5d1545671fc1e7cb7c2e60ae46cfa817e05b64b9a2937e7b63cb799a5ae1837"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CAN-access_timeliness-003",
+        "statement": "Canadian median waits for diagnostic imaging rose between 2019 and 2024: by 15 days for MRI and 3 days for CT.",
+        "valence": "weakness",
+        "source_id": "cihi-wait-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 2253,
+          "char_end": 2415,
+          "passage_sha256": "1da4fb5cbf03b45924553e298f213fbaa961d0276a13661c581bbb00b44b0e71"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2019-2024"
+      },
+      {
+        "id": "CAN-access_timeliness-004",
+        "statement": "Canadian hospitals and imaging sites did more scheduled work in 2024 than in 2019: hip replacements up 26%, knee replacements up 21%, cataract surgeries up 11%, cancer surgeries up 7%, and MRI and CT scans up 16%.",
+        "valence": "strength",
+        "source_id": "cihi-wait-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 1209,
+          "char_end": 1475,
+          "passage_sha256": "0e3ccdaf54eb852ba8e4f090a0c6c906ff0c717cac96360b12e421833390d4ee"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2019-2024"
+      },
+      {
+        "id": "CAN-access_timeliness-005",
+        "statement": "Median waits for most cancer surgeries in Canada rose by 1 to 5 days between 2019 and 2024, with the largest rise (9 days) for prostate cancer surgery.",
+        "valence": "weakness",
+        "source_id": "cihi-wait-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 2092,
+          "char_end": 2252,
+          "passage_sha256": "7e9e6406a9770421d0cf089d651149700b9048508b97e65f7428ef5ab872f631"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2019-2024"
+      },
+      {
+        "id": "CAN-access_timeliness-006",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, Canada ranked 7th of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "AUS": [
+      {
+        "id": "AUS-access_timeliness-001",
+        "statement": "In 2024-25, 26.6% of people in Australia delayed or did not see a GP when needed, down from 29.2% in 2023-24.",
+        "valence": "neutral",
+        "source_id": "abs-pe-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 852,
+          "char_end": 949,
+          "passage_sha256": "4a4c20392748dc680de7b2b029e76c7b2f73c5258b1bdc9680739ad670ed4995"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2024-25"
+      },
+      {
+        "id": "AUS-access_timeliness-002",
+        "statement": "In 2024-25, 26.0% of Australians reported waiting longer than acceptable for a GP appointment; the share was 33.6% in outer regional or remote areas against 24.6% in major cities.",
+        "valence": "weakness",
+        "source_id": "abs-pe-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 6973,
+          "char_end": 7324,
+          "passage_sha256": "26b580ba520396710b5bfe3a16a4549d6e5dea4428af60fb9f48a68c5e9dde4b"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2024-25"
+      },
+      {
+        "id": "AUS-access_timeliness-003",
+        "statement": "Among Australians who saw a GP for urgent care in 2024-25, 47.0% waited 24 hours or more and 41.6% were seen within 4 hours.",
+        "valence": "weakness",
+        "source_id": "abs-pe-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 7810,
+          "char_end": 8016,
+          "passage_sha256": "0cbd11b418e44de962c3dad2d647517dddf9878cf318cedae1499af9b75e7ab4"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2024-25"
+      },
+      {
+        "id": "AUS-access_timeliness-004",
+        "statement": "In 2024-25, 26.4% of Australians reported waiting longer than acceptable for a medical specialist appointment, down from 28.6% in 2023-24.",
+        "valence": "weakness",
+        "source_id": "abs-pe-2025",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8993,
+          "char_end": 9142,
+          "passage_sha256": "88ea2c895abafc37fd951a0e41d99353bfd830de6a3396c3324ac2ba84b2d3ff"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2024-25"
+      },
+      {
+        "id": "AUS-access_timeliness-005",
+        "statement": "The Productivity Commission's 2026 review of Australian public hospitals reports no data or no developed measure for specialist outpatient waiting times, while emergency department waiting-time data are comparable and complete.",
+        "valence": "neutral",
+        "source_id": "pc-rogs-2026-hosp",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8043,
+          "char_end": 8228,
+          "passage_sha256": "d5d05a93dd04bf8c7b6aacc5616e4076f2dc50791c07ec5eb32e77a94e704a4c"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "AUS-access_timeliness-006",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, Australia ranked 9th of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "USA": [
+      {
+        "id": "USA-access_timeliness-001",
+        "statement": "In the Commonwealth Fund's Mirror, Mirror 2024 study of 10 countries, The United States ranked 10th of 10 on the access-to-care domain.",
+        "valence": "neutral",
+        "source_id": "cwf-mm-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 216,
+          "char_end": 367,
+          "passage_sha256": "cf1cec3c463650e4fe952ef3fd24ab6cae0e106aebf1e87172187600d8b15b06"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-access_timeliness-002",
+        "statement": "In the Commonwealth Fund survey, 57% of underinsured adults (enrolled in plans with high out-of-pocket costs that make care hard to afford) reported forgoing care because of cost.",
+        "valence": "weakness",
+        "source_id": "cwf-biennial-2024",
+        "locator": {
+          "page": 1,
+          "char_start": 1076,
+          "char_end": 1617,
+          "passage_sha256": "a454b134974f22deda0828f13552bfed26925f9ee5f063dcd232f3f15b894b6f"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-access_timeliness-003",
+        "statement": "In the Commonwealth Fund survey, 41% of adults who skipped or delayed care because of cost said their health problem got worse as a result, and 45% among those in poor health with lower incomes.",
+        "valence": "weakness",
+        "source_id": "cwf-biennial-2024",
+        "locator": {
+          "page": 2,
+          "char_start": 3037,
+          "char_end": 3323,
+          "passage_sha256": "3ae66fef233cf9159e0991ad2081ce53b84e7a6f9764635f3d128a55df0b8ba3"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-03",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cwf-mm-2024",
+      "title": "Mirror, Mirror 2024: A Portrait of the Failing U.S. Health System (exhibits)",
+      "publisher": "The Commonwealth Fund",
+      "authors": "Blumenthal D, Gumas ED, Shah A, Gunja MZ, Williams RD II",
+      "tier": 3,
+      "type": "ranking",
+      "year": 2024,
+      "url": "https://www.commonwealthfund.org/sites/default/files/2024-09/PDF_Blumenthal_mirror_mirror_2024_Exhibits.pdf",
+      "funding_note": "US private foundation focused on health system improvement; rankings rely heavily on its own patient and physician surveys and cover 10 countries.",
+      "accessed": "2026-12-03",
+      "content_sha256": "1b54a2d9beeb18893de9e98190be7b014a377321f4624eee0859149900b763b8"
+    },
+    {
+      "id": "cwf-biennial-2024",
+      "title": "New survey: nearly 1 of 4 adults with health coverage struggle with high out-of-pocket costs and deductibles (news release on the Commonwealth Fund 2024 Biennial Health Insurance Survey)",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2024,
+      "url": "https://www.commonwealthfund.org/sites/default/files/2024-11/Collins_state_of_health_insurance_coverage_2024_biennial_2024-11-21_PR.pdf",
+      "funding_note": "Private foundation that advocates broader, more affordable coverage; survey fielded by SSRS, March-June 2024, adults 19-64. The full report page could not be downloaded (403), so the news release and exhibits are cited.",
+      "accessed": "2026-12-03",
+      "content_sha256": "a07a8fae60941aee6d6cc5946455d55d8f90651a7cff4e06a12cbdcae1b37cf8"
+    },
+    {
+      "id": "oecd-hag-2025",
+      "title": "Health at a Glance 2025: OECD Indicators",
+      "publisher": "OECD",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/health-at-a-glance-2025_a894f72e/8f9e3f98-en.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chp-deu-2025",
+      "title": "State of Health in the EU: Germany, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-germany-final-web.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chp-fra-2025",
+      "title": "State of Health in the EU: France, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-france-final-web.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chp-nld-2025",
+      "title": "State of Health in the EU: Netherlands, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-netherlands-final-web.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "chp-swe-2025",
+      "title": "State of Health in the EU: Sweden, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-sweden-final-web.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "cihi-wait-2025",
+      "title": "Wait Times for Priority Procedures in Canada, 2025",
+      "publisher": "Canadian Institute for Health Information",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.cihi.ca/en/wait-times-for-priority-procedures-in-canada-2025",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "nhse-rtt-aug2026",
+      "title": "Statistical Press Notice: NHS referral to treatment (RTT) waiting times data, August 2026",
+      "publisher": "NHS England",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2026,
+      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/Aug26-RTT-statistical-press-notice-PDF-389K-vjgRdG.pdf",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "abs-pe-2025",
+      "title": "Patient Experiences, 2024-25 financial year",
+      "publisher": "Australian Bureau of Statistics",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "pc-rogs-2026-hosp",
+      "title": "Report on Government Services 2026: Public hospitals",
+      "publisher": "Productivity Commission (Australia)",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2026,
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/health/public-hospitals",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "note": "Queue item access-1 (USA, CAN, GBR, DEU, FRA, NLD, AUS, SWE): 43 claims, 11 sources."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MSAltaman/globalhealthcare/schema/topic.schema.json",
+  "title": "Topic study",
+  "description": "Findings on one topic (for example access and timeliness) across many countries, from topic research runs. Claims and sources follow the country schema exactly, so the same anchor, verify and review steps apply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "question",
+    "status",
+    "updated",
+    "sections",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Topic id from config/topics.json; also the file name."
+    },
+    "title": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string",
+      "description": "The question the topic answers, as in config/topics.json."
+    },
+    "blueprint_part": {
+      "type": "integer",
+      "description": "Part number in the roadmap's 13-part table."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "needs_review",
+        "verified"
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Indicator ids pulled by code for this topic (config/indicators.json); shown beside the claims, never restated as claims."
+    },
+    "sections": {
+      "type": "object",
+      "description": "Claims keyed by country ISO3, plus cross_country for findings from comparative sources that cover several countries at once.",
+      "propertyNames": {
+        "pattern": "^([A-Z]{3}|cross_country)$"
+      },
+      "additionalProperties": {
+        "$ref": "https://github.com/MSAltaman/globalhealthcare/schema/country.schema.json#/$defs/claimList"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/MSAltaman/globalhealthcare/schema/country.schema.json#/$defs/source"
+      }
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

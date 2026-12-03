@@ -225,6 +225,42 @@
         "Health profession": "Nurses",
         "Unit of measure": "Percentage of workers in the same health profession"
       }
+    },
+    {
+      "id": "OECD_WAIT_HIP",
+      "label": "Median wait from specialist assessment to hip replacement",
+      "unit": "days",
+      "group": "timeliness",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2",
+      "filters": {
+        "Measure": "Median waiting times",
+        "Medical procedure": "Hip replacement (total and partial, including the revision of hip replacement)",
+        "Waiting time": "Waiting times from specialist assessment to treatment"
+      }
+    },
+    {
+      "id": "OECD_WAIT_KNEE",
+      "label": "Median wait from specialist assessment to knee replacement",
+      "unit": "days",
+      "group": "timeliness",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2",
+      "filters": {
+        "Measure": "Median waiting times",
+        "Medical procedure": "Knee replacement (including the revision of knee replacement)",
+        "Waiting time": "Waiting times from specialist assessment to treatment"
+      }
+    },
+    {
+      "id": "OECD_WAIT_CATARACT",
+      "label": "Median wait from specialist assessment to cataract surgery",
+      "unit": "days",
+      "group": "timeliness",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2",
+      "filters": {
+        "Measure": "Median waiting times",
+        "Medical procedure": "Cataract surgery",
+        "Waiting time": "Waiting times from specialist assessment to treatment"
+      }
     }
   ],
   "oecd_financing": {
@@ -337,6 +373,53 @@
       "group": "financial_protection",
       "formula": "SH.XPD.CHEX.PP.CD * SH.XPD.OOPC.CH.ZS / NY.GDP.PCAP.PP.CD",
       "note": "Out-of-pocket spending per person (current health spending per person x out-of-pocket share) divided by GDP per person, both in purchasing-power dollars."
+    }
+  ],
+  "eurostat": [
+    {
+      "id": "ESTAT_UNMET_ANY",
+      "label": "Adults with unmet need for a medical examination because of cost, distance or a waiting list (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "dataset": "hlth_silc_08",
+      "source_label": "EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "filters": {
+        "unit": "PC",
+        "quant_inc": "TOTAL",
+        "reason": "TXP_TFAR_WLIST",
+        "age": "Y_GE16",
+        "sex": "T"
+      }
+    },
+    {
+      "id": "ESTAT_UNMET_COST",
+      "label": "Adults with unmet need for a medical examination because it was too expensive (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "dataset": "hlth_silc_08",
+      "source_label": "EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "filters": {
+        "unit": "PC",
+        "quant_inc": "TOTAL",
+        "reason": "TXP",
+        "age": "Y_GE16",
+        "sex": "T"
+      }
+    },
+    {
+      "id": "ESTAT_UNMET_WAIT",
+      "label": "Adults with unmet need for a medical examination because of a waiting list (EU-SILC)",
+      "unit": "% of adults",
+      "group": "timeliness",
+      "dataset": "hlth_silc_08",
+      "source_label": "EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "filters": {
+        "unit": "PC",
+        "quant_inc": "TOTAL",
+        "reason": "WLIST",
+        "age": "Y_GE16",
+        "sex": "T"
+      }
     }
   ]
 }

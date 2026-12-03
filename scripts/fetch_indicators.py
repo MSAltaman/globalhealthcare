@@ -6,8 +6,10 @@ the original source organization (e.g. WHO Global Health Expenditure Database).
 
   python scripts/fetch_indicators.py              # every country in config/countries.json
   python scripts/fetch_indicators.py DEU JPN MEX  # selected countries
-  python scripts/fetch_indicators.py --oecd-only  # refresh only the OECD entries of existing files
-                                                  # (OECD_CACHE=<dir> reuses downloaded <dataflow id>.csv files)
+  python scripts/fetch_indicators.py --stats-only  # refresh only the OECD and Eurostat entries of
+                                                   # existing files (no World Bank calls); --oecd-only
+                                                   # is the old name. OECD_CACHE=<dir> reuses downloaded
+                                                   # <dataflow id>.csv files
 
 Writes data/indicators/<ISO3>.json.
 """
@@ -203,13 +205,62 @@ def oecd_records(iso3: str, start: int, session) -> list[dict]:
     return recs
 
 
+EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+# Eurostat geo codes for atlas countries it covers (EU, EFTA and candidates); Greece is EL.
+EUROSTAT_GEO = {
+    "AUT": "AT", "BEL": "BE", "BGR": "BG", "CHE": "CH", "CYP": "CY", "CZE": "CZ", "DEU": "DE", "DNK": "DK",
+    "EST": "EE", "GRC": "EL", "ESP": "ES", "FIN": "FI", "FRA": "FR", "HRV": "HR", "HUN": "HU", "IRL": "IE",
+    "ISL": "IS", "ITA": "IT", "LTU": "LT", "LUX": "LU", "LVA": "LV", "MLT": "MT", "NLD": "NL", "NOR": "NO",
+    "POL": "PL", "PRT": "PT", "ROU": "RO", "SWE": "SE", "SVN": "SI", "SVK": "SK", "TUR": "TR",
+}
+
+
+def eurostat_latest(payload: dict) -> dict | None:
+    """Most recent value from a Eurostat JSON-stat reply in which every dimension but time has one value."""
+    if not isinstance(payload, dict) or "dimension" not in payload:
+        return None
+    times = payload["dimension"]["time"]["category"]["index"]  # {"2024": 0, ...}
+    values = payload.get("value", {})
+    best = None
+    for year, pos in times.items():
+        v = values.get(str(pos))
+        if v is not None and (best is None or int(year) > best["year"]):
+            best = {"value": v, "year": int(year)}
+    return best
+
+
+def eurostat_records(iso3: str, start: int, session) -> list[dict]:
+    recs = []
+    for ind in CONFIG.get("eurostat", []):
+        latest = None
+        url = None
+        geo = EUROSTAT_GEO.get(iso3)
+        if geo:
+            params = "&".join(f"{k}={v}" for k, v in ind["filters"].items())
+            url = f"{EUROSTAT}/{ind['dataset']}?geo={geo}&{params}&sinceTimePeriod={start}&lang=en"
+            try:
+                latest = eurostat_latest(get_json(url, session))
+            except Exception as e:
+                print(f"  {iso3} {ind['id']}: {e}; recorded as missing")
+            if latest and latest["year"] < dt.date.today().year - MAX_DATA_AGE_YEARS:
+                latest = None
+        recs.append({
+            "id": ind["id"], "label": ind["label"], "unit": ind["unit"], "group": ind["group"],
+            "value": latest["value"] if latest else None,
+            "year": latest["year"] if latest else None,
+            "original_source": "Eurostat, " + ind["source_label"],
+            "api_url": url,
+        })
+    return recs
+
+
 def refresh_oecd(path: Path, session) -> None:
-    """Replace a saved country file's OECD entries with the current config, keeping everything else."""
+    """Replace a saved country file's OECD and Eurostat entries with the current config, keeping everything else."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    oecd_ids = {i["id"] for i in CONFIG.get("oecd", [])}
+    oecd_ids = {i["id"] for i in CONFIG.get("oecd", []) + CONFIG.get("eurostat", [])}
     start = dt.date.today().year - CONFIG["lookback_years"]
     kept = [i for i in data["indicators"] if i["id"] not in oecd_ids]
-    new = oecd_records(data["iso3"], start, session)
+    new = oecd_records(data["iso3"], start, session) + eurostat_records(data["iso3"], start, session)
     derived_ids = {d["id"] for d in CONFIG.get("derived", [])}
     head = [i for i in kept if i["id"] not in derived_ids]
     tail = [i for i in kept if i["id"] in derived_ids]
@@ -270,6 +321,7 @@ def fetch_country(iso3: str, session, meta_cache: dict) -> dict:
             "api_url": url,
         })
     out["indicators"] += oecd_records(iso3, start, session)
+    out["indicators"] += eurostat_records(iso3, start, session)
     byid = {i["id"]: i for i in out["indicators"]}
     for d in CONFIG.get("derived", []):
         rec = derived.evaluate(d["formula"], byid)
@@ -293,10 +345,10 @@ def main(argv: list[str]) -> int:
     import requests
 
     session = requests.Session()
-    if argv[:1] == ["--oecd-only"]:
+    if argv[:1] in (["--oecd-only"], ["--stats-only"]):
         for path in sorted(OUT.glob("*.json")):
             refresh_oecd(path, session)
-            print(f"{path.stem}: OECD entries refreshed")
+            print(f"{path.stem}: OECD and Eurostat entries refreshed")
         return 0
     codes = [c.upper() for c in argv] or all_countries()
     OUT.mkdir(parents=True, exist_ok=True)

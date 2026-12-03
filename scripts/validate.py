@@ -1,4 +1,4 @@
-"""Validate every country profile against the schema plus integrity rules.
+"""Validate every country profile and topic study against its schema plus integrity rules.
 
   python scripts/validate.py
 
@@ -11,6 +11,11 @@ Rules beyond the JSON schema:
   - claims about current conditions must rest on data from the last
     MAX_DATA_AGE years (data_year, else the source's publication year);
     older data is allowed only on claims marked "historical": true
+  - topic studies (data/topics/): the topic is defined in config/topics.json,
+    each section is a known country ISO3 or cross_country, claim ids are
+    <ISO3 or ALL>-<topic slug>-<nnn>, claims per country and cross-country stay
+    within the topic's limits, and the source rules above apply
+  - config/topics.json: queue items name defined topics and known countries
 """
 from __future__ import annotations
 
@@ -22,10 +27,18 @@ import datetime as dt
 import re
 
 from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import topics  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "country.schema.json").read_text(encoding="utf-8"))
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+TOPIC_SCHEMA = json.loads((ROOT / "schema" / "topic.schema.json").read_text(encoding="utf-8"))
+TOPIC_VALIDATOR = Draft202012Validator(
+    TOPIC_SCHEMA, format_checker=FormatChecker(),
+    registry=Registry().with_resource(SCHEMA["$id"], Resource.from_contents(SCHEMA)))
 MAX_DATA_AGE = 10
 MIN_SOURCES = 5  # below this the site shows "limited evidence"
 
@@ -93,16 +106,98 @@ def check_profile(path: Path) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def check_claim_sources(cid: str, claim: dict, sources: dict, errors: list[str], used: set[str]) -> None:
+    """Source rules shared by country profiles and topic studies."""
+    sid = claim["source_id"]
+    if sid not in sources:
+        errors.append(f"{cid}: unknown source_id {sid}")
+        return
+    used.add(sid)
+    if sources[sid]["tier"] == 4:
+        errors.append(f"{cid}: tier-4 source {sid} cannot be the sole support")
+    year = latest_data_year(claim, sources[sid])
+    if year < dt.date.today().year - MAX_DATA_AGE and not claim.get("historical"):
+        errors.append(f"{cid}: data from {year} is older than {MAX_DATA_AGE} years; "
+                      "find current data, or mark historical if the claim states a past event")
+
+
+def known_countries() -> set[str]:
+    cfg = json.loads((ROOT / "config" / "countries.json").read_text(encoding="utf-8"))
+    return {cfg["baseline"]["iso3"]} | {c["iso3"] for w in cfg["waves"] for c in w["countries"]}
+
+
+def check_topic(path: Path) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    for err in sorted(TOPIC_VALIDATOR.iter_errors(doc), key=lambda e: list(e.path)):
+        loc = "/".join(str(p) for p in err.path) or "(root)"
+        errors.append(f"schema {loc}: {err.message}")
+    if errors:
+        return errors, warnings
+
+    spec = topics.config()["topics"].get(doc["id"])
+    if spec is None:
+        return [f"topic {doc['id']} is not defined in config/topics.json"], warnings
+    if path.stem != doc["id"]:
+        errors.append(f"file name {path.name} does not match id {doc['id']}")
+    countries = known_countries()
+    slug = topics.slug(doc["id"])
+    sources = {s["id"]: s for s in doc["sources"]}
+    used: set[str] = set()
+    seen: set[str] = set()
+    for key, claims in doc["sections"].items():
+        if key != topics.CROSS and key not in countries:
+            errors.append(f"section {key} is not a country in config/countries.json")
+        prefix = topics.CROSS_PREFIX if key == topics.CROSS else key
+        limit = spec.get("max_cross_country_claims" if key == topics.CROSS else "max_claims_per_country")
+        if limit and len(claims) > limit:
+            errors.append(f"section {key}: {len(claims)} claims, over the topic's limit of {limit}")
+        for c in claims:
+            cid = c["id"]
+            if cid in seen:
+                errors.append(f"duplicate claim id {cid}")
+            seen.add(cid)
+            if not cid.startswith(f"{prefix}-{slug}-"):
+                errors.append(f"{cid}: id must start with {prefix}-{slug}-")
+            check_claim_sources(cid, c, sources, errors, used)
+    for sid in sources:
+        if sid not in used:
+            warnings.append(f"source {sid} is not cited by any claim")
+    return errors, warnings
+
+
+def check_topic_queue() -> list[str]:
+    cfg = topics.config()
+    countries = known_countries()
+    errors = []
+    ids = set()
+    for item in cfg["queue"]:
+        if item["id"] in ids:
+            errors.append(f"queue: duplicate id {item['id']}")
+        ids.add(item["id"])
+        if item["topic"] not in cfg["topics"]:
+            errors.append(f"queue {item['id']}: topic {item['topic']} is not defined")
+        if item["status"] not in ("open", "done"):
+            errors.append(f"queue {item['id']}: status must be open or done")
+        for c in item["countries"]:
+            if c not in countries:
+                errors.append(f"queue {item['id']}: {c} is not in config/countries.json")
+    return errors
+
+
 def main() -> int:
     files = sorted((ROOT / "data" / "countries").glob("*.json"))
-    if not files:
-        print("No country profiles found.")
-        return 0
+    topic_files = sorted(topics.TOPICS.glob("*.json"))
     bad = False
-    for f in files:
-        errors, warnings = check_profile(f)
+    for e in check_topic_queue():
+        print(f"config/topics.json: ERROR {e}")
+        bad = True
+    checks = [(f, check_profile) for f in files] + [(f, check_topic) for f in topic_files]
+    for f, check in checks:
+        errors, warnings = check(f)
         status = "OK" if not errors else "INVALID"
-        print(f"{f.name}: {status}")
+        print(f"{f.parent.name}/{f.name}: {status}")
         for e in errors:
             print(f"  ERROR {e}")
         for w in warnings:

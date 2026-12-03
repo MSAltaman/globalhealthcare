@@ -7,6 +7,7 @@ filled in from the PDF's page markers when available.
 
   python scripts/anchor.py DEU DEU-access-001 --start "According to the EU" --end "(3.6 %)."
   python scripts/anchor.py DEU DEU-access-001 --start ... --end ... --show   # preview only
+  python scripts/anchor.py topic:access-timeliness USA-access_timeliness-001 --start ... --end ...
 
 Writes char_start, char_end, passage_sha256 and page into the claim's locator
 and resets verification.passage_found to 'pending' (run verify_claims.py next).
@@ -22,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sourcetext  # noqa: E402
+import topics  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,14 +43,14 @@ def pdf_page(text: str, pos: int) -> int | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("iso3")
+    ap.add_argument("iso3", help="country ISO3, or topic:<id> for a topic study")
     ap.add_argument("claim_id")
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--show", action="store_true", help="print the passage, change nothing")
     args = ap.parse_args()
 
-    path = ROOT / "data" / "countries" / f"{args.iso3.upper()}.json"
+    path = topics.claim_file(args.iso3)
     profile = json.loads(path.read_text(encoding="utf-8"))
     claim = find_claim(profile, args.claim_id)
     text = sourcetext.load(claim["source_id"])

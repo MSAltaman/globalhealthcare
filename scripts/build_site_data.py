@@ -63,6 +63,11 @@ def main() -> None:
     for f in sorted((DATA / "indicators").glob("*.json")):
         shutil.copy(f, OUT / "indicators" / f.name)
 
+    # Topic studies (data/topics/<id>.json) go out whole; the site shows verified claims only.
+    (OUT / "topics").mkdir()
+    for f in sorted((DATA / "topics").glob("*.json")):
+        shutil.copy(f, OUT / "topics" / f.name)
+
     (OUT / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     research = research_reports() if RESEARCH.exists() else []
     (OUT / "research.json").write_text(json.dumps(research, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

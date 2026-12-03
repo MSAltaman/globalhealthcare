@@ -250,7 +250,7 @@ const SECTIONS = [
   ["what_works", "What works"], ["problems", "What doesn't"], ["reforms", "Recent reforms"],
   ["us_lessons", "Evidence for the US"]
 ];
-const GROUPS = { context: "Context", costs: "Spending", coverage: "Coverage", hardship: "Financial hardship from health costs", outcomes: "Outcomes", access: "Capacity", primary: "Primary care", workforce: "Doctors and nurses" };
+const GROUPS = { context: "Context", costs: "Spending", coverage: "Coverage", hardship: "Financial hardship from health costs", outcomes: "Outcomes", access: "Capacity", timeliness: "Waiting times and unmet need", primary: "Primary care", workforce: "Doctors and nurses" };
 const BASELINE = "USA";
 const cache = {};
 
@@ -549,18 +549,46 @@ const TOPICS = {
     ],
   },
   ACCESS: {
-    label: "Access", kicker: "Access · official statistics", title: "Can people get care when they need it?",
+    label: "Access", kicker: "Access · official statistics", title: "Can people get care when they need it?", study: "access-timeliness",
     intro: "Spending figures miss people who go without care: someone who skips a visit because of cost spends nothing. These measures are shown, not scored, because too few countries report them in comparable form.",
     sections: [
       { title: "Went without care because of cost", text: "Share of adults who, in the past year, skipped a doctor's consultation or did not fill a prescription because of the cost.",
         cols: [["OECD_SKIP_CONSULT_COST", "Skipped a consultation"], ["OECD_SKIP_MEDS_COST", "Skipped prescribed medicines"]],
         caption: "Survey years differ between countries (2016 to 2024) and several are from 2020, the first year of the Covid-19 pandemic; surveys also differ in wording. Source: OECD Health Statistics, patient experiences." },
+      { title: "Waiting times for planned surgery", text: "Median days from the specialist's decision to treat until the operation. Higher means longer waits.",
+        cols: [["OECD_WAIT_HIP", "Hip replacement"], ["OECD_WAIT_KNEE", "Knee replacement"], ["OECD_WAIT_CATARACT", "Cataract surgery"]],
+        caption: "Only countries that report waiting times to the OECD appear; the United States does not. Some countries' definitions differ slightly. Source: OECD Health Statistics, waiting times for elective surgery." },
+      { title: "Unmet need for a medical examination (Europe)", text: "Share of adults aged 16 and over who needed a medical examination in the past year but did not get one, by the main reason given. The same survey in every country, so the figures compare like for like.",
+        cols: [["ESTAT_UNMET_ANY", "Cost, distance or waiting list"], ["ESTAT_UNMET_COST", "Too expensive"], ["ESTAT_UNMET_WAIT", "Waiting list"]],
+        caption: "Europe only: EU members, Iceland, Norway, Switzerland and Turkey. Self-reported, so it also reflects what people expect. Source: Eurostat, EU statistics on income and living conditions (hlth_silc_08)." },
       { title: "Hospital admissions that primary care should prevent", text: "Admissions for diabetes complications among people aged 15 and over. Good, accessible primary care keeps diabetes under control, so lower is better.",
         cols: [["OECD_DIABETES_ADM", "Diabetes admissions per 100,000"]],
         caption: "Age- and sex-standardised so countries with older populations are not penalised. Source: OECD Health Statistics, health care quality indicators (primary care)." },
     ],
   },
 };
+
+// Verified claims from a topic study (data/topics/<id>.json), cross-country findings first, then by country.
+function studyFindings(study, countries, link) {
+  const sources = Object.fromEntries(study.sources.map(s => [s.id, s]));
+  const ok = c => c.verification.passage_found === "pass" && c.verification.supports === "pass";
+  const byIso = Object.fromEntries(countries.map(c => [c.iso3, c]));
+  const blocks = [];
+  const cross = (study.sections.cross_country || []).filter(ok);
+  if (cross.length) blocks.push(`<h4>Across countries</h4><ol class="claim-list">${cross.map(c => claimItem(c, sources)).join("")}</ol>`);
+  const keys = Object.keys(study.sections).filter(k => k !== "cross_country")
+    .sort((a, b) => (a === BASELINE ? -1 : b === BASELINE ? 1 : (byIso[a]?.name || a).localeCompare(byIso[b]?.name || b)));
+  for (const k of keys) {
+    const claims = study.sections[k].filter(ok);
+    if (claims.length) blocks.push(`<h4>${byIso[k] ? link(byIso[k]) : esc(k)}</h4><ol class="claim-list">${claims.map(c => claimItem(c, sources)).join("")}</ol>`);
+  }
+  const covered = keys.filter(k => study.sections[k].some(ok)).length;
+  return `<section style="display:grid;gap:.6rem">
+    <h3 style="font-size:1.45rem">What the research found</h3>
+    <p style="margin:0;max-width:46rem">Rules, measured waits and reforms that the statistics above can't show, from the atlas's topic research. Only claims that passed both checks are shown. ${covered} ${covered === 1 ? "country" : "countries"} covered so far; more are added as research runs finish.</p>
+    ${blocks.join("") || '<p class="empty">No verified findings yet.</p>'}
+  </section>`;
+}
 
 async function renderTopic(key, index) {
   const spec = TOPICS[key];
@@ -596,12 +624,14 @@ async function renderTopic(key, index) {
       <p class="caption">${esc(s.caption)} Sorted by the first column. ${missing.length ? `No figure for: ${missing.map(c => esc(c.name)).join(", ")}.` : ""}</p>
     </section>`;
   }).join("");
+  const study = spec.study ? await getJSON(`data/topics/${spec.study}.json`).catch(() => null) : null;
+  const findings = study ? studyFindings(study, countries, link) : "";
   view.innerHTML = `<article style="display:grid;gap:2rem">
     <div class="country-head">
       <span class="label">${esc(spec.kicker)}</span>
       <h2>${esc(spec.title)}</h2>
       <div class="model">${esc(spec.intro)}</div>
-    </div>${sections}</article>`;
+    </div>${sections}${findings}</article>`;
   document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 

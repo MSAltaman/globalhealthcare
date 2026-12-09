@@ -12,11 +12,17 @@ cross_country section.
 
   python scripts/topics.py new access-timeliness   # create the topic file from config/topics.json
   python scripts/topics.py next                    # print the first open queue item (JSON)
+
+A topic with "kind": "investigation" (a Track A or B investigation) also has a
+report, a Markdown file in docs/research/, that cites its anchored claims as
+[[claim id]]. validate.py checks the references and build_site_data.py turns
+them into numbered source links with an evidence list.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +32,44 @@ TOPICS = ROOT / "data" / "topics"
 CONFIG = ROOT / "config" / "topics.json"
 CROSS = "cross_country"
 CROSS_PREFIX = "ALL"
+REF = re.compile(r"\[\[([A-Z]{3}-[a-z0-9_]+-\d{3})\]\]")
+
+
+def is_investigation(spec: dict) -> bool:
+    return spec.get("kind") == "investigation"
+
+
+def refs(text: str) -> list[str]:
+    """Claim ids cited in a report as [[ID]], in order of first use."""
+    seen: list[str] = []
+    for cid in REF.findall(text):
+        if cid not in seen:
+            seen.append(cid)
+    return seen
+
+
+def front_matter(text: str) -> tuple[dict, str]:
+    """(metadata, body) of a Markdown report with a --- front matter block."""
+    meta: dict[str, str] = {}
+    if text.startswith("---\n") and "\n---\n" in text[4:]:
+        head, text = text[4:].split("\n---\n", 1)
+        for line in head.splitlines():
+            key, _, value = line.partition(":")
+            if key.strip():
+                meta[key.strip()] = value.strip()
+    return meta, text
+
+
+def claims_by_id() -> dict[str, tuple[dict, dict]]:
+    """Every topic claim by id, with its source record: {id: (claim, source)}."""
+    out = {}
+    for f in sorted(TOPICS.glob("*.json")):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        sources = {s["id"]: s for s in doc.get("sources", [])}
+        for claims in doc.get("sections", {}).values():
+            for c in claims:
+                out[c["id"]] = (c, sources.get(c.get("source_id"), {}))
+    return out
 
 
 def claim_file(target: str) -> Path:

@@ -178,6 +178,8 @@ T1. **Pick the item.** `python scripts/topics.py next` prints the first open
     origin/claude/topic-<id>:config/topics.json`). If the branch
     `claude/topic-<id>` exists with unfinished work, continue it. One item per
     run.
+    If the item's topic has `"kind": "investigation"`, follow "Investigation
+    runs" below instead of T2-T10.
 T2. **Read the topic's definition** in `config/topics.json`: the question,
     what to find, preferred sources, the indicators pulled by code, and the
     claim limits.
@@ -231,6 +233,63 @@ the sources are downloaded and after each country's claims are anchored, so a
 run that stops loses little; the next run continues the branch. If a batch is
 too big to finish, open the PR with the countries done, list the rest, and
 leave the queue item `open` with a `note` saying which countries remain.
+
+## Investigation runs
+
+An investigation answers one Track A or Track B question (for example Track B
+02, market structure) in a report on the site's Research page. It is a queue
+item in `config/topics.json` whose topic has `"kind": "investigation"`, so it
+is picked up like any topic item (T1). The topic names a `brief`
+(`docs/briefs/`) and a `report` (`docs/research/`). Every rule above applies:
+the report's facts are claims, anchored and checked twice like any other.
+
+I1. **Read first:** the brief, every report in the topic's `builds_on`, and
+    the earlier Track B reports in `docs/research/`. Start where they stopped;
+    do not redo their findings.
+I2. **Evidence file.** Claims go in `data/topics/<topic id>.json`, exactly as
+    in a topic run (T4-T6): `python scripts/topics.py new <topic id>` if it is
+    missing, sections keyed by ISO3 plus `cross_country`, claim ids
+    `<ISO3 or ALL>-<topic id with - as _>-<nnn>`, anchored with
+    `python scripts/anchor.py topic:<topic id> <claim id> --start ... --end ...`.
+    Limits per run: at most 12 new sources and `max_claims_per_run` new claims;
+    per section, `max_claims_by_section` (else `max_claims_per_country`) and
+    `max_cross_country_claims`. `validate.py` enforces the section limits.
+I3. **Kinds of evidence.** Prefer measured results (data, evaluations,
+    audits, court findings). A projection or model is a claim about what the
+    model found, worded as such ("CBO projected ..."). Allegations (lawsuits,
+    complaints) and advocacy or industry positions are claims about what was
+    alleged or argued, with the source's stance in `funding_note`. Company
+    figures come from filings (10-K), not press coverage.
+I4. **Support review by Opus** (T7), then verify and validate (T8).
+I5. **Write the report** at the topic's `report` path, following the brief's
+    deliverable outline. Front matter: `title`, `label`, `date`, `track`,
+    `summary` (one or two sentences, the short answer). Rules:
+    - **Every factual sentence cites its claims** as `[[claim id]]`, for
+      example `[[USA-market_structure-004]]`. The site turns each into a
+      numbered link to the source and adds an evidence list.
+      `validate.py` fails a report that cites a missing or failed claim.
+    - **Cite only claims that passed both checks.** If a needed fact failed,
+      leave it out or say the evidence is missing.
+    - **Atlas arithmetic** (sums, shares, comparisons computed from cited
+      claims) is labelled "atlas arithmetic" and cites every claim it uses.
+    - **Balance:** give the strongest evidence on each side equal care; say
+      plainly where evidence is thin; no verdict beyond what the evidence
+      supports. Judge options through the four lenses (patients, doctors and
+      health workers, companies, countries and taxpayers).
+    - Plain English; tables where they help a comparison.
+    - End with evidence gaps and the next most consequential question.
+I6. **Several runs.** An investigation may take two or three runs on the
+    same branch `claude/topic-<item id>`. A run that is not finished pushes its
+    claims, writes or updates the report draft with what is verified so far,
+    marks the draft "Work in progress" at the top, opens or updates the PR, and
+    leaves the queue item `open` with a `note` saying what remains. The run that
+    finishes removes the "Work in progress" line and marks the item `done`.
+I7. **Pull request** from `claude/topic-<item id>`, titled
+    `investigation: <title> (<date>)`. Only touch
+    `data/topics/<topic id>.json`, the report file and `config/topics.json`.
+    In the body: the short answer, claims and sources added, claims the Opus
+    reviewer failed and what happened to them, whether the Opus review ran,
+    evidence gaps, and whether the investigation is complete. Do not merge.
 
 ## Financing section: where the money comes from
 
@@ -322,13 +381,14 @@ approval for supplementary cover) so the comparison is like for like.
 | `schema/topic.schema.json` | The topic study model (reuses the country claim and source definitions) |
 | `config/countries.json` | Scope definition and the country waves |
 | `config/indicators.json` | Indicators pulled from the World Bank, WHO, OECD and Eurostat APIs |
-| `config/topics.json` | Topic definitions and the topic-run queue |
+| `config/topics.json` | Topic and investigation definitions, and the queue for both |
+| `docs/briefs/*.md` | Briefs for investigation runs |
 | `config/sources.json` | Source tiers and the search APIs |
 | `data/countries/<ISO3>.json` | One profile per country |
 | `data/indicators/<ISO3>.json` | Machine-pulled statistics |
 | `data/topics/<topic id>.json` | One topic study: claims by country plus cross-country, with shared sources |
 | `scripts/` | `fetch_indicators`, `new_profile`, `topics` (topic files and queue), `sourcetext` (fetch), `anchor`, `verify_claims`, `validate`, `build_site_data`; see each file's docstring |
-| `docs/research/*.md` | Research reports (Track A reviews, Track B investigations) with front matter; `build_site_data.py` renders them onto the site's Research page |
+| `docs/research/*.md` | Research reports (Track A reviews, Track B investigations) with front matter; claims cited as `[[claim id]]`; `build_site_data.py` renders them onto the site's Research page |
 | `site/` | The static site; reads `data/` and `docs/research/` at build time |
 | `infra/terraform/` | Google Cloud infrastructure as Terraform (see its README) |
 | `infra/` (other) | Earlier Azure Bicep, to be retired |

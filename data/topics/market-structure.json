@@ -3,11 +3,381 @@
   "title": "Market structure and the rules any reform needs",
   "question": "What ownership and conduct rules must exist for any US reform to deliver its savings, given that the largest insurers also own pharmacy benefit managers, pharmacies, physician practices and data businesses?",
   "blueprint_part": 8,
-  "status": "draft",
+  "status": "needs_review",
   "updated": "2026-12-09",
   "indicators": [],
   "sections": {
-    "cross_country": []
+    "cross_country": [],
+    "USA": [
+      {
+        "id": "USA-market_structure-001",
+        "statement": "In UnitedHealth Group's 2025 segment results, its Optum businesses together reported $9.5 billion in earnings from operations, slightly more than the $9.4 billion reported by its UnitedHealthcare segment, out of $19.0 billion for the group; within Optum, Optum Rx earned $7.2 billion, Optum Insight $2.6 billion, and Optum Health had an operating loss of $278 million.",
+        "valence": "neutral",
+        "source_id": "unh-10k-2025",
+        "locator": {
+          "table": "Segment results: earnings from operations",
+          "page": 31,
+          "char_start": 156062,
+          "char_end": 156861,
+          "passage_sha256": "cdc7c55757fba87cf6a524cd6a30ec09fc9a9a3c92eceae93d96abd4350d9718"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-002",
+        "statement": "Of the $270.6 billion in revenue reported by UnitedHealth Group's Optum segments in 2025, $168.0 billion came from affiliated customers within the group, including $63.6 billion of Optum Health's $102.0 billion and $96.9 billion of Optum Rx's $154.7 billion.",
+        "valence": "neutral",
+        "source_id": "unh-10k-2025",
+        "locator": {
+          "table": "Reportable segment financial information, 2025",
+          "page": 73,
+          "char_start": 340654,
+          "char_end": 341558,
+          "passage_sha256": "232d8aa87e8e538322a6dfe8b2f219ddd14b5d9994804cd9727fdd5a088d2177"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-003",
+        "statement": "UnitedHealth Group states that sales between its segments, chiefly pharmacy services sold by Optum Rx and care delivery sold by Optum Health to UnitedHealthcare, are booked at management's own estimate of fair value and then eliminated in the consolidated accounts.",
+        "valence": "weakness",
+        "source_id": "unh-10k-2025",
+        "locator": {
+          "section": "Notes: Segment financial information",
+          "page": 72,
+          "char_start": 338877,
+          "char_end": 339406,
+          "passage_sha256": "a50b2c0438a6a1950572a124970828651b05302a75aa05eb7645a1741db813ff"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-004",
+        "statement": "CVS Health reported 2025 adjusted operating income of $7.2 billion in its Health Services segment and $6.0 billion in Pharmacy & Consumer Wellness, against $2.9 billion in its Health Care Benefits segment, with $71.6 billion of revenue between its own segments eliminated on consolidation.",
+        "valence": "neutral",
+        "source_id": "cvs-10k-2025",
+        "locator": {
+          "table": "Segment reconciliation",
+          "page": 70,
+          "char_start": 348287,
+          "char_end": 348580,
+          "passage_sha256": "70ebc54e0014a13c3931d8bf556439d5509e04850fa426d642a7b0f3b899a0d9"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-005",
+        "statement": "The Cigna Group reported 2025 pre-tax adjusted income from operations of $7.2 billion for its Evernorth Health Services segment, compared with $4.2 billion for its Cigna Healthcare segment, out of $9.9 billion in total.",
+        "valence": "neutral",
+        "source_id": "cigna-10k-2025",
+        "locator": {
+          "table": "Summarized segment financial information",
+          "page": 109,
+          "char_start": 459995,
+          "char_end": 460834,
+          "passage_sha256": "ba518d05458ab3fb242fdfdbd2d0bd2fad2f2d0d9cfe10d22114574585ace940"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-006",
+        "statement": "Using CMS price transparency data for employer and individual-market plans, a descriptive study found that UnitedHealthcare's prices for Optum relative to non-Optum providers were 17% higher than the same relative price paid by competing insurers, rising to 61% in markets where UnitedHealthcare held at least 25% of the market.",
+        "valence": "weakness",
+        "source_id": "hlthaff-2025-optum-payments",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 994,
+          "char_end": 1435,
+          "passage_sha256": "386e8b54ed2b3e46caa0df4157f659aeb56ddc93a3aa5df1004db8f90b2c5184"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        }
+      },
+      {
+        "id": "USA-market_structure-007",
+        "statement": "The authors of the Optum payment study noted that insurer-physician integration has benefits, but named regulatory gaming of the medical loss ratio and partial foreclosure of rival physician practices as possible concerns.",
+        "valence": "neutral",
+        "source_id": "hlthaff-2025-optum-payments",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 807,
+          "char_end": 993,
+          "passage_sha256": "61370cf5a61f34d305198077bee9d96c6e26308da24dda04ca1807c0e7d30b8d"
+        },
+        "verification": {
+          "passage_found": "fail",
+          "supports": "pending",
+          "checked_on": "2026-12-09",
+          "note": "Statement copies 12+ consecutive words from the source; rewrite in own words."
+        }
+      },
+      {
+        "id": "USA-market_structure-008",
+        "statement": "In 2015-18 commercial claims, Optum's purchase of 24 ambulatory surgery centers was associated with an 11.0% rise in prices, made up of higher facility fees overall and higher professional fees only among Optum-employed physicians.",
+        "valence": "weakness",
+        "source_id": "hlthaff-2026-optum-asc",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1619,
+          "char_end": 1917,
+          "passage_sha256": "5eb52bc164e76f285a4ca362e0fad0f0683f97f7ad0b77780b69b84ae2a23b8d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": "2015-2018"
+      },
+      {
+        "id": "USA-market_structure-009",
+        "statement": "Using Medicare fee-for-service claims for 2013-21, a study found that UnitedHealthcare's acquisitions of ambulatory surgery centers were not followed by changes in provider or patient numbers, procedure volume or patient mix, and that colonoscopy complications fell slightly from the second year after the ownership change.",
+        "valence": "strength",
+        "source_id": "hlthaff-2026-insurer-asc",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 950,
+          "char_end": 1685,
+          "passage_sha256": "79417def4d53f162d804a36022c8379a7ff00f8c021407632d032335be1a98ce"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": "2013-2021"
+      },
+      {
+        "id": "USA-market_structure-010",
+        "statement": "In 2023 Transparency in Coverage data, UnitedHealthcare's negotiated facility rates at ambulatory surgery centers were significantly lower than those of the other insurers compared (Blue Cross Blue Shield, Aetna and Cigna), both at centers it owned and at centers it did not own.",
+        "valence": "strength",
+        "source_id": "hlthaff-2026-insurer-asc",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1172,
+          "char_end": 1822,
+          "passage_sha256": "5c75cce2760c7632be8fe6615f760dce2be61d0221c3569ef17d4c475a0ea5ff"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "USA-market_structure-011",
+        "statement": "Optum acquired 44 physician practices between 2007 and 2023, which employed 7,828 physicians by 2023; after acquisition, most acquired practices showed no statistically significant average change in prices relative to controls, while the single largest acquisition was followed by a 4.5% relative price increase for established-patient visits.",
+        "valence": "neutral",
+        "source_id": "hsr-2026-insurer-practices",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1933,
+          "char_end": 2314,
+          "passage_sha256": "82c903fe8557cd35c847847d1e7bd23423150a3d89bc545372851667bc403fda"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": "2007-2023"
+      },
+      {
+        "id": "USA-market_structure-012",
+        "statement": "A Brown University working paper estimated that Medicare Advantage payments tied to physician practices rose by roughly $250 million a year after UnitedHealth acquired them, and found little evidence that patient care improved: patients were no less likely to be hospitalized or visit the emergency room.",
+        "valence": "weakness",
+        "source_id": "brown-2026-ma-practices",
+        "locator": {
+          "section": "News release",
+          "char_start": 960,
+          "char_end": 1658,
+          "passage_sha256": "f1e30174b0ed946cb795aafa854a583b4f17d86d9e28b3a6c4eb2129441ab52d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": "2016-2022"
+      },
+      {
+        "id": "USA-market_structure-013",
+        "statement": "The same working paper estimated about $265 million in added Medicare Advantage payments in 2022 linked to the acquisitions, most of which went to insurers other than UnitedHealth because the acquired practices kept treating many patients in competing plans.",
+        "valence": "neutral",
+        "source_id": "brown-2026-ma-practices",
+        "locator": {
+          "section": "News release",
+          "char_start": 4227,
+          "char_end": 4580,
+          "passage_sha256": "3f3497b0a29376a14558b164c6f0f34190feeaa902797eaf10092d7d9814fb27"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-market_structure-014",
+        "statement": "MedPAC projected that Medicare will pay 14% more, about $76 billion, for Medicare Advantage enrollees in 2026 than it would have spent on the same people in traditional Medicare, equal to 12% of payments to MA plans; MedPAC notes this is not an estimate of plan profits and administrative costs.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-ma",
+        "locator": {
+          "section": "Chapter 12 summary",
+          "page": 6,
+          "char_start": 7304,
+          "char_end": 7702,
+          "passage_sha256": "8dc1e0f2ed63ba1d8f429c561c3254426458d5d7ff55fa486c306fd64cd6f8af"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "USA-market_structure-015",
+        "statement": "MedPAC estimated that Medicare Advantage risk scores in 2024 were about 14% higher than for similar fee-for-service beneficiaries because of more intensive diagnosis coding, and projected the gap at about 10% for 2026.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-ma",
+        "locator": {
+          "section": "Chapter 12 summary",
+          "page": 8,
+          "char_start": 12954,
+          "char_end": 13222,
+          "passage_sha256": "e8f12f3fde9d266b6e0f2d0f77bc72106e06572a0ccf146581b9866edbcc4763"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": "2024-2026"
+      },
+      {
+        "id": "USA-market_structure-016",
+        "statement": "CMS cuts Medicare Advantage risk scores by the minimum the law requires, 5.9% in 2026, and has never used its power to cut further; MedPAC projected scores would still be about 4% above fee-for-service levels, accounting for $22 billion of the $76 billion in higher payments.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-ma",
+        "locator": {
+          "section": "Chapter 12 summary",
+          "page": 8,
+          "char_start": 13454,
+          "char_end": 14022,
+          "passage_sha256": "27f57f402e67cb023c440e1ec6ee8c6a011567a2676e61a4c78d7e1659bed0a6"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "USA-market_structure-017",
+        "statement": "MedPAC found that large national Medicare Advantage insurers are on average much less vertically integrated than provider-owned plans, but that at least one large national insurer is now more vertically integrated than many provider-owned plans.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-ma",
+        "locator": {
+          "section": "Industry concentration and integration",
+          "page": 68,
+          "char_start": 239410,
+          "char_end": 239677,
+          "passage_sha256": "8a98b32155b68ace2ec49c18f1bc6276ad77d21748b8004119939b108b47d3c7"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        }
+      },
+      {
+        "id": "USA-market_structure-018",
+        "statement": "MedPAC reports that HHS Office of Inspector General audits of high-risk diagnoses in at least 30 Medicare Advantage contracts found 70% of the audited diagnosis codes were not supported by the medical record.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-ma",
+        "locator": {
+          "section": "Risk-adjustment data validation",
+          "page": 17,
+          "char_start": 46573,
+          "char_end": 46947,
+          "passage_sha256": "407e5c6591fd1d456842b357b9635bbe700b7651b14f6119cf9967bc5683ebfc"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "USA-market_structure-019",
+        "statement": "In 2021 Medicare Part D claims for about 10.5 million patients, 34.1% of all pharmacy spending and 37.1% of specialty pharmacy spending went through pharmacies owned by Cigna, CVS, Humana or UnitedHealth Group, and the study found that each of these firms steered its plan enrollees to its own pharmacies.",
+        "valence": "weakness",
+        "source_id": "jamahf-2025-pharmacy-steering",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 4352,
+          "char_end": 4649,
+          "passage_sha256": "7e51d628f7937a6410135c4f47e5030f35d4fa8bd62475ea9746dab266e3ba86"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "USA-market_structure-020",
+        "statement": "Arkansas Act 624, due to take effect on 1 January 2026, would bar pharmacy benefit managers from owning or operating pharmacies in the state; a federal district court granted preliminary injunctions sought by PBMs and their trade association in July 2025, so the law could not be enforced while the case continued.",
+        "valence": "neutral",
+        "source_id": "ared-2025-act624-pi",
+        "locator": {
+          "page": 2,
+          "char_start": 2182,
+          "char_end": 3326,
+          "passage_sha256": "0f5e146f920d7f985d7e7164b67723ad14cfdfcb020cb3b714d2dff12e47241b"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-09"
+        },
+        "data_year": 2025
+      }
+    ]
   },
   "sources": [
     {

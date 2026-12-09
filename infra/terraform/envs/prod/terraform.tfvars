@@ -2,9 +2,10 @@
 site_id               = "healthcare-atlas"
 enable_research_agent = true
 
-# The research agent's nightly schedule (1:03, 2:03, 3:03 Chicago time) stays
-# paused until a pilot run started by hand looks right. Then set false.
-research_schedule_paused = true
+# The research agent's nightly schedule (1:03, 2:03, 3:03 Chicago time).
+# Unpaused 9 Dec 2026 after the first topic run (access-1: $1.45, 6.6 minutes).
+# Set true to pause again; runs started by hand work either way.
+research_schedule_paused = false
 
 # Where Claude runs. Google denied Vertex AI quota for Claude on this new
 # billing account (2026-11-29), so runs bill through an Anthropic API key in

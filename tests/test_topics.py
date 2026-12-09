@@ -57,7 +57,8 @@ def test_topic_rejects_bad_ids_unknown_countries_and_limits(tmp_path):
 def test_topic_queue_is_valid_and_covers_every_country_once():
     assert validate.check_topic_queue() == []
     cfg = topics.config()
-    listed = [c for item in cfg["queue"] if item["topic"] == "access-timeliness" for c in item["countries"]]
+    listed = [c for item in cfg["queue"]
+              if item["topic"] == "access-timeliness" and not item.get("follow_up") for c in item["countries"]]
     assert len(listed) == len(set(listed))
     assert set(listed) == validate.known_countries()
     first_open = next(i for i in cfg["queue"] if i["status"] == "open")

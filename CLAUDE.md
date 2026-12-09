@@ -208,8 +208,16 @@ T6. **Write and anchor claims.** Sections are keyed by country ISO3, plus
     with `python scripts/anchor.py topic:<topic id> <claim id> --start ... --end ...`.
     **Limits:** at most `max_claims_per_country` per country (6 for access) and
     `max_cross_country_claims` overall (10 for access); `validate.py` enforces
-    both. For each country cover strengths and problems; if no source covers a
-    country on this topic, leave its section out and list it in the PR. Every
+    both. **Balance per country:** each country needs at least one
+    `strength` and one `weakness` claim where a source supports them; search
+    for the strength before using the last slots on problems (for waiting
+    times, for example, short waits for specialists or surgery, guarantees that
+    are met, or reforms that worked). If no source supports a strength, say so
+    for that country in the PR. **Rules as well as results:** for access,
+    record each country's waiting-time guarantee or target rules where they
+    exist. If no source covers a country on this topic, leave its section out
+    and list it in the PR. A follow-up queue item (`"follow_up": true`) may
+    replace a `neutral` claim when a section is already at its limit. Every
     claim needs `data_year` where the data year differs from publication, and
     `valence` (strength, weakness or neutral).
 T7. **Support review by Opus,** exactly as step 8 above: claim id, statement

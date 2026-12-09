@@ -3,8 +3,8 @@
   "title": "Access and timeliness",
   "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
   "blueprint_part": 6,
-  "status": "draft",
-  "updated": "2026-12-03",
+  "status": "verified",
+  "updated": "2026-12-09",
   "indicators": [
     "OECD_WAIT_HIP",
     "OECD_WAIT_KNEE",
@@ -50,8 +50,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -68,8 +69,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -864,8 +866,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -975,8 +978,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2019-2024"
       },
@@ -1069,8 +1073,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2022
       }
@@ -1146,8 +1151,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2017-2024"
       }
@@ -1184,8 +1190,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -1202,8 +1209,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -1220,8 +1228,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -1284,24 +1293,6 @@
     "KOR": [
       {
         "id": "KOR-access_timeliness-001",
-        "statement": "Korea had the highest estimated number of consultations per doctor in the OECD in 2023, partly because consultations are short; the government regards this as keeping waits low, and most patients can get primary care the same day without an appointment.",
-        "valence": "strength",
-        "source_id": "oecd-hag-2025",
-        "locator": {
-          "page": 116,
-          "char_start": 352723,
-          "char_end": 353170,
-          "passage_sha256": "06108335312f6f5a51d7c56ea90b744cf563795ddc644a526b5b39d6fbeb355e"
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
-        },
-        "data_year": 2023
-      },
-      {
-        "id": "KOR-access_timeliness-002",
         "statement": "A 2026 comparative study states that unmet medical needs remain high in Korea despite universal coverage, mainly because of high out-of-pocket costs and limited benefit coverage.",
         "valence": "weakness",
         "source_id": "us-kor-ineq-2026",
@@ -1371,8 +1362,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -1389,8 +1381,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-09"
+          "supports": "pass",
+          "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       }
@@ -1663,6 +1656,10 @@
     {
       "date": "2026-12-03",
       "note": "Queue item access-1 (USA, CAN, GBR, DEU, FRA, NLD, AUS, SWE): 43 claims, 11 sources."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Queue item access-2 (CHE, NOR, DNK, FIN, NZL, JPN, KOR, ITA): 28 claims, 12 new sources. Also re-located 20 access-1 anchors whose offsets no longer matched the current PDF text extraction (15 exact, 5 re-anchored and re-reviewed)."
     }
   ]
 }

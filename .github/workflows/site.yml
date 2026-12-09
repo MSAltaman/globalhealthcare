@@ -50,6 +50,7 @@ jobs:
       - name: Build the site
         run: python scripts/build_site_data.py
       - name: Browser smoke test
+        timeout-minutes: 10 # normally about 2; a hang once blocked a PR for 15+ minutes
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium

@@ -10,6 +10,7 @@ site/data/research.json. Used by the deploy workflow and for local previews.
 from __future__ import annotations
 
 import json
+import sys
 import shutil
 from pathlib import Path
 
@@ -20,23 +21,57 @@ RESEARCH = ROOT / "docs" / "research"
 
 
 def research_reports() -> list[dict]:
-    """Each docs/research/*.md report as {slug, title, label, date, track, summary, html}, newest first."""
+    """Each docs/research/*.md report as {slug, title, label, date, track, summary, html}, newest first.
+
+    A report from an investigation run cites anchored claims as [[claim id]]
+    (data/topics/). Each becomes a numbered link to its source (not a #
+    anchor, which the site's hash router would treat as a page), and an
+    evidence list in the same order (statement, source, location, check
+    status) is added at the end.
+    """
+    import html as htmllib
+
     import markdown
 
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import topics
+
+    evidence = topics.claims_by_id()
     reports = []
     for f in sorted(RESEARCH.glob("*.md")):
-        text = f.read_text(encoding="utf-8")
-        meta: dict[str, str] = {}
-        if text.startswith("---\n"):
-            head, text = text[4:].split("\n---\n", 1)
-            for line in head.splitlines():
-                key, _, value = line.partition(":")
-                meta[key.strip()] = value.strip()
-        html = markdown.markdown(text, extensions=["tables", "sane_lists"])
-        html = html.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
+        meta, text = topics.front_matter(f.read_text(encoding="utf-8"))
+        cited = topics.refs(text)
+        number = {cid: n for n, cid in enumerate(cited, 1)}
+
+        def cite(m):
+            cid = m.group(1)
+            claim, source = evidence.get(cid, ({}, {}))
+            url = htmllib.escape(source.get("url", ""), quote=True)
+            label = htmllib.escape(f"{source.get('publisher', '')} {source.get('year', '')}".strip(), quote=True)
+            return f'<sup class="cite"><a href="{url}" title="{label}">{number[cid]}</a></sup>'
+
+        text = topics.REF.sub(cite, text)
+        body = markdown.markdown(text, extensions=["tables", "sane_lists"])
+        if cited:
+            items = []
+            for cid in cited:
+                claim, source = evidence.get(cid, ({}, {}))
+                v = claim.get("verification", {})
+                ok = v.get("passage_found") == "pass" and v.get("supports") == "pass"
+                loc = claim.get("locator") or {}
+                where = ", ".join(([f"p. {loc['page']}"] if loc.get("page") is not None else [])
+                                  + [str(loc[k]) for k in ("section", "table", "figure") if loc.get(k)])
+                items.append(
+                    f'<li>{htmllib.escape(claim.get("statement", cid))} '
+                    f'<span class="ev-meta"><a href="{htmllib.escape(source.get("url", ""), quote=True)}">'
+                    f'{htmllib.escape(source.get("title", "source"))}</a>, {htmllib.escape(source.get("publisher", ""))} '
+                    f'{htmllib.escape(str(source.get("year", "")))}{", " + htmllib.escape(where) if where else ""} · '
+                    f'{"verified" if ok else "awaiting verification"} · <code>{cid}</code></span></li>')
+            body += '<h2>Evidence</h2><p>Each numbered fact above links to its source and is an anchored claim that passed both atlas checks: the passage is still in the source unchanged, and a separate review confirmed it supports the statement.</p><ol class="evidence">' + "".join(items) + "</ol>"
+        body = body.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
         reports.append({"slug": f.stem, "title": meta.get("title", f.stem), "label": meta.get("label", ""),
                         "date": meta.get("date", ""), "track": meta.get("track", ""),
-                        "summary": meta.get("summary", ""), "html": html})
+                        "summary": meta.get("summary", ""), "html": body})
     return sorted(reports, key=lambda r: r["date"], reverse=True)
 
 

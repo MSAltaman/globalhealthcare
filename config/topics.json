@@ -1,5 +1,5 @@
 {
-  "note": "Topic research. 'topics' defines each topic; 'queue' lists the runs. A run takes the first queue item with status 'open', works on branch claude/topic-<item id>, and sets that item's status to 'done' (with its PR number) in its own pull request. An item counts as done if it is 'done' on main or in config/topics.json on its branch. See 'Topic runs' in CLAUDE.md.",
+  "note": "Topic research. 'topics' defines each topic; 'queue' lists the runs. A run takes the first queue item with status 'open', works on branch claude/topic-<item id>, and sets that item's status to 'done' (with its PR number) in its own pull request. An item counts as done if it is 'done' on main or in config/topics.json on its branch. See 'Topic runs' and 'Investigation runs' in CLAUDE.md. A topic with \"kind\": \"investigation\" is a Track A or B investigation: its evidence goes in data/topics/<topic id>.json like any topic, and its report in the file named by \"report\".",
   "topics": {
     "access-timeliness": {
       "title": "Access and timeliness",
@@ -32,10 +32,55 @@
         "Peer-reviewed studies on waiting times and access (Europe PMC, PubMed)"
       ],
       "max_claims_per_country": 6,
-      "max_cross_country_claims": 10
+      "max_cross_country_claims": 10,
+      "kind": "topic"
+    },
+    "market-structure": {
+      "kind": "investigation",
+      "title": "Market structure and the rules any reform needs",
+      "question": "What ownership and conduct rules must exist for any US reform to deliver its savings, given that the largest insurers also own pharmacy benefit managers, pharmacies, physician practices and data businesses?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-02-market-structure.md",
+      "report": "docs/research/trackb-02-market-structure.md",
+      "label": "Track B, investigation 2",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: mechanisms, their measured size, the options and their evidence, peer countries, fit with Track B 01"
+      ],
+      "preferred_sources": [
+        "FTC, MedPAC, CMS, HHS OIG, GAO, CBO, state laws and court rulings",
+        "Peer-reviewed studies of vertical integration, Medicare Advantage coding and PBM pricing",
+        "Company 10-K segment results",
+        "KFF, Commonwealth Fund, Brookings, AEI, RAND, Petris Center (stance noted)",
+        "European Observatory reviews and national competition authorities for peer countries"
+      ],
+      "max_claims_per_country": 5,
+      "max_claims_by_section": {
+        "USA": 20
+      },
+      "max_cross_country_claims": 10,
+      "max_claims_per_run": 25
     }
   },
   "queue": [
+    {
+      "id": "trackb-02",
+      "topic": "market-structure",
+      "countries": [
+        "USA",
+        "NLD",
+        "CHE",
+        "DEU"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "note": "Track B investigation 02. May take two or three runs on the same branch; leave the item open with a note until the report is complete."
+    },
     {
       "id": "access-1",
       "topic": "access-timeliness",

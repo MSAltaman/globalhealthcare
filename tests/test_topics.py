@@ -57,7 +57,7 @@ def test_topic_rejects_bad_ids_unknown_countries_and_limits(tmp_path):
 def test_topic_queue_is_valid_and_covers_every_country_once():
     assert validate.check_topic_queue() == []
     cfg = topics.config()
-    listed = [c for item in cfg["queue"] for c in item["countries"]]
+    listed = [c for item in cfg["queue"] if item["topic"] == "access-timeliness" for c in item["countries"]]
     assert len(listed) == len(set(listed))
     assert set(listed) == validate.known_countries()
     first_open = next(i for i in cfg["queue"] if i["status"] == "open")
@@ -69,3 +69,41 @@ def test_eurostat_latest_takes_newest_non_null():
                "value": {"0": 2.1, "1": 1.8}}
     assert fetch_indicators.eurostat_latest(payload) == {"value": 1.8, "year": 2024}
     assert fetch_indicators.eurostat_latest({"error": "x"}) is None
+
+
+def verified(cid):
+    c = claim(cid)
+    c["verification"] = {"passage_found": "pass", "supports": "pass"}
+    return c
+
+
+def test_investigation_report_references(tmp_path, monkeypatch):
+    report = tmp_path / "report.md"
+    cfg = topics.config()
+    cfg["topics"]["market-structure"] = dict(cfg["topics"]["market-structure"], report=str(report))
+    monkeypatch.setattr(topics, "config", lambda: cfg)
+    doc = {"id": "market-structure", "title": "T", "question": "Q?", "status": "draft", "updated": "2026-12-09",
+           "sections": {"USA": [verified("USA-market_structure-001"), claim("USA-market_structure-002")]},
+           "sources": [SOURCE]}
+    p = tmp_path / "market-structure.json"
+    p.write_text(json.dumps(doc), encoding="utf-8")
+
+    errors, warnings = validate.check_topic(p)
+    assert errors == [] and any("not written yet" in w for w in warnings)
+
+    report.write_text("---\ntitle: T\nlabel: L\ndate: 2026-12-09\ntrack: B\nsummary: S\n---\n"
+                      "A fact [[USA-market_structure-001]]. Another [[USA-market_structure-002]]. "
+                      "Missing [[USA-market_structure-009]].\n", encoding="utf-8")
+    errors, warnings = validate.check_topic(p)
+    assert errors == ["report cites USA-market_structure-009, which is not in data/topics/market-structure.json"]
+    assert any("USA-market_structure-002, which is not verified yet" in w for w in warnings)
+
+
+def test_section_limit_override(tmp_path):
+    doc = {"id": "market-structure", "title": "T", "question": "Q?", "status": "draft", "updated": "2026-12-09",
+           "sections": {"USA": [claim(f"USA-market_structure-0{i:02d}") for i in range(1, 22)]},
+           "sources": [SOURCE]}
+    p = tmp_path / "market-structure.json"
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    errors, _ = validate.check_topic(p)
+    assert any("over the topic's limit of 20" in e for e in errors)

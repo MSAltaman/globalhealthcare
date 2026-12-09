@@ -150,7 +150,8 @@ def check_topic(path: Path) -> tuple[list[str], list[str]]:
         if key != topics.CROSS and key not in countries:
             errors.append(f"section {key} is not a country in config/countries.json")
         prefix = topics.CROSS_PREFIX if key == topics.CROSS else key
-        limit = spec.get("max_cross_country_claims" if key == topics.CROSS else "max_claims_per_country")
+        limit = (spec.get("max_cross_country_claims") if key == topics.CROSS
+                 else spec.get("max_claims_by_section", {}).get(key, spec.get("max_claims_per_country")))
         if limit and len(claims) > limit:
             errors.append(f"section {key}: {len(claims)} claims, over the topic's limit of {limit}")
         for c in claims:
@@ -164,6 +165,40 @@ def check_topic(path: Path) -> tuple[list[str], list[str]]:
     for sid in sources:
         if sid not in used:
             warnings.append(f"source {sid} is not cited by any claim")
+    if topics.is_investigation(spec):
+        report_errors, report_warnings = check_report(ROOT / spec["report"], doc)
+        errors += report_errors
+        warnings += report_warnings
+    return errors, warnings
+
+
+REPORT_KEYS = ("title", "label", "date", "track", "summary")
+
+
+def check_report(path: Path, doc: dict) -> tuple[list[str], list[str]]:
+    """An investigation's report: front matter, and every [[claim id]] it cites exists and passed both checks."""
+    if not path.exists():
+        return [], [f"report {path.name} not written yet"]
+    errors: list[str] = []
+    warnings: list[str] = []
+    meta, body = topics.front_matter(path.read_text(encoding="utf-8"))
+    for key in REPORT_KEYS:
+        if not meta.get(key):
+            errors.append(f"report: front matter is missing {key}")
+    claims = {c["id"]: c for cs in doc["sections"].values() for c in cs}
+    cited = topics.refs(body)
+    if not cited:
+        errors.append("report cites no claims; every fact must cite an anchored claim as [[claim id]]")
+    for cid in cited:
+        c = claims.get(cid)
+        if c is None:
+            errors.append(f"report cites {cid}, which is not in data/topics/{doc['id']}.json")
+            continue
+        v = c["verification"]
+        if "fail" in (v.get("passage_found"), v.get("supports")):
+            errors.append(f"report cites {cid}, which failed a check")
+        elif (v.get("passage_found"), v.get("supports")) != ("pass", "pass"):
+            warnings.append(f"report cites {cid}, which is not verified yet")
     return errors, warnings
 
 

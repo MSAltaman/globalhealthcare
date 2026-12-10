@@ -80,6 +80,14 @@ def verify_profile(profile: dict, fetch_missing: bool, today: str) -> dict:
             continue
 
         ok = sourcetext.check(text, loc["char_start"], loc["char_end"], loc["passage_sha256"])
+        relocated = False
+        if not ok:
+            new = sourcetext.relocate(text, loc["char_end"] - loc["char_start"], loc["passage_sha256"],
+                                      loc.get("head_sha256"), loc.get("head_len"), near=loc["char_start"])
+            if new is not None:
+                length = loc["char_end"] - loc["char_start"]
+                loc["char_start"], loc["char_end"] = new, new + length
+                ok = relocated = True
         ver["passage_found"] = "pass" if ok else "fail"
         ver["checked_on"] = today
         if not ok:
@@ -87,6 +95,8 @@ def verify_profile(profile: dict, fetch_missing: bool, today: str) -> dict:
         elif copied_run(claim["statement"], text):
             ver["passage_found"] = "fail"
             ver["note"] = f"Statement copies {COPY_RUN_WORDS}+ consecutive words from the source; rewrite in own words."
+        elif relocated:
+            ver["note"] = "Passage unchanged but moved in the current source text; offsets updated."
         else:
             ver.pop("note", None)
         counts[ver["passage_found"]] += 1

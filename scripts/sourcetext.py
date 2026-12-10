@@ -111,7 +111,46 @@ def locate(source_text: str, passage: str) -> dict:
     if source_text.find(needle, start + 1) >= 0:
         raise ValueError("Passage occurs more than once; extend it so it is unique.")
     end = start + len(needle)
-    return {"char_start": start, "char_end": end, "passage_sha256": sha256(needle)}
+    head = needle[:HEAD_LEN]
+    return {"char_start": start, "char_end": end, "passage_sha256": sha256(needle),
+            "head_sha256": sha256(head), "head_len": len(head)}
+
+
+HEAD_LEN = 32  # characters fingerprinted separately to find a passage again
+NEAR = 50_000  # how far around the old offset to search for claims without a head fingerprint
+_head_index: dict[tuple[int, int], dict[str, list[int]]] = {}
+
+
+def relocate(source_text: str, length: int, passage_sha256: str,
+             head_sha256: str | None = None, head_len: int | None = None, near: int | None = None) -> int | None:
+    """New start offset of an unchanged passage whose position moved, or None.
+
+    Download and extraction can shift a source's text by a few characters
+    between runs (a changed header, a page number), so offsets alone are
+    fragile. With a head fingerprint, every window of head_len characters is
+    hashed once per text and candidates are confirmed with the full
+    fingerprint. Older anchors without one are searched for within NEAR
+    characters of their old offset. Only the exact passage is accepted, so a
+    changed passage still fails.
+    """
+    def confirm(start: int) -> bool:
+        return start + length <= len(source_text) and sha256(source_text[start:start + length]) == passage_sha256
+
+    if head_sha256 and head_len:
+        key = (id(source_text), head_len)
+        index = _head_index.get(key)
+        if index is None:
+            index = {}
+            for i in range(len(source_text) - head_len + 1):
+                index.setdefault(sha256(source_text[i:i + head_len]), []).append(i)
+            _head_index[key] = index
+        found = [s for s in index.get(head_sha256, []) if confirm(s)]
+        return found[0] if len(found) == 1 else None
+    if near is None:
+        return None
+    lo, hi = max(0, near - NEAR), min(len(source_text) - length, near + NEAR)
+    found = [s for s in range(lo, hi + 1) if confirm(s)]
+    return found[0] if len(found) == 1 else None
 
 
 def check(source_text: str, char_start: int, char_end: int, passage_sha256: str) -> bool:

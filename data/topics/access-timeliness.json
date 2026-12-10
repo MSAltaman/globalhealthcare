@@ -3,7 +3,7 @@
   "title": "Access and timeliness",
   "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
   "blueprint_part": 6,
-  "status": "verified",
+  "status": "needs_review",
   "updated": "2026-12-10",
   "indicators": [
     "OECD_WAIT_HIP",
@@ -109,8 +109,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2023
       }
@@ -226,8 +228,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -1077,8 +1081,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2021
       }
@@ -1216,8 +1222,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -1257,8 +1265,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2019-2024"
       }
@@ -2966,7 +2976,7 @@
       },
       {
         "id": "KOR-access_timeliness-002",
-        "statement": "A 2026 cross-sectional study comparing the two countries found that South Korean adults used more health care than US adults at every income level.",
+        "statement": "A 2026 study comparing the two countries found that health care use was higher in South Korea than in the US at every income level.",
         "valence": "strength",
         "source_id": "us-kor-ineq-2026",
         "locator": {
@@ -2978,8 +2988,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
         }
       }
     ],
@@ -3727,8 +3739,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -4196,7 +4210,7 @@
       },
       {
         "id": "SVK-access_timeliness-005",
-        "statement": "In Slovakia in 2024, unlike in many EU countries, there was almost no gap in reported unmet need for medical care (for reasons of cost, distance or waiting times) between people at risk of poverty and the rest of the population.",
+        "statement": "In Slovakia in 2024, unlike in many EU countries, people at risk of poverty and everyone else reported nearly the same level of unmet need for medical care (due to cost, distance or waiting times).",
         "valence": "strength",
         "source_id": "chp-svk-2025",
         "locator": {
@@ -4209,8 +4223,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -4734,7 +4750,7 @@
       },
       {
         "id": "USA-access_timeliness-005",
-        "statement": "In MedPAC's 2025 access survey, among people seeking a new clinician, Medicare beneficiaries were more likely than privately insured people to get a first appointment within two weeks or less: 38% against 28% for a new primary care provider and 34% against 28% for a new specialist.",
+        "statement": "MedPAC's 2025 access survey found that, of people looking for a new clinician, Medicare beneficiaries more often secured a first visit within two weeks than privately insured people did: 38% versus 28% for a new primary care provider, and 34% versus 28% for a new specialist.",
         "valence": "strength",
         "source_id": "medpac-2026-physician",
         "locator": {
@@ -4747,8 +4763,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       }
@@ -5613,6 +5631,10 @@
     {
       "date": "2026-12-10",
       "note": "Combined access-1b and access-3 to access-7 from PRs #79-#84 into one change. For access-1's countries and the cross-country section, access-7's version is used: it was built on access-1b and re-checked those claims last."
+    },
+    {
+      "date": "2026-12-10",
+      "note": "Queue item access-1c (follow-up): strength claims added for USA, ARG, CHN, CRI, CUB, KOR, NZL, SVK; restored cross-country claim ALL-access_timeliness-002 (waits over a week for a GP or nurse, 'on average'). 1 new source (MedPAC March 2026 Ch 4). Opus review failed 1, rewritten and passed. No strength found for ECU."
     }
   ]
 }

@@ -7,7 +7,576 @@
   "updated": "2026-12-10",
   "indicators": [],
   "sections": {
-    "cross_country": [],
+    "cross_country": [
+      {
+        "id": "ALL-coverage_decisions-001",
+        "statement": "In the eight countries compared, a new medicine's therapeutic impact on clinical outcomes was a criterion everywhere; only Germany's HTA agency required surrogate endpoints to be validated, every country except Germany included formal cost-effectiveness analyses, and only England and Japan specified a cost-effectiveness threshold.",
+        "valence": "neutral",
+        "source_id": "lancetonc-2023-hta-cancer",
+        "locator": {
+          "section": "Abstract, Findings",
+          "char_start": 3189,
+          "char_end": 3722,
+          "passage_sha256": "055fde229af464642be6cd8bdd45b028ad921050d8135702d8efe3221c5f15a9",
+          "head_sha256": "b786ded222fb3c3bb802b3acafdcf81770c5ebede55ea9b8308a23d402c61ca1",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2022"
+      },
+      {
+        "id": "ALL-coverage_decisions-002",
+        "statement": "Of 34 indications for top-selling US cancer medicines, Germany reimbursed all 34, Italy recommended 32, Japan reimbursed 28, Australia, Canada, England and France each recommended 27 (79%), and New Zealand 12.",
+        "valence": "neutral",
+        "source_id": "lancetonc-2023-hta-cancer",
+        "locator": {
+          "section": "Abstract, Findings",
+          "char_start": 3723,
+          "char_end": 4080,
+          "passage_sha256": "e9f68a908a241258bd324e6f384c78366e362c3468b68c6d6fffd60eafa0da8e",
+          "head_sha256": "240c2c0d350497b5da89f78163991936f7bb1b1917bbe3d1d2a3240cbbb25dc3",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2022"
+      },
+      {
+        "id": "ALL-coverage_decisions-003",
+        "statement": "Of 18 cancer medicine indications with marginal clinical benefit, Germany reimbursed 15 and Japan 12, France recommended 9, Italy 7, Canada 5, Australia and England 3 each, and New Zealand none.",
+        "valence": "neutral",
+        "source_id": "lancetonc-2023-hta-cancer",
+        "locator": {
+          "section": "Abstract, Findings",
+          "char_start": 4081,
+          "char_end": 4468,
+          "passage_sha256": "47039b77ca5dc6d0653078455bc277ac8a844aade7b965f249eaac3584378535",
+          "head_sha256": "b402864af05322e454e228278d568ca99f4af172b68bcbddfb67d66062f716d7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2022"
+      },
+      {
+        "id": "ALL-coverage_decisions-004",
+        "statement": "The authors concluded that public reimbursement decisions for cancer medicines differ across economically similar countries even though their assessment criteria overlap.",
+        "valence": "neutral",
+        "source_id": "lancetonc-2023-hta-cancer",
+        "locator": {
+          "section": "Abstract, Interpretation",
+          "char_start": 4737,
+          "char_end": 4886,
+          "passage_sha256": "0d4140ae08c47dc5d9dfaafc7e8af35faa070f2359e3db62a0be683b5b2593e5",
+          "head_sha256": "0386f6b7412a318d2f8e7070127123e3a50a36c90b4fde6308d4f4aecfb0ac18",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2021-2022"
+      }
+    ],
+    "USA": [
+      {
+        "id": "USA-coverage_decisions-001",
+        "statement": "Insurers selling plans on HealthCare.gov denied 19% of in-network claims and 37% of out-of-network claims in 2024, 20% of all claims combined, with little change from 2023.",
+        "valence": "weakness",
+        "source_id": "kff-denials-2024",
+        "locator": {
+          "section": "Key Takeaways",
+          "char_start": 1777,
+          "char_end": 1980,
+          "passage_sha256": "6d244f40c2b55cfdae11820904f6ad6fd99a39dac8785e6ec3b66efc414d94cc",
+          "head_sha256": "37d555234f5abec1c5d7f757d3994666a7f44e7b00d6fac653b44ebcef1da99b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-coverage_decisions-002",
+        "statement": "In-network denial rates among HealthCare.gov insurers ranged from 3% to 36% in 2024; 17 of 157 reporting insurers denied under 10% and 26 denied 25% or more.",
+        "valence": "weakness",
+        "source_id": "kff-denials-2024",
+        "locator": {
+          "section": "Insurer-level claims denials data",
+          "char_start": 6145,
+          "char_end": 6721,
+          "passage_sha256": "8653936f9422f60ffe7858817e305aa45639a065cf715bf1effae65c366a9bf4",
+          "head_sha256": "94329565a7a98d15546159ec11ca2edb392d1813cabb45fa639d6024343e9781",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-coverage_decisions-003",
+        "statement": "In the limited reason data available for in-network denials in 2024, insurers most often cited 'other' (36%) and administrative reasons (25%); 9% of denials were for missing prior authorization or referral and 5% for lack of medical necessity, and insurers do not report which services were denied.",
+        "valence": "neutral",
+        "source_id": "kff-denials-2024",
+        "locator": {
+          "section": "Key Takeaways",
+          "char_start": 2203,
+          "char_end": 2605,
+          "passage_sha256": "ca18b8a752f775480b1aa760183c3b4463912bf809ccc42f9d431cfdd4f9c87f",
+          "head_sha256": "fc139ee99dac14911894e020683410db8b90b83133d1b020ce67d19d5392cc9b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-coverage_decisions-004",
+        "statement": "Fewer than 1% of denied claims were appealed and insurers upheld 66% of appeals; Marketplace enrollees filed at least 5,881 external appeals in 2024, equal to 4% of upheld internal appeals.",
+        "valence": "weakness",
+        "source_id": "kff-denials-2024",
+        "locator": {
+          "section": "Key Takeaways",
+          "char_start": 2606,
+          "char_end": 2894,
+          "passage_sha256": "e3f5b578f99d7175f42afa0dfc1f4570d0c9dc105572f30863c27a4b9098bf45",
+          "head_sha256": "3357bac032d8dc83c884bb972122a2c14a4299f7349c6dbfcc488d16a2087d08",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-coverage_decisions-005",
+        "statement": "Of the 12,273 prior authorization denials issued by 15 selected Medicare Advantage organizations in the first week of June 2019, an estimated 13% met Medicare coverage rules, so the services would likely have been approved under traditional Medicare.",
+        "valence": "weakness",
+        "source_id": "oig-2022-ma-denials",
+        "locator": {
+          "section": "Findings",
+          "page": 13,
+          "char_start": 29049,
+          "char_end": 29433,
+          "passage_sha256": "4efede5ebeaef88da2223c487da24810c366bcfba2cc7ffbcc13adcc5c3483b8",
+          "head_sha256": "e25fb2e4f44525af843556c733515e46ae75fd4de24f599bb1c4ef3225ec5034",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "USA-coverage_decisions-006",
+        "statement": "In the AMA's 2025 prior authorization physician survey, 26% of physicians said prior authorization had caused a serious adverse event for one of their patients.",
+        "valence": "weakness",
+        "source_id": "ama-pa-survey-2025",
+        "locator": {
+          "page": 1,
+          "char_start": 2248,
+          "char_end": 2417,
+          "passage_sha256": "a5f8837da48e3393e58df97e18c3fca509cd935db7bc61bda38d8b39423dad61",
+          "head_sha256": "5b1ada1dbb0a97e631cc436c834542e3b748817fdd2665a6bd38dc77a2e1e8b2",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      }
+    ],
+    "CAN": [
+      {
+        "id": "CAN-coverage_decisions-001",
+        "statement": "Under Canada's 13 provincial and territorial insurance plans, which must meet the Canada Health Act's federal standards, every permanent resident is entitled to medically necessary hospital and physician services with no out-of-pocket payment.",
+        "valence": "strength",
+        "source_id": "cwf-can",
+        "locator": {
+          "section": "Overview",
+          "char_start": 877,
+          "char_end": 1253,
+          "passage_sha256": "485a9f180efa798c7fadced42dd95a79e6d5744c4f7d77803db0a57e19414aa2",
+          "head_sha256": "5e9f4bbecc983f2f1274fc001467425bc526d1a24eb22242764f00b251b4c4e9",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "GBR": [
+      {
+        "id": "GBR-coverage_decisions-001",
+        "statement": "In England, NICE issues guidelines on clinically effective treatments and assesses whether new health technologies are effective and cost-effective.",
+        "valence": "neutral",
+        "source_id": "cwf-gbr",
+        "locator": {
+          "section": "Organization and governance",
+          "char_start": 11558,
+          "char_end": 11747,
+          "passage_sha256": "bf366d5c9042d394f0c3285ce4111d6fcb8ebb19244fdea71c4e70bcefd41aa6",
+          "head_sha256": "6357f86cf42110b0cbbea75d70ac7b1007f87c93301b2c959eb9b6fd64210465",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "GBR-coverage_decisions-002",
+        "statement": "NICE judges the value of treatments by the quality-adjusted life years (QALYs) patients are expected to gain, and QALYs underpin a cost-effectiveness threshold.",
+        "valence": "neutral",
+        "source_id": "cwf-gbr",
+        "locator": {
+          "section": "Efficiency and value",
+          "char_start": 26060,
+          "char_end": 26334,
+          "passage_sha256": "dd6bf69bc010d1a9f6e054697971d6c8b0ea265d299230a2a8eb53f405e8e9cb",
+          "head_sha256": "2f92c6230949b36fc327253f9cc8659cc4ced1e5894b6d0fa24ec8f98bb9b8b0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-coverage_decisions-001",
+        "statement": "Germany's statutory health insurance is provided by competing sickness funds that are not-for-profit and nongovernmental; residents must hold either this insurance or private insurance.",
+        "valence": "neutral",
+        "source_id": "cwf-deu",
+        "locator": {
+          "section": "Overview",
+          "char_start": 1917,
+          "char_end": 2140,
+          "passage_sha256": "25d2f0853c782ca04e1bc0aec8bb788a50f933229f25d167c4f6043484e7c80d",
+          "head_sha256": "389af76fc0e9a39da4b3cef81928dbf8716db8b97363d77d0a11b4a3007e4912",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-coverage_decisions-002",
+        "statement": "Germany's Federal Joint Committee, the main decision-making body for statutory insurance, decides which services sickness funds cover and sets rules, guidelines and quality measures for most medical, dental and inpatient care.",
+        "valence": "neutral",
+        "source_id": "cwf-deu",
+        "locator": {
+          "section": "Organization and governance",
+          "char_start": 10921,
+          "char_end": 11181,
+          "passage_sha256": "9fbab6e3a7cd53991909a0164679cb3b408f7fba4927eb3d91ae6d082c237297",
+          "head_sha256": "b37a783a16c735ffb15f948b672cb190db345420981724183444115cb0151891",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-coverage_decisions-001",
+        "statement": "In France, the National Authority for Health (HAS) assesses drugs, medical devices and procedures, issues guidelines, accredits health care organizations and certifies health professionals.",
+        "valence": "neutral",
+        "source_id": "cwf-fra",
+        "locator": {
+          "section": "Organization and governance",
+          "char_start": 12420,
+          "char_end": 12659,
+          "passage_sha256": "54b425e1e0318728f2f769a0a6f50e2c3603a0594b660ca7373ad9116d9af23e",
+          "head_sha256": "11e2a3544f7ad24c5c25f4837ff0ac0ec0b96bd6b7e381ef830bb3bf81e9bc44",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "FRA-coverage_decisions-002",
+        "statement": "French complementary health insurance is sold by nonprofit mutual insurers, nonprofit institutions run jointly by employer and employee representatives, and for-profit insurance companies, alongside the state-funded C2S scheme; 96% of the population had it as of 2019.",
+        "valence": "neutral",
+        "source_id": "cwf-fra",
+        "locator": {
+          "section": "The role of private health insurance",
+          "char_start": 10398,
+          "char_end": 10927,
+          "passage_sha256": "dba814ddba32a2eaf4bc82d55ecca11e639459626caa47abbc45d99831d7ddba",
+          "head_sha256": "6be088a5d6fff0c2d40c61f83ba4995a6d86e8a3d4c55eca7530adc8d6ecc8c7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "FRA-coverage_decisions-003",
+        "statement": "Patients who bypass their attending physician's referral are reimbursed at a reduced rate of 30%, while certain care for under-26s and all pregnancy-related care is exempt and reimbursed at the maximum 70% without a referral.",
+        "valence": "neutral",
+        "source_id": "cwf-fra",
+        "locator": {
+          "section": "Primary care",
+          "char_start": 36490,
+          "char_end": 36870,
+          "passage_sha256": "de1f65bd8219d2ec102f90b3290db11ae826ad8894d7f56575e3ec429cf2c92a",
+          "head_sha256": "c56f8845f7880f6257f1b82172e5c5288d7250c8ea52f57f5d2660210095d63b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "NLD": [
+      {
+        "id": "NLD-coverage_decisions-001",
+        "statement": "All residents, apart from some groups such as certain foreign students, undocumented migrants and asylum seekers, must buy statutory health insurance from private nonprofit insurers, which must accept every applicant.",
+        "valence": "strength",
+        "source_id": "cwf-nld",
+        "locator": {
+          "section": "Overview",
+          "char_start": 884,
+          "char_end": 1148,
+          "passage_sha256": "aa40c665901c051a167c33c7841ad2cfa484c8ec6e8c62b000c0742edfe48417",
+          "head_sha256": "4cb794335b01dae482032e24627b54e4437044b84e7b8913f1832ae05638cc38",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "NLD-coverage_decisions-002",
+        "statement": "The Dutch National Health Care Institute periodically re-examines covered benefits and recommends to the government what belongs in the mandatory package, giving weight to care whose value is established.",
+        "valence": "neutral",
+        "source_id": "cwf-nld",
+        "locator": {
+          "section": "Organization and governance",
+          "char_start": 14291,
+          "char_end": 14490,
+          "passage_sha256": "e480431f642d06c1cbe382e42057461eacb0d702e213c596e12ac3c7a3a6b922",
+          "head_sha256": "8e806fb2a889960135ef93c0578489cb7b08dc0bfa5e594a4aba4dcefdacee51",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "NLD-coverage_decisions-003",
+        "statement": "Under the Dutch 'lock' procedure, new medicines above set cost thresholds are kept out of general use until the National Health Care Institute has assessed their effectiveness relative to price; a 2023 study commissioned by the institute found the lock had produced significant savings over the past decade.",
+        "valence": "strength",
+        "source_id": "cwf-nld",
+        "locator": {
+          "section": "Pharmaceutical spending",
+          "char_start": 34845,
+          "char_end": 35501,
+          "passage_sha256": "b090a2c7717bae6635b1f1a6908d2f2135b589eeac0b17601a39061afe848cf0",
+          "head_sha256": "bcd6dbfa20b5dc343933720bbb092aacda4b0dfa4e89bff6b0b86ff3e8fb0544",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "NLD-coverage_decisions-004",
+        "statement": "The same 2023 study of the Dutch lock procedure acknowledged that it could restrict the availability of medicines for rare diseases and limit drug makers' returns on investment.",
+        "valence": "weakness",
+        "source_id": "cwf-nld",
+        "locator": {
+          "section": "Pharmaceutical spending",
+          "char_start": 35344,
+          "char_end": 35677,
+          "passage_sha256": "8a3ef6166ed5eb5faf3bf306db7e58ff03de6d46665444189e1c0ff2844d3659",
+          "head_sha256": "871fcbeef10422373e16e3f996cc93732be608d049d37cd98e715e96e948679e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "CHE": [
+      {
+        "id": "CHE-coverage_decisions-001",
+        "statement": "Swiss mandatory basic insurance (OKP) is sold by private nonprofit insurers but is tightly regulated, has a standard benefit package and is publicly subsidized, so it works in effect as public insurance.",
+        "valence": "strength",
+        "source_id": "cwf-che",
+        "locator": {
+          "section": "The role of public health insurance",
+          "char_start": 2403,
+          "char_end": 2696,
+          "passage_sha256": "957044b5c35bcf4d56e50b6de37dd73d5083edfbd1ffda92e0e980b44d3d27d1",
+          "head_sha256": "d7831914e82047e47c5542350a7ec66550662ca46f40d9fedb9871cfeb98238a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "CHE-coverage_decisions-002",
+        "statement": "In Switzerland the Federal Council sets the legal framework for what basic insurance covers, while the 26 cantons run service delivery, hospital planning and public health, which gives regional flexibility but creates variation in access and efficiency.",
+        "valence": "weakness",
+        "source_id": "cwf-che",
+        "locator": {
+          "section": "Overview",
+          "char_start": 1311,
+          "char_end": 1577,
+          "passage_sha256": "d5e15c8e0533fb7ef2f272f7578d11e61631556e72d8406f7fa3311b6f70f8d2",
+          "head_sha256": "92fdd1b20bcd510bc3a775c94a32f7b84733392f379b4faf45bef43c7ead522c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "CHE-coverage_decisions-003",
+        "statement": "About 28% of Swiss residents buy voluntary supplementary insurance for services outside basic cover, such as dental care or private hospital rooms; unlike basic insurance, insurers can turn applicants down and set premiums by health status, age and sex.",
+        "valence": "weakness",
+        "source_id": "cwf-che",
+        "locator": {
+          "section": "The role of private health insurance",
+          "char_start": 7823,
+          "char_end": 8301,
+          "passage_sha256": "484ff8a6430b25106278932f3f25c4d6d66fb026240bfc4b0f8db5e131f225c4",
+          "head_sha256": "de1f95c96c6630e101338b030e2a5e4bbf994f4e66431f5aad3c1571c95763d0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "AUS": [
+      {
+        "id": "AUS-coverage_decisions-001",
+        "statement": "In Australia a medicine must be approved by the Therapeutic Goods Administration and reviewed by the Pharmaceutical Benefits Advisory Committee before PBS listing; if it adds health benefit at reasonable cost compared with existing treatments, the federal government negotiates its inclusion with the supplier.",
+        "valence": "neutral",
+        "source_id": "cwf-aus",
+        "locator": {
+          "section": "Pharmaceutical spending",
+          "char_start": 35091,
+          "char_end": 35456,
+          "passage_sha256": "6b658e7fb95a3e1eeb808220fbba1137dbd39fe70a78c558595201073fc166b4",
+          "head_sha256": "5c6c16482819eba645e31da1c67fd89379b44ec18b362c502d1bc83e3b61c9d7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "AUS-coverage_decisions-002",
+        "statement": "Only registered health insurers may offer private health insurance, which is usually split into hospital, extras and ambulance cover.",
+        "valence": "neutral",
+        "source_id": "cwf-aus",
+        "locator": {
+          "section": "The role of private health insurance",
+          "char_start": 10698,
+          "char_end": 11096,
+          "passage_sha256": "9a652ba173efdee42a0b7021bf2465d001bce8ce3ae513eb7f478c615dcafc3f",
+          "head_sha256": "6f651448641a846bb09acba22a762b1619c65dd62d7e6a08b4711513fc5b0449",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
     "HRV": [
       {
         "id": "HRV-coverage_decisions-001",
@@ -873,6 +1442,131 @@
   },
   "sources": [
     {
+      "id": "cwf-can",
+      "title": "International Health Care System Profiles: Canada",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/canada",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-gbr",
+      "title": "International Health Care System Profiles: England",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/england",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-deu",
+      "title": "International Health Care System Profiles: Germany",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/germany",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-fra",
+      "title": "International Health Care System Profiles: France",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/france",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-nld",
+      "title": "International Health Care System Profiles: Netherlands",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/netherlands",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-che",
+      "title": "International Health Care System Profiles: Switzerland",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/switzerland",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-aus",
+      "title": "International Health Care System Profiles: Australia",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/australia",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "kff-denials-2024",
+      "title": "Claims Denials and Appeals in ACA Marketplace Plans in 2024",
+      "publisher": "KFF",
+      "authors": "Long M, Lo J, Pestaina K",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/patient-consumer-protections/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/",
+      "funding_note": "Independent nonprofit health policy organization; analysis of CMS Transparency in Coverage public use files for HealthCare.gov insurers only.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ama-pa-survey-2025",
+      "title": "2025 AMA prior authorization physician survey",
+      "publisher": "American Medical Association",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.ama-assn.org/system/files/prior-authorization-survey.pdf",
+      "funding_note": "Physicians' professional association that campaigns for prior authorization reform; survey of 1,000 practicing physicians; health plans dispute its framing.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "oig-2022-ma-denials",
+      "title": "Some Medicare Advantage Organization Denials of Prior Authorization Requests Raise Concerns About Beneficiary Access to Medically Necessary Care (OEI-09-18-00260)",
+      "publisher": "US Department of Health and Human Services, Office of Inspector General",
+      "tier": 3,
+      "type": "government",
+      "year": 2022,
+      "url": "https://oig.hhs.gov/oei/reports/OEI-09-18-00260.pdf",
+      "funding_note": "Federal inspector general; sample of denials by 15 large Medicare Advantage organizations in one week of June 2019.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "lancetonc-2023-hta-cancer",
+      "title": "Health technology assessment for cancer medicines across the G7 countries and Oceania: an international, cross-sectional study",
+      "publisher": "The Lancet Oncology",
+      "authors": "Jenei K, Raymakers AJN, Bayle A, et al.",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1016/S1470-2045(23)00175-4",
+      "doi": "10.1016/S1470-2045(23)00175-4",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37269843&rettype=abstract&retmode=text",
+      "funding_note": "No study funding; abstract only reachable. Some authors report industry consulting or honoraria unrelated to the study, and one served on a CADTH review committee.",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "chp-hrv-2025",
       "title": "State of Health in the EU: Croatia, Country Health Profile 2025",
       "publisher": "OECD and European Observatory on Health Systems and Policies",
@@ -1023,6 +1717,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "note": "Queue item coverage-1: 27 claims (USA 6, CAN 1, GBR 2, DEU 2, FRA 3, NLD 4, CHE 3, AUS 2, cross-country 4) from 11 sources. Opus review failed 15 of 28; 14 rewritten claims passed re-review and one (Canada, provincial coverage variation) was deleted after failing twice."
+    },
     {
       "date": "2026-12-10",
       "note": "Queue item coverage-5: 40 claims (HRV 5, ROU 5, BGR 5, CYP 5, MLT 4, GRC 5, TUR 6, SGP 5) from 12 sources. Opus review failed 14 of 42; 12 rewritten claims passed re-review, GRC-coverage_decisions-002 dropped, CYP-coverage_decisions-004 failed twice and was deleted."

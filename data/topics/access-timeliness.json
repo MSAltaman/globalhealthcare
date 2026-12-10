@@ -4596,7 +4596,7 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
+          "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
@@ -4618,7 +4618,7 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
+          "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
@@ -4640,7 +4640,7 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
+          "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
@@ -4662,7 +4662,7 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
+          "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
@@ -4707,7 +4707,7 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
+          "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
@@ -4796,27 +4796,6 @@
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
-      },
-      {
-        "id": "TWN-access_timeliness-004",
-        "statement": "In a survey of emergency department directors at certified emergency hospitals in Taiwan, one week after the 2024 Lunar New Year holiday, 41 of 59 responding hospitals (69.5%) reported abnormal operations such as severe crowding and difficulty admitting patients, and prolonged waiting for beds was the only factor significantly associated with severe disruption.",
-        "valence": "weakness",
-        "source_id": "jacme-ed-2025",
-        "locator": {
-          "section": "Abstract",
-          "char_start": 1288,
-          "char_end": 2283,
-          "passage_sha256": "754c719d871eb2338a25d87f868755b5749155ae48d4f567857bacefd3da43d5",
-          "head_sha256": "a7eec9e1e65966bc5a8dbb2a77dc4717b0ce595b148b110017cebcd800c7724c",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pending",
-          "supports": "pass",
-          "checked_on": "2026-12-10",
-          "checked_by": "claude-opus support review (passage vs. statement)"
-        },
-        "data_year": 2024
       }
     ],
     "SGP": [
@@ -5745,21 +5724,6 @@
       "content_sha256": "725a487c0b15fbe1a6d1355183c6c4ed57f1f5601b9b1844aa92a9c78af659f1"
     },
     {
-      "id": "jacme-ed-2025",
-      "title": "Challenges and Contributing Factors to Emergency Department Overcrowding in Taiwan After the Lunar New Year Holiday: A 2024 Survey",
-      "publisher": "Journal of Acute Medicine",
-      "authors": "Tai TL, Chou SF, Hsieh CC, Sim SS, Hung TY, Yeh YC, Tsai KC",
-      "tier": 2,
-      "type": "peer_reviewed",
-      "year": 2025,
-      "url": "https://doi.org/10.6705/j.jacme.202509_15(3).0002",
-      "doi": "10.6705/j.jacme.202509_15(3).0002",
-      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12411117",
-      "funding_note": "Survey of ED directors at 59 hospitals one week after the February 2024 holiday; claims rest on the abstract.",
-      "accessed": "2026-12-10",
-      "content_sha256": "9f416b1e14233206b9bfad29bc7f3e7541e813734436278dd60bfd952936b0ba"
-    },
-    {
       "id": "sgp-moh-soc-clinical",
       "title": "Managing specialist outpatient waiting times while prioritising clinical need (parliamentary written answer, 9 September 2026)",
       "publisher": "Ministry of Health, Singapore",
@@ -5821,7 +5785,7 @@
     },
     {
       "date": "2026-12-10",
-      "note": "Queue item access-1d (PAN, DOM, TWN, SGP): 14 claims, 7 sources. Opus support review: 7 of 16 failed in the first round; 5 passed after rewriting, SGP-access_timeliness-004 failed twice and was deleted, SGP-access_timeliness-005 was dropped without re-review."
+      "note": "Queue item access-1d (PAN, DOM, TWN, SGP): 13 claims, 6 sources. Opus support review: 7 of 16 failed in the first round; 5 passed after rewriting, SGP-access_timeliness-004 failed twice and was deleted, SGP-access_timeliness-005 was dropped without re-review, and TWN-access_timeliness-004 was dropped because its rewrite copied 12+ words from the source and could not be re-reviewed."
     }
   ]
 }

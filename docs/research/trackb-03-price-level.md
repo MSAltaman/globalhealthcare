@@ -3,22 +3,22 @@ title: The all-payer price level that keeps providers viable
 label: Track B, investigation 3
 date: 2026-12-10
 track: Track B: implementing the best options in the US
-summary: Work in progress. US evidence so far points to a viable hospital level somewhere between roughly what Medicare pays an efficient hospital and the 140-235% of Medicare that employer and state plans have already paid without measured harm to hospital finances; peer-country evidence and the savings calculation are still to come.
+summary: For hospitals, the evidence supports an all-payer level between about what Medicare pays an efficient hospital (roughly 100-112% of Medicare covers costs on average) and the 200% Oregon tested without measured harm to hospital finances. Peer countries that set or cap prices for all payers show the price must track costs and investment, or hospitals run deficits and cut staff. No US test yet shows what happens when every payer pays one capped rate.
 ---
-
-*Work in progress. This draft covers the US evidence from the first run. Peer countries (Germany, France, the Netherlands, Switzerland), cross-country evidence, a fuller savings calculation and the four lenses come in the next run(s).*
 
 **How to read this.** Every fact links to a claim checked against its source. **Measured** means observed in real data. **Projection** means an estimate by the named body. **Atlas arithmetic** is a calculation done here from cited figures, shown so it can be checked; it is not a finding of any source.
 
 ---
 
-## 1. Short answer (provisional)
+## 1. Short answer
 
 - **Plain Medicare rates are too low for the average hospital but close to enough for efficient ones.** In fiscal year 2024 Medicare paid hospitals well below their costs overall, a margin of -12.1%, while the median hospital MedPAC classes as relatively efficient was at -1% [[USA-price_level-001]].
 - **Commercial prices sit far above that.** Employer and private plans paid on average 254% of Medicare for hospital services in 2022 [[USA-price_level-007]], and commercial insurers paid physicians about 1.3 times Medicare [[USA-price_level-010]].
 - **Caps well below today's commercial level have been tested without measured harm to hospital finances.** Oregon's cap at 200% of Medicare for state employees showed small, nonsignificant changes in hospital revenues, expenses and margins [[USA-price_level-016]]. Maryland's all-payer global budgets showed no statistically significant change in margins [[USA-price_level-017]]. An employer reference pricing program paid about 140% of Medicare [[USA-price_level-019]].
-- **But those tests covered only part of each hospital's revenue** (one state employee plan, or one program's employers), so they do not show what happens when every payer pays the capped rate. That is the main gap.
-- **Provisional range:** the evidence so far is consistent with a hospital level somewhere above roughly 112% of Medicare (atlas arithmetic, section 5) and at or below the 200% tested in Oregon, with extra support for safety-net and rural hospitals. It does not yet pin down a single number.
+- **Peer countries pay hospitals much less than US commercial plans, often near US Medicare.** For hip replacement in 2022, peer countries' public costs averaged 38% below US Medicare, with Switzerland and Australia about level with it [[ALL-price_level-005]]; for knee replacement, Switzerland's public cost was above Medicare's [[ALL-price_level-004]].
+- **But regulated prices that fall behind costs cause damage.** In France, tariffs cut each year to hold a national budget drifted away from costs [[FRA-price_level-002]], alongside underinvestment and worse working conditions in public hospitals [[FRA-price_level-003]]. In Germany, half of hospitals posted a loss in 2024 [[DEU-price_level-003]]. In Switzerland, 62% of public hospitals did [[CHE-price_level-003]].
+- **The range.** Atlas reading of the evidence: an all-payer hospital level somewhere above about 112% of Medicare (average cost, section 5) and at or below the 200% tested in Oregon. Within it, the right level depends on two things the evidence cannot yet settle: how far costs fall when revenue falls, and how much capital and safety-net support is paid separately. **Main uncertainty:** the US tests covered only part of each hospital's revenue (one state plan, or one program's employers). They do not show what happens when every payer pays the capped rate.
+- **Physicians are different.** Commercial physician prices are only 1.2-1.5 times Medicare [[USA-price_level-010]] [[USA-price_level-013]], so a single level well below that would cut clinician pay, which Track B's targets rule out.
 
 ## 2. What hospitals and practices cost and earn today
 
@@ -57,11 +57,11 @@ MedPAC names lower average wages as one reason for-profit hospitals earn more [[
 - **But reliance on public prices is linked to closures.** Hospitals more reliant on Medicare had lower and faster-falling profits and were more likely to close or be acquired; the authors urge caution in cutting public prices [[USA-price_level-020]].
 - **Quality and access effects are uncertain.** CBO judged that some aspects could worsen with lower prices and others might improve [[USA-price_level-012]].
 
-## 5. Savings and losers at 120-200% of Medicare (atlas arithmetic, partial)
+## 5. Savings and losers at 120-200% of Medicare (atlas arithmetic)
 
 **Break-even level for the average hospital.** A Medicare margin of -12.1% means costs equal about 1.12 times Medicare payments (atlas arithmetic: a margin is (payments - costs) / payments, so costs = payments × 1.121) [[USA-price_level-001]]. On the assumption that a commercial patient costs the same to treat as a Medicare patient, an all-payer rate of about 112% of Medicare would cover the average hospital's costs, and about 101% would cover the median relatively efficient hospital's [[USA-price_level-001]]. This ignores profit, capital needs and differences in cost per case by payer.
 
-**Price cut at each level for the average commercial hospital price.** Against the 2022 average of 254% of Medicare [[USA-price_level-007]]: a 200% level is about 21% lower, 175% about 31%, 150% about 41% and 120% about 53% (atlas arithmetic: (254 - level) / 254). These are cuts to the average price, not to total spending; a cap only lowers prices above it, and prices vary widely between hospitals. Dollar savings need a commercial hospital spending figure, which the next run will add.
+**Price cut at each level for the average commercial hospital price.** Against the 2022 average of 254% of Medicare [[USA-price_level-007]]: a 200% level is about 21% lower, 175% about 31%, 150% about 41% and 120% about 53% (atlas arithmetic: (254 - level) / 254). These are cuts to the average price, not to total spending; a cap only lowers prices above it, and prices vary widely between hospitals. Dollar savings need a cited figure for total commercial hospital spending, which the evidence file does not yet hold (section 9).
 
 **Physicians.** Against PPO rates of 147% of Medicare in 2024 [[USA-price_level-013]], a 120% level would be about 18% lower (atlas arithmetic: (147 - 120) / 147). Track B's target that clinician pay does not fall makes that a real constraint for physician services, unlike hospital facility prices.
 
@@ -69,15 +69,46 @@ MedPAC names lower average wages as one reason for-profit hospitals earn more [[
 
 ## 6. Peer countries
 
-To come in the next run.
+None of the four peer countries pays hospitals by negotiation with many competing payers the way US commercial insurance does. Each uses one case-based price list (DRGs or a variant). Three set prices centrally or regionally for all statutory payers; the Netherlands lets insurers negotiate most prices.
+
+| Country | How hospital prices are set | What has happened to hospital finances and supply |
+|---|---|---|
+| Germany | Inpatient care paid mainly by DRGs, a set amount per case by diagnosis and treatment [[DEU-price_level-001]] | Half of hospitals had a loss in 2024 (28% in 2020); average result -0.6% of revenue; more insolvencies in 2023-2025 [[DEU-price_level-003]]. Fixed DRG payments led to nurse staffing cuts; nursing costs were taken out of DRGs in 2020 [[DEU-price_level-002]]. Access still very good: 1.7% of people live more than 30 minutes from a general hospital [[DEU-price_level-005]] |
+| France | National tariffs set each year, with separate scales for public and for-profit hospitals [[FRA-price_level-001]] | Tariffs cut regularly since 2006 to hold a national spending target, drifting away from costs [[FRA-price_level-002]]; underinvestment and worse working conditions in public hospitals [[FRA-price_level-003]]; but public hospital productivity rose and stays shortened [[FRA-price_level-004]] |
+| Netherlands | Most prices negotiated between insurers and hospitals; regulator sets maximum prices for complex care; specialists' pay included [[NLD-price_level-001]] | Sector agreements capped spending growth (2022-2024) [[NLD-price_level-002]]; a 2024 review found regulated competition fell short of expectations, with policy turning back to cooperation and state direction [[NLD-price_level-003]] |
+| Switzerland | SwissDRG since 2012, paid jointly by insurers and cantons [[CHE-price_level-001]] | Hospitals lost CHF 347 million in 2024 (CHF 777 million in 2023) [[CHE-price_level-002]]; 62% of public and 37% of private hospitals had negative results [[CHE-price_level-003]]. A birth for a basic-insurance patient lost money; private patients brought a profit [[CHE-price_level-004]] |
+
+**What works.** One price list for all statutory payers removes the price bargaining that drives US commercial prices. Peer countries' prices for common surgery are far below US private prices and often at or below US Medicare [[ALL-price_level-003]] [[ALL-price_level-005]]. They achieve this while doing more inpatient care: peers average 57% more discharges per person than the US [[ALL-price_level-002]], and high US spending is explained by prices, not use [[ALL-price_level-001]]. France's activity-based tariffs came with rising public hospital productivity [[FRA-price_level-004]], and Germany keeps hospitals close to almost everyone [[DEU-price_level-005]].
+
+**What doesn't.** Central price-setting does not stop hospitals losing money. Losses are now common in Germany [[DEU-price_level-003]] and Switzerland [[CHE-price_level-003]]. Where a fixed national budget drives the price, prices drift from costs [[FRA-price_level-002]]. Hospitals then cut staff [[DEU-price_level-002]] or investment [[FRA-price_level-003]]. Germany's hospitals face projected further losses from planned insurance spending cuts (projection: 60% with a loss from 2027 unless non-nursing staff costs fall 8-9%) [[DEU-price_level-004]]. Switzerland shows that a regulated basic price alongside higher-paying private cover leaves the hospital depending on private patients [[CHE-price_level-004]]. That is the same pattern as US hospitals leaning on commercial revenue.
+
+**Lesson for the US level (atlas reading).** Peer countries suggest a level near Medicare is workable for hospitals that are organised for it. They also show that the level must be indexed to real costs and paired with separate capital funding, or the shortfall shows up as deficits, staff cuts and underinvestment.
 
 ## 7. The four lenses
 
-To come in the next run.
+| Lens | What the evidence shows |
+|---|---|
+| **Patients** | Lower commercial prices lower premiums and spending: Oregon saved its plan about 4% in two years [[USA-price_level-015]], and Montana saw flatter premiums and deductibles [[USA-price_level-009]]. The access risk is closures. Hospitals more reliant on low public prices were more likely to close [[USA-price_level-020]], and in Germany closing at-risk sites would put a further 5.2% of people more than 30 minutes from a hospital [[DEU-price_level-005]]. CBO judged quality and access effects uncertain [[USA-price_level-012]]. |
+| **Doctors and health workers** | Physician commercial prices are 1.2-1.5 times Medicare [[USA-price_level-010]] [[USA-price_level-013]], so an all-payer physician level below about 130% would cut many clinicians' fees. Under tight hospital prices, peer-country hospitals cut nursing staff (Germany) [[DEU-price_level-002]] and working conditions worsened (France) [[FRA-price_level-003]]. A projected German cut would require 8-9% lower non-nursing staff costs [[DEU-price_level-004]]. |
+| **Companies** | For-profit hospitals have the most room (14.5% all-payer margin) [[USA-price_level-003]]; rural and safety-net hospitals the least [[USA-price_level-003]] [[USA-price_level-005]]. Employers gain directly: one reference pricing program saved about $417 million [[USA-price_level-019]]. Hospital finances in Oregon and Maryland stayed stable [[USA-price_level-016]] [[USA-price_level-017]]. |
+| **Countries and taxpayers** | Lower commercial prices do not need to be offset by higher public prices: the evidence finds high commercial prices reflect market power, not cost shifting [[USA-price_level-008]] [[USA-price_level-011]]. Maryland's all-payer model cut Medicare spending by 2.5% [[USA-price_level-018]]. But peer countries show that public budgets end up covering hospital deficits and capital when prices fall short (France, Germany, Switzerland) [[FRA-price_level-003]] [[DEU-price_level-003]] [[CHE-price_level-002]], so safety-net and capital support must be budgeted. |
 
-## 8. Evidence gaps so far
+## 8. What this changes about Tracks B 01 and 02 and the proposed system
 
-- No US test has set one rate for **all** payers at a hospital except Maryland, and Maryland's level relative to Medicare is not yet in the evidence file.
-- The Oregon, Montana and reference-pricing results cover a minority of each hospital's revenue.
-- Dollar savings at each level need a cited figure for commercial hospital and physician spending.
+- **Track B 01** assumed all-payer price regulation could fund free care at the point of use. This investigation supports a hospital level well below today's 254% of Medicare, and places the viable range at roughly 112-200% of Medicare. It does not support plain Medicare rates for the average hospital [[USA-price_level-001]].
+- **Track B 02** found that related-party pricing and coding rules are prerequisites for any price regulation to hold. Peer countries add a third prerequisite: a rule that updates the price with real costs and funds capital separately (sections 6 and 7).
+- **For the proposed system (atlas reading):** set hospital prices for all payers on one DRG-based list. Start near the upper part of the range, about 175-200% of Medicare, where measured US evidence shows no harm. Move down as costs adjust, with explicit support for rural and safety-net hospitals. Set physician prices separately, near today's commercial-to-Medicare ratio, to meet the clinician-pay target.
+
+## 9. Evidence gaps
+
+- **No US test of one rate for every payer at a capped level.** Maryland sets all-payer budgets, but its level relative to Medicare is not in the evidence file. Oregon, Montana and the reference-pricing program covered a minority of each hospital's revenue.
+- **Dollar savings.** The evidence file lacks a cited total for commercial hospital and physician spending (the USA section is at its claim limit), so section 5 gives percentage cuts, not dollars.
+- **How far costs fall.** The evidence shows costs adjust to revenue (MedPAC [[USA-price_level-006]]), but not how fast or by how much at each level.
+- **Peer-country price levels relative to Medicare** exist only for a few procedures (knee and hip replacement) [[ALL-price_level-004]] [[ALL-price_level-005]].
+- **France's current hospital deficit:** a DREES figure for 2024 failed the support review twice on wording and was dropped. The French picture rests on the 2023 system review.
+- **No peer-country source found a strength for the Netherlands or Switzerland** on hospital finances specifically.
 - CBO's November 2026 report on price caps could not be downloaded (cbo.gov returned 403); the 2022 CBO report was used instead.
+
+## 10. Next question
+
+The next most consequential question is still **Track B 04, drug prices**. Hospital and physician prices now have an evidence-based range. Drugs are the other large price gap Track B 01 identified, and the peer countries here all negotiate them centrally. Before Track B 04, a short follow-up could add the two missing inputs for section 5: total US commercial hospital and physician spending, and Maryland's rate level relative to Medicare.

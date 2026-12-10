@@ -1,0 +1,675 @@
+{
+  "id": "price-level",
+  "title": "The all-payer price level that keeps providers viable",
+  "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
+  "blueprint_part": 8,
+  "status": "draft",
+  "updated": "2026-12-10",
+  "indicators": [],
+  "sections": {
+    "USA": [
+      {
+        "id": "USA-price_level-001",
+        "statement": "MedPAC found that US hospitals' all-payer operating margin, including coronavirus relief funds, rose by 1.3 percentage points to 6.5 percent in fiscal year 2024, close to the 6.7 percent of 2019.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "Hospitals' all-payer margin increased",
+          "page": 16,
+          "char_start": 43486,
+          "char_end": 43966,
+          "passage_sha256": "7f4399d3a55df65a5acd1395374207904bf190c3c70cd26645bb2ad8fec5e24d",
+          "head_sha256": "7bf1bb965840a84e6e623427bdbb66df0fa9eeae853a29f99330873caeee83a5",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-002",
+        "statement": "In fiscal year 2024, traditional Medicare paid hospitals well below their costs in aggregate (a Medicare margin of -12.1 percent), but the median hospital in MedPAC's group of relatively low-cost, relatively high-quality hospitals had a Medicare margin of -1 percent; MedPAC projected about -10 percent and +1 percent for 2026.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "FFS Medicare payments to hospitals were lower than hospitals' costs in aggregate",
+          "page": 18,
+          "char_start": 54853,
+          "char_end": 55434,
+          "passage_sha256": "ef970d903306b86f377d674de2dbea47af807667fab58bd4b7ca9a91e486f9bd",
+          "head_sha256": "547a7df2fe23b6cae7eab7a561e1e12b1cc0a995fbcc13b77fe2dc82b98b013a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-003",
+        "statement": "In fiscal year 2024, for-profit hospitals' all-payer operating margin was 14.5 percent against 5.9 percent for nonprofit hospitals (including relief funds); MedPAC names lower average hourly wages as one factor in the for-profit hospitals' higher margin.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "Hospitals' all-payer margin increased",
+          "table": "Table 3-10",
+          "page": 17,
+          "char_start": 50347,
+          "char_end": 50630,
+          "passage_sha256": "dd8d005de4980616c9b7b69ca5959b42873eaf307d28dbb43a3ea409c00b10f5",
+          "head_sha256": "6b17a4fb835e792430e755d2fd3ba1e1dce22014d7f34f83ab1243d6ee20c2f7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-004",
+        "statement": "In fiscal year 2024, hospitals in rural areas outside micropolitan counties had an all-payer operating margin of 1.5 percent, against 6.6 percent for urban hospitals.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "Hospitals' all-payer margin increased",
+          "table": "Table 3-10",
+          "page": 17,
+          "char_start": 50631,
+          "char_end": 50802,
+          "passage_sha256": "886a56a746c849462c51b120fdb54f3f000b15845931db2499312da349adc707",
+          "head_sha256": "b793a6ea45996cae1c1eb8b881c62e4c96c675f5951eb3f02fe5639f234bd734",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-005",
+        "statement": "MedPAC continues to find that hospitals under high fiscal pressure have higher traditional Medicare margins because their costs are lower, and suggests their lower non-Medicare margins may reflect having fewer commercially insured patients.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "FFS Medicare margins by fiscal pressure (text and notes)",
+          "page": 33,
+          "char_start": 116422,
+          "char_end": 116694,
+          "passage_sha256": "6da66ce2cc4998ebd3614bbcb5b7718c4c9b080866623d5f42cb11f25c9c2607",
+          "head_sha256": "8dbc7bc0c13f17eed81987ec6b3001427c42a674856a1924e5cc2cc42d70af1e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-006",
+        "statement": "MedPAC counted 5 hospital openings and 13 closures in fiscal year 2024, and 10 openings and 18 closures in fiscal year 2025.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-mar-ch3-hospital",
+        "locator": {
+          "section": "Supply of hospitals: openings and closures",
+          "page": 9,
+          "char_start": 19328,
+          "char_end": 19662,
+          "passage_sha256": "b7712fde297e81e9ada495ffa6c4d5308d9835abcca9bddb423bd0fe6d49acb1",
+          "head_sha256": "78269cfa2c9b6315e9a0664322552f4ae725507696b24821abddc6f622e473e9",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2024-2025"
+      },
+      {
+        "id": "USA-price_level-007",
+        "statement": "MedPAC reports that in 2024 preferred provider organization (PPO) plans paid on average 147 percent of traditional Medicare rates for clinician services, up from 140 percent in 2023.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch4-physician",
+        "locator": {
+          "section": "Comparing Medicare and private insurers' payment rates",
+          "page": 6,
+          "char_start": 8603,
+          "char_end": 8773,
+          "passage_sha256": "0f8e3f4a785df843cd9148ef5a7995260782262b89baf7db04a58208bc4fc717",
+          "head_sha256": "3b754cfaaeea9c58908024fb9f5af31c8231ff594940825786e4c12c48ee81e0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-008",
+        "statement": "MedPAC finds that, although private insurers' payment rates for clinicians have moved further above Medicare's, Medicare beneficiaries still have similar or better access to care than privately insured people, and the volume of care they receive keeps rising.",
+        "valence": "strength",
+        "source_id": "medpac-2026-mar-ch4-physician",
+        "locator": {
+          "section": "Comparing Medicare and private insurers' payment rates",
+          "page": 6,
+          "char_start": 9103,
+          "char_end": 9364,
+          "passage_sha256": "dd13adeb593943309f8ad234fc488ee1349d149d5ec226825935722fb28b0a01",
+          "head_sha256": "8c851748d294f105287903391c2a79f7d8f0e46d605288c8bcd8f318e2a5963f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "USA-price_level-009",
+        "statement": "From 2000 to 2024, the Medicare Economic Index of clinicians' input costs rose 56 percent cumulatively while Medicare physician fee schedule updates totalled 14 percent; fee schedule spending per traditional Medicare beneficiary still grew 104 percent because more and more intensive services were delivered.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-mar-ch4-physician",
+        "locator": {
+          "section": "Input costs and payment updates",
+          "figure": "Figure 4-7",
+          "page": 30,
+          "char_start": 92335,
+          "char_end": 92754,
+          "passage_sha256": "7d04491a9de615796740abc825d8e8581f187a148f245b144e1fa0a0f1d1a04e",
+          "head_sha256": "3f8c6670a059f55e51f4ddb7158b9f5fd4df71e6b6737d27dfbd39ef357ef8a8",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2000-2024",
+        "historical": true
+      },
+      {
+        "id": "USA-price_level-010",
+        "statement": "MedPAC lacks data on whether clinicians' revenues exceed their costs and uses compensation as a rough proxy; by that proxy, median physician compensation rose 6 percent from 2023 to 2024, to $369,000, twice as fast as 3 percent inflation.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-mar-ch4-physician",
+        "locator": {
+          "section": "Assessment of payment adequacy: clinician compensation",
+          "page": 5,
+          "char_start": 7176,
+          "char_end": 7774,
+          "passage_sha256": "d1c51235600b38be81dcc3b7bc6e7e7b96380df20d7da4300a73b6fe28403df3",
+          "head_sha256": "eaa72f6462d20064b57e39aaeedcf4687616f4d304976d9da5b5060e13fab208",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-011",
+        "statement": "Oregon capped hospital payments for care of state employees at 200 percent of Medicare payments from October 2019; the study authors state that the cap generated $50 million a year in savings for the state and its members.",
+        "valence": "neutral",
+        "source_id": "hlthaff-2025-oregon-cap-finances",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 585,
+          "char_end": 826,
+          "passage_sha256": "eabad8c189f5b32e3ad8b808201a778e7c77f615c5b5708f9ef6df92f5909915",
+          "head_sha256": "73370b11fe867fe12683cd8a25e18f75ff156ce8429e3dfe0a3bca2f4cbf520d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "USA-price_level-012",
+        "statement": "A study found small, statistically nonsignificant changes in Oregon hospitals' revenues, expenses and margins after the state employee payment cap took effect, limited changes in hospital operations and patients' experience of care, and little evidence that the cap disrupted operations or care delivery.",
+        "valence": "strength",
+        "source_id": "hlthaff-2025-oregon-cap-finances",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1093,
+          "char_end": 1447,
+          "passage_sha256": "a3939994fcc95ca0a7128ec617fdfaed7684cad237549bf0d7f54703a552c51c",
+          "head_sha256": "f00c87137b15bd9a24ca7d54c0a36e4113667cb7f1dae1ace0b22b2484b9420e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "USA-price_level-013",
+        "statement": "Oregon's state employee hospital payment cap was associated with outpatient facility prices about $130.50 per procedure lower over its first 27 months; the inpatient price reduction ($901.9 per admission) was not significant over the whole post period but was significant in the second year ($2,774.20 per admission).",
+        "valence": "strength",
+        "source_id": "hlthaff-2024-oregon-cap-prices",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1004,
+          "char_end": 1422,
+          "passage_sha256": "578ee6e08169b3e5a40911aab0e14df67a96649047b25510dc4cf944746f047f",
+          "head_sha256": "bb7f616f2b33f416107d7800e6b0cb320c42983c1e93c506be377b18d4d99c77",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2014-2021"
+      },
+      {
+        "id": "USA-price_level-014",
+        "statement": "The study estimated that the Oregon cap saved the state employee plan $107.5 million, 4 percent of total plan spending, in its first two years.",
+        "valence": "strength",
+        "source_id": "hlthaff-2024-oregon-cap-prices",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1423,
+          "char_end": 1554,
+          "passage_sha256": "5bad1ea0d3e42a8953f869a0b80d10f02af547b54ffc107f0a9ac1ee506c9bba",
+          "head_sha256": "adab0c7975bd91611ea5fbea0616289bbc010b42b87c8b398cf200589f077523",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2019-2021"
+      },
+      {
+        "id": "USA-price_level-015",
+        "statement": "A simulation estimated that a hospital payment cap of 200 percent of Medicare in state employee plans would have cut their 2022 spending by $150.2 million per state on average (0.35 percent of state expenditures), adding up to $7.1 billion across the country.",
+        "valence": "strength",
+        "source_id": "hlthaff-2024-state-plan-caps",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1010,
+          "char_end": 1257,
+          "passage_sha256": "77de0432cd8a0534a48ea3176cfb7e061942440113b451b0c79c5dcbc2e8882d",
+          "head_sha256": "e5ad3c52ec58669d05ba7ec73a55be1460f41882f18acb3a6844071d5eda4aad",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-price_level-016",
+        "statement": "In the same simulation, hospitals' average operating margin on commercial business would have fallen only from 42.7 percent to 41.7 percent under a 200 percent of Medicare cap for state employee plans.",
+        "valence": "neutral",
+        "source_id": "hlthaff-2024-state-plan-caps",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1258,
+          "char_end": 1389,
+          "passage_sha256": "c544e3b84e0a0c74ff5007f45ee1974833ba78f77248577ae4a6f481ca34f5c3",
+          "head_sha256": "42643c4e746cd1d99f09b9edb4c1a1b70432ab1a9325c52b1e454234bd0b2531",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-price_level-017",
+        "statement": "A 2021 study found that hospitals more dependent on Medicare patients had lower profits that fell faster, and were likelier to close or be bought; the authors warn that cutting public prices calls for caution and that guarding against commercial price rises after closures or acquisitions may matter.",
+        "valence": "weakness",
+        "source_id": "hlthaff-2021-consolidation-costshift",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1403,
+          "char_end": 1929,
+          "passage_sha256": "be57caac3810fef888481086aee2be171aa878d8d9796d466b9ea1f6e57ea605",
+          "head_sha256": "8fb95e2bc33afd06d00e5eed9af1422bd616d026500b52e62856007c2bd0b422",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "USA-price_level-018",
+        "statement": "A study of hospital operating margins found that hospitals in the highest quintile of undercompensated care had operating margins 6.2 percentage points lower than those in the lowest quintile; the highest quintiles of uncompensated care (-3.4 points) and neighborhood disadvantage (-3.9 points) were also linked to lower margins.",
+        "valence": "weakness",
+        "source_id": "jno-2023-safetynet-margins",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 4710,
+          "char_end": 5120,
+          "passage_sha256": "d3a4792f6d90765a387f0c3867455d27b36fb472577eb52919b5d744052da1e6",
+          "head_sha256": "97314b5d90776cded949e5ddeb62f72540be6df18d26e75b96f025e27590288d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2017-2019"
+      },
+      {
+        "id": "USA-price_level-019",
+        "statement": "A difference-in-differences study found no statistically detectable change in Maryland hospitals' total margins, relative to Massachusetts, after Maryland's global budget revenue model was implemented, and no significant difference between the two states in margin volatility during COVID-19.",
+        "valence": "neutral",
+        "source_id": "hsi-2026-maryland-gbr-margins",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 2920,
+          "char_end": 3591,
+          "passage_sha256": "0f2f33035bffa1ec223d28aef6841d2737b5d5bbca24c874b78ecd08ad108474",
+          "head_sha256": "7ff56d8b68a25fdf4b29f44b1a6ae07b0eda5219101c3f6e19c5535fc92bff2e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2010-2023"
+      },
+      {
+        "id": "USA-price_level-020",
+        "statement": "Under reference-based pricing agreements, Montana's state employee plan cut the range of prices it paid hospitals from 191-322 percent of Medicare to 220-225 percent for inpatient services, and from 239-611 percent to 230-250 percent for outpatient services, according to NASHP.",
+        "valence": "strength",
+        "source_id": "nashp-montana-rbp",
+        "locator": {
+          "section": "Blog post, body",
+          "char_start": 2104,
+          "char_end": 2493,
+          "passage_sha256": "5f5e0464077ca10e4add16b698b7fe715b39eef910d1c6e9b8cf189b7ad0dadd",
+          "head_sha256": "5617e5ef61026845eb957f7bd50743dd022fb1afed335091e15f1da0fab9a0aa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2017-2019",
+        "historical": true
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-price_level-001",
+        "statement": "Since the Hospital Financing Act of 1972, German hospitals have had dual financing: the federal states pay for investment, while operating costs are paid by sickness funds, private health insurers and self-paying patients through payments for hospital services.",
+        "valence": "neutral",
+        "source_id": "hspm-2020-deu-payment-mechanisms",
+        "locator": {
+          "section": "3.7 Payment mechanisms: hospitals",
+          "char_start": 40379,
+          "char_end": 40702,
+          "passage_sha256": "80bc918716d833692ed52d0436313c3e3dc00764725623385e1a7b24cf4db686",
+          "head_sha256": "5a0cfb580893375098b9d9da465c6d26ba04a28742c0cb7dcc1a5a947e0af825",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "DEU-price_level-002",
+        "statement": "A 2000 reform required the German Hospital Federation and the associations of statutory sickness funds and private health insurers to choose one prospective case-based payment system (DRGs) adjusted for case-mix, meant to cover hospitals' operating costs.",
+        "valence": "neutral",
+        "source_id": "hspm-2020-deu-payment-mechanisms",
+        "locator": {
+          "section": "3.7 Payment mechanisms: hospitals",
+          "char_start": 41678,
+          "char_end": 42109,
+          "passage_sha256": "c0700a187a73dd767256a0199367b37b2cc0064255b5c08db0f86f49d7c99e0b",
+          "head_sha256": "0c7866316d858bea8735857aac467d8ea9781a626fd16bd7f861780286bab509",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "historical": true
+      },
+      {
+        "id": "DEU-price_level-003",
+        "statement": "The European Observatory reports that Germany's DRG payment system and general budget limits have put hospitals under growing financial pressure, prompting public debate about access to and quality of hospital care.",
+        "valence": "weakness",
+        "source_id": "hspm-deu-hospital-care-improvement-act",
+        "locator": {
+          "section": "Context",
+          "char_start": 939,
+          "char_end": 1121,
+          "passage_sha256": "10397f58cd45f7369a89b73ce0e49259f29bedebdc80888bd5db5cd286ff8a22",
+          "head_sha256": "6318dca1c0d4db061fd800a6326e47fb296761d85acc8b33ba5533a36b4c12ca",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "DEU-price_level-004",
+        "statement": "Germany's hospital reform has partly replaced DRG payments with flat fees: payment for inpatient operating costs is eventually to combine nursing staff costs, flat fees and residual DRGs, each derived for every service group from average costs.",
+        "valence": "neutral",
+        "source_id": "hspm-deu-hospital-care-improvement-act",
+        "locator": {
+          "section": "Content",
+          "char_start": 2685,
+          "char_end": 3031,
+          "passage_sha256": "9c0916694da179742ef0aaa9d31faae689357d64f06f2d223c9036e8df3569d1",
+          "head_sha256": "f6df565adc683a32f346b1251a4e6afe1c7882cb76778102519ac6f9e280340c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "DEU-price_level-005",
+        "statement": "The German hospital reform includes a transformation fund of 50 billion euros, from which hospitals can apply for investment between 2026 and 2035 to meet service-group requirements, merge, close, or convert into intersectoral care facilities.",
+        "valence": "neutral",
+        "source_id": "hspm-deu-hospital-care-improvement-act",
+        "locator": {
+          "section": "Content",
+          "char_start": 3482,
+          "char_end": 3769,
+          "passage_sha256": "da5d75295d72db0ab19a2ded18f47c4b1ddf4566e9981dd3cb8c12192ab709e2",
+          "head_sha256": "b9be29d5d32cb289c9313a1281589ffada4667e20aa892b6b2e5418ae89447fa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "cross_country": []
+  },
+  "sources": [
+    {
+      "id": "medpac-2026-mar-ch3-hospital",
+      "title": "Report to the Congress: Medicare Payment Policy, Chapter 3: Hospital inpatient and outpatient services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf",
+      "funding_note": "Nonpartisan congressional advisory commission; margins from hospital cost reports.",
+      "accessed": "2026-12-10",
+      "content_sha256": "612585d66451d20ce385245fafa6369389c7336eeba72457aa47b93eab92d4b4"
+    },
+    {
+      "id": "medpac-2026-mar-ch4-physician",
+      "title": "Report to the Congress: Medicare Payment Policy, Chapter 4: Physician and other health professional services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch4_MedPAC_Report_To_Congress_SEC.pdf",
+      "funding_note": "Nonpartisan congressional advisory commission.",
+      "accessed": "2026-12-10",
+      "content_sha256": "719b4ff34b7eab5ddceef6dc91142bd09b06ccffe688b114f9485ac42cc2da2a"
+    },
+    {
+      "id": "hlthaff-2024-oregon-cap-prices",
+      "title": "Hospital Facility Prices Declined As A Result Of Oregon's Hospital Payment Cap",
+      "publisher": "Health Affairs",
+      "authors": "Murray RC, Brown ZY, Miller S, Norton EC, Ryan AM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1377/hlthaff.2023.01021",
+      "doi": "10.1377/hlthaff.2023.01021",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38437600&rettype=abstract&retmode=text",
+      "funding_note": "Academic study using Oregon all-payer claims data (abstract only reachable).",
+      "accessed": "2026-12-10",
+      "content_sha256": "ca1a9c60747b5b18ac935da6e65dbbed556575b2b45607bdca6333537375ec68"
+    },
+    {
+      "id": "hlthaff-2025-oregon-cap-finances",
+      "title": "Hospital Finances, Operations, And Patient Experience Remain Stable After Oregon's Hospital Payment Cap Was Implemented",
+      "publisher": "Health Affairs",
+      "authors": "Murray RC, Ryan AM, Whaley CM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1377/hlthaff.2025.00682",
+      "doi": "10.1377/hlthaff.2025.00682",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41329886&rettype=abstract&retmode=text",
+      "funding_note": "Academic study (abstract only reachable).",
+      "accessed": "2026-12-10",
+      "content_sha256": "7819e1ee1049e0269464a28f6f47e035dc06903a45779b29d97860c96e1c03a7"
+    },
+    {
+      "id": "hlthaff-2024-state-plan-caps",
+      "title": "Hospital Payment Caps Could Save State Employee Health Plans Millions While Keeping Hospital Operating Margins Healthy",
+      "publisher": "Health Affairs",
+      "authors": "Murray RC, Whaley CM, Fuse Brown EC, Ryan AM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1377/hlthaff.2024.00691",
+      "doi": "10.1377/hlthaff.2024.00691",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39626149&rettype=abstract&retmode=text",
+      "funding_note": "Academic simulation study (abstract only reachable); a model, not a measured result.",
+      "accessed": "2026-12-10",
+      "content_sha256": "4016234eac7b3179d9da2fa77c285841223807345af8f2925219d66f54fdd150"
+    },
+    {
+      "id": "hlthaff-2021-consolidation-costshift",
+      "title": "Public Payment Rates For Hospitals And The Potential For Consolidation-Induced Cost Shifting",
+      "publisher": "Health Affairs",
+      "authors": "Chernew ME, He H, Mintz H, Beaulieu N",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2021,
+      "url": "https://doi.org/10.1377/hlthaff.2021.00201",
+      "doi": "10.1377/hlthaff.2021.00201",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34339245&rettype=abstract&retmode=text",
+      "funding_note": "Academic study, Harvard Medical School (abstract only reachable).",
+      "accessed": "2026-12-10",
+      "content_sha256": "d98b9a5e5e3505b225f370eda965dde9aa6981ecc5bdfb76a1cf2b86f7cbf510"
+    },
+    {
+      "id": "jno-2023-safetynet-margins",
+      "title": "Analysis of Hospital Operating Margins and Provision of Safety Net Services",
+      "publisher": "JAMA Network Open",
+      "authors": "Gaffney LK, Michelson KA",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2023.8785",
+      "doi": "10.1001/jamanetworkopen.2023.8785",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10114034",
+      "funding_note": "Cross-sectional study of CMS cost reports, 2017-2019.",
+      "accessed": "2026-12-10",
+      "content_sha256": "34e1c2e6c3f3ab182f05136544cf5a86eef3d26610baa0026950b2f378d52d44"
+    },
+    {
+      "id": "hsi-2026-maryland-gbr-margins",
+      "title": "Did Maryland's All-Payer Global Budget Revenue Model Change Hospital Margins and Revenue per Discharge? A Difference-in-Differences Analysis of Maryland and Massachusetts, 2010-2023",
+      "publisher": "Health Services Insights",
+      "authors": "Adegoke K",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/11786329261486708",
+      "doi": "10.1177/11786329261486708",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13547804",
+      "funding_note": "Single-author study comparing Maryland with Massachusetts from cost-report data.",
+      "accessed": "2026-12-10",
+      "content_sha256": "121fcbd8087d76ccdb2b8f8a139e5d705787dc540c1772b2768e756d342d4e82"
+    },
+    {
+      "id": "nashp-montana-rbp",
+      "title": "Independent Analysis Finds Montana Has Saved Millions by Moving Hospital Rate Negotiations to Reference-Based Pricing",
+      "publisher": "National Academy for State Health Policy (NASHP)",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2021,
+      "url": "https://nashp.org/independent-analysis-finds-montana-has-saved-millions-by-moving-hospital-rate-negotiations-to-reference-based-pricing/",
+      "funding_note": "NASHP promotes state reference-based pricing; it reports an analysis by the consulting firm Optumas, which was not peer reviewed.",
+      "accessed": "2026-12-10",
+      "content_sha256": "a035673f9582b3cb5129fc84dbebb7848986eac7f4baf3c0cc9b4e5ab67f1018"
+    },
+    {
+      "id": "hspm-2020-deu-payment-mechanisms",
+      "title": "Health Systems and Policy Monitor: Germany, 3.7 Payment mechanisms (with country updates)",
+      "publisher": "European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2026,
+      "url": "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/germany-2020/financing/payment-mechanisms",
+      "accessed": "2026-12-10",
+      "content_sha256": "fe3056f7486bd807f7c1c24b74ff273c5bba83827dcba8020d4a3092ece101cb"
+    },
+    {
+      "id": "hspm-deu-hospital-care-improvement-act",
+      "title": "The Hospital Care Improvement Act came into force on 1 January 2025",
+      "publisher": "European Observatory on Health Systems and Policies (Health Systems and Policy Monitor)",
+      "authors": "Hengel P",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/analyses/hspm/germany-2020/the-hospital-care-improvement-act-came-into-force-on-1-january-2025",
+      "accessed": "2026-12-10",
+      "content_sha256": "05bed84bda6b8aa017b3ff6cd4f70fb0e9b3228ad002ff18251c6dab4cb96b2a"
+    }
+  ],
+  "changelog": []
+}

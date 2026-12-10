@@ -3,7 +3,7 @@
   "title": "Who decides what's covered: insurers, denials and appeals",
   "question": "Who decides what care is covered and paid for, can a claim or treatment be refused, how do patients appeal, and may insurers make a profit on basic coverage?",
   "blueprint_part": 2,
-  "status": "verified",
+  "status": "draft",
   "updated": "2026-12-10",
   "indicators": [],
   "sections": {
@@ -575,6 +575,647 @@
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
+      }
+    ],
+    "MEX": [
+      {
+        "id": "MEX-coverage_decisions-001",
+        "statement": "Mexico's Seguro Popular worked as a public insurer that reimbursed providers, some private hospitals among them, whereas its successor INSABI delivered care itself through public facilities and, for catastrophic illnesses, supplied medicines, equipment and supplies to public high-specialty hospitals.",
+        "valence": "neutral",
+        "source_id": "cortes-adame-2025",
+        "locator": {
+          "section": "Comment",
+          "char_start": 4293,
+          "char_end": 4902,
+          "passage_sha256": "1f02ea0e492c9c8a3f3626128f03a82bb446201e7fe476e607d456fdcd46f697",
+          "head_sha256": "9fd287a644d33d9d66d8d80af14aa6fd41a53c9569965dc3623969e1d39f9096",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "MEX-coverage_decisions-002",
+        "statement": "According to the authors, poor performance led the López Obrador government to close INSABI in 2023 and create IMSS-Bienestar under the Mexican Institute for Social Security, which now provides care directly to people without insurance.",
+        "valence": "neutral",
+        "source_id": "cortes-adame-2025",
+        "locator": {
+          "section": "Comment",
+          "char_start": 5513,
+          "char_end": 5828,
+          "passage_sha256": "417c0e09adbdbff80713a8191e07a4d42f0c619dbf841b5d4b14cce956c7d29d",
+          "head_sha256": "495c860e961cad0abc2ed0ed9ff83e46fec38b6881a00b21e21c7dd664b54414",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "MEX-coverage_decisions-003",
+        "statement": "Comparing Seguro Popular's last two years with INSABI's two years, specialised care for the uninsured fell sharply between 2018 and 2021, by 80.7% for acute heart attacks, 78.4% for neonatal intensive care and 74.5% for childhood cancer, and by 41-50% for breast, cervical and prostate cancer.",
+        "valence": "weakness",
+        "source_id": "cortes-adame-2025",
+        "locator": {
+          "section": "Comment",
+          "char_start": 4903,
+          "char_end": 5282,
+          "passage_sha256": "ca7381dbb81af0a72195c3db194a595ee67bc04a501e509dcfaca5c89a5e17f7",
+          "head_sha256": "6d2ecd7ec22376d8a7fcd3197d7dd027399353fb00fdcfec16016c0221217657",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "MEX-coverage_decisions-004",
+        "statement": "A 2026 review reports that austerity under the previous Mexican administration, combined with long-running problems in buying medicines, caused supply chain disruptions, public dissatisfaction and protests.",
+        "valence": "weakness",
+        "source_id": "cad-saude-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 29125,
+          "char_end": 29331,
+          "passage_sha256": "a604f1a68839a4374eec51bf022a765ce7562c34d2a890bd0c6166fc3f8c2717",
+          "head_sha256": "fe2c59bdec262f1da863bc4623af39b9b8104a4828904d1178807a453767a262",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "MEX-coverage_decisions-005",
+        "statement": "INSABI, which operated from 2019 to 2022, was a decentralised public agency meant to guarantee free care for people without social security; the reform's stated principles were universality, no user fees in public services, and anti-corruption through central control of procurement and service provision with less private-sector involvement.",
+        "valence": "neutral",
+        "source_id": "cad-saude-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 25300,
+          "char_end": 26039,
+          "passage_sha256": "2fcd1e92254c787b6c26a4dfc2105f047cb58cb7146c42ab261e6b58da11fbe7",
+          "head_sha256": "1a6f0ac21d7ba5dd04d94ad1c4f4901744d0081127bb9828af509dbcaf342741",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "BRA": [
+      {
+        "id": "BRA-coverage_decisions-001",
+        "statement": "Brazil created CONITEC, its national committee for incorporating technologies into the public health system, in 2011 under Law 8080; the law set rules on the effectiveness and safety of new technologies and centralised health technology assessment in the Ministry of Health, with CONITEC in an advisory role.",
+        "valence": "neutral",
+        "source_id": "alkhaldi-2026",
+        "locator": {
+          "section": "Background",
+          "char_start": 13614,
+          "char_end": 14090,
+          "passage_sha256": "edbd0452eea780e595472d1952cc8c4987c9328c1e227efc87c053e99242af40",
+          "head_sha256": "a86cf18cccec58ffd009993b034882b57831d363b27d28a48cc5c4e366f7355d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "BRA-coverage_decisions-002",
+        "statement": "A 2026 interview study reported that CONITEC decides on incorporating health technologies according to their clinical and economic value and their safety; a public-sector expert said the Ministry of Health follows practically all CONITEC recommendations, opposing one only once under the previous government.",
+        "valence": "strength",
+        "source_id": "alkhaldi-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 45580,
+          "char_end": 46176,
+          "passage_sha256": "87157eaf837b3ea1b4ec201e7bc1cc4bc7875729841eb97b90b2c6b3068b93ec",
+          "head_sha256": "59296c9e0ca006c8bacc9f10c65dfd104c7effec567c3ebe998f2263e9b6abc1",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "BRA-coverage_decisions-003",
+        "statement": "The same study found public-sector and academic bodies dominate Brazil's health technology assessment and CONITEC's coordinating role is widely recognised, but it identified possible conflicts of interest and dependence on government funding alone as challenges.",
+        "valence": "weakness",
+        "source_id": "alkhaldi-2026",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 5761,
+          "char_end": 6112,
+          "passage_sha256": "2cb661677342cfb50d40d1c62569d7d0feac5e84bab508dbfcf6fb801bd9e632",
+          "head_sha256": "56aaf5f3c4d4864d45b03fe5d27399956e3dbeb8b0692b2428fc8c524c0b53ad",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "BRA-coverage_decisions-004",
+        "statement": "In 2019, court-ordered purchases took 25.2% of the budget of Brazil's Specialized Component of Pharmaceutical Care, with 21% going to just 10 medicines.",
+        "valence": "weakness",
+        "source_id": "vieira-2023",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1613,
+          "char_end": 1737,
+          "passage_sha256": "855115e12451d6f1ff6b39c3c38618f9ce4979dcdb3b9f26061c41cf706d94bd",
+          "head_sha256": "f1b475caf981cf9e9c764a44ca5a50e98e0239790faee2ef5b776da3caab77c2",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "BRA-coverage_decisions-005",
+        "statement": "A 2023 analysis concludes that Brazilian courts advance the right to health when the state fails to supply medicines already incorporated into the SUS, but that court orders to buy products not incorporated compromise wider access to medicines.",
+        "valence": "neutral",
+        "source_id": "vieira-2023",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1738,
+          "char_end": 2022,
+          "passage_sha256": "16c277dd31cc62f4802aee3ce9c322b8ea9ca8ee75cf4963b20f0dc674ef5209",
+          "head_sha256": "6774bbf07887f008827bbbe2b4688017c682500b363ca0ef4cc4cdd3845753ca",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "CHL": [
+      {
+        "id": "CHL-coverage_decisions-001",
+        "statement": "A 2026 policy analysis counted seven health benefit packages in Chile, among them the Explicit Health Guarantees plan, the Ricarte Soto Law, a fund for high-cost cancer drugs, and the essential packages of the public, private and armed and security forces systems; the packages differed on eight of twelve dimensions, especially in how they use health technology assessment.",
+        "valence": "neutral",
+        "source_id": "contreras-2026",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 2181,
+          "char_end": 2555,
+          "passage_sha256": "be1c0130c43a52b049e49c8a6e6f213870c63f9beea9b3081dc438d2e337aa90",
+          "head_sha256": "c85ab0a3b89a994525d9879839bc395335dae9a667a4af340bd93e74082a77d7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CHL-coverage_decisions-002",
+        "statement": "Together with the Ricarte Soto Law, Chile's Ministry of Health created a health technology assessment department whose process made priority setting more transparent and accountable than before and strengthened the ministry's planning capacity, though its content and procedures still need major improvement.",
+        "valence": "strength",
+        "source_id": "espinoza-2023",
+        "locator": {
+          "section": "Full text",
+          "char_start": 5861,
+          "char_end": 6235,
+          "passage_sha256": "1895a55b271f12e6facbb356aaee15fd94e84b4b7bb91a550df1928cc615d94f",
+          "head_sha256": "dc38c26b32798bd944cdae9cb1ed74fa908d58bcd985ba6bb2449306e39db414",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CHL-coverage_decisions-003",
+        "statement": "A 2023 analysis found that in the preceding five years Chile's Congress passed several disease-specific laws, mostly pushed by civil society, that tell the health authority what to do for the affected groups and so end up setting the health system's priorities.",
+        "valence": "neutral",
+        "source_id": "espinoza-2023",
+        "locator": {
+          "section": "Full text",
+          "char_start": 2107,
+          "char_end": 2434,
+          "passage_sha256": "6be58140a60aa7349988f031c79881f4c8ad553f23f71fcfc6ac802e10eb247c",
+          "head_sha256": "0c95cd33cd93d048e74b7b0a5f5cf8d115514061a6434907427614e80c755947",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CHL-coverage_decisions-004",
+        "statement": "Budget limits on Chile's Explicit Health Guarantees have slowed their expansion, leaving many needs unmet both for patients with prioritised conditions and for those without.",
+        "valence": "weakness",
+        "source_id": "espinoza-2023",
+        "locator": {
+          "section": "Full text",
+          "char_start": 5295,
+          "char_end": 5451,
+          "passage_sha256": "66315a0e2389fe24b6025d8608217c47395a68a1eb847dd9e56912840e683a62",
+          "head_sha256": "1de9f2447649ab1af29c0193af4dccec2ebc1826ce2350faf97376e5aca07a19",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "COL": [
+      {
+        "id": "COL-coverage_decisions-001",
+        "statement": "Since a major 1993 reform Colombia has relied on managed competition: an insurer market exists, people choose their insurer freely, and a national equalisation fund pays insurers a per-capita amount.",
+        "valence": "neutral",
+        "source_id": "managedcomp-hepl-2024",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 466,
+          "char_end": 736,
+          "passage_sha256": "8ef3c41f775efc67a59bb427a764c5b0706868ec9dbf7bc23a61c17c85df0711",
+          "head_sha256": "2b61517fbb9d60a38d6367343f4cf7e2b879bcbc3b33c6459bc3e739e52d7b46",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "COL-coverage_decisions-002",
+        "statement": "Colombia's fully subsidised insurance for poor and informal workers, together with one comprehensive standard benefit package for both the subsidised and contributory schemes, has brought low out-of-pocket costs, strong financial protection and narrower inequities in access.",
+        "valence": "strength",
+        "source_id": "managedcomp-hepl-2024",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 737,
+          "char_end": 1062,
+          "passage_sha256": "425610104fc062066d53b90d46fd3e3dd7ecf0c4bb82674282f4754f2fda44b9",
+          "head_sha256": "95b5c35e00cb95a8b1bae8b78f729ba3c7a7d55bbca889f8546dfc8f84e84db2",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "COL-coverage_decisions-003",
+        "statement": "Colombia's Ministry of Health counted 274,510 tutelas (constitutional actions to protect a right) concerning health in 2025.",
+        "valence": "weakness",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "section": "Report, p. 276",
+          "page": 276,
+          "char_start": 509342,
+          "char_end": 509429,
+          "passage_sha256": "dcfe1096a919d5eee77e6922f5b071826993630b0704c30a3afd49fdbdcc9063",
+          "head_sha256": "ffa0ca0eaddf0cffcb2abc79d81a71e265c8919e532c5dc43148bd04ca2d23aa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "COL-coverage_decisions-004",
+        "statement": "In 2025, 64.85% of Colombia's health tutelas concerned delays and administrative obstacles to services the benefit plan already funds, up from 40.85% in 2024.",
+        "valence": "weakness",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "section": "Report, p. 276",
+          "page": 276,
+          "char_start": 509882,
+          "char_end": 510113,
+          "passage_sha256": "656d0eee68d96977c2bc4be7325b7954c15d5679f20ba8f3e65529a68440906f",
+          "head_sha256": "2d65f7052e4395f6f1db64fec298ddc5544cf60e3ee90f5efd71442bb876228c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "COL-coverage_decisions-005",
+        "statement": "The share of Colombian health tutelas seeking services not included in the benefit plan fell from 13.59% in 2024 to 9.77% in 2025, which the Ministry of Health says suggests efforts to widen the plan have had a relative effect.",
+        "valence": "strength",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "section": "Report, p. 276",
+          "page": 276,
+          "char_start": 510419,
+          "char_end": 510716,
+          "passage_sha256": "394c9eef5871ee4e5f8ee733abe749f6b12f1694bc3d7c0f1635d10653b54665",
+          "head_sha256": "2b95c9f4d46806c569da701884b27b6f0326748f536af17d9060174534b0fdbd",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2025
+      }
+    ],
+    "CRI": [
+      {
+        "id": "CRI-coverage_decisions-001",
+        "statement": "Costa Rica's social security fund (CCSS) decides which medicines it covers through its Official Medicines List, drawn up by expert doctors and pharmacists using criteria such as efficacy, safety, cost relative to benefit, effect on the system's financial sustainability, and whether all population groups can get and use the medicines.",
+        "valence": "neutral",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Effects of the reform on resource allocation",
+          "char_start": 25903,
+          "char_end": 26271,
+          "passage_sha256": "4df65977f1a7c502eff6ec40ac798ec6efdec2545dd7c14aa0e0b4456839a806",
+          "head_sha256": "41110a3957e296b14b7906b2d42d13b17544c0bc7e052491b61240a1deceb6ce",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CRI-coverage_decisions-002",
+        "statement": "Costa Rica's Constitution has no explicit right to health, but the Supreme Court's Constitutional Chamber (Sala IV) has derived one from the rights to life and to social security and from international human rights treaties, covering public and preventive services and medical care.",
+        "valence": "neutral",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 4127,
+          "char_end": 4530,
+          "passage_sha256": "90b836de73e0ebb91003285061e5230f85ea52479e72fa0ff2b0d221876c262a",
+          "head_sha256": "617aaec51830fbc218977c0a405d76907e00b3983107e8f0be469c314a992eb4",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CRI-coverage_decisions-003",
+        "statement": "Since a 2014 reform backed by the World Bank and run with the Cochrane Collaboration, Costa Rica's Constitutional Chamber no longer typically relies on the treating doctor's evidence: in nearly three-quarters of cases it refers medicine claims to one of ten forensic clinics, where a doctor reviews the records, examines the patient and checks the prescription against Cochrane evidence.",
+        "valence": "strength",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 7216,
+          "char_end": 7880,
+          "passage_sha256": "9c2b62476ed8520d408ec6d13776d25f241ebf3f7927b476ef6a3b94b16c6d97",
+          "head_sha256": "d1042d651ca3146fbbff6567381793534e8c019db63a8c2d012787b02f440095",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CRI-coverage_decisions-004",
+        "statement": "Patients' success rate in litigation for medicines in Costa Rica rose from 57.9% of 192 cases in 2008, before the court's reform, to 76.6% of 128 cases in 2016, after it.",
+        "valence": "neutral",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Table 3",
+          "char_start": 15541,
+          "char_end": 15714,
+          "passage_sha256": "0ff25c32dfbca5aa3a00f428148b32b7698a3649b2ee4568f62772678e61ad32",
+          "head_sha256": "553d23ba0caee60cbdc50f0b6843c0d255935607485b0a9330019c55b94e9757",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2016
+      },
+      {
+        "id": "CRI-coverage_decisions-005",
+        "statement": "Even after the reform, low-priority and experimental medicines made up nearly two-thirds of successful court claims in Costa Rica and, by the authors' estimate, more than nine-tenths of the spending on approved claims.",
+        "valence": "weakness",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Effects of the reform on resource allocation",
+          "char_start": 24004,
+          "char_end": 24202,
+          "passage_sha256": "d7b9e3349b08948daa2b748a9f5b0cda41db8446237ebd453e22a46ca3045016",
+          "head_sha256": "e60828a98deed0756e87f627623c8edf107dc8811b1d107198228cc3237265df",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2016
+      },
+      {
+        "id": "CRI-coverage_decisions-006",
+        "statement": "Court orders are estimated to drive 9% of all the CCSS's spending on medicines.",
+        "valence": "weakness",
+        "source_id": "litigation-hhr-2019",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 6866,
+          "char_end": 6950,
+          "passage_sha256": "6cb57c9c4988c3ab38c49b06a990f6a36d3f5b321f239215c4e0e92cd0c4aac7",
+          "head_sha256": "967b37461f1950326b54bac80d864738a1604e8d69660ad03da5aa7227361f90",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "ARG": [
+      {
+        "id": "ARG-coverage_decisions-001",
+        "statement": "A 2026 review describes three subsectors in Argentina: contributory social security (national, provincial, armed forces and other obras sociales) covering 38% of the population, prepaid private medicine covering 5%, and a tax-funded public system that every citizen may use free of charge.",
+        "valence": "neutral",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 1,
+          "char_start": 3106,
+          "char_end": 3546,
+          "passage_sha256": "74cc8f35fce5d8797c3ea7db7e3cdb856d1d13b87e19b4f112c1070648d774f1",
+          "head_sha256": "fbe008c521eab1f5f354e998d51a5c9ac8b5b23fe11eff4c719735c5ba2a69ba",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-coverage_decisions-002",
+        "statement": "Argentina's Programa Médico Obligatorio is a basic basket of benefits that every obra social and prepaid plan must cover as a minimum in all its plans, and insurers may not impose waiting periods for these benefits once a person has enrolled.",
+        "valence": "strength",
+        "source_id": "dj-pmo",
+        "locator": {
+          "section": "Full text",
+          "char_start": 584,
+          "char_end": 1182,
+          "passage_sha256": "fa46e14fd6eab669cecf8e69fff2d22bfb74cf81639ac624cae60fe2a9813b77",
+          "head_sha256": "5c33b59d7c4e4b98bd540d479c989a6017a1e741af34fb39d56e726d23e0e868",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-coverage_decisions-003",
+        "statement": "Under Argentina's Programa Médico Obligatorio, covered medicines are generally paid at 40%, rising to 100% for cancer drugs, kidney failure medicines, medicines in special programmes, and for hospital inpatients.",
+        "valence": "neutral",
+        "source_id": "dj-pmo",
+        "locator": {
+          "section": "Full text",
+          "char_start": 3050,
+          "char_end": 3310,
+          "passage_sha256": "f681dacc7f3ce839ddaa897ebf8fd2c01947e6f1a38aad1f04e4b3b3ed3b9a27",
+          "head_sha256": "94474d4f5f69d08c432629dabfefb319910cc733c8b3076333b0b5469fc4db5e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-coverage_decisions-004",
+        "statement": "The 2026 review argues that Argentine laws requiring specific coverage place duties on funders without providing money for them, and that this deepens inequity because the duties bind only social and private insurers, not the state coverage on which the poorest depend.",
+        "valence": "weakness",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 2,
+          "char_start": 7614,
+          "char_end": 8051,
+          "passage_sha256": "033420e88bebeb075a5f1dc36536e5f06e5ba873f220993f0d0884d77795c20f",
+          "head_sha256": "d90e0beeb43eadf18a22c310d65998082e4f95ccabbd763afdf091dc69c36871",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "URY": [
+      {
+        "id": "URY-coverage_decisions-001",
+        "statement": "Uruguay's National Integrated Health System, created by Law 18,211 in December 2007, brings together public and private providers and is funded through FONASA, a single, public and compulsory national health fund.",
+        "valence": "neutral",
+        "source_id": "paho-func-ury",
+        "locator": {
+          "section": "How is the system organised",
+          "page": 2,
+          "char_start": 356,
+          "char_end": 640,
+          "passage_sha256": "a7211013fd07b57a07cfff75c0b711cb5853a4fcd887d5e38ca182d280b8c39f",
+          "head_sha256": "2941fba3b751beaf3961fd6817ab0d475762e80d5761274ba4cc8a903926db5c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "URY-coverage_decisions-002",
+        "statement": "As of PAHO's 2021 review, Uruguay's system provided universal coverage through 42 eligible comprehensive providers, all of which deliver the same broad benefits plan (PIAS).",
+        "valence": "strength",
+        "source_id": "paho-func-ury",
+        "locator": {
+          "section": "How is the system organised",
+          "page": 2,
+          "char_start": 768,
+          "char_end": 994,
+          "passage_sha256": "0852f25c0896bebe8dbf7979559f1d1e3e5d596dc5b9a8a26be3a48b4da3c2a9",
+          "head_sha256": "125397eb3f49d7bb47d311d974796d65c5d2c2c90d096e0bd2c73a1ee5643d9e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "URY-coverage_decisions-003",
+        "statement": "Each of Uruguay's 42 providers signs a management contract with the National Health Board (JUNASA) obliging it to deliver the full PIAS benefits plan according to the regulator's guidelines.",
+        "valence": "neutral",
+        "source_id": "paho-func-ury",
+        "locator": {
+          "section": "Management model",
+          "page": 5,
+          "char_start": 3075,
+          "char_end": 3413,
+          "passage_sha256": "c23df648208cac5fabc00a2b03b3169355a99101e01a7a69848e0241dd1ce445",
+          "head_sha256": "2f19732930cf2f63d96b36ebdc6e801351fd574c02aca1a9d6a30e5cea4a40fd",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2021
       }
     ]
   },

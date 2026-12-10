@@ -3,7 +3,7 @@
   "title": "Access and timeliness",
   "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
   "blueprint_part": 6,
-  "status": "verified",
+  "status": "needs_review",
   "updated": "2026-12-03",
   "indicators": [
     "OECD_WAIT_HIP",
@@ -848,6 +848,568 @@
           "supports": "pass",
           "checked_on": "2026-12-03",
           "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "MEX": [
+      {
+        "id": "MEX-access_timeliness-001",
+        "statement": "Of 1,891 municipalities studied, 1,187 (62.8%) had no hospital beds; these 'healthcare deserts' had 42.5% higher avoidable mortality before the pandemic (2015-2019), with an incidence rate ratio of 1.353 after adjusting for age structure.",
+        "valence": "weakness",
+        "source_id": "lopez-yanez-2026",
+        "locator": {
+          "section": "Abstract: Results",
+          "char_start": 4465,
+          "char_end": 4721,
+          "passage_sha256": "b7276f0445af7f981249f4db21f5733e84f9ea97bd031c2e60d5fdc49f3935e2"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2015-2019"
+      },
+      {
+        "id": "MEX-access_timeliness-002",
+        "statement": "In Mexico's official multidimensional poverty measurement for 2024, 34.2% of the population (44.5 million people) lacked access to health services, meaning they had no affiliation or entitlement to care from a public or private institution; the share rose from 15.6% in 2016 to 39.1% in 2022, then fell by 4.9 percentage points between 2022 and 2024, as 5.9 million more people reported being affiliated or entitled.",
+        "valence": "weakness",
+        "source_id": "inegi-pm-rr-2024",
+        "locator": {
+          "section": "Carencia por acceso a los servicios de salud, p. 20, gráfica 13",
+          "page": 20,
+          "char_start": 31351,
+          "char_end": 31896,
+          "passage_sha256": "e62a13266428cc10a85cfb65b0c54ab7f49bf0ceea067096c90337f7ab9d1107"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "MEX-access_timeliness-003",
+        "statement": "In Mexico's 2024 poverty measurement, the lack-of-access-to-health-services deprivation affected 30.1% of the urban population (30.6 million people) and 48.7% of the rural population (13.9 million).",
+        "valence": "weakness",
+        "source_id": "inegi-pm-rr-2024",
+        "locator": {
+          "section": "Carencia por acceso a los servicios de salud, p. 20-21, cuadro 4",
+          "page": 20,
+          "char_start": 32384,
+          "char_end": 32696,
+          "passage_sha256": "35e2583db1a20a4e79d2e0f4a1d2f838612eaf4bfa0b56938cd0e65f1db7a8f0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "MEX-access_timeliness-004",
+        "statement": "A 2026 evaluation using the 2024 national health and nutrition survey compared uninsured people in states that joined IMSS-BIENESTAR with those in states that kept their own health services: people in IMSS-BIENESTAR states more often reported a health need, but in both groups a low share was treated in the public sector, and the chance of receiving care did not differ between the two kinds of state.",
+        "valence": "strength",
+        "source_id": "colchero-2026",
+        "locator": {
+          "section": "Abstract (Spanish)",
+          "char_start": 657,
+          "char_end": 1613,
+          "passage_sha256": "9722282728dd2e294296fe58f6343b4b076b400dac2c9eff29da55adc5328d9c"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      }
+    ],
+    "BRA": [
+      {
+        "id": "BRA-access_timeliness-001",
+        "statement": "In 2019, 76.2% of people (159.6 million) had seen a doctor in the previous 12 months, up from 71.2% in 2013.",
+        "valence": "strength",
+        "source_id": "ibge-pns-2019",
+        "locator": {
+          "section": "Acesso e utilização dos serviços de saúde",
+          "page": 41,
+          "char_start": 78970,
+          "char_end": 79178,
+          "passage_sha256": "50ba10cc390282ecd87b3598dbc7c4464fb817da00eee2be35766a6034b40b2a"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "BRA-access_timeliness-002",
+        "statement": "Reliance on the SUS for hospital care falls steeply with income: in 2019 the last hospital stay was through the SUS for 95.0% of hospitalised people with household income per person of up to a quarter of the minimum wage, but for only 6.8% of those with more than five minimum wages.",
+        "valence": "neutral",
+        "source_id": "ibge-pns-2019",
+        "locator": {
+          "section": "Internação em hospitais do SUS",
+          "page": 52,
+          "char_start": 100254,
+          "char_end": 100731,
+          "passage_sha256": "d9757220f2e4338120ff0906e507bc1d502667b770b3cc13a0a26b5b8af55c5f"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "BRA-access_timeliness-003",
+        "statement": "Brazil has almost doubled its medical workforce since 2003, to 2.77 doctors per 1,000 people, with the largest increase after the 2013 legislation; poorer, remote states gained, but most new doctors and students are still in richer regions.",
+        "valence": "neutral",
+        "source_id": "scheffer-2025",
+        "locator": {
+          "section": "Abstract: Findings",
+          "char_start": 3375,
+          "char_end": 3704,
+          "passage_sha256": "32c89ae1bb0b0b05432310d83911c6175cb64a37ccb9305182da9b370dc8af7b"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "CHL": [
+      {
+        "id": "CHL-access_timeliness-001",
+        "statement": "As of the second quarter of 2026 the non-GES waiting list held 2,989,061 entries: 2,513,508 for new specialist consultations (2,092,315 people waiting) and 475,553 for surgery (412,834 people waiting).",
+        "valence": "weakness",
+        "source_id": "minsal-le-2026q2",
+        "locator": {
+          "section": "I. Resumen ejecutivo",
+          "page": 4,
+          "char_start": 11255,
+          "char_end": 11584,
+          "passage_sha256": "26f563b6af6977793fcd519cacafb93a721931bee63698d3310b301005f89230"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "CHL-access_timeliness-002",
+        "statement": "In the second quarter of 2026 the median wait for a new specialist consultation on the non-GES list was 237 days, 27 days less than in the same period of 2025 (264 days); the mean wait was 332 days, down from 355.",
+        "valence": "neutral",
+        "source_id": "minsal-le-2026q2",
+        "locator": {
+          "section": "I. Resumen ejecutivo",
+          "page": 4,
+          "char_start": 11255,
+          "char_end": 11932,
+          "passage_sha256": "e24fd01559bfbaceec6bb7f398435e7c31977e5311c52e3291a2e45ef369de7a"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "CHL-access_timeliness-003",
+        "statement": "At the end of June 2026 the public network had met 96.71% of 2,433,909 GES timeliness guarantees; 2.83% were overdue, with a median delay of 69 days.",
+        "valence": "strength",
+        "source_id": "minsal-le-2026q2",
+        "locator": {
+          "section": "I. Resumen ejecutivo",
+          "page": 4,
+          "char_start": 10622,
+          "char_end": 11069,
+          "passage_sha256": "10429b7d93466380514fb6ba1d2b4581e1bdd629f53bf68bda951004798166a1"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "CHL-access_timeliness-004",
+        "statement": "In the public system patients need a referral from a primary care doctor to see a specialist and are then placed on a waiting list, whereas in the private sector they can see specialists directly.",
+        "valence": "neutral",
+        "source_id": "cwf-chl",
+        "locator": {
+          "page": 6,
+          "char_start": 15827,
+          "char_end": 16039,
+          "passage_sha256": "98193ae0065a7952922c5c113df7112652d395652d0c5344302c08cbe404ef41"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CHL-access_timeliness-005",
+        "statement": "Rural residents have poorer access to timely specialist care than people in major cities: specialists are concentrated in the Santiago Metropolitan Region, more than 2.1 million people receive care through 1,170 rural health posts, and the Rural Digital Hospital initiative extends telemedicine to these areas.",
+        "valence": "weakness",
+        "source_id": "cwf-chl",
+        "locator": {
+          "page": 12,
+          "char_start": 32925,
+          "char_end": 33491,
+          "passage_sha256": "94e7d28bc63393c1685dcfd05ac0d19852f3633e2d6088dae9d011ff2aa26f5d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "CHL-access_timeliness-006",
+        "statement": "In 2022 the rate of joint replacements performed on Fonasa patients was a quarter of the rate for Isapre patients.",
+        "valence": "weakness",
+        "source_id": "barahona-2025",
+        "locator": {
+          "section": "Abstract: Results",
+          "char_start": 1975,
+          "char_end": 2154,
+          "passage_sha256": "b8d7cf8dbc1e4d9d5fd53b5677a9357ca011fb84380c96196f9ed0952acd12f1"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2022
+      }
+    ],
+    "COL": [
+      {
+        "id": "COL-access_timeliness-001",
+        "statement": "Colombia's Ministry of Health reported that the national average wait to be assigned an internal medicine appointment fell from 13.79 days in 2022 to 10.88 days in 2025, meeting the national standard of under 15 days.",
+        "valence": "strength",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "page": 243,
+          "char_start": 450059,
+          "char_end": 450161,
+          "passage_sha256": "d7be8112e42c0059c9e4b17864e153815a663e66f4ffb6e5e58e29ef86c998cd"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "COL-access_timeliness-002",
+        "statement": "The Ministry of Health reported that overall user satisfaction with health services was 68.1% in 2025, a break from the positive trend of 2021-2024, with the Pacific and Orinoquía-Amazonía regions below the national average.",
+        "valence": "neutral",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "page": 278,
+          "char_start": 514250,
+          "char_end": 514504,
+          "passage_sha256": "4203e054b0aea4da32a4fa56478bb22d968ecebea09642396d289dec5417fd47"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "COL-access_timeliness-003",
+        "statement": "The Ministry of Health's 2025 report says its maps of doctor and nurse density confirm that the distribution of health workers remains one of the system's main structural challenges, with Vichada, Guainía and Vaupés having the lowest densities in the country.",
+        "valence": "weakness",
+        "source_id": "minsalud-tutelas-2025",
+        "locator": {
+          "page": 279,
+          "char_start": 514992,
+          "char_end": 515265,
+          "passage_sha256": "4c627f83eb12f3b38cf6b3111f4ad6c2f29d9a54c7801eb0dcbc377fddf9fb11"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "CRI": [
+      {
+        "id": "CRI-access_timeliness-001",
+        "statement": "Between 2019 and 2024 the number of people on waiting lists grew from 438,599 to 695,328 for outpatient procedures (58.5% more), from 121,270 to 185,845 for surgery (53.2% more) and from 255,672 to 322,901 for specialist outpatient consultations.",
+        "valence": "weakness",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "section": "Caracterización de las personas en listas de espera",
+          "page": 2,
+          "char_start": 7804,
+          "char_end": 8082,
+          "passage_sha256": "f54281b25a0789355efbc705df6a47e9f0dcf05865f6e266933fdd170ff98fa2"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2019-2024"
+      },
+      {
+        "id": "CRI-access_timeliness-002",
+        "statement": "In 2024 the average wait for specialist outpatient consultations was 466 days, 13% longer than in 2020.",
+        "valence": "weakness",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "table": "Tabla 1: Perfil de los tiempos de espera en Costa Rica (2024 average days; change 2020-2024)",
+          "page": 3,
+          "char_start": 12672,
+          "char_end": 12806,
+          "passage_sha256": "4667b7537f43f5d7c82b639d95d3334a7321394ce6a9877dcd401f115a6e42e4"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CRI-access_timeliness-003",
+        "statement": "In 2024 the average wait was 137 days for outpatient medical procedures (50% longer than in 2020) and 424 days for surgical procedures (26% longer).",
+        "valence": "weakness",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "table": "Tabla 1: Perfil de los tiempos de espera en Costa Rica (2024 average days; change 2020-2024)",
+          "page": 3,
+          "char_start": 13324,
+          "char_end": 13659,
+          "passage_sha256": "1038fb1d4ebda4b175820981c2ea3cfde91c48a779f37c075a029cabeeb2b628"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CRI-access_timeliness-004",
+        "statement": "Waits for specialist outpatient appointments differed widely by province in 2024, from an average of 262 days in Puntarenas to 655 days in Alajuela.",
+        "valence": "weakness",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "table": "Tabla 1: Perfil de los tiempos de espera en Costa Rica, specialist outpatient consultation by province (2024 average days; change 2020-2024)",
+          "page": 3,
+          "char_start": 12881,
+          "char_end": 13010,
+          "passage_sha256": "7040efc868fffeaaed4ac897076e646b7970b2eb1d2db82696251c4f34948409"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CRI-access_timeliness-005",
+        "statement": "To tackle waiting lists, the CCSS runs extra 'production' sessions beyond normal working hours, yet a 2026 study reports that operating theatres are used for only 63% of regular working hours, while the number of patients on waiting lists grew by 7% a year on average.",
+        "valence": "weakness",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "section": "Capacidad instalada de la CCSS",
+          "page": 2,
+          "char_start": 9711,
+          "char_end": 10161,
+          "passage_sha256": "40da4a7bd841f9644e4e966cecb209edaf3edcadaf45d7b6c6ac80835e288b01"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": "2019-2024"
+      },
+      {
+        "id": "CRI-access_timeliness-006",
+        "statement": "Priority on a waiting list is set by the treating doctor when demand exceeds the network's immediate capacity, provided the condition can wait without risk to life.",
+        "valence": "neutral",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "section": "Caracterización de las personas en listas de espera",
+          "page": 2,
+          "char_start": 8251,
+          "char_end": 8441,
+          "passage_sha256": "4b2b2e7ba4040ffd038dcac7ebfd68c6940897e53f79181f52fe3c0a0f773fde"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "ARG": [
+      {
+        "id": "ARG-access_timeliness-001",
+        "statement": "A 2026 review says the Argentine system is one of the most accessible in the Americas, but that this access is not equal in quality or timeliness and its health results do not match its spending.",
+        "valence": "neutral",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 1,
+          "char_start": 2003,
+          "char_end": 2236,
+          "passage_sha256": "d69ad6acd6f8751aee576b9ddfcab6df2e890413b7656b48d792f134c908026d"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-access_timeliness-002",
+        "statement": "Physician supply is highly concentrated: the review's inequality table lists 1.66 doctors per 1,000 people in Buenos Aires city, against 0.18 in Misiones and 0.19 in Chaco.",
+        "valence": "weakness",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 4,
+          "char_start": 23832,
+          "char_end": 24008,
+          "passage_sha256": "6631a88652a4995a74412f4058dafb1c411f953a53a0fd4593e9f2cb8f705f27"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-access_timeliness-003",
+        "statement": "Public spending per person differs widely by province: the review says Neuquén spends 6.2 times as much as Buenos Aires province, which is home to 40% of the population without health insurance.",
+        "valence": "weakness",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 4,
+          "char_start": 23646,
+          "char_end": 23829,
+          "passage_sha256": "59e313b18fc5d54689fe1bb6975e15a8732d6eb61c6d6dc17c73ea7b3249de61"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-access_timeliness-004",
+        "statement": "According to the review, 5% of pregnant women receive no prenatal check, ranging from 0.1% in Tierra del Fuego to 8% in Misiones.",
+        "valence": "weakness",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 4,
+          "char_start": 22384,
+          "char_end": 22601,
+          "passage_sha256": "6568d77074b5c72df1056956dec2e3a0ca7e8469bb19c4dc078215c3d36e43d0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      },
+      {
+        "id": "ARG-access_timeliness-005",
+        "statement": "The review reports that women using the public sector reach their first breast cancer consultation at stage IV at double the share of women treated in the social security or private sectors, because of differences in diagnosis and treatment times.",
+        "valence": "weakness",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Full text",
+          "page": 4,
+          "char_start": 22104,
+          "char_end": 22381,
+          "passage_sha256": "4e5e27027f245189ed437e301c41e84cdaf53b2b736a0021b1c1bf60135c87bb"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        }
+      }
+    ],
+    "URY": [
+      {
+        "id": "URY-access_timeliness-001",
+        "statement": "Regulated mobility lets National Health Insurance beneficiaries change provider once they have at least two years with their current integral provider, or in the calendar year after being assigned to ASSE by default.",
+        "valence": "neutral",
+        "source_id": "junasa-2024",
+        "locator": {
+          "page": 12,
+          "char_start": 24881,
+          "char_end": 25213,
+          "passage_sha256": "75532c65154d19651e291f40668054cf2f0e229223005761d867750eb6609159"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "URY-access_timeliness-002",
+        "statement": "A 2023 decree added an exception tied to unmet waiting times: users may request a change of provider (from ASSE to a private provider, or between private providers) when they asked for the first available specialist, or when the deadline for coordinating surgery was exceeded.",
+        "valence": "strength",
+        "source_id": "junasa-2024",
+        "locator": {
+          "page": 13,
+          "char_start": 26700,
+          "char_end": 27274,
+          "passage_sha256": "5369ca11e2a3989c26c7d883965ad7155b608ee0c6034e0a8c541df43ce9f980"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "URY-access_timeliness-003",
+        "statement": "From January 2024 the care goal on timely cervical cancer treatment required treatment to start within 65 days of the Pap or HPV test; providers averaged 88% compliance in the latest four-month period reported.",
+        "valence": "neutral",
+        "source_id": "junasa-2024",
+        "locator": {
+          "page": 42,
+          "char_start": 82087,
+          "char_end": 82620,
+          "passage_sha256": "765f27861222f7dbc2ecac533234a9e568d9aeecce4ad9067f09be5636d76a36"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-10"
         },
         "data_year": 2024
       }

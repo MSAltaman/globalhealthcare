@@ -1,0 +1,1136 @@
+{
+  "id": "price-level",
+  "title": "The all-payer price level that keeps providers viable",
+  "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
+  "blueprint_part": 8,
+  "status": "verified",
+  "updated": "2026-12-10",
+  "indicators": [],
+  "sections": {
+    "USA": [
+      {
+        "id": "USA-price_level-001",
+        "statement": "In fiscal year 2024, traditional fee-for-service Medicare's payments for hospital inpatient and outpatient services were well below hospitals' costs in aggregate, an overall Medicare margin of -12.1%, while the median hospital MedPAC classes as relatively efficient had a margin of -1%; MedPAC projected about -10% in aggregate and +1% for that median hospital in 2026.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Hospital margins (fee-for-service Medicare)",
+          "page": 4,
+          "char_start": 4251,
+          "char_end": 5124,
+          "passage_sha256": "78ac472cbe48ddffc34f79780f8c55d3bed092f9466fc50337a234e5251fe87f",
+          "head_sha256": "547a7df2fe23b6cae7eab7a561e1e12b1cc0a995fbcc13b77fe2dc82b98b013a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-002",
+        "statement": "Counting all payers, US hospitals' operating margin rose to 6.5% in 2024, and MedPAC reported preliminary data suggesting a further increase in 2025.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Hospital margins (all-payer)",
+          "page": 8,
+          "char_start": 14619,
+          "char_end": 14801,
+          "passage_sha256": "934fa0fdb8eaf37b6d4e61529c91521db76af08529f7146b6c0da0801f3876e2",
+          "head_sha256": "4ddd98cf7cb582ef86e628d711fae85cd2cc3505f84960b1ab02aca4c82d9c1a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-003",
+        "statement": "MedPAC reported that for-profit hospitals' all-payer operating margin remained much higher than nonprofit hospitals' (14.5% against 5.9%, both including relief funds), naming lower average hourly wages as one contributing factor, and that urban hospitals' all-payer margin remained higher than that of hospitals in rural nonmicropolitan areas (6.6% against 1.5%).",
+        "valence": "neutral",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Hospital margins by category",
+          "page": 17,
+          "char_start": 50347,
+          "char_end": 50802,
+          "passage_sha256": "3ab35db5a7a483b439b42fcb9e988496a80dc5b6182404458589ae65925d25ae",
+          "head_sha256": "6b17a4fb835e792430e755d2fd3ba1e1dce22014d7f34f83ab1243d6ee20c2f7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-004",
+        "statement": "MedPAC identified 270 hospitals (13% of its sample) as relatively efficient, with lower costs and lower mortality and readmission rates than other hospitals; in fiscal year 2024 their median fee-for-service Medicare margin was -1% and their median all-payer operating margin 9%, against -10% and 4% for the other hospitals.",
+        "valence": "strength",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Table 3-12",
+          "page": 21,
+          "char_start": 66418,
+          "char_end": 67320,
+          "passage_sha256": "3379fb9201be56739845a5117134b2698689476df52160d19b02d5c96796ae22",
+          "head_sha256": "ca38fbd6231913937572502878f640310877d08edb491bc7d4d48009b77212ef",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-005",
+        "statement": "In 2024, hospitals in the highest quartile of MedPAC's Medicare Safety-Net Index had an all-payer operating margin of 4.3%, compared with 8.6% for hospitals in the lowest quartile.",
+        "valence": "weakness",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Table 3-13",
+          "page": 23,
+          "char_start": 72359,
+          "char_end": 72660,
+          "passage_sha256": "6a10a1e9db44d17cd353f7e7804aaa328a8853cd8e01ab9c8bb7be0c5efa2b28",
+          "head_sha256": "876c032b1db909353872e197495e6df4146721e049751ea18ba958f47a402b9d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-006",
+        "statement": "MedPAC reported that hospitals under high fiscal pressure, whose low margins from other payers may reflect having fewer commercially insured patients, continue to have higher fee-for-service Medicare margins, which it attributes to lower costs.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-hospital",
+        "locator": {
+          "section": "Endnote 12",
+          "page": 33,
+          "char_start": 116361,
+          "char_end": 116694,
+          "passage_sha256": "3f79ab10c28198d783bad5d0a36e60046f76bf7e7a10ad9a7928c57aded463eb",
+          "head_sha256": "16a05ded78d2dbd0df0df0e3d810545adca92738accb2ce5e009221c9247e752",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-price_level-007",
+        "statement": "In 2022, across hospital inpatient and outpatient services, counting both facility claims and the related professional claims, employer and private plans paid on average 254% of the Medicare price for identical services at the same facility; facility prices averaged 254% of Medicare for inpatient care and 279% for outpatient care, and the associated professional services 184%.",
+        "valence": "weakness",
+        "source_id": "rand-2025-round5",
+        "locator": {
+          "section": "Key findings",
+          "page": 7,
+          "char_start": 16047,
+          "char_end": 16623,
+          "passage_sha256": "64e874a5e32e7c9e3db1c367e0616065b67e272fe98fb847fdd2c2587daf06af",
+          "head_sha256": "eaa14c01f16bad61ee977a34f46d7063571712f041b067ecac3328eb9b4fe8c9",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-price_level-008",
+        "statement": "RAND found no statistically significant relationship between the share of a hospital's discharges from non-private payers and the relative prices it charged commercial payers, and said this does not support the view that high commercial prices make up for underpayment by public payers or for uncompensated care.",
+        "valence": "neutral",
+        "source_id": "rand-2025-round5",
+        "locator": {
+          "section": "Chapter 4, Figure 4.2",
+          "page": 26,
+          "char_start": 64616,
+          "char_end": 65041,
+          "passage_sha256": "d9873a70efbf6466bad81e282f5755ac4167c8b943c629d0797dde23d54cf7f6",
+          "head_sha256": "54d3963cf2dfb053ba8af40f26485b22d7989324bbf0a961518478755957526a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-price_level-009",
+        "statement": "RAND reports that from 2016 the State of Montana's employee benefit plan had its administrator cap hospital prices at about 235% of Medicare, and that this was followed by substantial reductions in health spending and flatter premiums and deductibles.",
+        "valence": "strength",
+        "source_id": "rand-2025-round5",
+        "locator": {
+          "section": "Chapter on employer strategies",
+          "page": 34,
+          "char_start": 76851,
+          "char_end": 77203,
+          "passage_sha256": "32f789681a55a4e266e4664c6e3cb0d6bfba7342241f3280a674a1351d5276b8",
+          "head_sha256": "7231ae4f5773f132d3aa2c65f567eca41ec7421187f7636e160f44feb0690a2f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-price_level-010",
+        "statement": "CBO reported that commercial insurers' average prices for physicians' services overall were 1.3 times Medicare fee-for-service prices: 1.4 times for specialists' services and 1.2 times for primary care and office visits.",
+        "valence": "neutral",
+        "source_id": "cbo-2022-commercial-prices",
+        "locator": {
+          "section": "Chapter 1, Figure 1-1",
+          "char_start": 23836,
+          "char_end": 24092,
+          "passage_sha256": "b3811e4331348f7ec6ddf6227ed692ef7c4836c2630944e3dd32835f8d6d65fc",
+          "head_sha256": "cc2a7cb67c9cbb9c7b0ee1fd9ceb2571c81ff9a2c96cc63e8697d7bfec0c4a5f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        }
+      },
+      {
+        "id": "USA-price_level-011",
+        "statement": "CBO concluded that high commercial prices are typically not the result of cost shifting from lower public payments, and that they stem mainly from providers' market power and the limited price sensitivity of consumers and employers, with input prices, quality and public payment rates mattering substantially less.",
+        "valence": "neutral",
+        "source_id": "cbo-2022-commercial-prices",
+        "locator": {
+          "section": "Chapter 1, Factors That Lead to High Prices",
+          "char_start": 29815,
+          "char_end": 30518,
+          "passage_sha256": "4de044e201e596561440847e67445474912688aaa31a47b3a44dd8d34a01f61f",
+          "head_sha256": "bbf67619109d3bff0fa61fabf8fc00888b5755dd0a9cd88142fc07e7ce24a6e5",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-price_level-012",
+        "statement": "CBO judged the effects of the price-reducing policy approaches it examined on quality of and access to care to be uncertain, noting that some aspects could worsen with lower prices while others might improve.",
+        "valence": "weakness",
+        "source_id": "cbo-2022-commercial-prices",
+        "locator": {
+          "section": "Summary",
+          "char_start": 17150,
+          "char_end": 17372,
+          "passage_sha256": "f91787608f63dfa5eb3c5b1efbbcad26406f8be5283a5efd4a69973ba8b2b9fa",
+          "head_sha256": "22813b5a9d676b6a0c620351e2d20c16ba13f478242e21ce10eff4bf26cc860b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        }
+      },
+      {
+        "id": "USA-price_level-013",
+        "statement": "In 2024, PPO plans of a large national insurer paid clinicians on average 147% of fee-for-service Medicare rates, up from 140% in 2023; the gap has widened since 2011, when private rates were 122% of Medicare's.",
+        "valence": "neutral",
+        "source_id": "medpac-2026-physician",
+        "locator": {
+          "section": "Endnote 33 and text on private-insurance rates",
+          "page": 33,
+          "char_start": 103842,
+          "char_end": 104277,
+          "passage_sha256": "f1f22301925a63149d2e38c8113b5a23d505e2fc3eea47e343138d2d2db234c0",
+          "head_sha256": "fd194f67bdaa72ad426755764be228093278e4bed2e6056010cabb40d3875060",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-014",
+        "statement": "MedPAC, using compensation as a rough proxy for clinicians' profitability across all payers, reported that median physician compensation rose 6% from 2023 to 2024 to $369,000, twice the rate of inflation.",
+        "valence": "strength",
+        "source_id": "medpac-2026-physician",
+        "locator": {
+          "section": "Chapter summary and compensation section",
+          "page": 6,
+          "char_start": 7479,
+          "char_end": 7821,
+          "passage_sha256": "be8a3a6e7db93d538f353752011bb8cee7905487f7292f5ad68e2fea80c2def6",
+          "head_sha256": "0bc10ee2fae78787fee45619e2850c3224b0d5fda379377bebf9cdd74c22d98a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-price_level-015",
+        "statement": "Oregon's state employee plan capped hospital payments from October 2019; a difference-in-differences study found lower outpatient facility prices (by $130.50 per procedure) over the first 27 months and lower inpatient prices in the second year only, with estimated savings of $107.5 million, 4% of plan spending, in the first two years.",
+        "valence": "strength",
+        "source_id": "hlthaff-2024-oregon-prices",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 664,
+          "char_end": 1554,
+          "passage_sha256": "f3d7b9e1d1fb4253f2b45c64896e94ee15717f71e6b9427d5d3504e71b38fe80",
+          "head_sha256": "1f6c928a5a99d3cb913ac8ca573f7385544c8157bfc363d8bf3c0b941133f67f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2019-2021"
+      },
+      {
+        "id": "USA-price_level-016",
+        "statement": "A synthetic difference-in-differences study of Oregon's cap on hospital payments for state employees at 200% of Medicare found small, statistically nonsignificant changes in hospitals' revenues, expenses and operating margins, and limited changes in operations and patient experience.",
+        "valence": "strength",
+        "source_id": "hlthaff-2025-oregon-finances",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 585,
+          "char_end": 1447,
+          "passage_sha256": "0d29623162d57b8f3084e81fca718305b79c8b78489888125929e35ef24792c5",
+          "head_sha256": "73370b11fe867fe12683cd8a25e18f75ff156ce8429e3dfe0a3bca2f4cbf520d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-price_level-017",
+        "statement": "A study comparing hospitals in Maryland and Massachusetts over 2010-2023 found that hospital margins did not change by a statistically significant amount after Maryland adopted global hospital budgets covering all payers in 2014.",
+        "valence": "neutral",
+        "source_id": "hsi-2026-maryland-margins",
+        "locator": {
+          "section": "Plain Language Summary",
+          "char_start": 4507,
+          "char_end": 5135,
+          "passage_sha256": "9b5c6c29794ca59a829ebada72fa768c66ce332fdbb9f14752e5587d71893523",
+          "head_sha256": "6cf3fa8c2a132a7760673980473ff2b81e06bd5a2c1d8a5ff079a102b03f13ad",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2010-2023"
+      },
+      {
+        "id": "USA-price_level-018",
+        "statement": "An evaluation found that in the first three years of Maryland's Total Cost of Care model (2019-2021) the Maryland model cut total Medicare fee-for-service spending by 2.5%: non-hospital spending rose 2.7% but hospital spending fell 6.6%, a net reduction of $781 million.",
+        "valence": "strength",
+        "source_id": "cms-2022-md-tcoc-eval",
+        "locator": {
+          "section": "Executive summary",
+          "char_start": 17891,
+          "char_end": 18474,
+          "passage_sha256": "b708e5865348927919aa37e4df44b7340ee6a88185c91829f058d707864b6d35",
+          "head_sha256": "c63dc1b34858ff9b6f841f5cba0b2f38950c6a4f90918ae812430a5a89f10a2f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        },
+        "data_year": "2019-2021"
+      },
+      {
+        "id": "USA-price_level-019",
+        "statement": "A reference pricing program that paid hospitals about 140% of Medicare paid prices 118 percentage points (of Medicare) lower for inpatient and 162 points lower for outpatient services than other commercial payers, saving employers an estimated $417 million.",
+        "valence": "strength",
+        "source_id": "haschl-2026-reference-pricing",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 2200,
+          "char_end": 2711,
+          "passage_sha256": "e5aa34a118eff37e3ff8639b558e3c52369b189153875ea7cc4c52edec63df3c",
+          "head_sha256": "0324ed4e544230422ba5c53651d074d7db2f18711de1bb5f738b4c2c91a61032",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        }
+      },
+      {
+        "id": "USA-price_level-020",
+        "statement": "A study found that the more a hospital relied on Medicare patients, the lower its profits were and the faster they fell, and the more likely it was to close or be acquired; the authors concluded that public price cuts need to be made with caution.",
+        "valence": "weakness",
+        "source_id": "hlthaff-2021-cost-shifting",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1443,
+          "char_end": 1819,
+          "passage_sha256": "75a6da865eb3205f67ba4faf31268331a58f96f3473d146a6b01821fb0f9dacd",
+          "head_sha256": "0926a0266989149c7823856f95e7d24d69143aab890cf17ddf5403ca3a3349d6",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "cross_country": [
+      {
+        "id": "ALL-price_level-001",
+        "statement": "Peterson-KFF's 2025 comparison with peer nations finds that US prices are higher for many services, particularly in private plans, while US use of many services, including doctor visits and the number and length of hospital stays, is lower, and concludes that higher prices rather than higher use explain high US health spending.",
+        "valence": "neutral",
+        "source_id": "kff-intl-prices-2025",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 1185,
+          "char_end": 1745,
+          "passage_sha256": "4bb7ad5a0715ed86a28a3e3695ad0e36b78d569058346b4ddbc28b3cf9a21995",
+          "head_sha256": "72641d45d0db9cb5042c2251784db8f3f74e4df74caec49de75d51129f73790b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "ALL-price_level-002",
+        "statement": "In 2021, comparable wealthy countries averaged 57% more hospital discharges per capita than the US (15,804 versus 10,044 per 100,000 people), and Germany and Austria had more than twice the US rate.",
+        "valence": "neutral",
+        "source_id": "kff-intl-prices-2025",
+        "locator": {
+          "section": "Hospital discharges",
+          "char_start": 4895,
+          "char_end": 5132,
+          "passage_sha256": "21396747f216c78f064fcd540a83991b27e9b09f9ae9a0b158e5038e6577b369",
+          "head_sha256": "4c91df1927d81d42ad641f1f5338771f31176c352f33704b12a1d39d22c54c46",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "ALL-price_level-003",
+        "statement": "Across the 12 services Peterson-KFF compared (three imaging studies and nine inpatient surgeries), costs were consistently higher in the US than in peer nations for every one, under both private and public insurance, although US use was higher only for cesarean sections, CT scans and coronary bypass surgery.",
+        "valence": "neutral",
+        "source_id": "kff-intl-prices-2025",
+        "locator": {
+          "section": "Comparing prices and utilization of specific services",
+          "char_start": 6385,
+          "char_end": 6729,
+          "passage_sha256": "bef5738eb8bc9a0428b842839085e886e05fa4f63f538083891b487e5292ecdd",
+          "head_sha256": "5fc31629dd800b5d819c7d04c21f0cc204da4eedb3b0d2ec616526330cd93c67",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "ALL-price_level-004",
+        "statement": "For inpatient knee replacement in 2022, the cost per surgery under both US Medicare and US private insurers was higher than in most peer nations; Switzerland was the exception on the public side, with a public cost above US Medicare's, though US private insurers still paid significantly more than Switzerland.",
+        "valence": "neutral",
+        "source_id": "kff-intl-prices-2025",
+        "locator": {
+          "section": "Knee replacement",
+          "char_start": 10588,
+          "char_end": 10936,
+          "passage_sha256": "1825033367bae8125c98f3ee5ab39f7c37747b604e4708f07544a6855ac6d22c",
+          "head_sha256": "141e38d3a29bdf8ddd9c1979dbcee06c5c53ed5ea3c3d82ca29ced5a4a5e1423",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-price_level-005",
+        "statement": "Comparable countries performed about three times as many inpatient hip replacements per capita as the US, and every one with cost data paid less per surgery than the US in 2022; their public costs averaged 38% below the US Medicare cost, though Switzerland and Australia paid about the same as Medicare, and US private plans paid significantly more than Medicare.",
+        "valence": "neutral",
+        "source_id": "kff-intl-prices-2025",
+        "locator": {
+          "section": "Hip replacement",
+          "char_start": 11813,
+          "char_end": 12364,
+          "passage_sha256": "f539b9a1f80bd3c82e3ebb9e301c7ce68063efbda60f6ad04dc8995cf47040cf",
+          "head_sha256": "51621d79c8ea81a1dcdf05b47765f7cd9adc1ad31d86725e3a954683e38766be",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-price_level-001",
+        "statement": "Germany pays hospitals for inpatient care mainly through diagnosis-related groups (DRGs): rather than billing item by item, a hospital receives a set amount determined by the patient's diagnosis and the treatment needed.",
+        "valence": "neutral",
+        "source_id": "cwf-deu",
+        "locator": {
+          "section": "Overview of the delivery system",
+          "char_start": 14465,
+          "char_end": 14679,
+          "passage_sha256": "8c4c87d8c8062ae6769ae5c65dad8d6f11a567c3179389a52c897d7404c95615",
+          "head_sha256": "a96bb0224727b2ad1873d31574893908040ac83320c9ff25fcc56a799ecae23f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-price_level-002",
+        "statement": "The Commonwealth Fund reports that Germany's ratio of nurses to hospital beds is among the lowest in the EU, partly because fixed DRG payments regardless of actual cost pushed hospitals toward cost efficiency, including cuts to nursing staff; nursing costs were removed from DRG payments in 2020, and minimum nurse staffing levels are to be required by the end of 2025.",
+        "valence": "weakness",
+        "source_id": "cwf-deu",
+        "locator": {
+          "section": "Physical and human resources",
+          "char_start": 22481,
+          "char_end": 22957,
+          "passage_sha256": "37613ffc8f12bb1e781508094607b9ccd5edfa5476aaaf1e41cb2b636098a5e1",
+          "head_sha256": "b5b41f1928207e0ca43297b768166cfb6c12578b389194b7f43dcc5444f4647d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-price_level-003",
+        "statement": "According to the RWI/hcb Krankenhaus Rating Report 2026, half of German hospitals posted an annual loss in 2024 (28% in 2020), the average annual result was -0.6% of revenue, and insolvencies in 2023-2025 were clearly more frequent than in earlier years.",
+        "valence": "weakness",
+        "source_id": "dkg-rr2026",
+        "locator": {
+          "section": "Ergebnisse des Krankenhaus Rating Reports: Status quo",
+          "page": 2,
+          "char_start": 7072,
+          "char_end": 7381,
+          "passage_sha256": "6d4e8c293e624fa74f415d093b24f3ae587d3117c3e983fc970261cbba0b8d02",
+          "head_sha256": "a92bc40bf723b95a2a47b527b92032a3a5e7e6705f6f62e6c86e43a85fb46c0d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "DEU-price_level-004",
+        "statement": "The same report projected that the revenue cuts in the planned statutory health insurance contribution-rate stabilisation law (GKV-BStabG) would raise the share of German hospitals with a loss to 60% from 2027 and 68% by 2030, with the return on sales falling to about -2%, unless hospitals cut costs, chiefly non-nursing personnel costs by 8-9% by 2030.",
+        "valence": "weakness",
+        "source_id": "dkg-rr2026",
+        "locator": {
+          "section": "Ergebnisse des Krankenhaus Rating Reports: Projektion",
+          "page": 2,
+          "char_start": 10405,
+          "char_end": 10852,
+          "passage_sha256": "42979eb597555c744a7d524bb8fe7de33a40401b826438dd3910441d86ae9eb6",
+          "head_sha256": "0d53e622eaaf0ca1ea03f620e4429685807a16cd6bc0ea38705b22df315d2203",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-price_level-005",
+        "statement": "The report found hospital access in Germany very good at present, with only 1.7% of the population more than 30 minutes from a general hospital; closing the roughly 400 sites it judged at risk would put a further 5.2% of the population beyond 30 minutes.",
+        "valence": "strength",
+        "source_id": "dkg-rr2026",
+        "locator": {
+          "section": "Ergebnisse des Krankenhaus Rating Reports: Projektion",
+          "page": 2,
+          "char_start": 10931,
+          "char_end": 11300,
+          "passage_sha256": "2deb56479bce25cb17ed5fd4b3af6b54783a50e76f1b75259e0c56c6ddca2ffa",
+          "head_sha256": "a4b9a5ccd3f23bf8505778ece180544041d992a279e562501472bdd6356b1f4c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-price_level-001",
+        "statement": "France sets its DRG-type hospital tariffs nationally each year, with one tariff scale for public and private non-profit hospitals and another for for-profit hospitals; public tariffs cover all costs of a stay, while for-profit tariffs leave out doctors' fees, which are paid fee-for-service, and laboratory (biology) and imaging tests, which are billed separately.",
+        "valence": "neutral",
+        "source_id": "hit-fra-2023",
+        "locator": {
+          "section": "3.7.1 Paying hospitals",
+          "page": 108,
+          "char_start": 216321,
+          "char_end": 216954,
+          "passage_sha256": "d164bc10031eb4d1f575efc4a901449ad705972a47ea9d40cceaef1e5ed808fe",
+          "head_sha256": "8fcce450bf2050f41935f69148ef5ad3c879f8d52cebc5aaf457c253509998fa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "FRA-price_level-002",
+        "statement": "France's parliament sets yearly national spending targets for acute hospital care, separately for public and private hospitals; when total activity grows faster than the target, tariffs fall the following year. Because activity has outpaced targets, tariffs have been cut regularly since 2006, leaving them increasingly detached from what care actually costs hospitals (2023 review).",
+        "valence": "weakness",
+        "source_id": "hit-fra-2023",
+        "locator": {
+          "section": "3.7.1 Paying hospitals",
+          "page": 108,
+          "char_start": 217537,
+          "char_end": 218237,
+          "passage_sha256": "1705bf4677faa3e9d2634b8da06904d9f2b785d80cd5068b36a5cc390252ccfc",
+          "head_sha256": "b9eec595470239157810fdcd355e62c446b93602a496a091b1ea9c784b5adcd7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "FRA-price_level-003",
+        "statement": "The 2023 review of France's health system reports gradual underinvestment in public hospital infrastructure, since hospital prices were meant partly to cover investment costs, and says underinvestment in infrastructure and staff contributed to worse working conditions in public hospitals.",
+        "valence": "weakness",
+        "source_id": "hit-fra-2023",
+        "locator": {
+          "section": "3.7.1 Paying hospitals",
+          "page": 109,
+          "char_start": 219010,
+          "char_end": 219332,
+          "passage_sha256": "368bc0eff7bf088a0b28e6a78e06326fc1fbb3b58162c1c5d1023ee8f5b419f7",
+          "head_sha256": "d1575a06988162cdce79b9c9a4320700a7908b2bc581056cbf89f2a659922c18",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "FRA-price_level-004",
+        "statement": "France's 2023 health system review notes a positive trend in public hospital productivity since 2004, with a strong rise in case-mix-weighted output; over the same period beds per capita and average length of stay fell significantly and ambulatory surgery increased.",
+        "valence": "strength",
+        "source_id": "hit-fra-2023",
+        "locator": {
+          "section": "3.7.1 Paying hospitals",
+          "page": 108,
+          "char_start": 218238,
+          "char_end": 218649,
+          "passage_sha256": "d1322b73e40ff44a2034943efb6c82e3ea67185c4b65b06cd082cd0fcb120a06",
+          "head_sha256": "e46df00eab3358437cb8b4a3f59efa9ca4092a78a8771a7b270fd8071dd61123",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "NLD": [
+      {
+        "id": "NLD-price_level-001",
+        "statement": "In the Netherlands, hospital and medical specialist care is paid through diagnosis-treatment combinations (DBCs), each a price for the bundle of activities needed to treat a diagnosis; most DBC prices are negotiated between insurers and hospitals, the Dutch Health Care Authority sets maximum prices for complex treatments, and since 2015 specialists' pay has been built into DBC prices.",
+        "valence": "neutral",
+        "source_id": "cwf-nld",
+        "locator": {
+          "section": "Overview of the delivery system",
+          "char_start": 16904,
+          "char_end": 17394,
+          "passage_sha256": "4ad28aedac805b709c30c5991def330b9eb3c80593fc93a0f3995414633756eb",
+          "head_sha256": "ff946b6471ec630319ae6aadf5a17f350465f7c87eeccd9e9edd14ff4c37ca86",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "NLD-price_level-002",
+        "statement": "The Netherlands' 2022-2024 sectoral care agreement aimed at sustainable, accessible, good-quality care, sought to move services from hospitals to primary care, and, for financial sustainability, set limits on growth in health care spending.",
+        "valence": "neutral",
+        "source_id": "hss-nld-2024",
+        "locator": {
+          "section": "Box 5: Key health system reforms",
+          "page": 14,
+          "char_start": 34079,
+          "char_end": 34665,
+          "passage_sha256": "953fdc501d5845266d5afcbc46b13717261f2f7de1fb62ea0c6aac7337a2406b",
+          "head_sha256": "b8fd4056215b3e37befc4756f223a5effe9b8ff3b5efb4bba45bcb99ddfc3d91",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "NLD-price_level-003",
+        "statement": "A 2024 peer-reviewed assessment of 15 years of regulated competition in Dutch health care (since 2006) concluded that the market reform had not fulfilled its high expectations, that the system operates far less like a market than its framing implies, and that policy is swinging back toward provider cooperation and a more active state role.",
+        "valence": "weakness",
+        "source_id": "hepl-15yrs-2024",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1008,
+          "char_end": 1723,
+          "passage_sha256": "8fb742f104fc8c5601b4a766de353f79bffdcf1028a4bdcb473c012fa648da06",
+          "head_sha256": "ed30ed80076c322186873762f6ba244daa35b74f7b9d44ebe9ec11d9f2e499aa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "CHE": [
+      {
+        "id": "CHE-price_level-001",
+        "statement": "Switzerland pays for inpatient care through SwissDRG, a fixed case-based payment system introduced in 2012 and financed jointly by insurers and the cantons; outpatient care is paid fee-for-service under the national TARMED tariff, negotiated by insurers, provider associations and federal authorities, which TARDOC is to replace from January 2026.",
+        "valence": "neutral",
+        "source_id": "cwf-che",
+        "locator": {
+          "section": "Payment mechanisms",
+          "char_start": 12224,
+          "char_end": 12657,
+          "passage_sha256": "bc8e1f81af5bb55d9d7126e232c5b75b2e3e1ae2c59bb7476779e6fce5db91b7",
+          "head_sha256": "7ea6f0e6bf454cb78627e4f694e05771736ad955cf8adba064b7e23d4039b81d",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "CHE-price_level-002",
+        "statement": "Swiss hospitals' revenues rose 3.6% in 2024 to CHF 36.60 billion while their expenses rose 2.3% to CHF 36.95 billion, leaving a combined loss of CHF 347 million, smaller than the CHF 777 million loss of 2023.",
+        "valence": "weakness",
+        "source_id": "bfs-hospitals-2024",
+        "locator": {
+          "section": "Press release, page 1",
+          "page": 1,
+          "char_start": 240,
+          "char_end": 608,
+          "passage_sha256": "2dfad2ceb2ba80249b1b37aa7ab4a2a77ed499b0887c851207686c9eba40ade1",
+          "head_sha256": "5eec0f528491108b54d8cc5bc58c102e6634f8d8dfd0c3ff2b1cdb8f42a8c120",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CHE-price_level-003",
+        "statement": "In 2024, 62% of Swiss public hospitals and 37% of private clinics reported a negative financial result, and the financial position of two in three hospitals worsened compared with 2023.",
+        "valence": "weakness",
+        "source_id": "bfs-hospitals-2024",
+        "locator": {
+          "section": "Press release, page 1",
+          "page": 1,
+          "char_start": 687,
+          "char_end": 947,
+          "passage_sha256": "208ce6bd1717778c7d347efa713525eb31a36ff5af7294fbc257868311f65dcc",
+          "head_sha256": "92b3de1302685fdbd3d107058ef3e52dc9b1cfd80d7e4bc152ce02de942a4560",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "CHE-price_level-004",
+        "statement": "Swiss federal statistics show hospital profitability depends heavily on the patient's insurance class: in 2024 a vaginal birth cost CHF 7,149 on average, and the hospital lost CHF 1,216 on average when the mother had only basic insurance, but made average profits of CHF 474 and CHF 845 for semi-private and private patients.",
+        "valence": "weakness",
+        "source_id": "bfs-hospitals-2024",
+        "locator": {
+          "section": "Press release, page 2",
+          "page": 2,
+          "char_start": 2706,
+          "char_end": 3263,
+          "passage_sha256": "10abcaa62207b513a1e9d4411254b1d465ee4868c37e9c00e07f3ce378ddf73c",
+          "head_sha256": "f4855ccbea0638ad3e2f7549ddeb9f925f9af12b4e2e771b6e6a229116857ed4",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "medpac-2026-hospital",
+      "title": "Report to the Congress: Medicare Payment Policy, March 2026. Chapter 3: Hospital inpatient and outpatient services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf",
+      "funding_note": "Congressional advisory commission; margins from Medicare cost reports, FY 2024 data.",
+      "accessed": "2026-12-10",
+      "content_sha256": "612585d66451d20ce385245fafa6369389c7336eeba72457aa47b93eab92d4b4"
+    },
+    {
+      "id": "medpac-2026-physician",
+      "title": "Report to the Congress: Medicare Payment Policy, March 2026. Chapter 4: Physician and other health professional services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch4_MedPAC_Report_To_Congress_SEC.pdf",
+      "funding_note": "Congressional advisory commission; compensation data from SullivanCotter and BLS.",
+      "accessed": "2026-12-10",
+      "content_sha256": "719b4ff34b7eab5ddceef6dc91142bd09b06ccffe688b114f9485ac42cc2da2a"
+    },
+    {
+      "id": "rand-2025-round5",
+      "title": "Prices Paid to Hospitals by Private Health Plans: Findings from Round 5.1 of an Employer-Led Transparency Initiative",
+      "publisher": "RAND Corporation",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Health%20Care/Bills/H.266/Witness%20Documents/H.266~Charles%20Becker~RAND%20-%20Prices%20Paid%20to%20Hospitals%20by%20Private%20Health%20Plans~5-13-2025.pdf",
+      "funding_note": "Employer-sponsored transparency study (copy filed with the Vermont legislature); the American Hospital Association disputes its methods.",
+      "accessed": "2026-12-10",
+      "content_sha256": "3e959c5ac48d32eda74559dec4451d096ee3483991f682bdd1a00e0a60dac74d"
+    },
+    {
+      "id": "cbo-2022-commercial-prices",
+      "title": "Policy Approaches to Reduce What Commercial Insurers Pay for Hospitals' and Physicians' Services",
+      "publisher": "Congressional Budget Office",
+      "tier": 1,
+      "type": "government",
+      "year": 2022,
+      "url": "https://collections.nlm.nih.gov/catalog/nlm:nlmuid-9918487386706676-pdf",
+      "text_url": "https://collections.nlm.nih.gov/txt/nlm:nlmuid-9918487386706676-pdf",
+      "funding_note": "Nonpartisan; NLM archive copy (cbo.gov returns 403 to the fetcher). Text is OCR.",
+      "accessed": "2026-12-10",
+      "content_sha256": "9bd284e63b5296c83b02be8f2cb36f0a80a26154e30660659aacf2fb9aa403cf"
+    },
+    {
+      "id": "cms-2022-md-tcoc-eval",
+      "title": "Evaluation of the Maryland Total Cost of Care Model: Quantitative-Only Report for the Model's First Three Years",
+      "publisher": "Mathematica for the Centers for Medicare & Medicaid Services",
+      "authors": "Rotter J, Calkins K, Stewart K, Platt I, Machta R, Kranker K, McCall N, Peterson G",
+      "tier": 1,
+      "type": "government",
+      "year": 2022,
+      "url": "https://collections.nlm.nih.gov/catalog/nlm:nlmuid-9918697368206676-pdf",
+      "text_url": "https://collections.nlm.nih.gov/txt/nlm:nlmuid-9918697368206676-pdf",
+      "funding_note": "CMS-commissioned independent evaluation; NLM archive copy. Text is OCR.",
+      "accessed": "2026-12-10",
+      "content_sha256": "c14e66f77e6b3d3937305d9ae8cf761cab709e45f5a9b6a70c9f0caf71922e02"
+    },
+    {
+      "id": "hlthaff-2024-oregon-prices",
+      "title": "Hospital Facility Prices Declined As A Result Of Oregon's Hospital Payment Cap",
+      "publisher": "Health Affairs",
+      "authors": "Murray RC, Brown ZY, Miller S, Norton EC, Ryan AM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1377/hlthaff.2023.01021",
+      "doi": "10.1377/hlthaff.2023.01021",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&rettype=abstract&retmode=text&id=38437600",
+      "funding_note": "Abstract only reachable.",
+      "accessed": "2026-12-10",
+      "content_sha256": "ca1a9c60747b5b18ac935da6e65dbbed556575b2b45607bdca6333537375ec68"
+    },
+    {
+      "id": "hlthaff-2025-oregon-finances",
+      "title": "Hospital Finances, Operations, And Patient Experience Remain Stable After Oregon's Hospital Payment Cap Was Implemented",
+      "publisher": "Health Affairs",
+      "authors": "Murray RC, Ryan AM, Whaley CM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1377/hlthaff.2025.00682",
+      "doi": "10.1377/hlthaff.2025.00682",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&rettype=abstract&retmode=text&id=41329886",
+      "funding_note": "Abstract only reachable. A 2026 letter by a hospital-industry consultant (Goldsmith, Health Affairs 45(5):605) questioned the measure; its text was not reachable.",
+      "accessed": "2026-12-10",
+      "content_sha256": "7819e1ee1049e0269464a28f6f47e035dc06903a45779b29d97860c96e1c03a7"
+    },
+    {
+      "id": "hsi-2026-maryland-margins",
+      "title": "Did Maryland's All-Payer Global Budget Revenue Model Change Hospital Margins and Revenue per Discharge? A Difference-in-Differences Analysis of Maryland and Massachusetts, 2010-2023",
+      "publisher": "Health Services Insights",
+      "authors": "Adegoke K",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/11786329261486708",
+      "doi": "10.1177/11786329261486708",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13547804",
+      "funding_note": "Single-author study in a smaller journal; open access.",
+      "accessed": "2026-12-10",
+      "content_sha256": "121fcbd8087d76ccdb2b8f8a139e5d705787dc540c1772b2768e756d342d4e82"
+    },
+    {
+      "id": "haschl-2026-reference-pricing",
+      "title": "Commercial prices relative to Medicare were lower under an employer-based reference pricing program",
+      "publisher": "Health Affairs Scholar",
+      "authors": "Murray RC, Whaley CM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1093/haschl/qxag156",
+      "doi": "10.1093/haschl/qxag156",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13334083",
+      "funding_note": "Funded by the Peterson Center on Healthcare; program studied is an unnamed alternative health plan.",
+      "accessed": "2026-12-10",
+      "content_sha256": "638753380a520cce7cd1b9c4366cb7144336800d06b9e647b47f3a5f5788c7dd"
+    },
+    {
+      "id": "hlthaff-2021-cost-shifting",
+      "title": "Public Payment Rates For Hospitals And The Potential For Consolidation-Induced Cost Shifting",
+      "publisher": "Health Affairs",
+      "authors": "Chernew ME, He H, Mintz H, Beaulieu N",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2021,
+      "url": "https://doi.org/10.1377/hlthaff.2021.00201",
+      "doi": "10.1377/hlthaff.2021.00201",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&rettype=abstract&retmode=text&id=34339245",
+      "funding_note": "Abstract only reachable; lead author chairs MedPAC (since 2020).",
+      "accessed": "2026-12-10",
+      "content_sha256": "d98b9a5e5e3505b225f370eda965dde9aa6981ecc5bdfb76a1cf2b86f7cbf510"
+    },
+    {
+      "id": "cwf-deu",
+      "title": "International Health Care System Profiles: Germany (2026 country profile)",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/germany",
+      "funding_note": "Commonwealth Fund, a private US foundation that supports universal coverage.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "dkg-rr2026",
+      "title": "Krankenhaus Rating Report 2026: Beitragssatzstabilisierungsgesetz könnte für 400 Kliniken das Aus bedeuten (summary of results), Das Krankenhaus 8/2026, pp. 560-562",
+      "publisher": "Deutsche Krankenhausgesellschaft (journal Das Krankenhaus)",
+      "authors": "Summary of RWI - Leibniz-Institut für Wirtschaftsforschung and Institute for Healthcare Business (hcb) report",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.dkgev.de/fileadmin/Mediapool/3_Service/3.5._Publikationen___Downloads/3.5.1._das_Krankenhaus/560-562-Politik-Rating-Report-8-2026.pdf",
+      "funding_note": "Results of the RWI/hcb Krankenhaus Rating Report, produced with banks and insurers serving hospitals (Bank im Bistum Essen, Ecclesia, Solidaris); summary published by the German Hospital Federation (hospital industry association), which opposes the cuts it discusses. Projections are the report authors' own.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hit-fra-2023",
+      "title": "France: Health System Review (Health Systems in Transition, Vol. 25 No. 3)",
+      "publisher": "European Observatory on Health Systems and Policies",
+      "authors": "Or Z, Gandré C, Seppänen A-V, Hernández-Quevedo C, Webb E, Michel M, Chevreul K",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2023,
+      "url": "https://iris.who.int/server/api/core/bitstreams/da4aead0-249f-4baa-b94d-1fbbcefd6088/content",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-nld",
+      "title": "International Health Care System Profiles: Netherlands (2026 country profile)",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/netherlands",
+      "funding_note": "Commonwealth Fund, a private US foundation that supports universal coverage.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hss-nld-2024",
+      "title": "The Netherlands: Health System Summary 2024",
+      "publisher": "European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://iris.who.int/handle/10665/381432",
+      "text_url": "https://iris.who.int/server/api/core/bitstreams/020e6e0c-ee8f-475f-b4b9-5a18d7b5445f/content",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hepl-15yrs-2024",
+      "title": "Healthcare reform in the Netherlands: after 15 years of regulated competition",
+      "publisher": "Health Economics, Policy and Law",
+      "authors": "Maarse H, Jeurissen P",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1017/S1744133123000385",
+      "doi": "10.1017/S1744133123000385",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38299305&rettype=abstract&retmode=text",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cwf-che",
+      "title": "International Health Care System Profiles: Switzerland (2026 country profile)",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/switzerland",
+      "funding_note": "Commonwealth Fund, a private US foundation that supports universal coverage.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "bfs-hospitals-2024",
+      "title": "Statistik der Spitalbetriebe 2024: Spitäler machten 2024 nahezu 350 Millionen Franken Verlust (press release, 25 November 2025)",
+      "publisher": "Bundesamt für Statistik (Swiss Federal Statistical Office)",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36296487/master",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "kff-intl-prices-2025",
+      "title": "How do healthcare prices and utilization in the United States compare to peer nations?",
+      "publisher": "Peterson-KFF Health System Tracker",
+      "authors": "Tevis D, McGough M, Cubanski J, Rae M, Cox C",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://www.healthsystemtracker.org/chart-collection/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/",
+      "funding_note": "Peterson Center on Healthcare and KFF partnership; nonpartisan.",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "note": "Queue item trackb-03, run 1 of 2-3: 20 USA claims from 10 sources (MedPAC hospital and physician margins, RAND Round 5.1, CBO 2022, Oregon cap, Maryland model, reference pricing, cost shifting). Opus review failed 8, all rewritten and passed re-review. Peer countries, cross-country evidence and savings arithmetic remain."
+    },
+    {
+      "date": "2026-12-10",
+      "note": "Queue item trackb-03, run 2: 21 claims from 9 new sources for Germany, France, the Netherlands, Switzerland and cross-country price comparisons. The Opus review failed 1 claim (FRA-price_level-005); it failed again after a rewrite and was deleted."
+    }
+  ]
+}

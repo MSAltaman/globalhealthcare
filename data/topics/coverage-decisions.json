@@ -3,14 +3,14 @@
   "title": "Who decides what's covered: insurers, denials and appeals",
   "question": "Who decides what care is covered and paid for, can a claim or treatment be refused, how do patients appeal, and may insurers make a profit on basic coverage?",
   "blueprint_part": 2,
-  "status": "draft",
+  "status": "verified",
   "updated": "2026-12-10",
   "indicators": [],
   "sections": {
     "cross_country": [
       {
         "id": "ALL-coverage_decisions-001",
-        "statement": "A cross-sectional study of health technology assessment for cancer medicines in Canada, England, France, Germany, Italy, Japan, Australia and New Zealand found clinical benefit was a criterion everywhere; only Germany required surrogate endpoints to be validated, all except Germany included formal cost-effectiveness analysis, and only England and Japan set a cost-effectiveness threshold.",
+        "statement": "In the eight countries compared, a new medicine's therapeutic impact on clinical outcomes was a criterion everywhere; only Germany's HTA agency required surrogate endpoints to be validated, every country except Germany included formal cost-effectiveness analyses, and only England and Japan specified a cost-effectiveness threshold.",
         "valence": "neutral",
         "source_id": "lancetonc-2023-hta-cancer",
         "locator": {
@@ -23,14 +23,15 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2021-2022"
       },
       {
         "id": "ALL-coverage_decisions-002",
-        "statement": "Of 34 indications for 15 top-selling US cancer medicines, Germany reimbursed all 34, Italy recommended 32, Japan reimbursed 28, Australia, Canada, England and France each recommended 27 (79%), and New Zealand 12.",
+        "statement": "Of 34 indications for top-selling US cancer medicines, Germany reimbursed all 34, Italy recommended 32, Japan reimbursed 28, Australia, Canada, England and France each recommended 27 (79%), and New Zealand 12.",
         "valence": "neutral",
         "source_id": "lancetonc-2023-hta-cancer",
         "locator": {
@@ -43,8 +44,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2021-2022"
       },
@@ -63,8 +65,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2021-2022"
       },
@@ -83,8 +86,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2021-2022"
       }
@@ -92,7 +96,7 @@
     "USA": [
       {
         "id": "USA-coverage_decisions-001",
-        "statement": "KFF found that insurers selling plans on HealthCare.gov denied 19% of in-network claims and 37% of out-of-network claims in 2024, 20% of all claims combined, with little change from 2023.",
+        "statement": "Insurers selling plans on HealthCare.gov denied 19% of in-network claims and 37% of out-of-network claims in 2024, 20% of all claims combined, with little change from 2023.",
         "valence": "weakness",
         "source_id": "kff-denials-2024",
         "locator": {
@@ -105,54 +109,57 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-coverage_decisions-002",
-        "statement": "In-network denial rates among HealthCare.gov insurers ranged from 3% to 36% in 2024; 17 of 157 reporting insurers denied under 10% and 26 denied 25% or more, KFF reported.",
+        "statement": "In-network denial rates among HealthCare.gov insurers ranged from 3% to 36% in 2024; 17 of 157 reporting insurers denied under 10% and 26 denied 25% or more.",
         "valence": "weakness",
         "source_id": "kff-denials-2024",
         "locator": {
           "section": "Insurer-level claims denials data",
-          "char_start": 6499,
+          "char_start": 6145,
           "char_end": 6721,
-          "passage_sha256": "428ecfa90214d82c6f9f5a16cb64b47abef21f024239a63ade37cee159f64a92",
-          "head_sha256": "d00e077b3e51f8ae25535dc1cc1e3382dced27463b0470ddf32c35a6da06c82d",
+          "passage_sha256": "8653936f9422f60ffe7858817e305aa45639a065cf715bf1effae65c366a9bf4",
+          "head_sha256": "94329565a7a98d15546159ec11ca2edb392d1813cabb45fa639d6024343e9781",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-coverage_decisions-003",
-        "statement": "Where reasons were reported for in-network denials by HealthCare.gov insurers in 2024, 36% were coded 'other' and 25% administrative; 9% were for missing prior authorization or referral and 5% for lack of medical necessity, and insurers do not report which services were denied.",
+        "statement": "In the limited reason data available for in-network denials in 2024, insurers most often cited 'other' (36%) and administrative reasons (25%); 9% of denials were for missing prior authorization or referral and 5% for lack of medical necessity, and insurers do not report which services were denied.",
         "valence": "neutral",
         "source_id": "kff-denials-2024",
         "locator": {
           "section": "Key Takeaways",
-          "char_start": 2277,
+          "char_start": 2203,
           "char_end": 2605,
-          "passage_sha256": "2e8c3633471855828fbdd670b2c0d58eaf83b8a620d45447e42b8ea796636a82",
-          "head_sha256": "ee1f98487bd07a4f8a14368b35818bb7cc9c2fbe114cb91b1fc8630091dc8b20",
+          "passage_sha256": "ca18b8a752f775480b1aa760183c3b4463912bf809ccc42f9d431cfdd4f9c87f",
+          "head_sha256": "fc139ee99dac14911894e020683410db8b90b83133d1b020ce67d19d5392cc9b",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-coverage_decisions-004",
-        "statement": "Fewer than 1% of denied HealthCare.gov claims were appealed in 2024, and insurers upheld 66% of the appeals they received; enrollees filed at least 5,881 external appeals, KFF found.",
+        "statement": "Fewer than 1% of denied claims were appealed and insurers upheld 66% of appeals; Marketplace enrollees filed at least 5,881 external appeals in 2024, equal to 4% of upheld internal appeals.",
         "valence": "weakness",
         "source_id": "kff-denials-2024",
         "locator": {
@@ -165,49 +172,52 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-coverage_decisions-005",
-        "statement": "HHS's inspector general estimated that 13% of prior authorization requests denied by 15 large Medicare Advantage organizations in the first week of June 2019 met Medicare coverage rules, meaning they would likely have been approved under traditional Medicare.",
+        "statement": "Of the 12,273 prior authorization denials issued by 15 selected Medicare Advantage organizations in the first week of June 2019, an estimated 13% met Medicare coverage rules, so the services would likely have been approved under traditional Medicare.",
         "valence": "weakness",
         "source_id": "oig-2022-ma-denials",
         "locator": {
           "section": "Findings",
           "page": 13,
-          "char_start": 29159,
+          "char_start": 29049,
           "char_end": 29433,
-          "passage_sha256": "e5b284fa298a940332bd367ee05f2114dafce134110dfe92e4eaeda01ee448e8",
-          "head_sha256": "25d6a9a1d7631e0ef0f8b4f4058df6ff9452617f409d1a856ea1c7c1784d8042",
+          "passage_sha256": "4efede5ebeaef88da2223c487da24810c366bcfba2cc7ffbcc13adcc5c3483b8",
+          "head_sha256": "e25fb2e4f44525af843556c733515e46ae75fd4de24f599bb1c4ef3225ec5034",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       },
       {
         "id": "USA-coverage_decisions-006",
-        "statement": "A quarter (26%) of the 1,000 physicians in the American Medical Association's 2025 survey reported that prior authorization had caused a serious adverse event for one of their patients.",
+        "statement": "In the AMA's 2025 prior authorization physician survey, 26% of physicians said prior authorization had caused a serious adverse event for one of their patients.",
         "valence": "weakness",
         "source_id": "ama-pa-survey-2025",
         "locator": {
           "page": 1,
           "char_start": 2248,
-          "char_end": 2360,
-          "passage_sha256": "160b8b9f8a2c367c348e2319c841a6f12b6a95323b39c5ad864ec689daa24385",
+          "char_end": 2417,
+          "passage_sha256": "a5f8837da48e3393e58df97e18c3fca509cd935db7bc61bda38d8b39423dad61",
           "head_sha256": "5b1ada1dbb0a97e631cc436c834542e3b748817fdd2665a6bd38dc77a2e1e8b2",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       }
@@ -215,40 +225,22 @@
     "CAN": [
       {
         "id": "CAN-coverage_decisions-001",
-        "statement": "In Canada every permanent resident is entitled to medically necessary hospital and physician services with no out-of-pocket payment.",
+        "statement": "Under Canada's 13 provincial and territorial insurance plans, which must meet the Canada Health Act's federal standards, every permanent resident is entitled to medically necessary hospital and physician services with no out-of-pocket payment.",
         "valence": "strength",
         "source_id": "cwf-can",
         "locator": {
           "section": "Overview",
-          "char_start": 1132,
+          "char_start": 877,
           "char_end": 1253,
-          "passage_sha256": "12986420f10ac42502e92f80e92354e7f75904d44d2d9f1413729eb8257f20cc",
-          "head_sha256": "f5dc5fee476430744ff93d1a9a5771ae9511ca528fb03cc8dfff9d614a1e5bca",
+          "passage_sha256": "485a9f180efa798c7fadced42dd95a79e6d5744c4f7d77803db0a57e19414aa2",
+          "head_sha256": "5e9f4bbecc983f2f1274fc001467425bc526d1a24eb22242764f00b251b4c4e9",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
-        }
-      },
-      {
-        "id": "CAN-coverage_decisions-002",
-        "statement": "Each Canadian province and territory decides which services count as medically necessary and are therefore covered, so access to dental care, eye care and prescription drugs varies from province to province.",
-        "valence": "weakness",
-        "source_id": "cwf-can",
-        "locator": {
-          "section": "Overview",
-          "char_start": 1254,
-          "char_end": 1513,
-          "passage_sha256": "dd977bd42d415361defe92582c0325fe69286dac6a2c2d5f854b5f6666a5dc47",
-          "head_sha256": "9d5c417abad204b80381ba6315a699c85872f69615a8696739cba718629c4d5d",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -268,13 +260,14 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "GBR-coverage_decisions-002",
-        "statement": "NICE judges the value of treatments by the quality-adjusted life years (QALYs) patients are expected to gain, and QALYs underpin a cost-effectiveness threshold, according to the Commonwealth Fund profile.",
+        "statement": "NICE judges the value of treatments by the quality-adjusted life years (QALYs) patients are expected to gain, and QALYs underpin a cost-effectiveness threshold.",
         "valence": "neutral",
         "source_id": "cwf-gbr",
         "locator": {
@@ -287,8 +280,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -308,8 +302,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -327,8 +322,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -348,8 +344,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -367,14 +364,15 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       },
       {
         "id": "FRA-coverage_decisions-003",
-        "statement": "French patients who see a specialist without a referral from their attending physician are reimbursed at a reduced rate of 30% instead of the maximum 70%, with exceptions for some care for under-26s and all pregnancy-related care.",
+        "statement": "Patients who bypass their attending physician's referral are reimbursed at a reduced rate of 30%, while certain care for under-26s and all pregnancy-related care is exempt and reimbursed at the maximum 70% without a referral.",
         "valence": "neutral",
         "source_id": "cwf-fra",
         "locator": {
@@ -387,29 +385,31 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
     "NLD": [
       {
         "id": "NLD-coverage_decisions-001",
-        "statement": "Dutch residents must buy statutory health insurance from private nonprofit insurers, which must accept every applicant.",
+        "statement": "All residents, apart from some groups such as certain foreign students, undocumented migrants and asylum seekers, must buy statutory health insurance from private nonprofit insurers, which must accept every applicant.",
         "valence": "strength",
         "source_id": "cwf-nld",
         "locator": {
           "section": "Overview",
-          "char_start": 1004,
+          "char_start": 884,
           "char_end": 1148,
-          "passage_sha256": "61cb70152308dd2915aedc09b8a49abb9c848005c5851d698234e36fffd7787b",
-          "head_sha256": "ca85b22a12a695e070af31fb96adbb40b565cf768d639f7ca2ffc5caa80651fd",
+          "passage_sha256": "aa40c665901c051a167c33c7841ad2cfa484c8ec6e8c62b000c0742edfe48417",
+          "head_sha256": "4cb794335b01dae482032e24627b54e4437044b84e7b8913f1832ae05638cc38",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -427,8 +427,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -446,8 +447,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -465,8 +467,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -486,13 +489,14 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "CHE-coverage_decisions-002",
-        "statement": "In Switzerland the Federal Council sets the legal framework for what basic insurance covers, while the 26 cantons run service delivery, hospital planning and public health, which the Commonwealth Fund says causes variation in access and efficiency.",
+        "statement": "In Switzerland the Federal Council sets the legal framework for what basic insurance covers, while the 26 cantons run service delivery, hospital planning and public health, which gives regional flexibility but creates variation in access and efficiency.",
         "valence": "weakness",
         "source_id": "cwf-che",
         "locator": {
@@ -505,8 +509,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -524,8 +529,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -545,27 +551,29 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "AUS-coverage_decisions-002",
-        "statement": "Only registered health insurers may sell private health insurance in Australia, typically as hospital, extras or ambulance cover.",
+        "statement": "Only registered health insurers may offer private health insurance, which is usually split into hospital, extras and ambulance cover.",
         "valence": "neutral",
         "source_id": "cwf-aus",
         "locator": {
           "section": "The role of private health insurance",
-          "char_start": 10942,
+          "char_start": 10698,
           "char_end": 11096,
-          "passage_sha256": "bae950f29ba175ae37807d167dfc9ff0308d62c7c71b1eb7d2ef4e944a8381c6",
-          "head_sha256": "bbb9ebe6b42bb8785e5a285f9b065528f91c9f2dcf7227bb7dbaa3bef92480c1",
+          "passage_sha256": "9a652ba173efdee42a0b7021bf2465d001bce8ce3ae513eb7f478c615dcafc3f",
+          "head_sha256": "6f651448641a846bb09acba22a762b1619c65dd62d7e6a08b4711513fc5b0449",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-10"
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ]
@@ -697,5 +705,10 @@
       "accessed": "2026-12-10"
     }
   ],
-  "changelog": []
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "note": "Queue item coverage-1: 27 claims (USA 6, CAN 1, GBR 2, DEU 2, FRA 3, NLD 4, CHE 3, AUS 2, cross-country 4) from 11 sources. Opus review failed 15 of 28; 14 rewritten claims passed re-review and one (Canada, provincial coverage variation) was deleted after failing twice."
+    }
+  ]
 }

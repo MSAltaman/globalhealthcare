@@ -61,8 +61,8 @@ def test_topic_queue_is_valid_and_covers_every_country_once():
               if item["topic"] == "access-timeliness" and not item.get("follow_up") for c in item["countries"]]
     assert len(listed) == len(set(listed))
     assert set(listed) == validate.known_countries()
-    first_open = next(i for i in cfg["queue"] if i["status"] == "open")
-    assert topics.next_item(cfg)["id"] == first_open["id"]
+    first_open = next((i for i in cfg["queue"] if i["status"] == "open"), None)
+    assert topics.next_item(cfg) == first_open
 
 
 def test_eurostat_latest_takes_newest_non_null():

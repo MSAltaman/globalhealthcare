@@ -3,7 +3,7 @@
   "title": "Access and timeliness",
   "question": "Can people get care when they need it, without waiting too long or going without because of cost or distance?",
   "blueprint_part": 6,
-  "status": "verified",
+  "status": "needs_review",
   "updated": "2026-12-10",
   "indicators": [
     "OECD_WAIT_HIP",
@@ -93,6 +93,28 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
+      },
+      {
+        "id": "ALL-access_timeliness-002",
+        "statement": "In Commonwealth Fund survey data for ten countries, on average almost one in five people (18%) said they waited more than a week to see a GP or nurse and 57% waited two days or longer, with the longest waits in Canada, New Zealand and France.",
+        "valence": "neutral",
+        "source_id": "oecd-hag-2025",
+        "locator": {
+          "figure": "Figure 5.13, left panel",
+          "page": 112,
+          "char_start": 338645,
+          "char_end": 338888,
+          "passage_sha256": "35865fb027c7778560470701710e989d6e063ecf11979ef8cddab77f58b26345",
+          "head_sha256": "41f2c567e03cf0cce32243f537aa804d51a1dfb186c7b48e68928f31f2b5534e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
       }
     ],
     "ARG": [
@@ -183,6 +205,27 @@
           "char_start": 22104,
           "char_end": 22381,
           "passage_sha256": "4e5e27027f245189ed437e301c41e84cdaf53b2b736a0021b1c1bf60135c87bb"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "ARG-access_timeliness-006",
+        "statement": "Alongside contributory social insurance (obras sociales, covering 38% of the population) and prepaid private plans (5%), Argentina's tax-funded public system gives every citizen the right to free care.",
+        "valence": "strength",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Introducción",
+          "page": 1,
+          "char_start": 3106,
+          "char_end": 3546,
+          "passage_sha256": "74cc8f35fce5d8797c3ea7db7e3cdb856d1d13b87e19b4f112c1070648d774f1",
+          "head_sha256": "fbe008c521eab1f5f354e998d51a5c9ac8b5b23fe11eff4c719735c5ba2a69ba",
+          "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
@@ -1023,6 +1066,27 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2021
+      },
+      {
+        "id": "CHN-access_timeliness-002",
+        "statement": "China's number of general practitioners per 10,000 people rose from 0.81 in 2012 to 3.08 in 2021, meeting the goal set in 2012 of roughly 2-3 qualified GPs per 10,000 urban and rural residents by 2020.",
+        "valence": "strength",
+        "source_id": "gp-alloc-2023",
+        "locator": {
+          "section": "Results",
+          "char_start": 27812,
+          "char_end": 28201,
+          "passage_sha256": "47a1b2c14eb9ffb1f03052cccd6ee0cdea8974bb3c11bb77f67ba3be4f6c7a9c",
+          "head_sha256": "88917d3e0f83655c23e3c22e89389fdbeb7e6f3cf8590cc40ec8505d660abaf3",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2021
       }
     ],
     "COL": [
@@ -1142,6 +1206,27 @@
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
+      },
+      {
+        "id": "CRI-access_timeliness-004",
+        "statement": "A 2026 study describes Costa Rica's predominantly public health system as having made significant progress in health coverage and outcomes.",
+        "valence": "strength",
+        "source_id": "gacsanit-2026",
+        "locator": {
+          "section": "Abstract",
+          "page": 1,
+          "char_start": 2699,
+          "char_end": 2871,
+          "passage_sha256": "79b529682c04d2b5ef7a95d00a7f157d4e6eadd3049cfc7365e69fffb6d1ce89",
+          "head_sha256": "94040e47fc99e6cb7f446de42234a34b9147f1c5d995ba1db68312cb85a64c77",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
       }
     ],
     "CUB": [
@@ -1164,6 +1249,28 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2026
+      },
+      {
+        "id": "CUB-access_timeliness-002",
+        "statement": "PAHO reports that, despite economic constraints, routine childhood immunisation coverage in Cuba stayed consistently high from 2019 to 2024, remaining above the 95% level recommended for herd immunity despite slight dips in 2020 and 2023.",
+        "valence": "strength",
+        "source_id": "paho-phsa-2026",
+        "locator": {
+          "section": "Health status, vaccination coverage",
+          "page": 3,
+          "char_start": 6072,
+          "char_end": 6801,
+          "passage_sha256": "1177c9266645e34c9f2d783b646d4bcd5cddb3beec072fb14dfe3032b3e9a2c8",
+          "head_sha256": "c6fea5ea81573365670e669be7285622610235a1af4a599b40436f5f42b386f8",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2019-2024"
       }
     ],
     "CYP": [
@@ -2866,6 +2973,26 @@
           "checked_on": "2026-12-09",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
+      },
+      {
+        "id": "KOR-access_timeliness-002",
+        "statement": "A 2026 study comparing the two countries found that health care use was higher in South Korea than in the US at every income level.",
+        "valence": "strength",
+        "source_id": "us-kor-ineq-2026",
+        "locator": {
+          "section": "Results, Health Care Utilization",
+          "char_start": 23865,
+          "char_end": 23966,
+          "passage_sha256": "b7c3c013a2aa31261d85a2cb143d1e3eddec3eaf0e13b3301ca440c4d3490471",
+          "head_sha256": "f1b16fefd3c9b503e8be6e87083c58c61fae00c545211feb2f783a59034c87ac",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement), re-review after rewrite"
+        }
       }
     ],
     "LTU": [
@@ -3597,6 +3724,26 @@
           "checked_on": "2026-12-09",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
+      },
+      {
+        "id": "NZL-access_timeliness-005",
+        "statement": "New Zealand's emergency department six-hour performance in the quarter to September 2025 was higher than in the same quarter a year earlier despite 7.4% more presentations, meaning 14,675 more patients were seen within six hours.",
+        "valence": "strength",
+        "source_id": "moh-targets-brief-2026",
+        "locator": {
+          "page": 2,
+          "char_start": 2396,
+          "char_end": 2626,
+          "passage_sha256": "fbc3713e13b08e260560edd8e48b2dc356c59a89354a72b48a6daf24b3de0bbf",
+          "head_sha256": "9e4f152e032169c1e2427c8d131258bfa790deb357a3e74d7b4089b1d7330a27",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
       }
     ],
     "PER": [
@@ -4057,6 +4204,28 @@
           "passage_found": "pass",
           "supports": "pass",
           "checked_on": "2026-12-09",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "SVK-access_timeliness-005",
+        "statement": "In Slovakia in 2024, unlike in many EU countries, people at risk of poverty and everyone else reported nearly the same level of unmet need for medical care (due to cost, distance or waiting times).",
+        "valence": "strength",
+        "source_id": "chp-svk-2025",
+        "locator": {
+          "section": "5.2 Accessibility",
+          "page": 12,
+          "char_start": 75340,
+          "char_end": 75614,
+          "passage_sha256": "f2cc35d2cd82a6b22c6a386ceb0bc9c14e223f43681d97ff38ac01ed65866c53",
+          "head_sha256": "78a21306a30035fb3fdd76add9911e7b5e5bcd4876a18047af855df06fcb4ba1",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
@@ -4578,6 +4747,28 @@
           "checked_on": "2026-12-10",
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
+      },
+      {
+        "id": "USA-access_timeliness-005",
+        "statement": "MedPAC's 2025 access survey found that, of people looking for a new clinician, Medicare beneficiaries more often secured a first visit within two weeks than privately insured people did: 38% versus 28% for a new primary care provider, and 34% versus 28% for a new specialist.",
+        "valence": "strength",
+        "source_id": "medpac-2026-physician",
+        "locator": {
+          "figure": "Figure 4-2",
+          "page": 12,
+          "char_start": 24615,
+          "char_end": 24988,
+          "passage_sha256": "aff0156d8d47d22a971230b3f2971aa0cb737c03f20551f1e54dd52c7e4991e3",
+          "head_sha256": "07b3bad09ebe79a18bc48ebbd2233624b7bfd2bdccafcc8307c85c2cb9bbf4d6",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-10",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
       }
     ]
   },
@@ -5390,6 +5581,18 @@
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13007125",
       "accessed": "2026-12-10",
       "content_sha256": "923fd2a0a0f833ba63f803b42761916307cf9d8c6719f57f2b1e218ac810eac7"
+    },
+    {
+      "id": "medpac-2026-physician",
+      "title": "Report to the Congress: Medicare Payment Policy, March 2026. Chapter 4: Physician and other health professional services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch4_MedPAC_Report_To_Congress_SEC.pdf",
+      "funding_note": "Congressional advisory commission; access survey fielded by Gallup, July-September 2025.",
+      "accessed": "2026-12-10",
+      "content_sha256": "719b4ff34b7eab5ddceef6dc91142bd09b06ccffe688b114f9485ac42cc2da2a"
     }
   ],
   "changelog": [
@@ -5428,6 +5631,10 @@
     {
       "date": "2026-12-10",
       "note": "Combined access-1b and access-3 to access-7 from PRs #79-#84 into one change. For access-1's countries and the cross-country section, access-7's version is used: it was built on access-1b and re-checked those claims last."
+    },
+    {
+      "date": "2026-12-10",
+      "note": "Queue item access-1c (follow-up): strength claims added for USA, ARG, CHN, CRI, CUB, KOR, NZL, SVK; restored cross-country claim ALL-access_timeliness-002 (waits over a week for a GP or nurse, 'on average'). 1 new source (MedPAC March 2026 Ch 4). Opus review failed 1, rewritten and passed. No strength found for ECU."
     }
   ]
 }

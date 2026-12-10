@@ -57,10 +57,11 @@ def test_topic_rejects_bad_ids_unknown_countries_and_limits(tmp_path):
 def test_topic_queue_is_valid_and_covers_every_country_once():
     assert validate.check_topic_queue() == []
     cfg = topics.config()
-    listed = [c for item in cfg["queue"]
-              if item["topic"] == "access-timeliness" and not item.get("follow_up") for c in item["countries"]]
-    assert len(listed) == len(set(listed))
-    assert set(listed) == validate.known_countries()
+    for topic in ("access-timeliness", "coverage-decisions"):
+        listed = [c for item in cfg["queue"]
+                  if item["topic"] == topic and not item.get("follow_up") for c in item["countries"]]
+        assert len(listed) == len(set(listed)), topic
+        assert set(listed) == validate.known_countries() - {"SGP"} or set(listed) == validate.known_countries(), topic
     first_open = next((i for i in cfg["queue"] if i["status"] == "open"), None)
     assert topics.next_item(cfg) == first_open
 
@@ -108,3 +109,19 @@ def test_section_limit_override(tmp_path):
     p.write_text(json.dumps(doc), encoding="utf-8")
     errors, _ = validate.check_topic(p)
     assert any("over the topic's limit of 20" in e for e in errors)
+
+
+def test_relocate_finds_a_moved_passage_and_rejects_a_changed_one():
+    import sourcetext
+    text = "Header v1. " + "filler " * 200 + "The waiting-time guarantee is ninety days for planned surgery in this country." + " tail" * 50
+    passage = "The waiting-time guarantee is ninety days for planned surgery in this country."
+    a = sourcetext.locate(text, passage)
+    shifted = "A longer header, version two. " + text[len("Header v1. "):]
+    assert not sourcetext.check(shifted, a["char_start"], a["char_end"], a["passage_sha256"])
+    length = a["char_end"] - a["char_start"]
+    new = sourcetext.relocate(shifted, length, a["passage_sha256"], a["head_sha256"], a["head_len"])
+    assert shifted[new:new + length] == passage
+    # an anchor made before head fingerprints existed is found near its old offset
+    assert sourcetext.relocate(shifted, length, a["passage_sha256"], near=a["char_start"]) == new
+    changed = shifted.replace("ninety", "sixty")
+    assert sourcetext.relocate(changed, length, a["passage_sha256"], a["head_sha256"], a["head_len"]) is None

@@ -318,6 +318,15 @@
               "type": "string",
               "pattern": "^[0-9a-f]{64}$",
               "description": "Fingerprint of the supporting passage. The passage itself is never stored."
+            },
+            "head_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Fingerprint of the passage's first head_len characters, so verify_claims.py can find the passage again if the source text shifts. Not the text itself."
+            },
+            "head_len": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         },

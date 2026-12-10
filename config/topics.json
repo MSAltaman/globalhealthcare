@@ -64,9 +64,234 @@
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
+    },
+    "price-level": {
+      "kind": "investigation",
+      "title": "The all-payer price level that keeps providers viable",
+      "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-03-price-level.md",
+      "report": "docs/research/trackb-03-price-level.md",
+      "label": "Track B, investigation 3",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-02-market-structure.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: costs and margins by hospital type, tested price levels (Maryland, Montana, Oregon, other states), cost response, physician practices, savings at 120-200% of Medicare, peer countries"
+      ],
+      "preferred_sources": [
+        "MedPAC, CMS cost reports, Maryland HSCRC, state employee plan reports, GAO, CBO",
+        "Peer-reviewed studies of hospital prices, cost shifting and closures",
+        "RAND, Urban Institute, KFF, Commonwealth Fund, Brookings, AEI (stance noted); AHA only as a labelled position",
+        "European Observatory reviews and OECD for peer countries"
+      ],
+      "max_claims_per_country": 5,
+      "max_claims_by_section": {
+        "USA": 20
+      },
+      "max_cross_country_claims": 10,
+      "max_claims_per_run": 25
+    },
+    "coverage-decisions": {
+      "kind": "topic",
+      "title": "Who decides what's covered: insurers, denials and appeals",
+      "question": "Who decides what care is covered and paid for, can a claim or treatment be refused, how do patients appeal, and may insurers make a profit on basic coverage?",
+      "blueprint_part": 2,
+      "indicators": [],
+      "find": [
+        "Who decides the benefit package and on what evidence (health technology assessment bodies, ministries, sickness funds, insurers)",
+        "The role of insurers or funds: single public payer, non-profit funds, private insurers; whether profit is allowed on basic coverage, and any limits on margins or reserves",
+        "Prior approval or authorisation requirements and how often care is refused, where measured",
+        "Claim denial or rejection rates where measured (for the US: KFF analysis of federal marketplace data, HHS OIG on Medicare Advantage, AMA prior-authorisation survey)",
+        "How patients appeal a refusal, how often they do, and how often appeals succeed",
+        "Ownership links between insurers and providers or pharmacies, and rules on them (see Track B 02 for the US)",
+        "Reforms in the last five years and their measured effect"
+      ],
+      "preferred_sources": [
+        "European Observatory Health Systems in Transition reviews and Country Health Profiles",
+        "OECD Health at a Glance and health system characteristics surveys",
+        "Commonwealth Fund International Health Care System Profiles",
+        "National insurance regulators, ombudsmen and appeal bodies",
+        "KFF, HHS OIG, CMS, GAO for the US",
+        "Peer-reviewed studies on benefit decisions, prior authorisation and denials"
+      ],
+      "max_claims_per_country": 6,
+      "max_cross_country_claims": 10
     }
   },
   "queue": [
+    {
+      "id": "trackb-03",
+      "topic": "price-level",
+      "countries": [
+        "USA",
+        "DEU",
+        "FRA",
+        "NLD",
+        "CHE"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "note": "Track B investigation 03. May take two or three runs on the same branch."
+    },
+    {
+      "id": "access-1c",
+      "topic": "access-timeliness",
+      "countries": [
+        "USA",
+        "ARG",
+        "CHN",
+        "CRI",
+        "CUB",
+        "ECU",
+        "KOR",
+        "NZL",
+        "SVK"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "follow_up": true,
+      "note": "These countries have no strength claim. Add at least one where a source supports it (for the US, for example, waits for specialists or elective surgery shorter than in many peers, from a source the agent can download such as OECD Health at a Glance text or the Commonwealth Fund survey report). Where a section is at 6 claims, replace a neutral claim. Also restore the deleted cross-country claim on waits of over a week for a GP or nurse, keeping 'on average' as the source says."
+    },
+    {
+      "id": "coverage-1",
+      "topic": "coverage-decisions",
+      "countries": [
+        "USA",
+        "CAN",
+        "GBR",
+        "DEU",
+        "FRA",
+        "NLD",
+        "CHE",
+        "AUS"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "note": "Includes the cross-country claims from comparative sources."
+    },
+    {
+      "id": "access-1d",
+      "topic": "access-timeliness",
+      "countries": [
+        "PAN",
+        "DOM",
+        "TWN",
+        "SGP"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null,
+      "follow_up": true,
+      "note": "Not covered by access-6 or access-7: no usable source was downloaded. Try PAHO, the OECD/World Bank Health at a Glance: Latin America and the Caribbean, and official Taiwanese sources and Singapore's Ministry of Health (Ministry of Health and Welfare, National Health Insurance Administration)."
+    },
+    {
+      "id": "coverage-2",
+      "topic": "coverage-decisions",
+      "countries": [
+        "SWE",
+        "NOR",
+        "DNK",
+        "FIN",
+        "NZL",
+        "JPN",
+        "KOR",
+        "ITA"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "coverage-3",
+      "topic": "coverage-decisions",
+      "countries": [
+        "ESP",
+        "PRT",
+        "IRL",
+        "BEL",
+        "AUT",
+        "ISL",
+        "LUX",
+        "ISR"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "coverage-4",
+      "topic": "coverage-decisions",
+      "countries": [
+        "POL",
+        "CZE",
+        "HUN",
+        "SVK",
+        "SVN",
+        "EST",
+        "LVA",
+        "LTU"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "coverage-5",
+      "topic": "coverage-decisions",
+      "countries": [
+        "HRV",
+        "ROU",
+        "BGR",
+        "CYP",
+        "MLT",
+        "GRC",
+        "TUR",
+        "SGP"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "coverage-6",
+      "topic": "coverage-decisions",
+      "countries": [
+        "MEX",
+        "BRA",
+        "CHL",
+        "COL",
+        "CRI",
+        "ARG",
+        "URY"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "coverage-7",
+      "topic": "coverage-decisions",
+      "countries": [
+        "PER",
+        "ECU",
+        "PAN",
+        "DOM",
+        "CUB",
+        "CHN",
+        "THA",
+        "TWN"
+      ],
+      "status": "open",
+      "branch": null,
+      "pr": null
+    },
     {
       "id": "trackb-02",
       "topic": "market-structure",

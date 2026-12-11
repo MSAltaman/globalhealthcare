@@ -3,8 +3,8 @@
   "title": "The all-payer price level that keeps providers viable",
   "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
   "blueprint_part": 8,
-  "status": "draft",
-  "updated": "2026-12-10",
+  "status": "verified",
+  "updated": "2026-12-11",
   "indicators": [],
   "sections": {
     "USA": [
@@ -448,14 +448,15 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2023
       },
       {
         "id": "USA-price_level-022",
-        "statement": "The Manhattan Institute, a think tank that argues against hospital rate regulation, reported that in 2024 the federal government's payments to Maryland hospitals for equivalent Medicare inpatient services were 37% higher than in the rest of the country.",
+        "statement": "The Manhattan Institute reported that in 2024 the federal government's payments to Maryland hospitals for equivalent Medicare inpatient services were 37% higher than in the rest of the country.",
         "valence": "neutral",
         "source_id": "mi-2026-maryland",
         "locator": {
@@ -469,8 +470,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -490,8 +492,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       },
@@ -511,8 +514,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       }
@@ -1242,6 +1246,10 @@
     {
       "date": "2026-12-10",
       "note": "Queue item trackb-03, run 2: 21 claims from 9 new sources for Germany, France, the Netherlands, Switzerland and cross-country price comparisons. The Opus review failed 1 claim (FRA-price_level-005); it failed again after a rewrite and was deleted."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Queue item trackb-03b: 4 USA claims (private insurance spending on hospital and physician services; Maryland rate level and spending) from 2 new sources. The Opus review failed 1 claim (USA-price_level-022, stance wording in the statement); it passed after a rewrite."
     }
   ]
 }

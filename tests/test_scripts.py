@@ -196,3 +196,31 @@ def test_indicator_info_benchmarks_reproduce_scores():
     posts = score.goalposts([float(i) for i in range(1, 101)], "lower", True)
     assert abs(score.score_value(zero, "world", "lower", True, posts) - 0) < 0.01
     assert abs(score.score_value(hundred, "world", "lower", True, posts) - 100) < 0.01
+
+
+def test_spending_breakdown_rest_and_residual():
+    """Children are split out of their parent, the rest of the parent stays in a rest_of
+    segment, and whatever is left of the total goes to the residual segment."""
+    import fetch_indicators as fi
+    spec = {"dim": "PROVIDER", "segments": [
+        {"id": "hosp", "label": "H", "codes": ["HP1"]},
+        {"id": "prac", "label": "P", "codes": ["HP31"]},
+        {"id": "out_rest", "label": "O", "rest_of": "HP3", "children": ["HP31"]},
+        {"id": "adm_priv", "label": "A", "codes": ["HP73"]},
+        {"id": "adm_rest", "label": "R", "rest_of": "HP7", "children": ["HP73"]},
+        {"id": "other", "label": "X", "codes": ["HP8"], "residual": True},
+    ]}
+    def row(code, v, unit="PT_EXP_HLTH", year="2023", price="_Z"):
+        return {"REF_AREA": "AAA", "PROVIDER": code, "OBS_VALUE": str(v), "UNIT_MEASURE": unit,
+                "TIME_PERIOD": year, "PRICE_BASE": price}
+    rows = [row("_T", 100), row("HP1", 40), row("HP3", 30), row("HP31", 20), row("HP7", 10), row("HP8", 5),
+            row("_T", 1000, "USD_PPP_PS", price="V"), row("HP1", 400, "USD_PPP_PS", price="V"),
+            row("_T", 999, "USD_PPP_PS", price="Q"), row("_T", 100, year="2010")]
+    out = fi.spending_breakdown(rows, "AAA", spec, min_year=2015)
+    seg = {s["id"]: s for s in out["segments"]}
+    assert out["year"] == 2023 and out["total_usd_per_person"] == 1000
+    assert (seg["hosp"]["pct"], seg["prac"]["pct"], seg["out_rest"]["pct"]) == (40, 20, 10)
+    assert (seg["adm_priv"]["pct"], seg["adm_rest"]["pct"]) == (0, 10)  # HP7 not split by payer
+    assert seg["other"]["pct"] == 20  # HP8 plus the 15 points not reported in any category
+    assert round(sum(s["pct"] for s in out["segments"]), 6) == 100
+    assert seg["hosp"]["usd_per_person"] == 400 and seg["other"]["usd_per_person"] == 600

@@ -421,5 +421,181 @@
         "sex": "T"
       }
     }
-  ]
+  ],
+  "oecd_spending": {
+    "dataflow": "OECD.ELS.HD,DSD_SHA@DF_SHA,",
+    "source": "OECD Health Statistics, System of Health Accounts: current expenditure on health by provider and by function",
+    "note": "OECD System of Health Accounts (SHA 2011). Shares are of current health spending; dollars are per person, converted at purchasing power parities (current prices). Each country classifies its own providers, so a category such as administration can hold slightly different things in different countries.",
+    "by_provider": {
+      "dim": "PROVIDER",
+      "key": ".A.EXP_HEALTH.PT_EXP_HLTH+USD_PPP_PS._T._Z._T._T.._Z._Z.V+_Z",
+      "label": "Where the money goes: spending by type of provider",
+      "segments": [
+        {
+          "id": "hospitals",
+          "label": "Hospitals",
+          "codes": [
+            "HP1"
+          ]
+        },
+        {
+          "id": "practices",
+          "label": "Doctors' and dentists' practices",
+          "codes": [
+            "HP31",
+            "HP32"
+          ]
+        },
+        {
+          "id": "outpatient_other",
+          "label": "Other outpatient care (clinics, home health, therapists) or outpatient not split",
+          "rest_of": "HP3",
+          "children": [
+            "HP31",
+            "HP32"
+          ]
+        },
+        {
+          "id": "ltc",
+          "label": "Nursing homes and residential care",
+          "codes": [
+            "HP2"
+          ]
+        },
+        {
+          "id": "ancillary",
+          "label": "Labs, imaging and patient transport",
+          "codes": [
+            "HP4"
+          ]
+        },
+        {
+          "id": "retail",
+          "label": "Pharmacies and medical goods retailers",
+          "codes": [
+            "HP5"
+          ]
+        },
+        {
+          "id": "prevention",
+          "label": "Public health and prevention providers",
+          "codes": [
+            "HP6"
+          ]
+        },
+        {
+          "id": "admin_public",
+          "label": "Administration: government and social insurance agencies",
+          "codes": [
+            "HP71",
+            "HP72"
+          ]
+        },
+        {
+          "id": "admin_private",
+          "label": "Administration: private insurers",
+          "codes": [
+            "HP73"
+          ]
+        },
+        {
+          "id": "admin_other",
+          "label": "Administration not split by payer",
+          "rest_of": "HP7",
+          "children": [
+            "HP71",
+            "HP72",
+            "HP73"
+          ]
+        },
+        {
+          "id": "other",
+          "label": "Other and unknown",
+          "codes": [
+            "HP8",
+            "HP9",
+            "_U"
+          ],
+          "residual": true
+        }
+      ]
+    },
+    "by_function": {
+      "dim": "FUNCTION",
+      "key": ".A.EXP_HEALTH.PT_EXP_HLTH+USD_PPP_PS._T._Z.._T._T._Z._Z.V+_Z",
+      "label": "Where the money goes: spending by type of care",
+      "segments": [
+        {
+          "id": "curative",
+          "label": "Treatment and rehabilitation",
+          "codes": [
+            "HC1",
+            "HC2"
+          ],
+          "alt": [
+            "HC1HC2"
+          ]
+        },
+        {
+          "id": "ltc",
+          "label": "Long-term care (health)",
+          "codes": [
+            "HC3"
+          ]
+        },
+        {
+          "id": "ancillary",
+          "label": "Labs, imaging and transport billed separately",
+          "codes": [
+            "HC4"
+          ]
+        },
+        {
+          "id": "medicines",
+          "label": "Medicines and other non-durable goods",
+          "codes": [
+            "HC51"
+          ]
+        },
+        {
+          "id": "devices",
+          "label": "Medical devices and appliances",
+          "codes": [
+            "HC52"
+          ]
+        },
+        {
+          "id": "goods_other",
+          "label": "Medical goods not split",
+          "rest_of": "HC5",
+          "children": [
+            "HC51",
+            "HC52"
+          ]
+        },
+        {
+          "id": "prevention",
+          "label": "Prevention",
+          "codes": [
+            "HC6"
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "Governance and administration of financing",
+          "codes": [
+            "HC7"
+          ]
+        },
+        {
+          "id": "other",
+          "label": "Other and unknown",
+          "codes": [
+            "HC0"
+          ],
+          "residual": true
+        }
+      ]
+    }
+  }
 }

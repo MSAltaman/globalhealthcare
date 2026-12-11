@@ -3,7 +3,7 @@ title: Where the US health dollar goes, and who keeps it
 label: Track B, investigation 5
 date: 2026-12-11
 track: "Track B: implementing the best options in the US"
-summary: "No source splits the US health dollar cleanly into care, administration and profit. The best cross-country estimate attributes about 30% of the excess US spending over peers to administration and about half to higher prices for labour, drugs and equipment, and leaves about half unexplained. Measured insurer, hospital and PBM margins differ widely by sector and by how they are defined."
+summary: "No source splits the US health dollar cleanly into care, administration and profit. The best cross-country estimate attributes about 30% of the excess US spending over peers to insurer and provider administration and roughly a further quarter to drugs, wages and equipment, and leaves about half unexplained. Measured insurer, hospital and PBM margins differ widely by sector and by how they are defined."
 ---
 
 **How to read this:** every fact links to a claim checked against its source. **Atlas arithmetic** is a calculation made here from cited figures.

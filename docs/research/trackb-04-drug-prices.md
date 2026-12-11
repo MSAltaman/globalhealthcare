@@ -6,7 +6,7 @@ track: "Track B: implementing the best options in the US"
 summary: "Work in progress. Brand-name drugs cost about three to four times as much in the US as in peer countries, even after US rebates. Generics cost less in the US. Medicare negotiation has cut net prices on the drugs it covers by 22-45%, but those drugs are a small share of spending, and the evidence on what lower prices do to new medicines is still thin."
 ---
 
-**Work in progress.** This is run 2 of an expected two or three (run 2 added Canada, the UK, Japan, Australia and the CBO's innovation estimate). The price gap and the Medicare tools are covered. Who keeps the money between list and net price, the other peer countries, access to new medicines, most of the innovation evidence and the savings arithmetic are still to come (see section 10).
+**Work in progress.** This is run 3 of an expected three (run 3 added France's early access programme, a cross-country access-time monitor, one rebate study, a projection of US savings at peer prices and two innovation studies). The price gap, the Medicare tools, the peer-country methods and the savings projection are covered. Who keeps the money between list and net price, the VA, state boards and importation, launch-delay data and the savings arithmetic are still thin or missing (see section 10), so the item stays open.
 
 **How to read this.** Every fact links to a claim checked against its source. **Measured** means observed in real data. **Projection** or **model** means an estimate by the named body. **Atlas arithmetic** is a calculation done here from cited figures, shown so it can be checked; it is not a finding of any source.
 
@@ -48,7 +48,7 @@ Australia is not in this figure. On these figures the brand-name gap is largest 
 
 ## 3. Who keeps the money between list and net price
 
-Not covered yet. Track B 02 found that the three largest insurers' pharmacy businesses earn a large share of their profits, and that Part D enrollees are steered to their plan's own pharmacies. The split of rebates and fees among manufacturers, pharmacy benefit managers, insurers, wholesalers and pharmacies is for the next run.
+Only partly covered. Track B 02 found that the three largest insurers' pharmacy businesses earn a large share of their profits, and that Part D enrollees are steered to their plan's own pharmacies. One peer-reviewed study of company sales data found that US-level average rebates rose from 30% to 57% during 2011-19 in non-protected drug classes but stayed roughly constant in the protected classes. That is a past level (historical, 2011-19) and an observed pattern, not proof of cause [[USA-drug_prices-018]]. The split of rebates and fees among manufacturers, pharmacy benefit managers, insurers, wholesalers and pharmacies is not yet sourced: the FTC reports could not be downloaded.
 
 ## 4. US tools tested so far
 
@@ -78,7 +78,11 @@ The round 1 drugs reached about 8.8 million of 54 million Part D enrollees and m
 
 **Australia.** After a positive PBAC recommendation, listing involves negotiating a price and an approved ex-manufacturer price request reflecting the price the department agreed in principle [[AUS-drug_prices-001]]. Confidential arrangements mean public prices are not net prices.
 
-**Still to cover:** France (HAS and CEPS), launch delays and shortages.
+**France.** France's early access programmes appeared to be the most structured among four countries compared in a 2023 peer-reviewed paper: financed through social insurance, covering the periods before and after marketing authorisation and before reimbursement, and providing for data collection [[FRA-drug_prices-001]]. France's HAS/CEPS pricing rules themselves are not covered yet.
+
+**Access to new medicines (cross-country).** A monitor launched by the French national health insurer followed 50 medicines with a therapeutic improvement in England, France, Germany, Italy and Spain over 2017-2023. It concluded that early access schemes play a crucial role in accelerating access, and that they are particularly prevalent where reimbursement depends on health technology assessment and price negotiation (France, Italy, Spain) [[ALL-drug_prices-003]]. The authors work for the French national health insurer, a payer, so this is a payer-side view.
+
+**Still to cover:** HAS and CEPS pricing rules, launch delays and shortages.
 
 ## 6. Innovation: what the evidence and the projections say
 
@@ -86,11 +90,13 @@ One peer-reviewed simulation (Nature Biotechnology, 2024) estimated that the Inf
 
 CBO estimated that the law's drug pricing provisions, including but not only negotiation, would mean 13 fewer new drugs out of 1,300 over 30 years, a 1% reduction [[USA-drug_prices-015]]. It also estimated Medicare savings of $98.5 billion over 2022-2031 from the negotiation provisions [[USA-drug_prices-016]] and projected that any rise in launch prices in response to the inflation rebates would mainly affect Medicaid [[USA-drug_prices-017]]. These are CBO projections made in 2022, reached through KFF's summary, not measured outcomes.
 
+Two further studies point in different directions, and both are limited. A 2025 *Drug Discovery Today* study reported that manufacturers' R&D spending, biotechnology investment, acquisitions of clinical-stage firms and drug licensing all rose in the six quarters after the law passed, compared with the six before [[ALL-drug_prices-004]]. That is a short before-and-after window, so it cannot show the longer-run effect. A 2024 *Health Affairs* study of 155 oncology drugs approved in 2000-21 found that 57% of labelled indications and 68% of industry-sponsored trials came after approval, often near or after the dates when drugs are selected for negotiation [[ALL-drug_prices-005]]. This shows where negotiation could bite (follow-on research), not that it did.
+
 **Still to cover:** peer-reviewed estimates of how responsive innovation is to revenue, the US share of global pharmaceutical revenue, and industry estimates (labelled as positions).
 
 ## 7. Savings at peer price levels (atlas arithmetic)
 
-Not done yet. It needs total US net brand-name spending by payer, which no claim covers yet. Track B 01's drug-savings range of $0.09-0.2 trillion a year rests on sources outside this evidence file and will be rebuilt here from cited claims.
+No atlas arithmetic yet, because no claim gives total US net brand-name spending by payer. One published projection exists. A 2026 PNAS modelling study projected that pricing US outpatient prescription drugs comparably to Canada, France, Germany, Japan and the UK would save about $184 billion a year, or 51% for private insurers, 62% for Medicare and 35% for Medicaid [[USA-drug_prices-019]]. It is a **projection**, not measured savings, and its authors approximated US net spending by applying average rebate percentages to survey spending recorded before post-sale rebates [[USA-drug_prices-020]]. Track B 01's drug-savings range of $0.09-0.2 trillion a year rests on sources outside this evidence file and has not been rebuilt here.
 
 ## 8. The four lenses (provisional)
 
@@ -110,7 +116,8 @@ Track B 01 proposed all-payer drug negotiation. On this evidence the target is b
 - **CBO:** cbo.gov returned 403, so CBO's figures are cited via KFF's summary, not the CBO report.
 - **RAND/ASPE (aspe.hhs.gov, rand.org):** now return 403, so the five claims from it could not be re-checked by code in run 2; their support review passed in run 1.
 - **EFPIA W.A.I.T. 2024:** downloaded, but its country figures are charts that extract as unlabelled numbers, so they could not be anchored. Launch-delay evidence needs another source (Belgium's INAMI publishes an analysis of the 2026 indicator).
-- **FTC pharmacy benefit manager reports:** still not reachable (Track B 02).
+- **FTC pharmacy benefit manager reports:** still not reachable (403), so the split of the list-to-net gap among PBMs, insurers and pharmacies is missing.
+- **VA, state drug affordability boards, Florida importation, France's HAS/CEPS rules, launch delays and shortages:** not yet sourced; a fourth run is needed.
 - **Measured savings:** negotiated prices took effect only in January 2026; no measured spending data yet.
 - **No rebate data for peer countries,** so the net price gap is approximate.
 

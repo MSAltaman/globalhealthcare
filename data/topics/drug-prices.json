@@ -66,14 +66,16 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2023
       },
       {
         "id": "ALL-drug_prices-004",
-        "statement": "A Bentley University study reported that after the Inflation Reduction Act passed, drug manufacturers' R&D spending, biotechnology investment, acquisitions of clinical-stage firms and drug licensing all rose in the six quarters that followed compared with the six quarters before.",
+        "statement": "A 2025 Drug Discovery Today study reported that after the Inflation Reduction Act passed, drug manufacturers' R&D spending, biotechnology investment, acquisitions of clinical-stage firms and drug licensing all rose in the six quarters that followed compared with the six quarters before.",
         "valence": "neutral",
         "source_id": "ddt-ira-rd",
         "locator": {
@@ -85,8 +87,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -104,8 +108,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2021
       }
@@ -470,20 +476,22 @@
       },
       {
         "id": "USA-drug_prices-018",
-        "statement": "A Health Affairs study found that US-level average rebates (across all payers) rose from 30% to 57% between 2011 and 2019 in non-protected drug classes, but stayed roughly constant in the protected classes.",
+        "statement": "A Health Affairs study found that US-level average rebates rose from 30% to 57% during 2011-19 in non-protected drug classes, but stayed roughly constant in protected classes.",
         "valence": "neutral",
         "source_id": "pmc-partd-rebates",
         "locator": {
           "section": "Results",
-          "char_start": 22606,
+          "char_start": 22528,
           "char_end": 22747,
-          "passage_sha256": "7b3b27059677c90b25a59ceda96fd51c4855bb96bbd7fa23eb7f6a11d1e2f66d",
-          "head_sha256": "cbe22f77f141b09c3dcd46ce18d22376c76280b7a102e1b74161bad98d03e751",
+          "passage_sha256": "767decffbba8a916f911d16f286b8c7d8aea5ac2a5f968ecfe58d736945e85b5",
+          "head_sha256": "35fe4e51b6c71bffffe426eebc94434252bb9c1b3b85be6e8f0444ab899b7398",
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019,
         "historical": true
@@ -502,8 +510,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2022
       },
@@ -521,8 +531,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2022
       }
@@ -770,7 +782,7 @@
     "FRA": [
       {
         "id": "FRA-drug_prices-001",
-        "statement": "A 2023 comparison of early access programmes for medicines in France, Italy, Spain and the UK found France's to be the most structured: paid for through social insurance, covering the periods before and after marketing authorisation and before reimbursement, and collecting data on use.",
+        "statement": "A peer-reviewed comparison of early access programmes for medicines found that France's appeared to be the most structured: financed through social insurance, covering pre-marketing, post-marketing and pre-reimbursement phases, and providing for data collection.",
         "valence": "strength",
         "source_id": "pmc-france-eap",
         "locator": {
@@ -782,8 +794,10 @@
           "head_len": 32
         },
         "verification": {
-          "passage_found": "pending",
-          "supports": "pending"
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2023
       }
@@ -1035,6 +1049,10 @@
     {
       "date": "2026-12-11",
       "note": "trackb-04 run 2: 6 sources, 10 new claims (CBO via KFF, Canada, UK VPAG, Japan, Australia) plus DEU-002 re-anchored. Opus failed 3 of 10 new on first pass (CAN-001, CAN-002, AUS-001); rewritten, all passed re-review. 5 RAND/ASPE claims could not be re-checked by code because aspe.hhs.gov and rand.org return 403; their Opus support verdicts from run 1 stand and passage_found stays pending."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "trackb-04 run 3: 6 sources added (Part D rebates, France early access, access-time monitor, PNAS savings projection, two innovation studies), 7 new claims. Opus failed 2 of 7 on first pass (USA-018 scope, FRA-001 hedging); both rewritten and passed re-review. FTC reports returned 403."
     }
   ]
 }

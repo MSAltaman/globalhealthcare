@@ -24,7 +24,7 @@ if not BUNDLE.exists():
     pytest.skip("site data not built; run scripts/build_site_data.py", allow_module_level=True)
 
 WIDTHS = {"desktop": 1280, "phone": 390}
-TOP_PAGES = ["ranking", "financing", "drugs", "outcomes", "about"]
+TOP_PAGES = ["", "blueprint", "ranking", "research", "financing", "access", "workforce", "drugs", "outcomes", "countries", "about"]
 
 
 def country_hashes():

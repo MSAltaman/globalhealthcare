@@ -125,3 +125,10 @@ def test_relocate_finds_a_moved_passage_and_rejects_a_changed_one():
     assert sourcetext.relocate(shifted, length, a["passage_sha256"], near=a["char_start"]) == new
     changed = shifted.replace("ninety", "sixty")
     assert sourcetext.relocate(changed, length, a["passage_sha256"], a["head_sha256"], a["head_len"]) is None
+
+
+def test_front_matter_strips_yaml_quotes():
+    import topics
+    meta, body = topics.front_matter('---\ntitle: Plain\nsummary: "Quoted: with a colon"\ntrack: \'Track B\'\n---\nBody\n')
+    assert meta == {"title": "Plain", "summary": "Quoted: with a colon", "track": "Track B"}
+    assert body == "Body\n"

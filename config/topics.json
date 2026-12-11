@@ -90,7 +90,7 @@
       ],
       "max_claims_per_country": 5,
       "max_claims_by_section": {
-        "USA": 20
+        "USA": 26
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
@@ -154,6 +154,16 @@
     }
   },
   "queue": [
+    {
+      "id": "trackb-03b",
+      "topic": "price-level",
+      "countries": [
+        "USA"
+      ],
+      "status": "open",
+      "follow_up": true,
+      "note": "Follow-up to Track B 03 (report already published; do not mark it Work in progress). Fill the gaps the report lists in sections 5 and 9, adding at most 6 USA claims (USA limit raised to 26 for this item): (1) total US spending by private health insurance on hospital care and on physician and clinical services, latest year, from the CMS National Health Expenditure accounts; (2) Maryland's all-payer rate level relative to Medicare, from the HSCRC or a peer-reviewed or government evaluation; (3) if a tier 1-3 source states it, how far hospital costs fell when revenue was constrained (Maryland, Oregon or Montana). Then update section 5 with dollar savings at 120, 150, 175 and 200% of Medicare as labelled atlas arithmetic citing every input, and update section 9 to remove the gaps filled. Optionally retry CBO's November 2026 report on price caps if cbo.gov now downloads. Use the existing branch name claude/topic-trackb-03b, edit only data/topics/price-level.json, docs/research/trackb-03-price-level.md and config/topics.json."
+    },
     {
       "id": "access-1e",
       "topic": "access-timeliness",

@@ -120,6 +120,25 @@ def parse_us_partd(data: bytes, src: dict) -> dict:
     return out
 
 
+def parse_us_partd_q(data: bytes, src: dict) -> dict:
+    out = {}
+    reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig", errors="replace")))
+    rows = [(i, r) for i, r in enumerate(reader, start=2) if r.get("Mftr_Name") == "Overall"]
+    latest = max(r["Year"] for _, r in rows)
+    for i, r in rows:
+        if r["Year"] != latest:
+            continue
+        p = num(r.get("Avg_Spnd_Per_Clm"))
+        if p is None:
+            continue
+        out[r["Brnd_Name"].strip()] = {
+            "price": p,
+            "label": f"{r['Brnd_Name'].strip()} ({r['Gnrc_Name'].strip()}), {latest} average spending per claim",
+            "row": f"line {i}",
+        }
+    return out
+
+
 def parse_ca_bc(data: bytes, src: dict) -> dict:
     z = zipfile.ZipFile(io.BytesIO(data))
     name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
@@ -245,6 +264,7 @@ def parse_us_mfp(data: bytes, src: dict) -> dict:
 PARSERS = {
     "us_asp": parse_us_asp,
     "us_mfp": parse_us_mfp,
+    "us_partd_q": parse_us_partd_q,
     "us_partd": parse_us_partd,
     "ca_bc": parse_ca_bc,
     "jp_nhi": parse_jp_nhi,
@@ -305,6 +325,8 @@ def annual_entry(drug: dict, product: dict, parsed: dict, fx: dict, ppp: dict) -
         "annual_local": round(annual, 2),
         "annual_usd": round(annual / fx[country], 0),
         "annual_usd_ppp": round(annual / ppp[country], 0),
+        "monthly_local": round(annual / 12, 2),
+        "monthly_usd": round(annual / 12 / fx[country], 0),
     })
     if len(product["codes"]) > 1:
         entry["lowest_of"] = product["codes"]
@@ -351,23 +373,23 @@ def money(x: float) -> str:
 def markdown(result: dict) -> str:
     lines = [f"# Drug price comparison, {result['edition']}", "",
              f"Generated {result['generated']} by `scripts/fetch_drug_prices.py`. "
-             "Annual cost of one patient's maintenance treatment at each country's official public price, "
+             "Monthly (annual ÷ 12) and annual cost of one patient's maintenance treatment at each country's official public price, "
              f"in US dollars at {result['exchange_rates']['year']} market exchange rates "
              "(World Bank). Ratio = US annual cost divided by the country's. Confidential discounts are not included.", ""]
     for d in result["drugs"]:
         lines += [f"## {d['brand']} ({d['ingredient']})", "", f"{d['condition']}: {d['regimen']} ({d['doses_per_year']} doses a year).", "",
-                  "| Country | Product | Price per dose (local) | Annual, USD | Annual, USD at PPP | US ÷ country | Source |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| Country | Product | Price per dose (local) | Monthly (local) | Monthly, USD | Annual, USD | Annual, USD at PPP | US ÷ country | Source |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for e in d["prices"]:
             kind = "" if e["kind"] == "brand" else " (biosimilar, lowest)"
             if e["country"] == "USA":
                 kind = " (comparison base)" if e.get("us_reference") else " (for reference)"
             if e["status"] != "ok":
-                lines.append(f"| {e['country']}{kind} | {e.get('note', 'not listed')} | | | | | {e['source']} |")
+                lines.append(f"| {e['country']}{kind} | {e.get('note', 'not listed')} | | | | | | | {e['source']} |")
                 continue
             lines.append(
                 f"| {e['country']}{kind} | {e['product']}{' — ' + e['note'] if e.get('note') else ''} | {e['currency']} {e['price_per_dose']:,.2f} | "
-                f"{money(e['annual_usd'])} | {money(e['annual_usd_ppp'])} | "
+                f"{e['currency']} {e['monthly_local']:,.0f} | {money(e['monthly_usd'])} | {money(e['annual_usd'])} | {money(e['annual_usd_ppp'])} | "
                 f"{e.get('us_ratio', '')} | {e['source']}, {e['locator']} |")
         lines.append("")
     lines += ["## Sources and what each price means", ""]

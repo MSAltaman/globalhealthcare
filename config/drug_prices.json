@@ -27,6 +27,15 @@
       "currency": "USD",
       "price_basis": "Average Medicare Part D spending per dosage unit in 2024, weighted: gross drug cost before manufacturer rebates, which CMS does not publish by drug. For these drugs one dosage unit is one syringe or pen."
     },
+    "us_partd_q": {
+      "country": "USA",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Medicare Quarterly Part D Spending by Drug, data through June 2026",
+      "url": "https://data.cms.gov/sites/default/files/2026-11/QDD_PTD_RQ2604_P01_V10_DQT2602_20261104_0.csv",
+      "as_of": "2026 (Q1-Q2)",
+      "currency": "USD",
+      "price_basis": "Average Medicare Part D spending per claim in January-June 2026: gross drug cost before manufacturer rebates."
+    },
     "us_mfp": {
       "country": "USA",
       "publisher": "Centers for Medicare & Medicaid Services",
@@ -267,6 +276,75 @@
       ]
     },
     {
+      "id": "guselkumab-200q4w",
+      "brand": "Tremfya",
+      "ingredient": "guselkumab",
+      "condition": "Ulcerative colitis or Crohn's disease (higher maintenance option)",
+      "regimen": "200 mg by injection every 4 weeks",
+      "dose_mg": 200,
+      "interval_days": 28,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_partd_q",
+          "codes": [
+            "Tremfya Pen Induction (2 Pen)"
+          ],
+          "units_per_dose": 0.5,
+          "kind": "brand",
+          "us_reference": true,
+          "note": "Medicare Part D average spending per claim in January-June 2026 for the pack of two 200 mg pens, halved: gross cost before rebates."
+        },
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J1628"
+          ],
+          "units_per_dose": 200,
+          "kind": "brand",
+          "us_reference": false,
+          "note": "Average sales price per mg after most discounts; blends the injection and IV forms."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02559145"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "note": "BC lists this price per unit without naming the unit. Read here as per pen; if it is per mL (2 mL pen), Canada's cost is twice this."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999446G3024"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "63347637"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "note": "Only the 100 mg strength is on the PBS."
+        }
+      ]
+    },
+    {
       "id": "ustekinumab",
       "brand": "Stelara",
       "ingredient": "ustekinumab",
@@ -319,7 +397,8 @@
             "02543036"
           ],
           "units_per_dose": 0.5,
-          "kind": "biosimilar"
+          "kind": "biosimilar",
+          "note": "BC lists this price per unit without naming the unit. Read here as per mL (0.5 mL syringe); if it is per syringe, Canada's cost is twice this."
         },
         {
           "country": "JPN",

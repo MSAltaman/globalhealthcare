@@ -6,7 +6,7 @@ track: "Track B: implementing the best options in the US"
 summary: "Work in progress. Brand-name drugs cost about three to four times as much in the US as in peer countries, even after US rebates. Generics cost less in the US. Medicare negotiation has cut net prices on the drugs it covers by 22-45%, but those drugs are a small share of spending, and the evidence on what lower prices do to new medicines is still thin."
 ---
 
-**Work in progress.** This is run 1 of an expected two or three. The price gap and the Medicare tools are covered. Who keeps the money between list and net price, the other peer countries, access to new medicines, most of the innovation evidence and the savings arithmetic are still to come (see section 10).
+**Work in progress.** This is run 2 of an expected two or three (run 2 added Canada, the UK, Japan, Australia and the CBO's innovation estimate). The price gap and the Medicare tools are covered. Who keeps the money between list and net price, the other peer countries, access to new medicines, most of the innovation evidence and the savings arithmetic are still to come (see section 10).
 
 **How to read this.** Every fact links to a claim checked against its source. **Measured** means observed in real data. **Projection** or **model** means an estimate by the named body. **Atlas arithmetic** is a calculation done here from cited figures, shown so it can be checked; it is not a finding of any source.
 
@@ -70,13 +70,23 @@ The round 1 drugs reached about 8.8 million of 54 million Part D enrollees and m
 
 **Germany (AMNOG).** Since 2011 every new drug's price has been negotiated on the basis of a benefit assessment [[DEU-drug_prices-001]]. Drugs without proven added benefit are capped in price or placed in a reference price group with an existing reimbursement limit [[DEU-drug_prices-002]]. In a study of 33 procedures from 2011 to 2020 for drugs with unproven added benefit, 55% still obtained a price above the cheapest comparator and 42% a lower one. Potential savings exceeded the extra spending by about EUR 523.5 million [[DEU-drug_prices-003]]. That study's authors are mostly employees of a drug manufacturer. Germany's negotiated price is used by other countries as an international reference price [[DEU-drug_prices-004]]. A German price cut can therefore carry over to other countries' prices.
 
-**Still to cover:** France (HAS and CEPS), the UK (NICE thresholds and the VPAG rebate), Japan (biennial price cuts), Australia (PBAC), Canada (PMPRB), launch delays and shortages.
+**Canada.** A peer-reviewed study reports that the PMPRB's 2023 annual report found Canada's list prices fourth highest across 31 OECD countries [[CAN-drug_prices-001]]. In the study's own comparison Canada ranked 10th highest, and the US was the highest of the countries priced above Canada, at a price ratio of 3.65 [[CAN-drug_prices-002]]. This is a list-price comparison, not net of confidential discounts.
+
+**United Kingdom.** The 2024 voluntary scheme (VPAG) is an agreement between the health department, NHS England and the industry body ABPI; its headline payment percentage for 2026 is 14.5% [[GBR-drug_prices-001]], down from 22.9% for 2025 on newer medicines [[GBR-drug_prices-002]]. The rate swings with measured sales growth, so the payment is not a fixed price cut.
+
+**Japan.** After annual price revisions began in 2018, the average yearly price reduction doubled from 2.4% (2011-17) to 4.8% (2017-20) [[JPN-drug_prices-001]]. The agency said biennial revisions had held average annual growth in drug spending to 1.2% against 5.0% expected without revisions, to 2018 [[JPN-drug_prices-002]]. Effects on drug availability are not covered here.
+
+**Australia.** After a positive PBAC recommendation, listing involves negotiating a price and an approved ex-manufacturer price request reflecting the price the department agreed in principle [[AUS-drug_prices-001]]. Confidential arrangements mean public prices are not net prices.
+
+**Still to cover:** France (HAS and CEPS), launch delays and shortages.
 
 ## 6. Innovation: what the evidence and the projections say
 
 One peer-reviewed simulation (Nature Biotechnology, 2024) estimated that the Inflation Reduction Act will cut overall industry revenue only modestly, leave most top-selling drugs untouched and probably not defund research and development on a large scale [[USA-drug_prices-012]]. It also found that the loss in expected project value falls mainly on medicines Medicare buys in notable amounts and whose expected revenue was only just above development costs [[USA-drug_prices-013]]. This is a **model**. It covers Medicare negotiation, not prices cut to peer levels for every payer, which would be a much larger revenue change.
 
-**Still to cover:** CBO's estimate of the law's effect on the number of new drugs, peer-reviewed estimates of how responsive innovation is to revenue, the US share of global pharmaceutical revenue, and industry estimates (labelled as positions).
+CBO estimated that the law's drug pricing provisions, including but not only negotiation, would mean 13 fewer new drugs out of 1,300 over 30 years, a 1% reduction [[USA-drug_prices-015]]. It also estimated Medicare savings of $98.5 billion over 2022-2031 from the negotiation provisions [[USA-drug_prices-016]] and projected that any rise in launch prices in response to the inflation rebates would mainly affect Medicaid [[USA-drug_prices-017]]. These are CBO projections made in 2022, reached through KFF's summary, not measured outcomes.
+
+**Still to cover:** peer-reviewed estimates of how responsive innovation is to revenue, the US share of global pharmaceutical revenue, and industry estimates (labelled as positions).
 
 ## 7. Savings at peer price levels (atlas arithmetic)
 
@@ -97,7 +107,8 @@ Track B 01 proposed all-payer drug negotiation. On this evidence the target is b
 
 ## 10. Evidence gaps
 
-- **CBO:** cbo.gov returned 403 to the download script, so CBO's estimate of the Inflation Reduction Act's effect on new drugs is not used. The copy found on budget.house.gov was the committee's letter to CBO, not CBO's analysis.
+- **CBO:** cbo.gov returned 403, so CBO's figures are cited via KFF's summary, not the CBO report.
+- **RAND/ASPE (aspe.hhs.gov, rand.org):** now return 403, so the five claims from it could not be re-checked by code in run 2; their support review passed in run 1.
 - **EFPIA W.A.I.T. 2024:** downloaded, but its country figures are charts that extract as unlabelled numbers, so they could not be anchored. Launch-delay evidence needs another source (Belgium's INAMI publishes an analysis of the 2026 indicator).
 - **FTC pharmacy benefit manager reports:** still not reachable (Track B 02).
 - **Measured savings:** negotiated prices took effect only in January 2026; no measured spending data yet.

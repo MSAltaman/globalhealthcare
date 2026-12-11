@@ -49,9 +49,12 @@ MedPAC names lower average wages as one reason for-profit hospitals earn more [[
 | Montana state employee plan, from 2016 | about 235% of Medicare | Followed by substantial falls in spending and flatter premiums and deductibles (reported by RAND, citing a 2018 study) | Measured, second-hand | [[USA-price_level-009]] |
 | Employer reference pricing program | about 140% of Medicare | Prices 118 points (inpatient) and 162 points (outpatient) of Medicare below other commercial payers; about $417 million saved | Measured | [[USA-price_level-019]] |
 | Maryland all-payer global budgets, since 2014 | Revenue target across all payers | No statistically significant change in hospital margins vs Massachusetts, 2010-2023 | Measured | [[USA-price_level-017]] |
+| Maryland rate level | All-payer rates set by the state | Medicare paid Maryland hospitals 37% more than the rest of the country for equivalent inpatient procedures in 2024 (Manhattan Institute, a think tank opposed to rate regulation, from federal data); the state proposed in November 2025 to let private-payer fees exceed public by up to 11.55% | Measured, stance noted | [[USA-price_level-022]] [[USA-price_level-024]] |
 | Maryland Total Cost of Care, 2019-2021 | Same | Medicare fee-for-service spending 2.5% lower; hospital spending 6.6% lower, non-hospital 2.7% higher; net $781 million | Measured | [[USA-price_level-018]] |
 
 ## 4. How providers respond to lower prices
+
+- **Maryland's all-payer level was above plain Medicare.** Maryland's rates, which apply to every payer, paid hospitals about 37% more than Medicare pays for equivalent inpatient care elsewhere [[USA-price_level-022]], with a small gap allowed between private and public payers [[USA-price_level-024]]. So the "no harm to margins" result [[USA-price_level-017]] was found at a level well above 100% of Medicare, not at it. Per-capita hospital spending there went from 13% above the national level in 2008 to 2% below in 2019 [[USA-price_level-023]], a fall in spending relative to the nation that is not a measure of costs.
 
 - **Costs adjust.** Hospitals under financial pressure run lower costs [[USA-price_level-006]], and in Oregon expenses did not change significantly when one large payer's prices fell [[USA-price_level-016]].
 - **But reliance on public prices is linked to closures.** Hospitals more reliant on Medicare had lower and faster-falling profits and were more likely to close or be acquired; the authors urge caution in cutting public prices [[USA-price_level-020]].
@@ -61,7 +64,18 @@ MedPAC names lower average wages as one reason for-profit hospitals earn more [[
 
 **Break-even level for the average hospital.** A Medicare margin of -12.1% means costs equal about 1.12 times Medicare payments (atlas arithmetic: a margin is (payments - costs) / payments, so costs = payments × 1.121) [[USA-price_level-001]]. On the assumption that a commercial patient costs the same to treat as a Medicare patient, an all-payer rate of about 112% of Medicare would cover the average hospital's costs, and about 101% would cover the median relatively efficient hospital's [[USA-price_level-001]]. This ignores profit, capital needs and differences in cost per case by payer.
 
-**Price cut at each level for the average commercial hospital price.** Against the 2022 average of 254% of Medicare [[USA-price_level-007]]: a 200% level is about 21% lower, 175% about 31%, 150% about 41% and 120% about 53% (atlas arithmetic: (254 - level) / 254). These are cuts to the average price, not to total spending; a cap only lowers prices above it, and prices vary widely between hospitals. Dollar savings need a cited figure for total commercial hospital spending, which the evidence file does not yet hold (section 9).
+**Price cut at each level for the average commercial hospital price.** Against the 2022 average of 254% of Medicare [[USA-price_level-007]]: a 200% level is about 21% lower, 175% about 31%, 150% about 41% and 120% about 53% (atlas arithmetic: (254 - level) / 254). These are cuts to the average price, not to total spending; a cap only lowers prices above it, and prices vary widely between hospitals.
+
+**Dollar savings (atlas arithmetic).** Private health insurance spent $1,464.6 billion in 2023, of which 38% went to hospital care and 26% to physician and clinical services [[USA-price_level-021]]. Atlas arithmetic: 0.38 × 1,464.6 = about $557 billion on hospital care, and 0.26 × 1,464.6 = about $381 billion on physician and clinical services. Applying the price cuts above, to the 254% average [[USA-price_level-007]]:
+
+| All-payer hospital rate | Cut vs 254% | Saving on about $557 billion (2023) |
+|---|---|---|
+| 200% of Medicare | 21% | about $118 billion |
+| 175% | 31% | about $173 billion |
+| 150% | 41% | about $228 billion |
+| 120% | 53% | about $294 billion |
+
+These figures assume every commercial hospital dollar is paid at the 254% average, that the 2022 price ratio applies to 2023 spending, that volume and the mix of services do not change, and that the 38% share (rounded by the source) is exact. They are an order of magnitude, not a forecast. They also set the rate at the level for every hospital, including those now paid less. The private-insurance total includes the net cost of insurance, so the hospital share is a share of total private insurance spending [[USA-price_level-021]]. For physicians, a 120% level against the 147% PPO rate [[USA-price_level-013]] would be 18% lower, or about $70 billion on $381 billion (atlas arithmetic, using one large insurer's rate as the average). That conflicts with Track B's clinician-pay target, so it is shown as a ceiling, not a proposal.
 
 **Physicians.** Against PPO rates of 147% of Medicare in 2024 [[USA-price_level-013]], a 120% level would be about 18% lower (atlas arithmetic: (147 - 120) / 147). Track B's target that clinician pay does not fall makes that a real constraint for physician services, unlike hospital facility prices.
 
@@ -101,14 +115,14 @@ None of the four peer countries pays hospitals by negotiation with many competin
 
 ## 9. Evidence gaps
 
-- **No US test of one rate for every payer at a capped level.** Maryland sets all-payer budgets, but its level relative to Medicare is not in the evidence file. Oregon, Montana and the reference-pricing program covered a minority of each hospital's revenue.
-- **Dollar savings.** The evidence file lacks a cited total for commercial hospital and physician spending (the USA section is at its claim limit), so section 5 gives percentage cuts, not dollars.
-- **How far costs fall.** The evidence shows costs adjust to revenue (MedPAC [[USA-price_level-006]]), but not how fast or by how much at each level.
+- **No US test of one rate for every payer at a capped level.** Maryland's all-payer level is now in the file, at about 137% of national Medicare for inpatient care [[USA-price_level-022]], but only from one think-tank source drawing on federal data; no government or peer-reviewed evaluation of Maryland's rate level was found. Oregon, Montana and the reference-pricing program covered a minority of each hospital's revenue.
+- **Dollar savings** are now given in section 5, but rest on one foundation's calculation of 2023 CMS figures [[USA-price_level-021]] and on the 2022 RAND price ratio. CMS's own tables hold the exact private-insurance totals in spreadsheet form, which the atlas tools cannot anchor.
+- **How far costs fall.** The evidence shows costs adjust to revenue (MedPAC [[USA-price_level-006]]), but not how fast or by how much at each level. A search for a tier 1-3 source stating how far hospital costs fell under Maryland, Oregon or Montana revenue limits found none; Maryland's per-capita hospital spending fell relative to the nation [[USA-price_level-023]], but spending is not cost.
 - **Peer-country price levels relative to Medicare** exist only for a few procedures (knee and hip replacement) [[ALL-price_level-004]] [[ALL-price_level-005]].
 - **France's current hospital deficit:** a DREES figure for 2024 failed the support review twice on wording and was dropped. The French picture rests on the 2023 system review.
 - **No peer-country source found a strength for the Netherlands or Switzerland** on hospital finances specifically.
-- CBO's November 2026 report on price caps could not be downloaded (cbo.gov returned 403); the 2022 CBO report was used instead.
+- CBO's November 2026 report on price caps was not retried successfully in the follow-up; the 2022 CBO report was used instead.
 
 ## 10. Next question
 
-The next most consequential question is still **Track B 04, drug prices**. Hospital and physician prices now have an evidence-based range. Drugs are the other large price gap Track B 01 identified, and the peer countries here all negotiate them centrally. Before Track B 04, a short follow-up could add the two missing inputs for section 5: total US commercial hospital and physician spending, and Maryland's rate level relative to Medicare.
+The next most consequential question is still **Track B 04, drug prices**. Hospital and physician prices now have an evidence-based range. Drugs are the other large price gap Track B 01 identified, and the peer countries here all negotiate them centrally. The follow-up on dollar savings and Maryland's rate level (trackb-03b) is now in sections 3-5.

@@ -7,7 +7,8 @@
     "Dosing": "Adult label regimen for the indication named; weight-based doses for a 70 kg adult; whole single-use vials (unused drug counted as wasted) unless noted.",
     "Biosimilars": "Where biosimilars are listed, the brand and the cheapest biosimilar are shown separately.",
     "Currency": "World Bank 2025 market exchange rates and GDP purchasing power parities (PPP). OECD health-specific PPPs are not yet used.",
-    "Not included": "Confidential rebates and discounts everywhere; US list prices (WAC) and SSR Health net estimates, which are not public; Germany, the UK, Switzerland and the Netherlands (next)."
+    "Not included": "Confidential rebates and discounts everywhere; US list prices (WAC) and SSR Health net estimates, which are not public; Germany (see Countries).",
+    "Countries": "US, Canada (British Columbia), Japan, France, Australia, United Kingdom (England hospitals), Switzerland and the Netherlands (legal maximum prices). Germany is not included: its official prices (Lauer-Taxe) are licensed and the GKV-Spitzenverband states it cannot publish them in a reusable format."
   },
   "fx": {
     "year": 2025,
@@ -117,6 +118,33 @@
       "as_of": "2026-12-01",
       "currency": "AUD",
       "price_basis": "PBS published price for the maximum quantity (claimed price, equal to the dispensed price for maximum quantity, DPMQ, shown on pbs.gov.au): the government's public price including wholesale and pharmacy or hospital fees, before any confidential special pricing arrangement with the manufacturer."
+    },
+    "uk_scmd": {
+      "country": "GBR",
+      "publisher": "NHS Business Services Authority",
+      "title": "Secondary Care Medicines Data (SCMD) with indicative price, England, September 2026 (provisional), queried through the NHSBSA open data API",
+      "url": "https://opendata.nhsbsa.net/api/3/action/datastore_search_sql?resource_id=ca695192-ff54-4f62-b16b-7834e63c16f4&sql=select+VMP_SNOMED_CODE%2C+VMP_PRODUCT_NAME%2C+VMP_UDFS_UNIT_OF_MEASURE_NAME%2C+sum%28TOTAL_QUANTITY_IN_VMP_UDFS_UNIT_OF_MEASURE%29+q%2C+sum%28INDICATIVE_COST%29+c+from+%60ca695192-ff54-4f62-b16b-7834e63c16f4%60+where+%28lower%28VMP_PRODUCT_NAME%29+like+%27natalizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ocrelizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27guselkumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ustekinumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27risankizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27adalimumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27etanercept%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27secukinumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ixekizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27vedolizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27dupilumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27upadacitinib%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ofatumumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ublituximab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27cladribine%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27eptinezumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27pembrolizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27nivolumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27daratumumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ibrutinib%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27eculizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ravulizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27nusinersen%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27metreleptin%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27tebentafusp%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27onasemnogene%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27etranacogene%25%27%29+and+INDICATIVE_COST+is+not+null+group+by+VMP_SNOMED_CODE%2C+VMP_PRODUCT_NAME%2C+VMP_UDFS_UNIT_OF_MEASURE_NAME+order+by+VMP_SNOMED_CODE+limit+5000",
+      "as_of": "2026-09",
+      "currency": "GBP",
+      "price_basis": "Indicative price per unit (mL, tablet or vial) at product (VMP) level, computed as indicative cost ÷ quantity across all NHS hospital trusts in England. NHSBSA bases the indicative cost on list prices for branded medicines; where biosimilars exist, the product-level figure averages the list prices of all brands used. Confidential NHS discounts are not included. Gene therapies and drugs not supplied through hospital pharmacies are absent."
+    },
+    "ch_sl": {
+      "country": "CHE",
+      "publisher": "Federal Office of Public Health (FOPH/BAG)",
+      "title": "Spezialitätenliste (list of reimbursed medicines), full export of 2 December 2026",
+      "url": "https://epl.bag.admin.ch/static/sl/publication/excel/all/foph-sl-exports-20261202-de.zip",
+      "as_of": "2026-12-02",
+      "currency": "CHF",
+      "price_basis": "Official public price per pack (Publikumspreis) including VAT and the regulated distribution margin, the most compulsory health insurance reimburses. The ex-factory price is given in each product label."
+    },
+    "nl_rmg": {
+      "country": "NLD",
+      "publisher": "Ministry of Health, Welfare and Sport (Staatscourant)",
+      "title": "Regeling maximumprijzen geneesmiddelen, annex in force from 1 October 2026 (Staatscourant 2026, 30128)",
+      "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-30128.xml",
+      "as_of": "2026-10-01",
+      "currency": "EUR",
+      "price_basis": "Legal MAXIMUM pharmacy purchase price per unit (per item or per mL) under the Medicine Prices Act, set at the average of prices in Belgium, France, Norway and the UK. Actual Dutch list prices can be lower and are not published openly; this is a ceiling, not the price paid."
     }
   },
   "drugs": [
@@ -192,6 +220,46 @@
           "item_amount": 300,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "36030311000001108"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 15
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680572730012"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680695030013"
+          ],
+          "item_amount": 300,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "NATALIZUMAB-20-MG/ML-INFUUSVLOEISTOF, FLACON"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 15
         }
       ]
     },
@@ -278,6 +346,37 @@
           "item_amount": 100,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "35873411000001105",
+            "35015211000001101"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680674900016"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "GUSELKUMAB-100-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -352,6 +451,35 @@
           "item_amount": 1,
           "kind": "brand",
           "note": "Only the 100 mg strength is on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "45354711000001102"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680665830025",
+            "7680674900023"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price for the 200 mg strength."
         }
       ]
     },
@@ -425,6 +553,36 @@
           "source": "au_pbs",
           "codes": [
             "11242Q"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "35058211000001100"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 10
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680661850010"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "OCRELIZUMAB-300-MG-INJECTIEVLOEISTOF, FLAC"
           ],
           "item_amount": 300,
           "kind": "brand",
@@ -577,6 +735,52 @@
           "item_amount": 45,
           "kind": "biosimilar",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "17484011000001100"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 0.5,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680612670018"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680693040038",
+            "7680701880014",
+            "7680703300015",
+            "7680700030014",
+            "7680702240015",
+            "7680699860012"
+          ],
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "USTEKINUMAB-45-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -648,6 +852,36 @@
           "source": "au_pbs",
           "codes": [
             "14713J"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39804311000001102"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680681180012"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "RISANKIZUMAB-150-MG-INJ.VLOEISTOF, WWSP"
           ],
           "item_amount": 150,
           "kind": "brand",
@@ -775,6 +1009,50 @@
           "kind": "brand",
           "factor": 0.5,
           "note": "One PBS price covers Humira and its biosimilars."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": {
+            "32888111000001102": 0.4,
+            "11236911000001103": 0.8
+          },
+          "item_amount": 40,
+          "kind": "brand",
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680578620027"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680682340019": 1,
+            "7680682320035": 0.16666666666666666,
+            "7680672040073": 0.16666666666666666,
+            "7680675820061": 0.16666666666666666
+          },
+          "item_amount": 40,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": {
+            "ADALIMUMAB-100-MG/ML-INJ.VLOEISTOF, WWSP": 0.4,
+            "ADALIMUMAB-50-MG/ML-INJ.VLOEISTOF, WWSP": 0.8
+          },
+          "item_amount": 40,
+          "kind": "brand",
+          "note": "Maximum price applies to Humira and biosimilars alike."
         }
       ]
     },
@@ -892,6 +1170,49 @@
           "kind": "brand",
           "factor": 0.25,
           "note": "One PBS price covers Enbrel and its biosimilars."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "15987111000001107"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680577110024": 0.5,
+            "7680600250024": 0.5
+          },
+          "item_amount": 50,
+          "kind": "brand"
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680663230018": 0.25,
+            "7680663250016": 0.25,
+            "7680681500018": 0.25,
+            "7680681490029": 0.25
+          },
+          "item_amount": 50,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "ETANERCEPT-50-MG/ML-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -965,6 +1286,36 @@
             "10890E"
           ],
           "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39524011000001107"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680683240011"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "SECUKINUMAB-300-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 300,
           "kind": "brand",
           "factor": 1
         }
@@ -1042,6 +1393,36 @@
           "item_amount": 80,
           "kind": "brand",
           "factor": 0.5
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "32816911000001101"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680659070031"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "IXEKIZUMAB-80-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -1113,6 +1494,36 @@
           "source": "au_pbs",
           "codes": [
             "10384M"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "24670211000001102"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680632850018"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "VEDOLIZUMAB-300-MG-POED. V. INFUSIE,FLACON"
           ],
           "item_amount": 300,
           "kind": "brand",
@@ -1191,6 +1602,33 @@
           "item_amount": 300,
           "kind": "brand",
           "factor": 0.5
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "38018811000001104"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680676610043": 0.5
+          },
+          "item_amount": 300,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -1265,6 +1703,35 @@
           "item_amount": 15,
           "kind": "brand",
           "factor": 0.03571428571428571
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "38067611000001103"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680672570013": 0.03571428571428571
+          },
+          "item_amount": 15,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "UPADACITINIB-15-MG-TABLET, MET GEREGULEERDE AFGIFTE"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -1334,6 +1801,36 @@
           "source": "au_pbs",
           "codes": [
             "12641H"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39735511000001104"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 0.4
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680677580017"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "OFATUMUMAB-20-MG-INJ.VLOEISTOF, WWSP"
           ],
           "item_amount": 20,
           "kind": "brand",
@@ -1411,6 +1908,34 @@
           "item_amount": 150,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "44923911000001101"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 6
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680695990010": 1,
+            "7680695990027": 0.3333333333333333
+          },
+          "item_amount": 150,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -1487,6 +2012,37 @@
           },
           "item_amount": 1,
           "kind": "brand"
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34796711000001108"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680668310012": 1,
+            "7680668310029": 0.25,
+            "7680668310036": 0.16666666666666666
+          },
+          "item_amount": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "CLADRIBINE-10-MG-TABLET"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -1554,6 +2110,36 @@
           "source": "au_pbs",
           "codes": [
             "13342F"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "41010711000001103"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680679950016"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "EPTINEZUMAB-100-MG-INFUUSVLOEISTOF, FLACON"
           ],
           "item_amount": 100,
           "kind": "brand",
@@ -1631,6 +2217,33 @@
           "item_amount": 100,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34378411000001105"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 4
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680662310025": 0.5
+          },
+          "item_amount": 100,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -1705,6 +2318,34 @@
           "kind": "brand",
           "factor": 1,
           "note": "Six 40 mg vials per dose."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "35541811000001105"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 24
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680656600033"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -1779,6 +2420,34 @@
           "item_amount": 400,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "32887611000001106"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 20
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680660720048"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -1852,6 +2521,35 @@
           "item_amount": 420,
           "kind": "brand",
           "factor": 0.03333333333333333
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "37493611000001108"
+          ],
+          "item_amount": 420,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680671090079": 0.03571428571428571
+          },
+          "item_amount": 420,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "IBRUTINIB-420-MG-TABLET"
+          ],
+          "item_amount": 420,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -1940,6 +2638,37 @@
           "item_amount": 300,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "36071511000001107"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 30,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680592820014"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "ECULIZUMAB-10-MG/ML-INFUUSVLOEISTOF, FLACON"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 30
         }
       ]
     },
@@ -2018,6 +2747,34 @@
           "item_amount": 1100,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39488211000001108"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 11
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680672780030"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -2087,6 +2844,36 @@
           "source": "au_pbs",
           "codes": [
             "11363C"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34722511000001109"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 5
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680664950014"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "NUSINERSEN-12-MG-INJECTIEVLOEISTOF, FLAC"
           ],
           "item_amount": 12,
           "kind": "brand",
@@ -2167,6 +2954,36 @@
           "item_amount": 1,
           "kind": "brand",
           "note": "Not on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "37454711000001108"
+          ],
+          "item_amount": 11.3,
+          "kind": "brand",
+          "factor": 1,
+          "shareable": true
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on the Swiss Spezialitätenliste."
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "METRELEPTINE-11,3-MG-POED. V. INJECTIE, FLACON"
+          ],
+          "item_amount": 11.3,
+          "kind": "brand",
+          "factor": 1,
+          "shareable": true
         }
       ]
     },
@@ -2239,6 +3056,34 @@
           "item_amount": 100,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "40874711000001107"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 0.5
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680688460018"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -2305,6 +3150,32 @@
           "item_amount": 1,
           "kind": "brand",
           "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not in NHS hospital pharmacy data (gene therapies are supplied outside it)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "2936d3b6-c649-404c-b60b-3150785e0ea5"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     },
@@ -2367,6 +3238,33 @@
           "item_amount": 1,
           "kind": "brand",
           "note": "Not on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not in NHS hospital pharmacy data (gene therapies are supplied outside it)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680687800020"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1,
+          "note": "One price for all weight-band packs."
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     }

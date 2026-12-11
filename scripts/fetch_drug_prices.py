@@ -39,8 +39,8 @@ CACHE = ROOT / ".cache" / "drug_prices"
 OUT = ROOT / "data" / "drug_prices"
 USER_AGENT = "GlobalHealthcareAtlas/0.1 (research; +https://github.com/MSAltaman/globalhealthcare)"
 WB = "https://api.worldbank.org/v2"
-COUNTRY_ORDER = ["USA", "CAN", "JPN", "FRA", "AUS"]
-CURRENCY = {"USA": "USD", "CAN": "CAD", "JPN": "JPY", "FRA": "EUR", "AUS": "AUD"}
+COUNTRY_ORDER = ["USA", "CAN", "JPN", "FRA", "AUS", "GBR", "CHE", "NLD"]
+CURRENCY = {"USA": "USD", "CAN": "CAD", "JPN": "JPY", "FRA": "EUR", "AUS": "AUD", "GBR": "GBP", "CHE": "CHF", "NLD": "EUR"}
 ASP_MARKUP = 1.06  # Medicare Part B pays ASP + 6%; the file lists the payment limit.
 
 
@@ -308,6 +308,65 @@ def parse_us_mfp(data: bytes, src: dict) -> dict:
     return out
 
 
+def parse_ch_sl(data: bytes, src: dict) -> dict:
+    import openpyxl
+    z = zipfile.ZipFile(io.BytesIO(data))
+    name = next(n for n in z.namelist() if n.endswith("-de.xlsx") and "publication" in n)
+    wb = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True)
+    ws = wb["Datenstamm"]
+    rows = ws.iter_rows(values_only=True)
+    header = [str(h).strip() if h else "" for h in next(rows)]
+    ix = {h: k for k, h in enumerate(header)}
+    out = {}
+    for i, r in enumerate(rows, start=2):
+        p = num(r[ix["Publikumspreis inkl. MwSt"]])
+        if p is None:
+            continue
+        entry = {
+            "price": p,
+            "label": f"{r[ix['Handelsname']]} {r[ix['gal.Form/Dosierung']]}, {r[ix['Packung']]}; ex-factory CHF {r[ix['Fabrikabgabepreis exkl. MwSt']]}",
+            "row": f"{Path(name).name} row {i}",
+        }
+        for key in (r[ix["GTIN"]], r[ix["packaged product ID"]]):
+            if key:
+                out.setdefault(str(key).strip(), entry)
+    return out
+
+
+def parse_uk_scmd(data: bytes, src: dict) -> dict:
+    res = json.loads(data)["result"]
+    recs = res["records"] if "records" in res else res["result"]["records"]
+    out = {}
+    for r in recs:
+        q, c = float(r["q"]), float(r["c"])
+        if q <= 0:
+            continue
+        out[str(r["VMP_SNOMED_CODE"])] = {
+            "price": c / q,
+            "label": f"{r['VMP_PRODUCT_NAME']}, indicative price per {r['VMP_UDFS_UNIT_OF_MEASURE_NAME'].lower()}",
+            "row": f"VMP {r['VMP_SNOMED_CODE']}",
+        }
+    return out
+
+
+def parse_nl_rmg(data: bytes, src: dict) -> dict:
+    import re
+    t = data.decode("utf-8", errors="ignore")
+    out = {}
+    for n, row in enumerate(re.findall(r"<row[^>]*>(.*?)</row>", t, re.S), start=1):
+        cells = re.findall(r"<entry[^>]*?(?:/>|>(.*?)</entry>)", row, re.S)
+        texts = [re.sub(r"<[^>]+>", "", c or "").strip() for c in cells]
+        if len(texts) >= 3 and texts[0]:
+            m = re.match(r"^([0-9.,]+) per (\S+)", texts[2])
+            if m:
+                out[texts[0]] = {
+                    "price": float(m.group(1).replace(".", "").replace(",", ".")),
+                    "label": f"{texts[0]}: maximum price per {m.group(2)}",
+                    "row": f"table row {n}",
+                }
+    return out
+
+
 PARSERS = {
     "us_asp": parse_us_asp,
     "us_mfp": parse_us_mfp,
@@ -320,6 +379,9 @@ PARSERS = {
     "fr_bdpm": parse_fr_bdpm,
     "fr_les": parse_fr_les,
     "au_pbs": parse_au_pbs,
+    "ch_sl": parse_ch_sl,
+    "uk_scmd": parse_uk_scmd,
+    "nl_rmg": parse_nl_rmg,
 }
 
 
@@ -428,6 +490,11 @@ def build(offline: bool = False) -> dict:
     fx_raw = wb_rates(cfg["fx"]["market"], year, COUNTRY_ORDER, offline)
     ppp_raw = wb_rates(cfg["fx"]["ppp"], year, COUNTRY_ORDER, offline)
     fx, ppp = fx_raw["values"], ppp_raw["values"]
+    missing = [f"{d['id']} {p['country']} {p['source']} {c}"
+               for d in cfg["drugs"] for p in d["products"] for c in (p.get("codes") or [])
+               if c not in parsed[p["source"]] or parsed[p["source"]][c]["price"] is None]
+    if missing:
+        raise SystemExit("Configured codes not found in their price list (fix config/drug_prices.json):\n  " + "\n  ".join(missing))
     drugs = []
     for d in cfg["drugs"]:
         entries = [price_entry(d, p, parsed[p["source"]], fx, ppp) for p in d["products"]]
@@ -462,26 +529,46 @@ def label(e: dict) -> str:
     return e["country"] + ("" if e["kind"] == "brand" else " (biosimilar, lowest)")
 
 
-def summary_rows(result: dict) -> list[str]:
-    rows = ["| Drug | Setting | US per month | Canada | Japan | France | Australia |", "|---|---|---|---|---|---|---|"]
+PEERS = ["CAN", "JPN", "FRA", "AUS", "GBR", "CHE", "NLD"]
+PEER_NAMES = {"CAN": "Canada (BC)", "JPN": "Japan", "FRA": "France", "AUS": "Australia",
+              "GBR": "UK (England)", "CHE": "Switzerland", "NLD": "Netherlands (max.)"}
+
+
+def _pick(d: dict, country: str) -> dict | None:
+    es = [e for e in d["prices"] if e["country"] == country and e["status"] == "ok"]
+    return next((e for e in es if e["kind"] == "brand"), es[0] if es else None)
+
+
+def _monthly(d: dict, e: dict | None):
+    if not e:
+        return None
+    return e.get("year1_usd") if d.get("one_time") else e.get("monthly_usd")
+
+
+def summary_rows(result: dict, what: str = "cost") -> list[str]:
+    """what: 'cost' (monthly USD), 'diff' (US minus country, monthly USD) or 'ratio' (US ÷ country)."""
+    head = "| Drug | US |" if what == "cost" else "| Drug | US per month |"
+    rows = [head + " " + " | ".join(PEER_NAMES[c] for c in PEERS) + " |",
+            "|---|---|" + "---|" * len(PEERS)]
     for d in result["drugs"]:
         us = next((e for e in d["prices"] if e["country"] == "USA" and e["us_reference"] and e["status"] == "ok"), None)
+        usm = _monthly(d, us)
         cells = []
-        for c in ["CAN", "JPN", "FRA", "AUS"]:
-            es = [e for e in d["prices"] if e["country"] == c and e["status"] == "ok"]
-            brand = next((e for e in es if e["kind"] == "brand"), None)
-            e = brand or (es[0] if es else None)
-            if not e:
-                cells.append("not listed")
+        for c in PEERS:
+            e = _pick(d, c)
+            m = _monthly(d, e)
+            if m is None:
+                cells.append("–")
+                continue
+            tag = "" if e["kind"] == "brand" else "ᵇ"
+            if what == "cost":
+                cells.append(money(m) + tag)
+            elif what == "diff":
+                cells.append((("+" if usm - m >= 0 else "−") + money(abs(usm - m))) + tag if usm is not None else "")
             else:
-                m = e.get("monthly_usd") if not d.get("one_time") else e.get("year1_usd")
-                tag = "" if e["kind"] == "brand" else " (bios.)"
-                cells.append(f"{money(m)} ({e.get('us_ratio', '')}×){tag}")
-        if d.get("one_time"):
-            first = f"{money(us['year1_usd'])} once" if us else "n/a"
-        else:
-            first = money(us.get("monthly_usd")) if us else "n/a"
-        rows.append(f"| {d['brand']} | {d.get('care_setting', '')} | {first} | " + " | ".join(cells) + " |")
+                cells.append(f"{e.get('us_ratio', '')}×{tag}")
+        first = (money(usm) + (" once" if d.get("one_time") else "")) if usm is not None else "n/a"
+        rows.append(f"| {d['brand']} | {first} | " + " | ".join(cells) + " |")
     return rows
 
 
@@ -493,7 +580,12 @@ def markdown(result: dict) -> str:
              "maintenance year (or the one-time treatment). Public list or official prices only; confidential discounts are not included.", ""]
     for k, v in result.get("method", {}).items():
         lines.append(f"- **{k}:** {v}")
-    lines += ["", "## Summary: monthly maintenance cost in USD (US ÷ country)", ""] + summary_rows(result) + [""]
+    lines += ["", "## Monthly cost in US dollars", "",
+              "Maintenance-year cost ÷ 12 (one-time therapies: the single treatment). ᵇ = only a biosimilar is listed; – = not listed.", ""]
+    lines += summary_rows(result, "cost") + ["", "## How much more the US pays per month, in US dollars", "",
+              "US monthly cost minus the country's monthly cost (one-time therapies: per treatment).", ""]
+    lines += summary_rows(result, "diff") + ["", "## US cost as a multiple of each country's", ""]
+    lines += summary_rows(result, "ratio") + [""]
     for d in result["drugs"]:
         lines += [f"## {d['brand']} ({d['ingredient']})", "",
                   f"{d['condition']}. {d['regimen']}" + (f" Assumptions: {d['assumptions']}" if d.get("assumptions") else ""), "",
@@ -524,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{result['edition']}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (OUT / f"{result['edition']}.md").write_text(markdown(result), encoding="utf-8")
-    print("\n".join(summary_rows(result)))
+    print("\n".join(summary_rows(result, "cost")))
     return 0
 
 

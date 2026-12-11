@@ -1,0 +1,447 @@
+{
+  "edition": "pilot-2026-12",
+  "note": "Pilot: 5 drugs x 5 countries. Each price comes from an official public price list, downloaded by scripts/fetch_drug_prices.py and matched by the list's own product code. Prices are public list or official prices; confidential discounts and rebates exist in every country and are not included except where price_basis says so.",
+  "fx": {
+    "year": 2025,
+    "market": "PA.NUS.FCRF",
+    "ppp": "PA.NUS.PPP",
+    "source": "World Bank World Development Indicators"
+  },
+  "sources": {
+    "us_asp": {
+      "country": "USA",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Medicare Part B drug payment limit file, October 2026 (based on 2Q26 average sales price)",
+      "url": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip",
+      "member": "section 508 version of October 2026 Medicare Part B Payment Limit File",
+      "as_of": "2026-10-01",
+      "currency": "USD",
+      "price_basis": "Average sales price (ASP): manufacturers' average US sales price net of most discounts and rebates (Medicaid rebates excluded). Derived as the Medicare payment limit divided by 1.06. Per mg."
+    },
+    "us_partd": {
+      "country": "USA",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Medicare Part D Spending by Drug, 2024",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+      "as_of": "2024",
+      "currency": "USD",
+      "price_basis": "Average Medicare Part D spending per dosage unit in 2024, weighted: gross drug cost before manufacturer rebates, which CMS does not publish by drug. For these drugs one dosage unit is one syringe or pen."
+    },
+    "us_mfp": {
+      "country": "USA",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Medicare Drug Price Negotiation Program: selected drug list and maximum fair price data file, 25 November 2026",
+      "url": "https://www.cms.gov/files/zip/selected-drug-list-mfp-data-file.zip",
+      "member": "CMS_Negotiation_Program_Selected_Drug_List_and_Maximum_Fair_Price_Data_File",
+      "as_of": "2026-01-01",
+      "currency": "USD",
+      "price_basis": "Medicare negotiated price (maximum fair price, MFP) per unit in effect for 2026, the most Medicare Part D pays for the drug. Applies to Medicare only."
+    },
+    "ca_bc": {
+      "country": "CAN",
+      "publisher": "BC PharmaCare, Government of British Columbia",
+      "title": "PharmaCare downloadable drug data file, 1 December 2026",
+      "url": "https://www.health.gov.bc.ca/pharmacare/outgoing/pddf.zip",
+      "as_of": "2026-12-01",
+      "currency": "CAD",
+      "price_basis": "BC PharmaCare maximum price per unit (per mL for these injectables), the most the provincial plan pays. Canada has no single national list; British Columbia stands in for Canada in the pilot."
+    },
+    "jp_nhi": {
+      "country": "JPN",
+      "publisher": "Ministry of Health, Labour and Welfare",
+      "title": "NHI drug price list, injections (薬価基準収載品目リスト 注射薬), 4 December 2026",
+      "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261204-01_02.xlsx",
+      "as_of": "2026-12-04",
+      "currency": "JPY",
+      "price_basis": "Official national health insurance (NHI) reimbursement price per package, the price insurers pay for the drug, including consumption tax."
+    },
+    "fr_bdpm": {
+      "country": "FRA",
+      "publisher": "Ministère de la Santé / ANSM, Base de données publique des médicaments",
+      "title": "BDPM presentations file (CIS_CIP_bdpm.txt)",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt",
+      "as_of": "download date",
+      "currency": "EUR",
+      "price_basis": "Official public price of the presentation (prix du médicament) for pharmacy-dispensed drugs, including VAT (2.1%) and regulated distribution margins, excluding the dispensing fee."
+    },
+    "fr_les": {
+      "country": "FRA",
+      "publisher": "Agence technique de l'information sur l'hospitalisation (ATIH)",
+      "title": "History of hospital drugs reimbursed on top of DRG tariffs (liste en sus), November 2026",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/CIMMF/R%C3%A9f%C3%A9rentiels/Liste%20en%20sus/Historique%20liste%20UCD%20en%20sus%20112026.xls",
+      "as_of": "2026-11",
+      "currency": "EUR",
+      "price_basis": "Official reimbursement tariff (tarif de responsabilité) per dispensing unit for hospital drugs on the liste en sus, excluding VAT; the most recent tariff in force."
+    },
+    "au_pbs": {
+      "country": "AUS",
+      "publisher": "Australian Government Department of Health, Disability and Ageing",
+      "title": "PBS Schedule, 1 December 2026 (PBS API CSV files)",
+      "url": "https://www.pbs.gov.au/publication/schedule/2026/12/2026-12-01-PBS-API-CSV-files.zip?variant=3",
+      "member": "tables_as_csv/items.csv",
+      "as_of": "2026-12-01",
+      "currency": "AUD",
+      "price_basis": "PBS published price for the maximum quantity (claimed price, equal to the dispensed price for maximum quantity, DPMQ, shown on pbs.gov.au): the government's public price including wholesale and pharmacy or hospital fees, before any confidential special pricing arrangement with the manufacturer."
+    }
+  },
+  "drugs": [
+    {
+      "id": "natalizumab",
+      "brand": "Tysabri",
+      "ingredient": "natalizumab",
+      "condition": "Relapsing multiple sclerosis",
+      "regimen": "300 mg by IV infusion every 4 weeks",
+      "dose_mg": 300,
+      "interval_days": 28,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J2323"
+          ],
+          "units_per_dose": 300,
+          "kind": "brand",
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02286386"
+          ],
+          "units_per_dose": 15,
+          "kind": "brand"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "1190402A1028"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9293340"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "9505G"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        }
+      ]
+    },
+    {
+      "id": "ocrelizumab",
+      "brand": "Ocrevus",
+      "ingredient": "ocrelizumab",
+      "condition": "Relapsing or primary progressive multiple sclerosis",
+      "regimen": "600 mg by IV infusion every 6 months (two 300 mg vials)",
+      "dose_mg": 600,
+      "interval_days": 182.5,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J2350"
+          ],
+          "units_per_dose": 600,
+          "kind": "brand",
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02467224"
+          ],
+          "units_per_dose": 20,
+          "kind": "brand"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [],
+          "units_per_dose": 2,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9435136"
+          ],
+          "units_per_dose": 2,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11242Q"
+          ],
+          "units_per_dose": 2,
+          "kind": "brand"
+        }
+      ]
+    },
+    {
+      "id": "guselkumab",
+      "brand": "Tremfya",
+      "ingredient": "guselkumab",
+      "condition": "Plaque psoriasis (maintenance)",
+      "regimen": "100 mg by injection every 8 weeks",
+      "dose_mg": 100,
+      "interval_days": 56,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_partd",
+          "codes": [
+            "Tremfya*"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "us_reference": true
+        },
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J1628"
+          ],
+          "units_per_dose": 100,
+          "kind": "brand",
+          "us_reference": false,
+          "note": "Average sales price per mg, after most discounts and rebates; the code covers both the injection and the IV form, so the per-mg price is a blend."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02469758"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999446G1021"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "68372441"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11614G"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        }
+      ]
+    },
+    {
+      "id": "ustekinumab",
+      "brand": "Stelara",
+      "ingredient": "ustekinumab",
+      "condition": "Plaque psoriasis (maintenance, up to 100 kg)",
+      "regimen": "45 mg by injection every 12 weeks",
+      "dose_mg": 45,
+      "interval_days": 84,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_mfp",
+          "codes": [
+            "57894-0060"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "us_reference": true,
+          "note": "Medicare's negotiated price for 2026. Stelara leaves the negotiation program at the end of 2026 because biosimilars are on the market."
+        },
+        {
+          "country": "USA",
+          "source": "us_partd",
+          "codes": [
+            "Stelara*"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "note": "2024 data, before Medicare's negotiated price for Stelara took effect in January 2026 and before US biosimilars launched in 2025.",
+          "us_reference": false
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02320673"
+          ],
+          "units_per_dose": 0.5,
+          "kind": "brand",
+          "note": "Brand not covered by BC PharmaCare; biosimilars are."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02544180",
+            "02550245",
+            "02550539",
+            "02554283",
+            "02562081",
+            "02543036"
+          ],
+          "units_per_dose": 0.5,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999431G1025"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999473G1029",
+            "3999474G1023",
+            "3999475G1028",
+            "3999476G1022"
+          ],
+          "units_per_dose": 1,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "65283311"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "62800604",
+            "62125605",
+            "60101438",
+            "61621908",
+            "62685842",
+            "61082122",
+            "61339773"
+          ],
+          "units_per_dose": 1,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "note": "Stelara 45 mg is not on the PBS; only biosimilars are listed at this strength."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "14899E",
+            "15368W"
+          ],
+          "units_per_dose": 1,
+          "kind": "biosimilar"
+        }
+      ]
+    },
+    {
+      "id": "risankizumab",
+      "brand": "Skyrizi",
+      "ingredient": "risankizumab",
+      "condition": "Plaque psoriasis (maintenance)",
+      "regimen": "150 mg by injection every 12 weeks",
+      "dose_mg": 150,
+      "interval_days": 84,
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_partd",
+          "codes": [
+            "Skyrizi Pen"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand",
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02519291"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999450G3020"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "66047342"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "14713J"
+          ],
+          "units_per_dose": 1,
+          "kind": "brand"
+        }
+      ]
+    }
+  ]
+}

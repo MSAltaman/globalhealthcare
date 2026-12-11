@@ -3,7 +3,7 @@ title: Where the US health dollar goes, and who keeps it
 label: Track B, investigation 5
 date: 2026-12-11
 track: "Track B: implementing the best options in the US"
-summary: "Work in progress (run 1 of 2-3). So far: hospitals and doctors take about half of US health spending, administration is a large share of hospital and insurer costs, margins differ sharply between for-profit and nonprofit hospitals, and insurers now own a growing share of primary care. Company segment profits, shareholder returns, PBM margins and tax exemptions are not yet covered."
+summary: "Work in progress (run 2 of 2-3). So far: hospitals and doctors take about half of US health spending, administration is a large share of hospital and insurer costs, margins differ sharply between for-profit and nonprofit hospitals, and insurers now own a growing share of primary care. Company segment profits, shareholder returns, PBM margins and tax exemptions are not yet covered."
 ---
 
 **Work in progress.** This draft holds only what has been verified in run 1. Sections without evidence say so. **How to read this:** every fact links to a claim checked against its source. **Atlas arithmetic** is a calculation made here from cited figures.
@@ -40,11 +40,13 @@ At least 47% of physicians worked for or were affiliated with hospital systems i
 
 ## 6. Where profit goes
 
-Not yet covered: buybacks and dividends (10-K), tax exemptions versus charity care.
+**Shareholder returns (10-K filings).** UnitedHealth Group's 2025 equity statement shows net earnings of $12.7 billion, common share repurchases of $5.5 billion and dividends of $7.9 billion [[USA-money_flows-021]]. Atlas arithmetic: repurchases plus dividends were $13.4 billion, about 1.05 times the $12.7 billion net earnings figure (from [[USA-money_flows-021]]; the net earnings figure includes noncontrolling interests). Cigna repurchased about $3.6 billion of shares in 2025 and about $7.0 billion in 2024 [[USA-money_flows-022]]. CVS, Elevance and dividend figures for Cigna are not yet added.
+
+**Tax exemptions versus community benefit.** In 2017-2021 IRS Form 990 data, nonprofit hospitals spent on average 8.8% of expenses on community benefits and 1.8% on charity care; for 24.0% of hospitals tax benefits exceeded community-benefit spending and for 81.0% they exceeded charity care spending [[USA-money_flows-023]]. The tax-benefit values are the authors' estimates.
 
 ## 7. How peer countries limit profit and overhead
 
-Evidence so far describes ownership only. Most Dutch hospitals are non-profit foundations [[NLD-money_flows-001]], though the four largest insurers cover over 80% of the market [[NLD-money_flows-002]]. German hospitals are public, non-profit and for-profit, and ambulatory care is mainly for-profit [[DEU-money_flows-001]]. At the end of 2019, 45% of French hospitals were public, 33% private for-profit and 22% private non-profit [[FRA-money_flows-001]]. Swiss mandatory insurers must accept all applicants at community-rated premiums [[CHE-money_flows-001]]. Rules on profit and overhead caps are not yet sourced.
+Evidence so far describes ownership only. Most Dutch hospitals are non-profit foundations [[NLD-money_flows-001]], though the four largest insurers cover over 80% of the market [[NLD-money_flows-002]]. German hospitals are public, non-profit and for-profit, and ambulatory care is mainly for-profit [[DEU-money_flows-001]]. At the end of 2019, 45% of French hospitals were public, 33% private for-profit and 22% private non-profit [[FRA-money_flows-001]]. Swiss mandatory insurers must accept all applicants at community-rated premiums [[CHE-money_flows-001]]. Swiss mandatory insurance is offered by around 60 non-profit insurers whose premiums must cover their costs, with return on capital allowed for; resources are restricted to social health insurance [[CHE-money_flows-002]], and the FOPH approves next year's premiums [[CHE-money_flows-003]]. Dutch basic insurance is provided by competing private not-for-profit insurers who must accept all applicants [[NLD-money_flows-003]]. Administrative cost caps and pharmacy and wholesale margin rules are not yet sourced.
 
 ## 8. The US-peer gap, decomposed
 
@@ -60,7 +62,7 @@ To be written.
 
 ## 11. Evidence gaps (so far)
 
-FTC PBM reports and SEC filings could not be downloaded; MedPAC for-profit margins, practice-level private equity effects and insurer segment data are unverified; peer-country profit and overhead rules; shareholder returns; tax exemptions.
+Run 2 added 10-K shareholder-return data from company-hosted filings; the USA section of the evidence file is now at its 20-claim limit apart from one slot, so further US evidence needs a limit decision by the reviewer. FTC PBM reports could not be downloaded; MedPAC for-profit margins, practice-level private equity effects and insurer segment data are unverified; peer-country profit and overhead rules; shareholder returns; tax exemptions.
 
 ## 12. Next question
 

@@ -151,9 +151,54 @@
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
+    },
+    "money-flows": {
+      "kind": "investigation",
+      "title": "Where the US health dollar goes, and who keeps it",
+      "question": "Of each dollar the US spends on health care, how much goes to care, to administration and to profit, which companies and sectors keep it, and how do integrated companies move money between the businesses they own?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-05-money-flows.md",
+      "report": "docs/research/trackb-05-money-flows.md",
+      "label": "Track B, investigation 5",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-02-market-structure.md",
+        "docs/research/trackb-03-price-level.md",
+        "docs/research/trackb-04-drug-prices.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: the US dollar by service and type of cost, margins by sector, how integrated companies move money, private equity, where profit goes, peer-country limits on profit and overhead, the US-peer gap decomposed"
+      ],
+      "preferred_sources": [
+        "CMS National Health Expenditure Accounts and MLR filings, MedPAC, MACPAC, GAO, CBO, FTC, HHS OIG, state insurance regulators, IRS",
+        "SEC 10-K filings for company segment results, intersegment eliminations and shareholder returns",
+        "Peer-reviewed studies of administrative costs, margins, vertical integration and private equity ownership",
+        "KFF, Commonwealth Fund, RAND, Brookings, AEI, Petris Center, Urban Institute (stance noted); AHA, AHIP, PCMA, Kaufman Hall only as labelled positions",
+        "European Observatory reviews, OECD and national regulators for peer countries"
+      ],
+      "max_claims_per_country": 5,
+      "max_claims_by_section": {
+        "USA": 20
+      },
+      "max_cross_country_claims": 10,
+      "max_claims_per_run": 25
     }
   },
   "queue": [
+    {
+      "id": "trackb-05",
+      "topic": "money-flows",
+      "countries": [
+        "USA",
+        "DEU",
+        "NLD",
+        "CHE",
+        "FRA"
+      ],
+      "status": "open",
+      "note": "Track B investigation 05, queued 2026-12-11 after the Where the money goes page (#109): who keeps the money behind the OECD provider split. Expect two or three runs."
+    },
     {
       "id": "trackb-03b",
       "topic": "price-level",

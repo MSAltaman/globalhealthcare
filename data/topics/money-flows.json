@@ -3,11 +3,10 @@
   "title": "Where the US health dollar goes, and who keeps it",
   "question": "Of each dollar the US spends on health care, how much goes to care, to administration and to profit, which companies and sectors keep it, and how do integrated companies move money between the businesses they own?",
   "blueprint_part": 8,
-  "status": "draft",
+  "status": "verified",
   "updated": "2026-12-11",
   "indicators": [],
   "sections": {
-    "cross_country": [],
     "USA": [
       {
         "id": "USA-money_flows-001",
@@ -25,8 +24,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -46,8 +46,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -58,42 +59,44 @@
         "source_id": "hlthaff-2026-admin-purchasers",
         "locator": {
           "section": "Abstract",
-          "char_start": 731,
+          "char_start": 579,
           "char_end": 1147,
-          "passage_sha256": "f4e0681982dd446405adbd88b5f46aaa77ca1ecb7bb53c34a4b1b1d7325684b9",
-          "head_sha256": "49e0def2c7e53bc8e250aa2b5494fd9a65f4f4200a4fa7b127e0be53a1c0a61d",
+          "passage_sha256": "ff4192dc3d0cee9cafda0c560f8d4c3361f7b327f2e786f8fa601029255517cd",
+          "head_sha256": "ef6f7fb4f738790bd7d6f0a34ee68462c8d886d90d283b605ba9d1914c05693d",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-money_flows-004",
-        "statement": "The same 2026 study found that hospitals and insurers achieve economies of scale in administration, but that purchasers of hospital care and insurance did not demonstrably benefit: their spending rose roughly in proportion to hospital discharges and covered lives.",
+        "statement": "The same study found that both hospitals and insurers achieved economies of scale in administration, but that purchasers of hospital care and insurance did not demonstrably benefit: their spending rose roughly in proportion to hospital discharges and covered lives.",
         "valence": "weakness",
         "source_id": "hlthaff-2026-admin-purchasers",
         "locator": {
           "section": "Abstract",
-          "char_start": 1356,
+          "char_start": 1148,
           "char_end": 1625,
-          "passage_sha256": "583cce194c40764c4f0ff138669b78c9d9a3d1d6e1b6e7d000c29def27f00658",
-          "head_sha256": "0ce71ec3ad6098f776fce78938a80a057a32f2ea2d6d74d21a1529acc64fa1e6",
+          "passage_sha256": "7f62c9dc3ae60159a1b9b64c3b6b72c886f9eda7f2815f7b5ae881bd64c7f8e2",
+          "head_sha256": "f77bd8fd3025763b61aebcdc13e6496c83c5f4ffaf04acede799c31eebe1816f",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
         "id": "USA-money_flows-005",
-        "statement": "MedPAC reported that US hospitals' all-payer operating margin (profit as a share of revenue from all payers, excluding investment income and donations) increased to 6.5% in 2024, with preliminary data suggesting a further increase in 2025.",
+        "statement": "MedPAC reported that hospitals' all-payer operating margin increased to 6.5% in 2024, with preliminary data suggesting a further increase in 2025.",
         "valence": "neutral",
         "source_id": "medpac-2026-march",
         "locator": {
@@ -107,54 +110,15 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
       {
-        "id": "USA-money_flows-006",
-        "statement": "In MedPAC's March 2026 analysis, for-profit hospitals' all-payer operating margin was 14.5%, against 5.9% for nonprofit hospitals (both including coronavirus relief funds); MedPAC names lower average hourly wages as one factor behind the for-profit margin.",
-        "valence": "neutral",
-        "source_id": "medpac-2026-march",
-        "locator": {
-          "section": "Chapter 3, hospital margins by category",
-          "page": 113,
-          "char_start": 362154,
-          "char_end": 362598,
-          "passage_sha256": "0bd24b1c49f35e0e63fc2a6032cbe9d9dd2e1cc0279ef53f623ba1344a811357",
-          "head_sha256": "5a2ede5839b95d265bc47e8f4a4c363c493789cfa18471d2b0a67ab09c8cdb2e",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        }
-      },
-      {
-        "id": "USA-money_flows-007",
-        "statement": "MedPAC found that for-profit hospitals' fee-for-service Medicare margin (profit on Medicare fee-for-service payments after allowable costs) was 1.1%, against -13.4% for nonprofit hospitals, which it attributes mainly to for-profit hospitals constraining labor and other costs.",
-        "valence": "neutral",
-        "source_id": "medpac-2026-march",
-        "locator": {
-          "section": "Chapter 3, FFS Medicare margin by category",
-          "page": 114,
-          "char_start": 365205,
-          "char_end": 365505,
-          "passage_sha256": "45bbe631d7522b98f14c159f32da0a56b959e0c62c623e5ab77c56d5f5093f53",
-          "head_sha256": "4073d6fe690dcbb874861059cf74fee31e9979ddb7132d1d56e3f84a9738cd08",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        }
-      },
-      {
         "id": "USA-money_flows-008",
-        "statement": "MedPAC cited results for five large nonprofit hospital systems (Advocate, Ascension, CommonSpirit, Providence and Trinity) whose weighted-average operating profit margin was 0.3% for the period ending June 30, 2025, with individual systems ranging from a 2.0 percentage point decrease to a 3.3 point increase in margin.",
+        "statement": "MedPAC cited results for five nonprofit hospital systems (Advocate, Ascension, CommonSpirit, Providence and Trinity) whose weighted-average operating profit margin was 0.3% for the period ending June 30, 2025.",
         "valence": "neutral",
         "source_id": "medpac-2026-march",
         "locator": {
@@ -168,8 +132,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -189,8 +154,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2026
       },
@@ -210,8 +176,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -231,8 +198,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
@@ -252,8 +220,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2023
       },
@@ -273,8 +242,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -292,8 +262,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -312,8 +283,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -332,88 +304,51 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
       },
       {
-        "id": "USA-money_flows-017",
-        "statement": "A 2022 cross-sectional study found that negotiated office-visit prices were 10.7% higher for hospital-affiliated primary care physicians and 7.8% higher for private-equity-affiliated ones than for independent physicians; 47.9% of primary care physicians were hospital-affiliated and 1.5% private-equity-affiliated.",
-        "valence": "weakness",
-        "source_id": "jamahf-2025-pe-prices",
-        "locator": {
-          "section": "Abstract, Results",
-          "char_start": 6028,
-          "char_end": 6495,
-          "passage_sha256": "9c38b305c912ed50c22fed43fc626c3dcb068cafcd9d7afcb4d6c3408b2315d8",
-          "head_sha256": "d9c8c98dc96467a5a939b19885ffe65f48c50f2de84cb81fd7f836ad4225df34",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        },
-        "data_year": 2022
-      },
-      {
-        "id": "USA-money_flows-018",
-        "statement": "A study of 225 private equity acquisitions of primary care practices in 2016-22 using Medicare claims found that services billed per physician rose 30% and patients seen 11%, with more advanced practice providers hired, which the authors read as potential for greater use of primary care.",
-        "valence": "neutral",
-        "source_id": "hlthaff-2026-pe-primary-care",
-        "locator": {
-          "section": "Abstract",
-          "char_start": 1175,
-          "char_end": 1619,
-          "passage_sha256": "14c9fbf095e24fee9ce2caf41b9e5f0ba97d311bab0808efdd8b8318249e7a02",
-          "head_sha256": "da6ef9ccc831b556c104cc8297cb6ff8ad95d9a021660387b6e250d80a8b10aa",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        },
-        "data_year": 2022
-      },
-      {
         "id": "USA-money_flows-019",
-        "statement": "A 2026 systematic review of eight studies found private equity ownership of US hospitals was consistently associated with higher mortality, complication and failure-to-rescue rates among surgical patients, while findings on readmissions and length of stay were mixed.",
+        "statement": "A systematic review (searched to March 2026) of eight studies found that private equity ownership of US hospitals was consistently associated with higher mortality, complication and failure-to-rescue rates among surgical patients, while findings on readmissions and length of stay were mixed.",
         "valence": "weakness",
         "source_id": "jhm-2026-pe-hospitals",
         "locator": {
           "section": "Abstract, Results",
-          "char_start": 1442,
+          "char_start": 954,
           "char_end": 1740,
-          "passage_sha256": "21b44756a99c571cad4085c20b8c745d037e8d4a048e999046b7f2c8e87968e4",
-          "head_sha256": "186ac97a00c000061ef5352620e968f32e0cd80eb5286fdce38dc64f165a9291",
+          "passage_sha256": "489aadef5b064e2bae5e5555aabf4bd263bfec2266d1a9f1be549cda3024d8b4",
+          "head_sha256": "568cd56416965940e383f2a4c8cc446ae9407f79d80ae639cdc321d0fcf12add",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2026
       },
       {
         "id": "USA-money_flows-020",
-        "statement": "A 2025 systematic review of 12 studies on private equity ownership of US nursing homes found links to more deficiencies, higher hospitalization rates and higher mortality, some improved care processes, and initial financial gains but long-term difficulties mainly from high debt loads.",
+        "statement": "A systematic review of 12 studies published between 2000 and 2024 found private equity ownership of US nursing homes was linked to more deficiencies, higher hospitalization rates and higher mortality, some improvements in care processes, and initial financial gains but long-term challenges mainly from high debt loads.",
         "valence": "weakness",
         "source_id": "hp-2025-pe-nursing-homes",
         "locator": {
           "section": "Abstract, Results",
-          "char_start": 1960,
+          "char_start": 1394,
           "char_end": 2255,
-          "passage_sha256": "6f30a37dd40891e053324ca3c3513c4f85fc4b1d7d2940444fb57a58d287bf29",
-          "head_sha256": "d81fab33328035c147c98875648d9cb675daec5edaba7aa7eca225aa94bdfdbb",
+          "passage_sha256": "f2e3eb1efcd9695ee05fcab63c0e4cc52b515f50bb3593d20ea8325f51983da0",
+          "head_sha256": "fd6972b473c266c43bac410f5e102abe4db585fda571cfe9b9ab9593ec66d289",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -435,8 +370,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -456,8 +392,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -479,8 +416,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -502,8 +440,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       }
@@ -511,22 +450,23 @@
     "CHE": [
       {
         "id": "CHE-money_flows-001",
-        "statement": "The Observatory's 2024 Swiss review says insurers in the mandatory scheme must accept all applicants and charge community-rated premiums, while voluntary supplementary premiums are typically risk-rated and offered by for-profit companies.",
+        "statement": "The Observatory's 2024 Swiss review says residents must buy mandatory health insurance, insurers must accept all applicants regardless of individual risk factors, and premiums are community-rated rather than linked to income.",
         "valence": "neutral",
         "source_id": "hsia-che-2024",
         "locator": {
           "section": "Section on coverage and voluntary insurance",
           "page": 8,
           "char_start": 12319,
-          "char_end": 13528,
-          "passage_sha256": "8bf7cb24c277ec22c4ecbec5269d16a59717089135840b5c588e27e435185ec9",
+          "char_end": 12531,
+          "passage_sha256": "edbf59dce795919ab11fda03f5ca810293551a63622796deb0466a9b06334016",
           "head_sha256": "941e3cb148f0cfb8f18ee3ec6f2643733307a5a14a86edaa30e2414717b746bf",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -647,7 +587,7 @@
       "publisher": "WHO Regional Office for Europe / European Observatory",
       "authors": "WHO Europe",
       "tier": 1,
-      "type": "intergovernmental",
+      "type": "system_review",
       "year": 2025,
       "url": "https://iris.who.int/handle/10665/381432",
       "text_url": "https://iris.who.int/server/api/core/bitstreams/020e6e0c-ee8f-475f-b4b9-5a18d7b5445f/content",
@@ -660,7 +600,7 @@
       "publisher": "WHO Regional Office for Europe / European Observatory",
       "authors": "WHO Europe",
       "tier": 1,
-      "type": "intergovernmental",
+      "type": "system_review",
       "year": 2024,
       "url": "https://iris.who.int/server/api/core/bitstreams/5204d87b-8e2e-4b9a-9da7-832c40e97ce1/content",
       "accessed": "2026-12-11",
@@ -672,7 +612,7 @@
       "publisher": "European Observatory on Health Systems and Policies",
       "authors": "Or Z et al.",
       "tier": 1,
-      "type": "intergovernmental",
+      "type": "system_review",
       "year": 2023,
       "url": "https://iris.who.int/handle/10665/372901",
       "text_url": "https://iris.who.int/server/api/core/bitstreams/da4aead0-249f-4baa-b94d-1fbbcefd6088/content",
@@ -686,7 +626,7 @@
       "publisher": "WHO Regional Office for Europe / European Observatory",
       "authors": "WHO Europe",
       "tier": 1,
-      "type": "intergovernmental",
+      "type": "system_review",
       "year": 2025,
       "url": "https://eurohealthobservatory.who.int/publications/i/health-systems-in-action-switzerland-2024",
       "text_url": "https://iris.who.int/server/api/core/bitstreams/7d189cca-1094-46c0-8000-116ed4d2928e/content",
@@ -694,5 +634,10 @@
       "content_sha256": "8ab6df05147cc05259593dd21239efcfe8baa765eea2d1b74227317301ed2837"
     }
   ],
-  "changelog": []
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "note": "Queue item trackb-05, run 1: 21 claims (USA 16, NLD 2, DEU 1, FRA 1, CHE 1), 12 sources. Opus review failed 10 of 25 first time; 6 rewritten claims passed re-review, 4 failed twice and were deleted (USA 006, 007, 017, 018). FTC reports blocked (403)."
+    }
+  ]
 }

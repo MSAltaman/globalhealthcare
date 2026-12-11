@@ -1,50 +1,36 @@
 <meta charset="utf-8">
 <title>Global Healthcare Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Country-by-country comparison of universal health systems, every statement sourced and checked.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="description" content="The ideal health system, and how far the US is from it: a country-by-country comparison, every statement sourced and checked.">
+<meta name="theme-color" content="#071426">
 <style>
 /* Layout: reference-work column; country header, indicator ledger vs US, then sourced claim lists */
 :root {
-  --bg: #f5f7f8;
+  --bg: #f6f8fc;
   --surface: #ffffff;
-  --ink: #15202b;
-  --muted: #566573;
-  --rule: #d9e0e5;
-  --accent: #2b4c9b;
+  --ink: #21344d;
+  --muted: #53657b;
+  --rule: #dae5f1;
+  --accent: #2367c2;
+  --navy: #071426;
   --good: #2f7350;
   --bad: #a6402d;
   --pending: #8a6d1a;
-  --chip: #e9eef2;
-  --display: "Newsreader", Georgia, "Times New Roman", serif;
-  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f151b; --surface: #16202a; --ink: #e6ecf1; --muted: #9aa8b4; --rule: #2a3742;
-    --accent: #8fb0f2; --good: #6fc398; --bad: #ee8e78; --pending: #e0c069; --chip: #1f2b36;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f151b; --surface: #16202a; --ink: #e6ecf1; --muted: #9aa8b4; --rule: #2a3742;
-  --accent: #8fb0f2; --good: #6fc398; --bad: #ee8e78; --pending: #e0c069; --chip: #1f2b36;
-  color-scheme: dark;
+  --chip: #eef3f9;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 body {
-  background: var(--bg); color: var(--ink);
-  font: 400 1rem/1.55 var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  overflow-x: clip;
 }
-.wrap { max-width: 60rem; margin: 0 auto; padding-block: 2rem 4rem; display: grid; gap: 2.25rem; }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 2rem max(22px, env(safe-area-inset-left, 0px)) 4rem; display: grid; gap: 2.25rem; }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; margin: 0; line-height: 1.15; color: #183d65; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .label { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
@@ -68,7 +54,7 @@ nav.countries select:focus-visible { outline: 2px solid var(--accent); outline-o
 
 /* country header */
 .country-head { display: grid; gap: .75rem; }
-.country-head h2 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 500; }
+.country-head h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
 .model { font-size: 1.1rem; color: var(--muted); max-width: 42rem; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; font-size: .9rem; color: var(--muted); }
 .pill { display: inline-flex; align-items: center; gap: .35rem; font: 600 .78rem var(--body); padding: .15rem .55rem; border-radius: 999px; border: 1px solid currentColor; }
@@ -136,10 +122,6 @@ ol.sources li { padding-left: .25rem; }
 .tag { font-size: .75rem; color: var(--muted); margin-left: .35rem; }
 :root { --f-taxes:#2b4c9b; --f-payroll_employer:#2f8f86; --f-payroll_worker:#62b3a9; --f-payroll_other:#a4d4cd;
   --f-mandated_employer:#c7772c; --f-mandated_individual:#e8b27a; --f-voluntary:#7b5ea7; --f-households:#a6402d; --f-private_unsplit:#d39a8e; --f-other:#9aa3ab; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --f-taxes:#7f9fe6; --f-payroll_employer:#4fb3a8; --f-payroll_worker:#2f7f77; --f-payroll_other:#1f544f;
-  --f-mandated_employer:#e0954d; --f-mandated_individual:#9c6630; --f-voluntary:#a68ad0; --f-households:#e07a63; --f-private_unsplit:#7a4a40; --f-other:#5d6872; } }
-:root[data-theme="dark"] { --f-taxes:#7f9fe6; --f-payroll_employer:#4fb3a8; --f-payroll_worker:#2f7f77; --f-payroll_other:#1f544f;
-  --f-mandated_employer:#e0954d; --f-mandated_individual:#9c6630; --f-voluntary:#a68ad0; --f-households:#e07a63; --f-private_unsplit:#7a4a40; --f-other:#5d6872; }
 .about { display: grid; gap: 2rem; max-width: 52rem; }
 .about h3 { font-size: 1.45rem; margin: 0 0 .5rem; }
 .about p, .about li { line-height: 1.55; }
@@ -250,26 +232,121 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--mute
 .dp-table tr.group td { text-align: left; color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; background: var(--bg); }
 .dp-table td:first-child, .dp-table th:first-child { text-align: left; }
 .dp-table table { min-width: 52rem; }
+/* johnbojanski.com shell: header, page hero, home, footer */
+.skip { position: absolute; top: -100px; }
+.skip:focus { top: 10px; left: 15px; background: #fff; padding: 10px; z-index: 50; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: var(--navy); padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+.identity { display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+.identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
+.monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
+.monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+.site-nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
+.site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
+.menu-toggle { display: none; color: #fff; border: 1px solid #53657b; background: transparent; padding: 10px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+@media (max-width: 980px) {
+  .menu-toggle { display: block; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0b2037; padding: 22px; flex-direction: column; align-items: flex-start; gap: 14px; z-index: 20; }
+  .site-nav.open { display: flex; }
+  .identity small { display: none; }
+}
+#page-hero:empty { display: none; }
+#page-hero { background: radial-gradient(ellipse at 90% 0, #1a4269, transparent 70%), var(--navy); color: #fff; padding: 32px max(22px, calc((100% - 64rem) / 2 + 22px)) 30px; }
+#page-hero h2 { color: #fff; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -.035em; }
+#page-hero .label { color: #88b9f8; letter-spacing: .14em; font-size: 11px; font-weight: 700; }
+#page-hero .model { color: #b7cce5; font-size: 1.05rem; max-width: 48rem; }
+#page-hero a { color: #bdd5f3; }
+#page-hero .caption { color: #9ebde1; }
+#page-hero .facts { color: #b8cfe7; }
+#page-hero .pill.verified { color: #6fc398; }
+#page-hero .pill.draft { color: #e0c069; }
+#page-hero .pill.needs_review { color: #ee8e78; }
+#page-hero .notice { color: var(--ink); }
+#page-hero .tag { color: #9ebde1; }
+.home-hero { background: radial-gradient(ellipse at 70% 10%, #183d63, transparent 60%); margin: -32px calc(-1 * max(22px, calc((100vw - 64rem) / 2 + 22px))) -30px; padding: 56px max(22px, calc((100vw - 64rem) / 2 + 22px)) 44px; }
+.home-hero h1 { font-size: clamp(36px, 4.8vw, 62px); letter-spacing: -.045em; line-height: 1.07; color: #fff; margin: 0 0 20px; max-width: 54rem; }
+.home-hero .intro { font-size: 17px; line-height: 1.7; color: #bfd0e5; max-width: 46rem; margin: 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #88b9f8; margin: 0 0 16px; }
+.eyebrow.on-light { color: #3477ce; margin-bottom: 8px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.button { display: inline-block; padding: 13px 18px; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; }
+#page-hero .button.primary, .button.primary { color: #fff; background: #2c74d7; }
+#page-hero .button.secondary, .button.secondary { color: #d8e7fa; border: 1px solid #526b89; background: #ffffff08; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 14px 34px; border-top: 1px solid #354f6b; margin-top: 32px; padding-top: 22px; }
+.hero-proof b { display: block; color: #fff; font-size: 22px; letter-spacing: -.02em; margin-bottom: 4px; }
+.hero-proof span { color: #9ebad9; font-size: 12px; }
+.section-intro { display: grid; gap: .35rem; max-width: 48rem; }
+.section-intro h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; }
+.section-intro p { margin: 0; color: var(--muted); }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 12px; }
+.part { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: inherit; }
+a.part:hover { border-color: #2f80ed; }
+.part .num { font-size: 10px; color: #4d74a0; letter-spacing: .1em; text-transform: uppercase; }
+.part strong { font-size: 16px; color: #183d65; line-height: 1.3; }
+.part p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.part p.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.status { justify-self: start; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.status.scored { background: #dcefe4; color: #1f5c3e; }
+.status.shown { background: #e3edfb; color: #1d4f96; }
+.status.profiles { background: #eef1f5; color: #53657b; }
+.status.planned { border: 1px dashed #b7c4d4; color: #6b7a8b; }
+.status-key { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; color: var(--muted); }
+.story { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 14px; }
+.story a { display: grid; gap: 6px; align-content: start; padding: 18px 20px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: inherit; }
+.story a:hover { border-color: #2f80ed; }
+.story span { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #4d74a0; }
+.story h3 { font-size: 20px; margin: 0; }
+.story p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+.story b { font-size: 12px; color: var(--accent); }
+.lenses { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 12px; }
+.lenses div { border-left: 2px solid #b8d3f4; padding-left: 14px; }
+.lenses b { display: block; color: #183d65; }
+.lenses p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.subnav:empty { display: none; }
+.subnav .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: 6px; font-weight: 700; }
+.subnav a { font-size: 13px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
+.subnav a[aria-current="page"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.next-step:empty { display: none; }
+.next-step { border-top: 1px solid var(--rule); padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.next-step a { text-decoration: none; display: grid; gap: 3px; }
+.next-step a span { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.next-step a strong { font-size: 18px; color: #183d65; }
+.next-step a.next { text-align: right; margin-left: auto; }
+.region { display: grid; gap: .7rem; }
+.region h3 { font-size: 1.2rem; }
+.country-filter { width: 100%; max-width: 24rem; padding: .55rem .7rem; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 12px; padding: 26px max(22px, calc((100% - 64rem) / 2 + 22px)) 20px; display: grid; gap: 12px; }
+.site-footer strong { color: #fff; font-size: 15px; }
+.site-footer a { color: #bfd1e8; }
+.site-footer .legend span b { font-family: var(--mono); }
+.site-footer .copyright { border-top: 1px solid #26364c; padding-top: 12px; font-size: 11px; margin: 0; }
 </style>
 
+<a class="skip" href="#view">Skip to content</a>
+<header class="site-header">
+  <a class="identity" href="https://johnbojanski.com/" aria-label="John Bojanski home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
+  <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Atlas"></nav>
+</header>
+<div id="page-hero"></div>
 <div class="wrap">
-  <header class="masthead">
-    <div>
-      <h1>Global Healthcare Atlas</h1>
-      <p>How countries that guarantee health coverage to everyone actually do it: what they provide, what it costs, what works, what doesn't. Every statement links to its source.</p>
-    </div>
-    <nav class="countries" id="country-nav" aria-label="Countries"></nav>
-  </header>
-  <main id="view" aria-live="polite"><p class="empty">Loading country data…</p></main>
-  <footer>
-    <div class="legend">
-      <span><b style="color:var(--good)">+</b> strength</span>
-      <span><b style="color:var(--bad)">−</b> weakness</span>
-      <span><b>·</b> descriptive</span>
-    </div>
-    <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">About and sources</a>.</div>
-  </footer>
+  <nav class="subnav" id="subnav" aria-label="Evidence"></nav>
+  <main id="view" aria-live="polite"><p class="empty">Loading…</p></main>
+  <nav class="next-step" id="next-step" aria-label="Next in the atlas"></nav>
 </div>
+<footer class="site-footer">
+  <div><strong>Global Healthcare Atlas</strong> · by John Bojanski</div>
+  <div class="legend">
+    <span><b style="color:#6fc398">+</b> strength</span>
+    <span><b style="color:#ee8e78">−</b> weakness</span>
+    <span><b>·</b> descriptive</span>
+  </div>
+  <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
+  <p class="copyright">© 2026 John Bojanski · Every fact belongs to the source it cites.</p>
+</footer>
 
 <script src="data/bundle.js" onerror="void 0"></script>
 <script>
@@ -692,7 +769,7 @@ async function renderResearch(index, slug) {
       <span class="label">Research · atlas analysis</span>
       <h2>Investigations and reviews</h2>
       <div class="model">Longer pieces of analysis that build on the country data. Track A asks what the ideal health system looks like, part by part. Track B asks how the best available options could be brought into the current US system. Every figure links to its source; advocacy sources and projections are labelled as such.</div>
-      <p class="caption" style="margin:0"><strong>Where the tracks stand:</strong> Track A (the blueprint) needs more topic research and is not yet started as a report. Track B has its first investigation done, of about 8 to 12 planned before a policy plan.</p>
+      <p class="caption" style="margin:0"><strong>Where the tracks stand:</strong> Track A, the ideal system, is <a href="#blueprint">filled in part by part</a> as topics are scored. Track B has ${reports.filter(x => /Track B/.test(x.track || "")).length} investigations published here.</p>
     </div>
     <div class="research-list">${cards || '<p class="empty">No reports yet.</p>'}</div>
   </article>`;
@@ -1161,56 +1238,218 @@ async function renderOutcomes(index, preselect) {
   document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "OUTCOMES" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
+// The order of the site. Move an entry to reorder the menu, the homepage's "read in order"
+// cards and every page's Previous/Next links. Entries with the same "group" share one menu
+// item and a row of tabs on their pages.
+const STORY = [
+  { id: "BLUEPRINT", hash: "blueprint", label: "The ideal system", blurb: "The thirteen parts of a health system, what the atlas measures for each, and how far the evidence has got." },
+  { id: "RANKING", hash: "ranking", label: "Where the US stands", menu: "US today", blurb: "Every country scored from official statistics on coverage, financial protection and health outcomes." },
+  { id: "RESEARCH", hash: "research", label: "How the US could get there", menu: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
+  { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
+  { id: "ACCESS", hash: "access", label: "Access", group: "Evidence", blurb: "Waiting times, unmet need and care skipped because of cost." },
+  { id: "WORKFORCE", hash: "workforce", label: "Doctors and nurses", group: "Evidence", blurb: "How many there are, how they are paid and where they trained." },
+  { id: "DRUGS", hash: "drugs", label: "Drug prices", group: "Evidence", blurb: "What the same specialty medicine costs in each country, from official price lists." },
+  { id: "OUTCOMES", hash: "outcomes", label: "Outcomes", group: "Evidence", blurb: "How health outcomes are scored, measure by measure, for every country." },
+  { id: "COUNTRIES", hash: "countries", label: "Countries", blurb: "Every country profile: what the system provides, what it costs, what works and what doesn't." },
+  { id: "ABOUT", hash: "about", label: "How we know", blurb: "How every statement is checked, and every source the atlas uses." },
+];
+
+// The parts of a health system the atlas judges, with where each stands (December 2026).
+// status: scored (in the atlas ranking), shown (compared on its own page), profiles (in country
+// profiles only), planned.
+const PARTS = [
+  { name: "Coverage", q: "Is everyone covered, automatically and continuously?", measured: "Share of the population covered; WHO service coverage index; US uninsured and underinsured.", status: "scored", link: "ranking" },
+  { name: "Benefit package", q: "What is covered, and who decides, on what evidence?", measured: "Benefit-basket rules, health technology assessment bodies, time to add new medicines.", status: "profiles", link: "countries" },
+  { name: "Financing", q: "Who pays, through which channels, and how fairly?", measured: "Revenue by source; tax and contribution rates; tax subsidies for private insurance.", status: "shown", link: "financing" },
+  { name: "Financial protection", q: "Does using care push people into hardship?", measured: "Out-of-pocket share of spending and of income; catastrophic spending; medical debt.", status: "scored", link: "ranking" },
+  { name: "Primary care and prevention", q: "Does everyone have a regular doctor, screening and vaccination?", measured: "Screening and vaccination rates; avoidable hospital admissions.", status: "profiles", link: "countries" },
+  { name: "Access and timeliness", q: "Can people get care when they need it?", measured: "Waiting times, unmet need, care skipped because of cost.", status: "shown", link: "access" },
+  { name: "Quality and safety", q: "Does care work?", measured: "Treatable mortality, life expectancy, infant and maternal mortality; cancer survival to come.", status: "scored", link: "outcomes" },
+  { name: "Prices and efficiency", q: "What does care cost, and what does the money buy?", measured: "Spending against outcomes; drug and hospital prices; administrative costs; market structure.", status: "shown", link: "drugs" },
+  { name: "Workforce", q: "Are there enough doctors and nurses, working sustainably?", measured: "Staff per person, pay against national wages, training abroad. Shown, never ranked.", status: "shown", link: "workforce" },
+  { name: "Public health, disease and diet", q: "What makes people sick, and what does the country do about it?", measured: "Burden of disease, risk factors, diet and food rules.", status: "planned" },
+  { name: "Equity", q: "Do results depend on income, region or ethnicity?", measured: "Gaps between groups in access and outcomes, once comparable data exist.", status: "planned" },
+  { name: "Choice and private care", q: "Can people buy faster or extra care without weakening the public system?", measured: "The role of private insurance, waiting-list effects, dual practice.", status: "profiles", link: "countries" },
+  { name: "Governance and data", q: "Who decides, how openly, and are results measured?", measured: "Public reporting, independent bodies, ownership and competition rules.", status: "profiles", link: "research" },
+];
+const STATUS = { scored: "Scored", shown: "Compared", profiles: "In country profiles", planned: "Planned" };
+const LENSES = [
+  ["Patients", "Covered automatically, affordable at the point of care, seen in time, good results, no medical debt."],
+  ["Doctors and health workers", "Sustainable workload and pay, clinical judgement respected, little paperwork, enough colleagues."],
+  ["Companies", "Predictable costs for employers, rewards for real innovation, competition that integrated rivals can't shut out."],
+  ["Countries and taxpayers", "Spending that is sustainable and buys results, and holds up as populations age."],
+];
+const REGIONS = [
+  ["Americas", ["ARG","BRA","CAN","CHL","COL","CRI","CUB","DOM","ECU","MEX","PAN","PER","URY"]],
+  ["Europe", ["AUT","BEL","BGR","CHE","CYP","CZE","DEU","DNK","ESP","EST","FIN","FRA","GBR","GRC","HRV","HUN","IRL","ISL","ITA","LTU","LUX","LVA","MLT","NLD","NOR","POL","PRT","ROU","SVK","SVN","SWE","TUR"]],
+  ["Asia-Pacific and Middle East", ["AUS","CHN","ISR","JPN","KOR","NZL","SGP","THA","TWN"]],
+];
+
+const partCard = (p, i) => {
+  const inner = `<span class="num">Part ${i + 1}</span><strong>${esc(p.name)}</strong><p>${esc(p.q)}</p><span class="status ${p.status}">${STATUS[p.status]}</span>`;
+  return p.link ? `<a class="part" href="#${p.link}">${inner}</a>` : `<div class="part">${inner}</div>`;
+};
+const statusKey = () => `<div class="status-key">${Object.entries(STATUS).map(([k, v]) => `<span class="status ${k}">${v}</span>`).join("")}</div>`;
+
+async function renderHome(index) {
+  const view = document.getElementById("view");
+  const [scores, reports] = await Promise.all([getJSON("data/scores.json").catch(() => null), getJSON("data/research.json").catch(() => [])]);
+  const us = scores?.rows.find(r => r.iso3 === BASELINE);
+  const ranked = scores ? scores.rows.filter(r => r.rank != null).length : 0;
+  const verified = index.reduce((n, r) => n + (r.verified || 0), 0);
+  const first = STORY[0];
+  document.getElementById("page-hero").innerHTML = `<div class="home-hero">
+    <p class="eyebrow">Global Healthcare Atlas · every statement sourced and checked</p>
+    <h1>The ideal health system, and how far the US is from it.</h1>
+    <p class="intro">No country does everything best. The atlas compares, part by part, how ${index.length - 1} countries with universal coverage and the United States pay for care, provide it and what results they get, from official statistics and published research. The aim is a system that is fair to patients, health workers, companies and taxpayers, and an honest account of what it would take in the US.</p>
+    <div class="actions"><a class="button primary" href="#${first.hash}">${esc(first.label)} →</a><a class="button secondary" href="#ranking">Where the US stands</a></div>
+    <div class="hero-proof">
+      <div><b>${index.length}</b><span>country profiles</span></div>
+      <div><b>${verified.toLocaleString("en-US")}</b><span>verified statements</span></div>
+      ${us && us.rank ? `<div><b>${us.rank} of ${ranked}</b><span>US in the atlas ranking</span></div>` : ""}
+      <div><b>${reports.length}</b><span>research reports</span></div>
+    </div></div>`;
+  view.innerHTML = `<article style="display:grid;gap:2.75rem">
+    <section style="display:grid;gap:1rem">
+      <div class="section-intro"><p class="eyebrow on-light">The ideal system, part by part</p>
+        <h2>Thirteen parts, and how far the evidence has got</h2>
+        <p>Each part asks one question of every country. The blueprint fills in as each part is measured; select a part to see the evidence so far.</p></div>
+      ${statusKey()}
+      <div class="parts">${PARTS.map(partCard).join("")}</div>
+    </section>
+    <section style="display:grid;gap:1rem">
+      <div class="section-intro"><p class="eyebrow on-light">Read the atlas in order</p>
+        <h2>From the goal to the evidence</h2></div>
+      <div class="story">${STORY.map((s, i) => `<a href="#${s.hash}"><span>${String(i + 1).padStart(2, "0")}${s.group ? " / " + esc(s.group) : ""}</span><h3>${esc(s.label)}</h3><p>${esc(s.blurb)}</p><b>Open →</b></a>`).join("")}</div>
+    </section></article>`;
+}
+
+async function renderBlueprint() {
+  const view = document.getElementById("view");
+  const n = PARTS.filter(p => p.status === "scored").length;
+  view.innerHTML = `<article style="display:grid;gap:2.25rem">
+    <div class="country-head">
+      <span class="label">Track A · in progress</span>
+      <h2>The ideal system, part by part</h2>
+      <div class="model">For each part of a health system: which countries do it best according to the evidence, what that costs, what goes wrong, and what would have to change in the US. ${n} of ${PARTS.length} parts are scored so far; the others are compared on their own pages, described in the country profiles, or planned. Where the evidence is thin, the atlas says so instead of choosing a winner.</div>
+    </div>
+    <section style="display:grid;gap:.9rem">
+      <div class="section-intro"><p class="eyebrow on-light">Fair to whom</p><h2>Four groups, judged together</h2>
+        <p>A design that wins for one group by loading costs onto another is reported as a trade-off, not a win.</p></div>
+      <div class="lenses">${LENSES.map(([k, v]) => `<div><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join("")}</div>
+    </section>
+    <section style="display:grid;gap:.9rem">
+      <div class="section-intro"><p class="eyebrow on-light">The parts</p><h2>What the atlas asks, and how it measures</h2></div>
+      ${statusKey()}
+      <div class="rank-table"><table style="min-width:44rem">
+        <thead><tr><th style="text-align:left">#</th><th>Part</th><th style="text-align:left">The question</th><th style="text-align:left">How it is measured</th><th style="text-align:left">Where it stands</th></tr></thead>
+        <tbody>${PARTS.map((p, i) => `<tr><td style="text-align:left" class="mono">${i + 1}</td><td>${p.link ? `<a href="#${p.link}">${esc(p.name)}</a>` : esc(p.name)}</td><td style="text-align:left">${esc(p.q)}</td><td style="text-align:left;color:var(--muted)">${esc(p.measured)}</td><td style="text-align:left"><span class="status ${p.status}">${STATUS[p.status]}</span></td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="caption" style="margin:0">The blueprint's own page, with the leading countries for each part and the US gap, is published once at least four parts are scored. The research behind it is on <a href="#research">How the US could get there</a>.</p>
+    </section></article>`;
+}
+
+async function renderCountries(index) {
+  const view = document.getElementById("view");
+  const baseline = index.find(r => r.is_baseline);
+  const others = index.filter(r => !r.is_baseline);
+  const placed = new Set(REGIONS.flatMap(([, c]) => c));
+  const groups = REGIONS.map(([label, codes]) => [label, others.filter(r => codes.includes(r.iso3))])
+    .concat([["Other", others.filter(r => !placed.has(r.iso3))]]).filter(([, rows]) => rows.length);
+  const card = r => `<a class="part" href="#${r.iso3.toLowerCase()}" data-name="${esc(r.name.toLowerCase())} ${esc((r.model || "").toLowerCase())}">
+      <span class="num">${esc(r.iso3)}${r.is_baseline ? " · baseline" : ""}</span><strong>${esc(r.name)}</strong><p class="clamp" title="${esc(r.model || "")}">${esc(r.model || "")}</p>
+      ${r.sources < MIN_SOURCES ? `<span class="status planned">Limited evidence</span>` : `<span class="status profiles">${(r.verified || 0).toLocaleString("en-US")} verified statements</span>`}</a>`;
+  view.innerHTML = `<article style="display:grid;gap:2rem">
+    <div class="country-head">
+      <span class="label">Reference · ${index.length} profiles</span>
+      <h2>Countries</h2>
+      <div class="model">Every country profile: how the system is organised and paid for, what it covers, what works and what doesn't, each statement linked to its source. The United States is the baseline every country is compared against.</div>
+    </div>
+    <input class="country-filter" id="country-filter" type="search" placeholder="Find a country or type of system" aria-label="Find a country">
+    ${baseline ? `<section class="region"><h3>Baseline</h3><div class="parts">${card(baseline)}</div></section>` : ""}
+    ${groups.map(([label, rows]) => `<section class="region"><h3>${esc(label)}</h3><div class="parts">${rows.sort((a, b) => a.name.localeCompare(b.name)).map(card).join("")}</div></section>`).join("")}
+  </article>`;
+  const input = document.getElementById("country-filter");
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    view.querySelectorAll(".region").forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll("a.part").forEach(a => { const ok = !q || a.dataset.name.includes(q); a.hidden = !ok; shown += ok; });
+      sec.hidden = !shown;
+    });
+  });
+}
+
+const PAGES = {
+  HOME: index => renderHome(index),
+  BLUEPRINT: () => renderBlueprint(),
+  RANKING: index => renderRanking(index),
+  RESEARCH: (index, h) => renderResearch(index, h.slice(9)),
+  FINANCING: index => renderFinancing(index),
+  ACCESS: index => renderTopic("ACCESS", index),
+  WORKFORCE: index => renderTopic("WORKFORCE", index),
+  DRUGS: () => renderDrugs(),
+  OUTCOMES: (index, h) => renderOutcomes(index, h.slice(9)),
+  COUNTRIES: index => renderCountries(index),
+  ABOUT: index => renderAbout(index),
+};
+
+function decorate(id) {
+  const pos = STORY.findIndex(s => s.id === id);
+  const entry = STORY[pos];
+  const current = id === "COUNTRY" ? "COUNTRIES" : entry?.group || id;
+  document.querySelectorAll("#site-nav a[data-nav]").forEach(a => a.dataset.nav === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const subnav = document.getElementById("subnav");
+  subnav.innerHTML = entry?.group ? `<span class="lbl">${esc(entry.group)}</span>` + STORY.filter(s => s.group === entry.group).map(s => `<a href="#${s.hash}"${s.id === id ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`).join("") : "";
+  const link = (s, cls, word) => `<a class="${cls}" href="#${s.hash}"><span>${word}</span><strong>${cls === "next" ? esc(s.label) + " →" : "← " + esc(s.label)}</strong></a>`;
+  const home = { hash: "", label: "Home" };
+  let html = "";
+  if (id === "HOME") html = link(STORY[0], "next", "Start");
+  else if (id === "COUNTRY") html = link(STORY.find(s => s.id === "COUNTRIES") || home, "prev", "Back to");
+  else if (pos >= 0) html = link(pos > 0 ? STORY[pos - 1] : home, "prev", "Previous") + (pos < STORY.length - 1 ? link(STORY[pos + 1], "next", "Next") : "");
+  document.getElementById("next-step").innerHTML = html;
+}
+
 async function start() {
+  const view = document.getElementById("view");
+  const hero = document.getElementById("page-hero");
+  // Each page's .country-head becomes the full-width navy page hero, as on johnbojanski.com.
+  new MutationObserver(() => {
+    const head = view.querySelector(".country-head");
+    if (head) hero.replaceChildren(head);
+  }).observe(view, { childList: true });
+  const nav = document.getElementById("site-nav");
+  const toggle = document.querySelector(".menu-toggle");
+  toggle.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
+  const seen = new Set();
+  nav.innerHTML = STORY.map(s => {
+    const key = s.group || s.id;
+    if (seen.has(key)) return "";
+    seen.add(key);
+    return `<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`;
+  }).join("") + `<a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`;
+  nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
   try {
     const index = await getJSON("data/index.json");
-    const nav = document.getElementById("country-nav");
-    const ordered = [...index.filter(r => r.is_baseline), ...index.filter(r => !r.is_baseline)];
-    // Pages and the US baseline stay as links; every other country is in one grouped picker.
-    const REGIONS = [
-      ["Americas", ["ARG","BRA","CAN","CHL","COL","CRI","CUB","DOM","ECU","MEX","PAN","PER","URY"]],
-      ["Europe", ["AUT","BEL","BGR","CHE","CYP","CZE","DEU","DNK","ESP","EST","FIN","FRA","GBR","GRC","HRV","HUN","IRL","ISL","ITA","LTU","LUX","LVA","MLT","NLD","NOR","POL","PRT","ROU","SVK","SVN","SWE","TUR"]],
-      ["Asia-Pacific and Middle East", ["AUS","CHN","ISR","JPN","KOR","NZL","SGP","THA","TWN"]],
-    ];
-    const baseline = index.find(r => r.is_baseline);
-    const others = index.filter(r => !r.is_baseline);
-    const placed = new Set(REGIONS.flatMap(([, codes]) => codes));
-    const groups = REGIONS.map(([label, codes]) => [label, others.filter(r => codes.includes(r.iso3))])
-      .concat([["Other", others.filter(r => !placed.has(r.iso3))]])
-      .filter(([, rows]) => rows.length);
-    const option = r => `<option value="${r.iso3}">${esc(r.name)}${r.sources < MIN_SOURCES ? " (limited evidence)" : ""}</option>`;
-    nav.innerHTML = `<a href="#ranking" data-iso3="RANKING" class="rank-link">Ranking</a><a href="#financing" data-iso3="FINANCING" class="rank-link">Who pays</a><a href="#drugs" data-iso3="DRUGS" class="rank-link">Drug prices</a><a href="#access" data-iso3="ACCESS" class="rank-link">Access</a><a href="#workforce" data-iso3="WORKFORCE" class="rank-link">Doctors and nurses</a><a href="#outcomes" data-iso3="OUTCOMES" class="rank-link">How outcomes are scored</a><a href="#research" data-iso3="RESEARCH" class="rank-link">Research</a><a href="#about" data-iso3="ABOUT" class="rank-link">About and sources</a>`
-      + (baseline ? `<a href="#${baseline.iso3.toLowerCase()}" data-iso3="${baseline.iso3}">${baseline.iso3}<span class="n">${esc(baseline.name)} (baseline)</span></a>` : "")
-      + `<span class="picker"><label for="country-pick">Country</label><select id="country-pick"><option value="">Choose one of ${others.length}…</option>`
-      + groups.map(([label, rows]) => `<optgroup label="${esc(label)}">${rows.sort((a, b) => a.name.localeCompare(b.name)).map(option).join("")}</optgroup>`).join("")
-      + `</select></span>`;
-    const pick = document.getElementById("country-pick");
-    pick.addEventListener("change", () => { if (pick.value) location.hash = pick.value.toLowerCase(); });
     const route = () => {
       const h = location.hash.replace("#", "").toUpperCase();
-      pick.value = others.some(r => r.iso3 === h) ? h : "";
-      if (h === "ABOUT") { renderAbout(index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load sources: ${esc(err.message)}</p>`; }); return; }
-      if (h === "OUTCOMES" || h.startsWith("OUTCOMES-")) { renderOutcomes(index, h.slice(9)).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load outcome scores: ${esc(err.message)}</p>`; }); return; }
-      if (h === "RESEARCH" || h.startsWith("RESEARCH-")) { renderResearch(index, h.slice(9)).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load research: ${esc(err.message)}</p>`; }); return; }
-      if (h === "DRUGS") { renderDrugs().catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load drug prices: ${esc(err.message)}</p>`; }); return; }
-      if (h === "FINANCING") { renderFinancing(index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load financing data: ${esc(err.message)}</p>`; }); return; }
-      if (TOPICS[h]) { renderTopic(h, index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load data: ${esc(err.message)}</p>`; }); return; }
-      if (!index.some(r => r.iso3 === h)) {
-        renderRanking(index).catch(() => {
-          const first = index.find(r => !r.is_baseline)?.iso3;
-          if (first) renderCountry(first, index);
-        });
-        return;
-      }
-      const iso3 = h;
-      if (iso3) renderCountry(iso3, index).catch(err => {
-        document.getElementById("view").innerHTML = `<p class="empty">Could not load ${esc(iso3)}: ${esc(err.message)}</p>`;
+      let id = h === "" ? "HOME" : h.startsWith("RESEARCH-") ? "RESEARCH" : h.startsWith("OUTCOMES-") ? "OUTCOMES" : h;
+      hero.replaceChildren();
+      document.getElementById("subnav").innerHTML = "";
+      document.getElementById("next-step").innerHTML = "";
+      let job;
+      if (PAGES[id]) job = PAGES[id](index, h);
+      else if (index.some(r => r.iso3 === h)) { id = "COUNTRY"; job = renderCountry(h, index); }
+      else { id = "HOME"; job = renderHome(index); }
+      window.scrollTo(0, 0);
+      Promise.resolve(job).then(() => decorate(id)).catch(err => {
+        view.innerHTML = `<p class="empty">Could not load this page: ${esc(err.message)}</p>`;
       });
     };
     addEventListener("hashchange", route);
     route();
   } catch (err) {
-    document.getElementById("view").innerHTML = `<p class="empty">Could not load the country list (${esc(err.message)}). Run <code>python scripts/build_site_data.py</code> from the repo folder, then reload.</p>`;
+    view.innerHTML = `<p class="empty">Could not load the country list (${esc(err.message)}). Run <code>python scripts/build_site_data.py</code> from the repo folder, then reload.</p>`;
   }
 }
 start();

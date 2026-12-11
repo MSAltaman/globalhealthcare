@@ -56,7 +56,11 @@ def front_matter(text: str) -> tuple[dict, str]:
         for line in head.splitlines():
             key, _, value = line.partition(":")
             if key.strip():
-                meta[key.strip()] = value.strip()
+                value = value.strip()
+                # A YAML-quoted value ("..." or '...') is shown without its quotes.
+                if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                    value = value[1:-1]
+                meta[key.strip()] = value
     return meta, text
 
 

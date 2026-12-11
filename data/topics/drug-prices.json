@@ -3,7 +3,7 @@
   "title": "US drug prices and how to bring them to peer levels",
   "question": "How far above peer countries are US prescription drug prices, after rebates and discounts, and which ways of setting or negotiating prices would close the gap without cutting access to medicines or the supply of new ones?",
   "blueprint_part": 8,
-  "status": "draft",
+  "status": "verified",
   "updated": "2026-12-11",
   "indicators": [],
   "sections": {
@@ -115,7 +115,7 @@
       },
       {
         "id": "ALL-drug_prices-006",
-        "statement": "Of 396 novel therapeutics approved by the FDA from 2008 to 2019, 262 (66.2%) had been launched in the UK and 237 (59.8%) in France by February 2026; the UK had launched more of them than any other country outside the US.",
+        "statement": "Of the 396 therapeutics studied, the United Kingdom had the highest number launched, 262 (66.2%), and France had launched 237 (59.8%).",
         "valence": "neutral",
         "source_id": "has-global-launch",
         "locator": {
@@ -128,34 +128,15 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2008-2026"
       },
       {
-        "id": "ALL-drug_prices-007",
-        "statement": "Across 18 European countries, each one-point rise in a national list-price index was associated with about 7.9 fewer days from marketing authorisation to reimbursed access, a result not statistically significant at the 5% level (p = 0.091), while a slow health technology assessment and reimbursement process was significantly associated with longer delays.",
-        "valence": "neutral",
-        "source_id": "aheh-price-speed",
-        "locator": {
-          "section": "Abstract, Results",
-          "char_start": 2630,
-          "char_end": 2911,
-          "passage_sha256": "54b76f4ccdb9f6fde798685024d69f83ac50c4cc86257df067f08e8ebf250070",
-          "head_sha256": "a63b0afac47ceb58d9c8c4a58fbd1746d4ec12a3a39e19b115a656813a44fd4f",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        },
-        "data_year": 2023
-      },
-      {
         "id": "ALL-drug_prices-008",
-        "statement": "Of 104 reports of drug supply chain problems made in both the US and Canada from 2017 to 2021, 49.0% were followed by a drug shortage in the US within 12 months, against 34.0% in Canada.",
+        "statement": "Of 104 reports of drug supply chain problems made in both the US and Canada, 49.0% were associated with drug shortages in the US, against 34.0% in Canada.",
         "valence": "neutral",
         "source_id": "jama-shortage-us-can",
         "locator": {
@@ -168,30 +149,11 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2017-2021"
-      },
-      {
-        "id": "ALL-drug_prices-009",
-        "statement": "A study of drug shortages across 74 countries and regions, using sales data from 2011 to 2022, found that price did not significantly predict whether a shortage occurred or how long it lasted, while more manufacturers and higher GDP per capita were associated with lower odds of shortage.",
-        "valence": "neutral",
-        "source_id": "bmjgh-shortage-prices",
-        "locator": {
-          "section": "Abstract, Results",
-          "char_start": 4565,
-          "char_end": 4977,
-          "passage_sha256": "2800839417ddb112e4a2460f2a84a97174d36e1dda4bbdb735e6f049bc55b587",
-          "head_sha256": "788949e5b1875903fa47331794c1314cc860a683c83c6c63f8f4e8720059a0c4",
-          "head_len": 32
-        },
-        "verification": {
-          "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
-        },
-        "data_year": "2011-2022"
       }
     ],
     "USA": [
@@ -594,7 +556,7 @@
       },
       {
         "id": "USA-drug_prices-021",
-        "statement": "In a study of 32 insulin products, the share of each $100 of US net insulin spending kept by manufacturers fell from $69.71 in 2014 to $46.73 in 2018, while the share kept by pharmacy benefit managers rose from $5.64 to $14.36 and by pharmacies from $6.21 to $20.42.",
+        "statement": "A study of 32 insulin products found that between 2014 and 2018, of a hypothetical $100 spent on insulin, the amount going to manufacturers fell from $69.71 to $46.73, while the amount kept by pharmacy benefit managers rose from $5.64 to $14.36 and by pharmacies from $6.21 to $20.42.",
         "valence": "neutral",
         "source_id": "jamahf-insulin-share",
         "locator": {
@@ -607,8 +569,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2014-2018",
         "historical": true
@@ -698,7 +661,7 @@
       },
       {
         "id": "DEU-drug_prices-005",
-        "statement": "Of 599 new medicines approved in the US or Germany from 2004 to 2018, 92% were available in the US and 80% in Germany, and the median time to market in Germany was 4 months longer.",
+        "statement": "Of 599 new medicines approved in the US or Germany from 2004 to 2018, 92% were available in the US and 80% in Germany, and the median approval time in Germany was 4 months longer.",
         "valence": "weakness",
         "source_id": "jamano-us-deu-avail",
         "locator": {
@@ -711,8 +674,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2004-2019"
       }
@@ -819,8 +783,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -838,8 +803,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -857,8 +823,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -969,8 +936,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       },
@@ -989,8 +957,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2019
       },
@@ -1009,8 +978,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2017-2018"
       },
@@ -1029,8 +999,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2017,
         "historical": true
@@ -1348,20 +1319,6 @@
       "funding_note": "Uses commercial Citeline Pharmaprojects data."
     },
     {
-      "id": "aheh-price-speed",
-      "title": "The Price of Speed: Estimating the Impact of List Prices on Time to Availability of New Medicines in 18 European Countries",
-      "publisher": "Applied Health Economics and Health Policy",
-      "authors": "Gandjour A",
-      "tier": 2,
-      "type": "peer_reviewed",
-      "year": 2026,
-      "url": "https://doi.org/10.1007/s40258-026-01053-3",
-      "doi": "10.1007/s40258-026-01053-3",
-      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13498649",
-      "accessed": "2026-12-11",
-      "funding_note": "Time-to-availability data come from the EFPIA W.A.I.T. survey (industry federation); prices from Sweden's TLV list-price index."
-    },
-    {
       "id": "jama-shortage-us-can",
       "title": "Differences in Drug Shortages in the US and Canada",
       "publisher": "JAMA",
@@ -1372,18 +1329,6 @@
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11528343",
       "accessed": "2026-12-11",
       "funding_note": "Uses IQVIA MIDAS purchase data."
-    },
-    {
-      "id": "bmjgh-shortage-prices",
-      "title": "The association between drug shortages and prices across 74 countries: uncovering global access inequities",
-      "publisher": "BMJ Global Health",
-      "tier": 2,
-      "type": "peer_reviewed",
-      "year": 2025,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41285438/",
-      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12645593",
-      "accessed": "2026-12-11",
-      "funding_note": "Uses IQVIA MIDAS sales data."
     },
     {
       "id": "jamahf-insulin-share",
@@ -1411,6 +1356,10 @@
     {
       "date": "2026-12-11",
       "note": "trackb-04 run 3: 6 sources added (Part D rebates, France early access, access-time monitor, PNAS savings projection, two innovation studies), 7 new claims. Opus failed 2 of 7 on first pass (USA-018 scope, FRA-001 hedging); both rewritten and passed re-review. FTC reports returned 403."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "trackb-04 run 4: 8 sources added (NICE thresholds x2, Commonwealth Fund France brief, Milbank France-US price study, US-Germany availability, global launches, US-Canada shortages, insulin spending shares), 11 new claims kept; USA-017 (CBO launch-price projection) removed to make room for the insulin claim under the USA limit of 20. Opus failed 6 of 20 on first pass (13 new plus 7 re-anchored); 4 rewritten and passed re-review, 2 (ALL-007 list prices and access speed, ALL-009 shortages and prices) failed twice and were deleted with their sources. Re-anchored DEU-002, JPN-001, JPN-002 and four PMC-sourced claims to freshly downloaded text (PMC pages now 403; open text via E-utilities)."
     }
   ]
 }

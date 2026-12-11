@@ -1,6 +1,15 @@
 {
-  "edition": "pilot-2026-12",
-  "note": "Pilot: 5 drugs x 5 countries. Each price comes from an official public price list, downloaded by scripts/fetch_drug_prices.py and matched by the list's own product code. Prices are public list or official prices; confidential discounts and rebates exist in every country and are not included except where price_basis says so.",
+  "edition": "2026-12",
+  "note": "27 high-priced US specialty drugs (John's catalogue) in the US, Canada (British Columbia), Japan, France and Australia. Each price comes from an official public price list, downloaded by scripts/fetch_drug_prices.py and matched by the list's own product code. Public list or official prices; confidential discounts and rebates exist in every country and are not included.",
+  "method": {
+    "US comparison base": "Clinic-given drugs: Medicare average sales price (after most discounts and rebates, Medicaid rebates excluded). Self-administered drugs: NADAC, what pharmacies pay, before rebates to insurers and PBMs. Medicare negotiated prices are shown for reference where they exist (Medicare only).",
+    "Year 1 and maintenance": "Year 1 includes loading or induction doses; the maintenance year is the steady schedule from year 2. Monthly = maintenance year ÷ 12. One-time therapies are compared on the single treatment.",
+    "Dosing": "Adult label regimen for the indication named; weight-based doses for a 70 kg adult; whole single-use vials (unused drug counted as wasted) unless noted.",
+    "Biosimilars": "Where biosimilars are listed, the brand and the cheapest biosimilar are shown separately.",
+    "Currency": "World Bank 2025 market exchange rates and GDP purchasing power parities (PPP). OECD health-specific PPPs are not yet used.",
+    "Not included": "Confidential rebates and discounts everywhere; US list prices (WAC) and SSR Health net estimates, which are not public; Germany (see Countries).",
+    "Countries": "US, Canada (British Columbia), Japan, France, Australia, United Kingdom (England hospitals), Switzerland and the Netherlands (legal maximum prices). Germany is not included: its official prices (Lauer-Taxe) are licensed and the GKV-Spitzenverband states it cannot publish them in a reusable format."
+  },
   "fx": {
     "year": 2025,
     "market": "PA.NUS.FCRF",
@@ -18,23 +27,23 @@
       "currency": "USD",
       "price_basis": "Average sales price (ASP): manufacturers' average US sales price net of most discounts and rebates (Medicaid rebates excluded). Derived as the Medicare payment limit divided by 1.06. Per mg."
     },
-    "us_partd": {
+    "us_opps": {
       "country": "USA",
       "publisher": "Centers for Medicare & Medicaid Services",
-      "title": "Medicare Part D Spending by Drug, 2024",
-      "url": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
-      "as_of": "2024",
+      "title": "Hospital Outpatient Prospective Payment System, Addendum B, October 2026",
+      "url": "https://www.cms.gov/files/zip/october-2026-opps-addendum-b.zip",
+      "as_of": "2026-10-01",
       "currency": "USD",
-      "price_basis": "Average Medicare Part D spending per dosage unit in 2024, weighted: gross drug cost before manufacturer rebates, which CMS does not publish by drug. For these drugs one dosage unit is one syringe or pen."
+      "price_basis": "Medicare hospital outpatient payment rate for separately paid drugs (status K), divided by 1.06: these rates are generally average sales price + 6%. Used for drugs not in the Part B ASP file (Spinraza and the gene therapies)."
     },
-    "us_partd_q": {
+    "us_nadac": {
       "country": "USA",
-      "publisher": "Centers for Medicare & Medicaid Services",
-      "title": "Medicare Quarterly Part D Spending by Drug, data through June 2026",
-      "url": "https://data.cms.gov/sites/default/files/2026-11/QDD_PTD_RQ2604_P01_V10_DQT2602_20261104_0.csv",
-      "as_of": "2026 (Q1-Q2)",
+      "publisher": "Centers for Medicare & Medicaid Services (Medicaid)",
+      "title": "National Average Drug Acquisition Cost (NADAC), weekly file of 9 December 2026",
+      "url": "https://download.medicaid.gov/data/nadac-national-average-drug-acquisition-cost-12-09-2026.csv",
+      "as_of": "2026-11-18",
       "currency": "USD",
-      "price_basis": "Average Medicare Part D spending per claim in January-June 2026: gross drug cost before manufacturer rebates."
+      "price_basis": "Average price US retail pharmacies pay to buy the drug, from a monthly national survey, per pricing unit (each, or mL), as of the latest effective date. Before manufacturer rebates to insurers and pharmacy benefit managers, which are confidential."
     },
     "us_mfp": {
       "country": "USA",
@@ -46,6 +55,15 @@
       "currency": "USD",
       "price_basis": "Medicare negotiated price (maximum fair price, MFP) per unit in effect for 2026, the most Medicare Part D pays for the drug. Applies to Medicare only."
     },
+    "us_partd": {
+      "country": "USA",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "title": "Medicare Part D Spending by Drug, 2024",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+      "as_of": "2024",
+      "currency": "USD",
+      "price_basis": "Average Medicare Part D spending per dosage unit in 2024, weighted: gross drug cost before manufacturer rebates. Used only where the drug is not in NADAC (specialty-pharmacy-only drugs)."
+    },
     "ca_bc": {
       "country": "CAN",
       "publisher": "BC PharmaCare, Government of British Columbia",
@@ -53,7 +71,7 @@
       "url": "https://www.health.gov.bc.ca/pharmacare/outgoing/pddf.zip",
       "as_of": "2026-12-01",
       "currency": "CAD",
-      "price_basis": "BC PharmaCare maximum price per unit (per mL for these injectables), the most the provincial plan pays. Canada has no single national list; British Columbia stands in for Canada in the pilot."
+      "price_basis": "BC PharmaCare maximum price per unit: per mL for liquid injectables (checked: two Dupixent syringe sizes come to the same price per syringe only on a per-mL reading), per vial for powders, per tablet or capsule. Canada has no single national list; British Columbia stands in for Canada. Cancer drugs (paid by BC Cancer) and most rare-disease drugs are not on PharmaCare's list."
     },
     "jp_nhi": {
       "country": "JPN",
@@ -64,10 +82,19 @@
       "currency": "JPY",
       "price_basis": "Official national health insurance (NHI) reimbursement price per package, the price insurers pay for the drug, including consumption tax."
     },
+    "jp_nhi_oral": {
+      "country": "JPN",
+      "publisher": "Ministry of Health, Labour and Welfare",
+      "title": "NHI drug price list, oral drugs (薬価基準収載品目リスト 内用薬), 4 December 2026",
+      "url": "https://www.mhlw.go.jp/topics/2026/04/xls/tp20261204-01_01.xlsx",
+      "as_of": "2026-12-04",
+      "currency": "JPY",
+      "price_basis": "Official national health insurance (NHI) reimbursement price per package, the price insurers pay for the drug, including consumption tax."
+    },
     "fr_bdpm": {
       "country": "FRA",
       "publisher": "Ministère de la Santé / ANSM, Base de données publique des médicaments",
-      "title": "BDPM presentations file (CIS_CIP_bdpm.txt)",
+      "title": "BDPM presentations file (CIS_CIP_bdpm.txt), price per pack",
       "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt",
       "as_of": "download date",
       "currency": "EUR",
@@ -91,6 +118,33 @@
       "as_of": "2026-12-01",
       "currency": "AUD",
       "price_basis": "PBS published price for the maximum quantity (claimed price, equal to the dispensed price for maximum quantity, DPMQ, shown on pbs.gov.au): the government's public price including wholesale and pharmacy or hospital fees, before any confidential special pricing arrangement with the manufacturer."
+    },
+    "uk_scmd": {
+      "country": "GBR",
+      "publisher": "NHS Business Services Authority",
+      "title": "Secondary Care Medicines Data (SCMD) with indicative price, England, September 2026 (provisional), queried through the NHSBSA open data API",
+      "url": "https://opendata.nhsbsa.net/api/3/action/datastore_search_sql?resource_id=ca695192-ff54-4f62-b16b-7834e63c16f4&sql=select+VMP_SNOMED_CODE%2C+VMP_PRODUCT_NAME%2C+VMP_UDFS_UNIT_OF_MEASURE_NAME%2C+sum%28TOTAL_QUANTITY_IN_VMP_UDFS_UNIT_OF_MEASURE%29+q%2C+sum%28INDICATIVE_COST%29+c+from+%60ca695192-ff54-4f62-b16b-7834e63c16f4%60+where+%28lower%28VMP_PRODUCT_NAME%29+like+%27natalizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ocrelizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27guselkumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ustekinumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27risankizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27adalimumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27etanercept%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27secukinumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ixekizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27vedolizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27dupilumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27upadacitinib%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ofatumumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ublituximab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27cladribine%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27eptinezumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27pembrolizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27nivolumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27daratumumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ibrutinib%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27eculizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27ravulizumab%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27nusinersen%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27metreleptin%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27tebentafusp%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27onasemnogene%25%27+OR+lower%28VMP_PRODUCT_NAME%29+like+%27etranacogene%25%27%29+and+INDICATIVE_COST+is+not+null+group+by+VMP_SNOMED_CODE%2C+VMP_PRODUCT_NAME%2C+VMP_UDFS_UNIT_OF_MEASURE_NAME+order+by+VMP_SNOMED_CODE+limit+5000",
+      "as_of": "2026-09",
+      "currency": "GBP",
+      "price_basis": "Indicative price per unit (mL, tablet or vial) at product (VMP) level, computed as indicative cost ÷ quantity across all NHS hospital trusts in England. NHSBSA bases the indicative cost on list prices for branded medicines; where biosimilars exist, the product-level figure averages the list prices of all brands used. Confidential NHS discounts are not included. Gene therapies and drugs not supplied through hospital pharmacies are absent."
+    },
+    "ch_sl": {
+      "country": "CHE",
+      "publisher": "Federal Office of Public Health (FOPH/BAG)",
+      "title": "Spezialitätenliste (list of reimbursed medicines), full export of 2 December 2026",
+      "url": "https://epl.bag.admin.ch/static/sl/publication/excel/all/foph-sl-exports-20261202-de.zip",
+      "as_of": "2026-12-02",
+      "currency": "CHF",
+      "price_basis": "Official public price per pack (Publikumspreis) including VAT and the regulated distribution margin, the most compulsory health insurance reimburses. The ex-factory price is given in each product label."
+    },
+    "nl_rmg": {
+      "country": "NLD",
+      "publisher": "Ministry of Health, Welfare and Sport (Staatscourant)",
+      "title": "Regeling maximumprijzen geneesmiddelen, annex in force from 1 October 2026 (Staatscourant 2026, 30128)",
+      "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-30128.xml",
+      "as_of": "2026-10-01",
+      "currency": "EUR",
+      "price_basis": "Legal MAXIMUM pharmacy purchase price per unit (per item or per mL) under the Medicine Prices Act, set at the average of prices in Belgium, France, Norway and the UK. Actual Dutch list prices can be lower and are not published openly; this is a ceiling, not the price paid."
     }
   },
   "drugs": [
@@ -98,10 +152,23 @@
       "id": "natalizumab",
       "brand": "Tysabri",
       "ingredient": "natalizumab",
+      "group": "Starter benchmark",
+      "care_setting": "clinic",
       "condition": "Relapsing multiple sclerosis",
-      "regimen": "300 mg by IV infusion every 4 weeks",
-      "dose_mg": 300,
-      "interval_days": 28,
+      "regimen": "300 mg IV every 4 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          300,
+          14
+        ]
+      ],
+      "maintenance": [
+        [
+          300,
+          13.04
+        ]
+      ],
       "products": [
         {
           "country": "USA",
@@ -109,8 +176,9 @@
           "codes": [
             "J2323"
           ],
-          "units_per_dose": 300,
+          "item_amount": 300,
           "kind": "brand",
+          "factor": 300,
           "us_reference": true
         },
         {
@@ -119,8 +187,9 @@
           "codes": [
             "02286386"
           ],
-          "units_per_dose": 15,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 15
         },
         {
           "country": "JPN",
@@ -128,8 +197,9 @@
           "codes": [
             "1190402A1028"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "FRA",
@@ -137,8 +207,9 @@
           "codes": [
             "9293340"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "AUS",
@@ -146,8 +217,269 @@
           "codes": [
             "9505G"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "36030311000001108"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 15
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680572730012"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680695030013"
+          ],
+          "item_amount": 300,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "NATALIZUMAB-20-MG/ML-INFUUSVLOEISTOF, FLACON"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 15
+        }
+      ]
+    },
+    {
+      "id": "guselkumab",
+      "brand": "Tremfya",
+      "ingredient": "guselkumab",
+      "group": "Starter benchmark",
+      "care_setting": "self",
+      "condition": "Plaque psoriasis",
+      "regimen": "100 mg at weeks 0 and 4, then every 8 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          100,
+          8
+        ]
+      ],
+      "maintenance": [
+        [
+          100,
+          6.52
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "57894064001"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J1628"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 100,
+          "note": "Medicare average sales price per mg, after most discounts; the code blends the injection and IV forms."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02469758"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999446G1021"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "68372441"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11614G"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "35873411000001105",
+            "35015211000001101"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680674900016"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "GUSELKUMAB-100-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "guselkumab-200q4w",
+      "brand": "Tremfya (200 mg every 4 weeks)",
+      "ingredient": "guselkumab",
+      "group": "Starter benchmark",
+      "care_setting": "self",
+      "condition": "Ulcerative colitis or Crohn's disease, higher maintenance option",
+      "regimen": "200 mg IV at weeks 0, 4 and 8, then 200 mg by injection every 4 weeks from week 12.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          200,
+          14
+        ]
+      ],
+      "maintenance": [
+        [
+          200,
+          13.04
+        ]
+      ],
+      "assumptions": "The three IV induction doses are priced as 200 mg injection pens.",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "57894065101"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 2,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02559145"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999446G3024"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "63347637"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Only the 100 mg strength is on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "45354711000001102"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680665830025",
+            "7680674900023"
+          ],
+          "item_amount": 200,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price for the 200 mg strength."
         }
       ]
     },
@@ -155,10 +487,27 @@
       "id": "ocrelizumab",
       "brand": "Ocrevus",
       "ingredient": "ocrelizumab",
+      "group": "Starter benchmark",
+      "care_setting": "clinic",
       "condition": "Relapsing or primary progressive multiple sclerosis",
-      "regimen": "600 mg by IV infusion every 6 months (two 300 mg vials)",
-      "dose_mg": 600,
-      "interval_days": 182.5,
+      "regimen": "300 mg IV on days 1 and 15, then 600 mg every 6 months.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          300,
+          2
+        ],
+        [
+          600,
+          2
+        ]
+      ],
+      "maintenance": [
+        [
+          600,
+          2
+        ]
+      ],
       "products": [
         {
           "country": "USA",
@@ -166,8 +515,9 @@
           "codes": [
             "J2350"
           ],
-          "units_per_dose": 600,
+          "item_amount": 300,
           "kind": "brand",
+          "factor": 300,
           "us_reference": true
         },
         {
@@ -176,14 +526,15 @@
           "codes": [
             "02467224"
           ],
-          "units_per_dose": 20,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 10
         },
         {
           "country": "JPN",
           "source": "jp_nhi",
           "codes": [],
-          "units_per_dose": 2,
+          "item_amount": 1,
           "kind": "brand",
           "note": "Not on Japan's NHI price list."
         },
@@ -193,8 +544,9 @@
           "codes": [
             "9435136"
           ],
-          "units_per_dose": 2,
-          "kind": "brand"
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "AUS",
@@ -202,145 +554,39 @@
           "codes": [
             "11242Q"
           ],
-          "units_per_dose": 2,
-          "kind": "brand"
-        }
-      ]
-    },
-    {
-      "id": "guselkumab",
-      "brand": "Tremfya",
-      "ingredient": "guselkumab",
-      "condition": "Plaque psoriasis (maintenance)",
-      "regimen": "100 mg by injection every 8 weeks",
-      "dose_mg": 100,
-      "interval_days": 56,
-      "products": [
-        {
-          "country": "USA",
-          "source": "us_partd",
-          "codes": [
-            "Tremfya*"
-          ],
-          "units_per_dose": 1,
+          "item_amount": 300,
           "kind": "brand",
-          "us_reference": true
+          "factor": 1
         },
         {
-          "country": "USA",
-          "source": "us_asp",
+          "country": "GBR",
+          "source": "uk_scmd",
           "codes": [
-            "J1628"
+            "35058211000001100"
           ],
-          "units_per_dose": 100,
+          "item_amount": 300,
           "kind": "brand",
-          "us_reference": false,
-          "note": "Average sales price per mg, after most discounts and rebates; the code covers both the injection and the IV form, so the per-mg price is a blend."
+          "factor": 10
         },
         {
-          "country": "CAN",
-          "source": "ca_bc",
+          "country": "CHE",
+          "source": "ch_sl",
           "codes": [
-            "02469758"
+            "7680661850010"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        },
-        {
-          "country": "JPN",
-          "source": "jp_nhi",
-          "codes": [
-            "3999446G1021"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        },
-        {
-          "country": "FRA",
-          "source": "fr_bdpm",
-          "codes": [
-            "68372441"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        },
-        {
-          "country": "AUS",
-          "source": "au_pbs",
-          "codes": [
-            "11614G"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        }
-      ]
-    },
-    {
-      "id": "guselkumab-200q4w",
-      "brand": "Tremfya",
-      "ingredient": "guselkumab",
-      "condition": "Ulcerative colitis or Crohn's disease (higher maintenance option)",
-      "regimen": "200 mg by injection every 4 weeks",
-      "dose_mg": 200,
-      "interval_days": 28,
-      "products": [
-        {
-          "country": "USA",
-          "source": "us_partd_q",
-          "codes": [
-            "Tremfya Pen Induction (2 Pen)"
-          ],
-          "units_per_dose": 0.5,
+          "item_amount": 300,
           "kind": "brand",
-          "us_reference": true,
-          "note": "Medicare Part D average spending per claim in January-June 2026 for the pack of two 200 mg pens, halved: gross cost before rebates."
+          "factor": 1
         },
         {
-          "country": "USA",
-          "source": "us_asp",
+          "country": "NLD",
+          "source": "nl_rmg",
           "codes": [
-            "J1628"
+            "OCRELIZUMAB-300-MG-INJECTIEVLOEISTOF, FLAC"
           ],
-          "units_per_dose": 200,
+          "item_amount": 300,
           "kind": "brand",
-          "us_reference": false,
-          "note": "Average sales price per mg after most discounts; blends the injection and IV forms."
-        },
-        {
-          "country": "CAN",
-          "source": "ca_bc",
-          "codes": [
-            "02559145"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand",
-          "note": "BC lists this price per unit without naming the unit. Read here as per pen; if it is per mL (2 mL pen), Canada's cost is twice this."
-        },
-        {
-          "country": "JPN",
-          "source": "jp_nhi",
-          "codes": [
-            "3999446G3024"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        },
-        {
-          "country": "FRA",
-          "source": "fr_bdpm",
-          "codes": [
-            "63347637"
-          ],
-          "units_per_dose": 1,
-          "kind": "brand"
-        },
-        {
-          "country": "AUS",
-          "source": "au_pbs",
-          "codes": [],
-          "units_per_dose": 1,
-          "kind": "brand",
-          "note": "Only the 100 mg strength is on the PBS."
+          "factor": 1
         }
       ]
     },
@@ -348,40 +594,62 @@
       "id": "ustekinumab",
       "brand": "Stelara",
       "ingredient": "ustekinumab",
-      "condition": "Plaque psoriasis (maintenance, up to 100 kg)",
-      "regimen": "45 mg by injection every 12 weeks",
-      "dose_mg": 45,
-      "interval_days": 84,
+      "group": "Starter benchmark",
+      "care_setting": "self",
+      "condition": "Plaque psoriasis, up to 100 kg",
+      "regimen": "45 mg at weeks 0 and 4, then every 12 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          45,
+          6
+        ]
+      ],
+      "maintenance": [
+        [
+          45,
+          4.35
+        ]
+      ],
       "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "57894006003"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 0.5,
+          "us_reference": true
+        },
         {
           "country": "USA",
           "source": "us_mfp",
           "codes": [
             "57894-0060"
           ],
-          "units_per_dose": 1,
+          "item_amount": 45,
           "kind": "brand",
-          "us_reference": true,
-          "note": "Medicare's negotiated price for 2026. Stelara leaves the negotiation program at the end of 2026 because biosimilars are on the market."
+          "factor": 1,
+          "note": "Medicare's negotiated price for 2026 (Medicare only); Stelara leaves the program at the end of 2026."
         },
         {
           "country": "USA",
-          "source": "us_partd",
+          "source": "us_nadac",
           "codes": [
-            "Stelara*"
+            "83257002341"
           ],
-          "units_per_dose": 1,
-          "kind": "brand",
-          "note": "2024 data, before Medicare's negotiated price for Stelara took effect in January 2026 and before US biosimilars launched in 2025.",
-          "us_reference": false
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 0.5,
+          "note": "Lowest-priced 45 mg biosimilar in NADAC."
         },
         {
           "country": "CAN",
           "source": "ca_bc",
-          "codes": [
-            "02320673"
-          ],
-          "units_per_dose": 0.5,
+          "codes": [],
+          "item_amount": 1,
           "kind": "brand",
           "note": "Brand not covered by BC PharmaCare; biosimilars are."
         },
@@ -396,9 +664,9 @@
             "02562081",
             "02543036"
           ],
-          "units_per_dose": 0.5,
+          "item_amount": 45,
           "kind": "biosimilar",
-          "note": "BC lists this price per unit without naming the unit. Read here as per mL (0.5 mL syringe); if it is per syringe, Canada's cost is twice this."
+          "factor": 0.5
         },
         {
           "country": "JPN",
@@ -406,8 +674,9 @@
           "codes": [
             "3999431G1025"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "JPN",
@@ -418,8 +687,9 @@
             "3999475G1028",
             "3999476G1022"
           ],
-          "units_per_dose": 1,
-          "kind": "biosimilar"
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 1
         },
         {
           "country": "FRA",
@@ -427,8 +697,9 @@
           "codes": [
             "65283311"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "FRA",
@@ -442,14 +713,15 @@
             "61082122",
             "61339773"
           ],
-          "units_per_dose": 1,
-          "kind": "biosimilar"
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 1
         },
         {
           "country": "AUS",
           "source": "au_pbs",
           "codes": [],
-          "units_per_dose": 1,
+          "item_amount": 1,
           "kind": "brand",
           "note": "Stelara 45 mg is not on the PBS; only biosimilars are listed at this strength."
         },
@@ -460,8 +732,55 @@
             "14899E",
             "15368W"
           ],
-          "units_per_dose": 1,
-          "kind": "biosimilar"
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "17484011000001100"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 0.5,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680612670018"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680693040038",
+            "7680701880014",
+            "7680703300015",
+            "7680700030014",
+            "7680702240015",
+            "7680699860012"
+          ],
+          "item_amount": 45,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "USTEKINUMAB-45-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 45,
+          "kind": "brand",
+          "factor": 1
         }
       ]
     },
@@ -469,19 +788,33 @@
       "id": "risankizumab",
       "brand": "Skyrizi",
       "ingredient": "risankizumab",
-      "condition": "Plaque psoriasis (maintenance)",
-      "regimen": "150 mg by injection every 12 weeks",
-      "dose_mg": 150,
-      "interval_days": 84,
+      "group": "Starter benchmark",
+      "care_setting": "self",
+      "condition": "Plaque psoriasis",
+      "regimen": "150 mg at weeks 0 and 4, then every 12 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          150,
+          6
+        ]
+      ],
+      "maintenance": [
+        [
+          150,
+          4.35
+        ]
+      ],
       "products": [
         {
           "country": "USA",
-          "source": "us_partd",
+          "source": "us_nadac",
           "codes": [
-            "Skyrizi Pen"
+            "00074210001"
           ],
-          "units_per_dose": 1,
+          "item_amount": 150,
           "kind": "brand",
+          "factor": 1,
           "us_reference": true
         },
         {
@@ -490,8 +823,9 @@
           "codes": [
             "02519291"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "JPN",
@@ -499,8 +833,9 @@
           "codes": [
             "3999450G3020"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "FRA",
@@ -508,8 +843,9 @@
           "codes": [
             "66047342"
           ],
-          "units_per_dose": 1,
-          "kind": "brand"
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
         },
         {
           "country": "AUS",
@@ -517,8 +853,2418 @@
           "codes": [
             "14713J"
           ],
-          "units_per_dose": 1,
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39804311000001102"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680681180012"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "RISANKIZUMAB-150-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "adalimumab",
+      "brand": "Humira",
+      "ingredient": "adalimumab",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Rheumatoid arthritis",
+      "regimen": "40 mg every other week.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          40,
+          27
+        ]
+      ],
+      "maintenance": [
+        [
+          40,
+          26.07
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00074433902"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": {
+            "72606002206": 1,
+            "71288081581": 0.8,
+            "51759040202": 1,
+            "78206018301": 0.8
+          },
+          "item_amount": 40,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Brand not covered by BC PharmaCare; biosimilars are."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": {
+            "02459299": 0.8,
+            "02459302": 0.8,
+            "02473097": 0.8,
+            "02473100": 0.8,
+            "02492156": 0.8
+          },
+          "item_amount": 40,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999426G5020"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999457G3022",
+            "3999459G3021",
+            "3999463G4024",
+            "3999472G4023"
+          ],
+          "item_amount": 40,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930042489": 0.5
+          },
+          "item_amount": 40,
           "kind": "brand"
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930141724": 1,
+            "3400930226421": 1,
+            "3400930141755": 0.16666666666666666,
+            "3400930226452": 0.16666666666666666
+          },
+          "item_amount": 40,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "10399H"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 0.5,
+          "note": "One PBS price covers Humira and its biosimilars."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": {
+            "32888111000001102": 0.4,
+            "11236911000001103": 0.8
+          },
+          "item_amount": 40,
+          "kind": "brand",
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680578620027"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680682340019": 1,
+            "7680682320035": 0.16666666666666666,
+            "7680672040073": 0.16666666666666666,
+            "7680675820061": 0.16666666666666666
+          },
+          "item_amount": 40,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": {
+            "ADALIMUMAB-100-MG/ML-INJ.VLOEISTOF, WWSP": 0.4,
+            "ADALIMUMAB-50-MG/ML-INJ.VLOEISTOF, WWSP": 0.8
+          },
+          "item_amount": 40,
+          "kind": "brand",
+          "note": "Maximum price applies to Humira and biosimilars alike."
+        }
+      ]
+    },
+    {
+      "id": "etanercept",
+      "brand": "Enbrel",
+      "ingredient": "etanercept",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Rheumatoid arthritis",
+      "regimen": "50 mg once a week.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          50,
+          53
+        ]
+      ],
+      "maintenance": [
+        [
+          50,
+          52.14
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "58406003204"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "USA",
+          "source": "us_mfp",
+          "codes": [
+            "58406-0010",
+            "58406-0021",
+            "58406-0032",
+            "58406-0044"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1,
+          "note": "Medicare's negotiated price for 2026 (Medicare only)."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Brand not covered by BC PharmaCare; biosimilars are."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02455323",
+            "02455331",
+            "02462850",
+            "02462869",
+            "02530295",
+            "02530309"
+          ],
+          "item_amount": 50,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999424G3028"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999448G3023",
+            "3999451G4021",
+            "3999451G4030",
+            "3999448G2027",
+            "3999451G3033"
+          ],
+          "item_amount": 50,
+          "kind": "biosimilar",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400937719568": 0.25
+          },
+          "item_amount": 50,
+          "kind": "brand",
+          "note": "Biosimilars (Benepali, Erelzi, Nepexto) are listed at the same price."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11211C"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 0.25,
+          "note": "One PBS price covers Enbrel and its biosimilars."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "15987111000001107"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680577110024": 0.5,
+            "7680600250024": 0.5
+          },
+          "item_amount": 50,
+          "kind": "brand"
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680663230018": 0.25,
+            "7680663250016": 0.25,
+            "7680681500018": 0.25,
+            "7680681490029": 0.25
+          },
+          "item_amount": 50,
+          "kind": "biosimilar"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "ETANERCEPT-50-MG/ML-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 50,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "secukinumab",
+      "brand": "Cosentyx",
+      "ingredient": "secukinumab",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Plaque psoriasis",
+      "regimen": "300 mg at weeks 0, 1, 2, 3 and 4, then every 4 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          300,
+          17
+        ]
+      ],
+      "maintenance": [
+        [
+          300,
+          13.04
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00078107068"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02529661"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999439G4020"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "63934499"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "10890E"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39524011000001107"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680683240011"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "SECUKINUMAB-300-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "ixekizumab",
+      "brand": "Taltz",
+      "ingredient": "ixekizumab",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Plaque psoriasis",
+      "regimen": "160 mg at week 0, 80 mg every 2 weeks to week 12, then 80 mg every 4 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          80,
+          18
+        ]
+      ],
+      "maintenance": [
+        [
+          80,
+          13.04
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00002144501"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02455102"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "3999442G2020"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "61077659"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11032P"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 0.5
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "32816911000001101"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680659070031"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "IXEKIZUMAB-80-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 80,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "vedolizumab",
+      "brand": "Entyvio",
+      "ingredient": "vedolizumab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Ulcerative colitis or Crohn's disease (IV maintenance)",
+      "regimen": "300 mg IV at weeks 0, 2 and 6, then every 8 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          300,
+          8
+        ]
+      ],
+      "maintenance": [
+        [
+          300,
+          6.52
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J3380"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 300,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02436841"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "2399405F1020"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9402059"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "10384M"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "24670211000001102"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680632850018"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "VEDOLIZUMAB-300-MG-POED. V. INFUSIE,FLACON"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "dupilumab",
+      "brand": "Dupixent",
+      "ingredient": "dupilumab",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Atopic dermatitis (adults)",
+      "regimen": "600 mg at week 0, then 300 mg every 2 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          300,
+          28
+        ]
+      ],
+      "maintenance": [
+        [
+          300,
+          26.07
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00024591502"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02510049"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "4490405G2020"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930199190": 0.5
+          },
+          "item_amount": 300,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12292Y"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 0.5
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "38018811000001104"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 2
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680676610043": 0.5
+          },
+          "item_amount": 300,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "upadacitinib",
+      "brand": "Rinvoq",
+      "ingredient": "upadacitinib",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Rheumatoid arthritis",
+      "regimen": "15 mg tablet once a day.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          15,
+          365
+        ]
+      ],
+      "maintenance": [
+        [
+          15,
+          365
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00074230630"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02495155"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi_oral",
+          "codes": [
+            "3999048G2024"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930193983": 0.03571428571428571
+          },
+          "item_amount": 15,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11979L"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 0.03571428571428571
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "38067611000001103"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680672570013": 0.03571428571428571
+          },
+          "item_amount": 15,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "UPADACITINIB-15-MG-TABLET, MET GEREGULEERDE AFGIFTE"
+          ],
+          "item_amount": 15,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "ofatumumab",
+      "brand": "Kesimpta",
+      "ingredient": "ofatumumab",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Relapsing multiple sclerosis",
+      "regimen": "20 mg at weeks 0, 1 and 2, then monthly from week 4.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          20,
+          15
+        ]
+      ],
+      "maintenance": [
+        [
+          20,
+          12
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_nadac",
+          "codes": [
+            "00078100768"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 0.4,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not covered by BC PharmaCare (listed as non-benefit)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "1190405G1024"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [
+            "60690011"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12641H"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39735511000001104"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 0.4
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680677580017"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "OFATUMUMAB-20-MG-INJ.VLOEISTOF, WWSP"
+          ],
+          "item_amount": 20,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "ublituximab",
+      "brand": "Briumvi",
+      "ingredient": "ublituximab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Relapsing multiple sclerosis",
+      "regimen": "150 mg IV on day 1, 450 mg on day 15, then 450 mg every 24 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          150,
+          1
+        ],
+        [
+          450,
+          3
+        ]
+      ],
+      "maintenance": [
+        [
+          450,
+          2.17
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J2329"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 150,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No French list price found (not in BDPM prices or the liste en sus)."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "15175Q"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "44923911000001101"
+          ],
+          "item_amount": 150,
+          "kind": "brand",
+          "factor": 6
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680695990010": 1,
+            "7680695990027": 0.3333333333333333
+          },
+          "item_amount": 150,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "cladribine",
+      "brand": "Mavenclad",
+      "ingredient": "cladribine",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Relapsing multiple sclerosis",
+      "regimen": "3.5 mg/kg over 2 years: two short treatment courses in year 1 and again in year 2, then no treatment in years 3 and 4.",
+      "amount_unit": "tablets",
+      "year1": [
+        [
+          1,
+          14
+        ]
+      ],
+      "maintenance": [
+        [
+          1,
+          7
+        ]
+      ],
+      "assumptions": "70 kg adult: 14 tablets of 10 mg in year 1 and 14 in year 2 (label dose table, 70 to under 80 kg), none in years 3 and 4. The maintenance year spreads the 28-tablet, 4-year course evenly: 7 tablets a year.",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_partd",
+          "codes": [
+            "Mavenclad"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true,
+          "note": "Medicare Part D 2024 spending per tablet, before rebates; not in NADAC."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02470179"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi_oral",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930111796": 1,
+            "3400930111819": 0.25,
+            "3400930111833": 0.16666666666666666
+          },
+          "item_amount": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": {
+            "11603Q": 1,
+            "11611D": 0.16666666666666666
+          },
+          "item_amount": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34796711000001108"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680668310012": 1,
+            "7680668310029": 0.25,
+            "7680668310036": 0.16666666666666666
+          },
+          "item_amount": 1,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "CLADRIBINE-10-MG-TABLET"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "eptinezumab",
+      "brand": "Vyepti",
+      "ingredient": "eptinezumab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Migraine prevention",
+      "regimen": "100 mg IV every 12 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          100,
+          5
+        ]
+      ],
+      "maintenance": [
+        [
+          100,
+          4.35
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J3032"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 100,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [
+            "02510839"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Authorised in France but no list price in BDPM."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "13342F"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "41010711000001103"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680679950016"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "EPTINEZUMAB-100-MG-INFUUSVLOEISTOF, FLACON"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "pembrolizumab",
+      "brand": "Keytruda",
+      "ingredient": "pembrolizumab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Cancer (fixed adult dose)",
+      "regimen": "200 mg IV every 3 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          200,
+          18
+        ]
+      ],
+      "maintenance": [
+        [
+          200,
+          17.38
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J9271"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 100,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "4291435A2025"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9419723"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12120X"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34378411000001105"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 4
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680662310025": 0.5
+          },
+          "item_amount": 100,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "nivolumab",
+      "brand": "Opdivo",
+      "ingredient": "nivolumab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Cancer (fixed adult dose)",
+      "regimen": "240 mg IV every 2 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          240,
+          27
+        ]
+      ],
+      "maintenance": [
+        [
+          240,
+          26.07
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J9299"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 240,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "4291427A3027"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9438979"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11900H_17562_37227_37230_37233"
+          ],
+          "item_amount": 40,
+          "kind": "brand",
+          "factor": 1,
+          "note": "Six 40 mg vials per dose."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "35541811000001105"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 24
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680656600033"
+          ],
+          "item_amount": 240,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "daratumumab",
+      "brand": "Darzalex",
+      "ingredient": "daratumumab",
+      "group": "Direct peer",
+      "care_setting": "clinic",
+      "condition": "Multiple myeloma (IV)",
+      "regimen": "16 mg/kg IV weekly for 8 weeks, every 2 weeks to week 24, then every 4 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          1120,
+          23
+        ]
+      ],
+      "maintenance": [
+        [
+          1120,
+          13.04
+        ]
+      ],
+      "assumptions": "70 kg adult: 1,120 mg a dose, made up from whole 400 mg vials (1,200 mg); unused drug is wasted.",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J9145"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 40,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "4291437A2024"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9417871"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12220E_21829_43516_43940_43943"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "32887611000001106"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 20
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680660720048"
+          ],
+          "item_amount": 400,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "ibrutinib",
+      "brand": "Imbruvica",
+      "ingredient": "ibrutinib",
+      "group": "Direct peer",
+      "care_setting": "self",
+      "condition": "Chronic lymphocytic leukaemia",
+      "regimen": "420 mg once a day.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          420,
+          365
+        ]
+      ],
+      "maintenance": [
+        [
+          420,
+          365
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_mfp",
+          "codes": [
+            "57962-0140"
+          ],
+          "item_amount": 140,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true,
+          "note": "Medicare's 2026 negotiated price per 140 mg capsule (Medicare only); not in NADAC, so this understates what others pay."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi_oral",
+          "codes": [
+            "4291043M1027"
+          ],
+          "item_amount": 140,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930156162": 0.03333333333333333
+          },
+          "item_amount": 420,
+          "kind": "brand"
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "14075T"
+          ],
+          "item_amount": 420,
+          "kind": "brand",
+          "factor": 0.03333333333333333
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "37493611000001108"
+          ],
+          "item_amount": 420,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": {
+            "7680671090079": 0.03571428571428571
+          },
+          "item_amount": 420,
+          "kind": "brand"
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "IBRUTINIB-420-MG-TABLET"
+          ],
+          "item_amount": 420,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "eculizumab",
+      "brand": "Soliris",
+      "ingredient": "eculizumab",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "Paroxysmal nocturnal haemoglobinuria (PNH)",
+      "regimen": "600 mg IV weekly for 4 weeks, 900 mg at week 5, then 900 mg every 2 weeks.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          600,
+          4
+        ],
+        [
+          900,
+          25
+        ]
+      ],
+      "maintenance": [
+        [
+          900,
+          26.07
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J1299"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 150,
+          "us_reference": true
+        },
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "Q5151",
+            "Q5152"
+          ],
+          "item_amount": 300,
+          "kind": "biosimilar",
+          "factor": 150
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "6399424A1023"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9299207"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "10183Y"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "36071511000001107"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 30,
+          "note": "Average list price across brands at product level (includes biosimilars where used)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680592820014"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "ECULIZUMAB-10-MG/ML-INFUUSVLOEISTOF, FLACON"
+          ],
+          "item_amount": 300,
+          "kind": "brand",
+          "factor": 30
+        }
+      ]
+    },
+    {
+      "id": "ravulizumab",
+      "brand": "Ultomiris",
+      "ingredient": "ravulizumab",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "PNH, adult 60 to under 100 kg",
+      "regimen": "2,700 mg IV loading dose, then 3,300 mg every 8 weeks from 2 weeks later.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          2700,
+          1
+        ],
+        [
+          3300,
+          7
+        ]
+      ],
+      "maintenance": [
+        [
+          3300,
+          6.52
+        ]
+      ],
+      "assumptions": "Whole 1,100 mg vials (the 2,700 mg loading dose uses three).",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J1303"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 110,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "6399427A3020"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9001859"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12856P"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "39488211000001108"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 11
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680672780030"
+          ],
+          "item_amount": 1100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "nusinersen",
+      "brand": "Spinraza",
+      "ingredient": "nusinersen",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "Spinal muscular atrophy",
+      "regimen": "12 mg into the spinal fluid on days 0, 14, 28 and 63, then every 4 months.",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          12,
+          6
+        ]
+      ],
+      "maintenance": [
+        [
+          12,
+          3.04
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_opps",
+          "codes": [
+            "J2326"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 120,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "1190403A1022"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9426976"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "11363C"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "34722511000001109"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 5
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680664950014"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "NUSINERSEN-12-MG-INJECTIEVLOEISTOF, FLAC"
+          ],
+          "item_amount": 12,
+          "kind": "brand",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "id": "metreleptin",
+      "brand": "Myalept",
+      "ingredient": "metreleptin",
+      "group": "Ultra-high-cost",
+      "care_setting": "self",
+      "condition": "Generalised lipodystrophy",
+      "regimen": "5 mg by injection once a day (adult woman over 40 kg, starting dose).",
+      "amount_unit": "mg",
+      "year1": [
+        [
+          5,
+          365
+        ]
+      ],
+      "maintenance": [
+        [
+          5,
+          365
+        ]
+      ],
+      "assumptions": "Vial contents shared across days (no waste): 11.3 mg vials (11.25 mg in Japan). Doses vary by sex and response, up to 10 mg a day.",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_partd",
+          "codes": [
+            "Myalept"
+          ],
+          "item_amount": 11.3,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true,
+          "shareable": true,
+          "note": "Medicare Part D 2024 spending per vial, before rebates; not in NADAC."
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "2499414D1031"
+          ],
+          "item_amount": 11.25,
+          "kind": "brand",
+          "factor": 1,
+          "shareable": true
+        },
+        {
+          "country": "FRA",
+          "source": "fr_bdpm",
+          "codes": {
+            "3400930150931": 1,
+            "3400930150948": 0.03333333333333333
+          },
+          "item_amount": 11.3,
+          "kind": "brand",
+          "shareable": true
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "37454711000001108"
+          ],
+          "item_amount": 11.3,
+          "kind": "brand",
+          "factor": 1,
+          "shareable": true
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on the Swiss Spezialitätenliste."
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [
+            "METRELEPTINE-11,3-MG-POED. V. INJECTIE, FLACON"
+          ],
+          "item_amount": 11.3,
+          "kind": "brand",
+          "factor": 1,
+          "shareable": true
+        }
+      ]
+    },
+    {
+      "id": "tebentafusp",
+      "brand": "Kimmtrak",
+      "ingredient": "tebentafusp",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "Metastatic uveal melanoma (HLA-A*02:01)",
+      "regimen": "20 mcg IV on day 1, 30 mcg on day 8, 68 mcg on day 15, then 68 mcg weekly.",
+      "amount_unit": "mcg",
+      "year1": [
+        [
+          100,
+          53
+        ]
+      ],
+      "maintenance": [
+        [
+          100,
+          52.14
+        ]
+      ],
+      "assumptions": "Each dose uses one single-use 100 mcg vial.",
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_asp",
+          "codes": [
+            "J9274"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 100,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [
+            "9002573"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "13818G"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [
+            "40874711000001107"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 0.5
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680688460018"
+          ],
+          "item_amount": 100,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "onasemnogene",
+      "brand": "Zolgensma",
+      "ingredient": "onasemnogene abeparvovec",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "Spinal muscular atrophy (infants)",
+      "regimen": "One-time IV infusion.",
+      "amount_unit": "treatment",
+      "one_time": true,
+      "year1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_opps",
+          "codes": [
+            "J3399"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [
+            "4900404X1020"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No French list price found (not in BDPM prices or the liste en sus)."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [
+            "12940C"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not in NHS hospital pharmacy data (gene therapies are supplied outside it)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "2936d3b6-c649-404c-b60b-3150785e0ea5"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
+        }
+      ]
+    },
+    {
+      "id": "etranacogene",
+      "brand": "Hemgenix",
+      "ingredient": "etranacogene dezaparvovec",
+      "group": "Ultra-high-cost",
+      "care_setting": "clinic",
+      "condition": "Haemophilia B (adults)",
+      "regimen": "One-time IV infusion.",
+      "amount_unit": "treatment",
+      "one_time": true,
+      "year1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "products": [
+        {
+          "country": "USA",
+          "source": "us_opps",
+          "codes": [
+            "J1411"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1,
+          "us_reference": true
+        },
+        {
+          "country": "CAN",
+          "source": "ca_bc",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on BC PharmaCare's list (funded through BC Cancer or case by case)."
+        },
+        {
+          "country": "JPN",
+          "source": "jp_nhi",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on Japan's NHI price list."
+        },
+        {
+          "country": "FRA",
+          "source": "fr_les",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No French list price found (not in BDPM prices or the liste en sus)."
+        },
+        {
+          "country": "AUS",
+          "source": "au_pbs",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not on the PBS."
+        },
+        {
+          "country": "GBR",
+          "source": "uk_scmd",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "Not in NHS hospital pharmacy data (gene therapies are supplied outside it)."
+        },
+        {
+          "country": "CHE",
+          "source": "ch_sl",
+          "codes": [
+            "7680687800020"
+          ],
+          "item_amount": 1,
+          "kind": "brand",
+          "factor": 1,
+          "note": "One price for all weight-band packs."
+        },
+        {
+          "country": "NLD",
+          "source": "nl_rmg",
+          "codes": [],
+          "item_amount": 1,
+          "kind": "brand",
+          "note": "No Dutch maximum price listed."
         }
       ]
     }

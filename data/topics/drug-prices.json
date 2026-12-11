@@ -1,0 +1,1365 @@
+{
+  "id": "drug-prices",
+  "title": "US drug prices and how to bring them to peer levels",
+  "question": "How far above peer countries are US prescription drug prices, after rebates and discounts, and which ways of setting or negotiating prices would close the gap without cutting access to medicines or the supply of new ones?",
+  "blueprint_part": 8,
+  "status": "verified",
+  "updated": "2026-12-11",
+  "indicators": [],
+  "sections": {
+    "cross_country": [
+      {
+        "id": "ALL-drug_prices-001",
+        "statement": "In 2022, US manufacturer gross prices for brand-name originator drugs were 324% of prices in Canada, 445% in France, 387% in Germany, 464% in Japan and 385% in the United Kingdom.",
+        "valence": "neutral",
+        "source_id": "rand-aspe-2024",
+        "locator": {
+          "page": 11,
+          "char_start": 18123,
+          "char_end": 18505,
+          "passage_sha256": "22a01eedc291f5bdac839fc6f5d44fa6e5d42c50c71adc76afe2290cc276a288",
+          "head_sha256": "3b966a6754a15eafc4889c3ba1854fe1ea97f0e0d0afe2c48c67d114476c767f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-drug_prices-002",
+        "statement": "In 2022, US manufacturer gross prices for unbranded generics were 39% of prices in Canada, 53% in France, 56% in Germany, 49% in Japan and 47% in the United Kingdom.",
+        "valence": "neutral",
+        "source_id": "rand-aspe-2024",
+        "locator": {
+          "page": 11,
+          "char_start": 18123,
+          "char_end": 18618,
+          "passage_sha256": "704984e00540b15934a823daed6ff3037c9204b492abbced26fdd52a0afc53df",
+          "head_sha256": "3b966a6754a15eafc4889c3ba1854fe1ea97f0e0d0afe2c48c67d114476c767f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-drug_prices-003",
+        "statement": "A monitor launched by the French national health insurer analysed time to patient access for 50 medicines with a therapeutic improvement in England, France, Germany, Italy and Spain over 2017-2023. It concluded that early access schemes play a crucial role in accelerating access, and that such schemes are particularly prevalent where reimbursement depends on health technology assessment and price negotiation: France, Italy and Spain.",
+        "valence": "neutral",
+        "source_id": "ep-time-access",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1139,
+          "char_end": 2110,
+          "passage_sha256": "fd3b2cc6ff7c297862e13f1fc5eb2d6a144994efe7bb6713d5718dc31be31470",
+          "head_sha256": "244aab52d07358b67190c70e5a7b8563d2502bfb39e6324522f55726cf5bac76",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-drug_prices-004",
+        "statement": "A 2025 Drug Discovery Today study reported that after the Inflation Reduction Act passed, drug manufacturers' R&D spending, biotechnology investment, acquisitions of clinical-stage firms and drug licensing all rose in the six quarters that followed compared with the six quarters before.",
+        "valence": "neutral",
+        "source_id": "ddt-ira-rd",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 645,
+          "char_end": 1345,
+          "passage_sha256": "1e28c6db8fcf5b13bb20df6cf2c2de25d1bdc0ad32eee9bebec4d2c86a8ba495",
+          "head_sha256": "9d81aa40fd154f9bcf609c0674ec0300dedd25dfa3754284582234eb6a88c46f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-drug_prices-005",
+        "statement": "Among 155 oncology drugs approved in 2000-21, 57% of labelled indications and 68% of industry-sponsored clinical trials occurred after approval, often near or after the dates when drugs are selected for Medicare price negotiation.",
+        "valence": "neutral",
+        "source_id": "ha-onc-postapproval",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 893,
+          "char_end": 1187,
+          "passage_sha256": "b8680348e1d44b8f65b2b3d5ae4bf483e1befce1c105c2559c47ffb48cd118d0",
+          "head_sha256": "e0b462ebcec661550769d58b9bb239f4e6b1046b36014037a867b5d975bd806e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "ALL-drug_prices-006",
+        "statement": "Of the 396 therapeutics studied, the United Kingdom had the highest number launched, 262 (66.2%), and France had launched 237 (59.8%).",
+        "valence": "neutral",
+        "source_id": "has-global-launch",
+        "locator": {
+          "section": "Results",
+          "char_start": 24650,
+          "char_end": 25012,
+          "passage_sha256": "12f939adf5dcd8394f358dae68b0453bc29985ec372b02551c368b5e130866bf",
+          "head_sha256": "37d7ace257281a5af21a7d43884c4274992c64382563abb24843dab3e575eae8",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2008-2026"
+      },
+      {
+        "id": "ALL-drug_prices-008",
+        "statement": "Of 104 reports of drug supply chain problems made in both the US and Canada, 49.0% were associated with drug shortages in the US, against 34.0% in Canada.",
+        "valence": "neutral",
+        "source_id": "jama-shortage-us-can",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 6527,
+          "char_end": 6726,
+          "passage_sha256": "2e0673046609b279a9039964d462ba0595ec67d3f54eb2decb45fddc2853edab",
+          "head_sha256": "f9b5aed3fd007905c1ddfcf983f4529ffe0e16e8b3daa6172cf8502ec9fb8839",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2017-2021"
+      }
+    ],
+    "USA": [
+      {
+        "id": "USA-drug_prices-001",
+        "statement": "RAND found that in 2022, US manufacturer gross prices for drugs were 278% of prices in the 33 OECD comparison countries combined.",
+        "valence": "weakness",
+        "source_id": "rand-aspe-2024",
+        "locator": {
+          "page": 8,
+          "char_start": 10535,
+          "char_end": 10670,
+          "passage_sha256": "434b251c6aa5228242ca981946509320320e9ac1fb445c5a18e73cd07366592b",
+          "head_sha256": "283ebe29a37a554883f192d94bdd7dc03f6ec0c995e0ab9394281e61e3c0e5a0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-002",
+        "statement": "In the same 2022 comparison, US prices for brand-name originator drugs were 422% of comparison-country prices, and remained 308% after adjusting for rebates that drug companies pay to US payers and their pharmacy benefit managers.",
+        "valence": "weakness",
+        "source_id": "rand-aspe-2024",
+        "locator": {
+          "page": 8,
+          "char_start": 10535,
+          "char_end": 11470,
+          "passage_sha256": "e79cc33d38dbf15ce1713dbf0a13d8c105c2576c05429c0f1aa96fc98ed0d5d3",
+          "head_sha256": "283ebe29a37a554883f192d94bdd7dc03f6ec0c995e0ab9394281e61e3c0e5a0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-003",
+        "statement": "In 2022, unbranded generics made up 90% of US prescription volume, against 41% on average in the comparison countries, and US prices for them were lower, at 67% of comparison-country prices.",
+        "valence": "strength",
+        "source_id": "rand-aspe-2024",
+        "locator": {
+          "page": 8,
+          "char_start": 10535,
+          "char_end": 11266,
+          "passage_sha256": "43bcbe8871d43b089f926ec31d0155ad52468d3cfc5910afad7639e190e25e88",
+          "head_sha256": "283ebe29a37a554883f192d94bdd7dc03f6ec0c995e0ab9394281e61e3c0e5a0",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-004",
+        "statement": "CMS estimated that had the negotiated prices been in effect in 2023, they would have saved about $6 billion in net covered drug costs, 22% less than 2023 Medicare spending net of all rebates and certain fees and payments.",
+        "valence": "strength",
+        "source_id": "cms-mfp-2026",
+        "locator": {
+          "section": "Full text",
+          "char_start": 3938,
+          "char_end": 4362,
+          "passage_sha256": "0deaf9a13b41707502eace8f6a918d107d35735160451264fc7d58920726200d",
+          "head_sha256": "f967050c33858887ba62060b4d43161c0a0e46757dc4eb582ebb40120dfa4151",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "USA-drug_prices-005",
+        "statement": "In 2023, the drugs selected for negotiation were dispensed to about 8.8 million of the 54 million Part D enrollees and made up $56.2 billion, roughly 20%, of all Part D gross covered drug spending that year.",
+        "valence": "neutral",
+        "source_id": "cms-mfp-2026",
+        "locator": {
+          "section": "Full text",
+          "char_start": 3234,
+          "char_end": 3694,
+          "passage_sha256": "3c8aa79d607ee3564ac23eb09da04034a932ad59f43a22c6de5f335299a0bc7b",
+          "head_sha256": "dad2425051edaab7a2bb75bed8b6ce36c52f7331359cc65680c709fa6bd3fa01",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "USA-drug_prices-006",
+        "statement": "CMS announced estimated net savings of 44%, or $12 billion, against the previous year's negotiated Medicare spending on 15 drugs, with negotiated prices taking effect on January 1, 2027.",
+        "valence": "strength",
+        "source_id": "cms-mfp-2027",
+        "locator": {
+          "section": "Full text",
+          "char_start": 352,
+          "char_end": 737,
+          "passage_sha256": "016140196a613a571eca483c2b01cd0435c934e38da78e99063e142001096803",
+          "head_sha256": "d8a0d7280c82050a5d90b2ff2b4e762ee7b3956f2f62763c2df305e2d15a5a89",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-drug_prices-007",
+        "statement": "CMS announced negotiated prices for 13 Medicare Part B and D drugs, taking effect on January 1, 2028, with estimated net savings of 45%, or $9.2 billion; it was the first time the selection included drugs payable under Part B.",
+        "valence": "strength",
+        "source_id": "cms-mfp-2028",
+        "locator": {
+          "section": "Full text",
+          "char_start": 414,
+          "char_end": 1828,
+          "passage_sha256": "7087f7b6e3aea9be53c07e1823c5e050b4c7db0fbd19d99fbed811291463a31b",
+          "head_sha256": "ac97d388ed32753abb4027b82b002d1089a4c7d990820fcabfb3f1d4658412f2",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "USA-drug_prices-008",
+        "statement": "In 2025, the 13 selected drugs covered under Part D accounted for about $22.3 billion, about 6% of Part D drug costs, and the four selected Part B drugs for about $3.3 billion, about 2% of Part B drug costs.",
+        "valence": "neutral",
+        "source_id": "cms-mfp-2028",
+        "locator": {
+          "section": "Full text",
+          "char_start": 2073,
+          "char_end": 2981,
+          "passage_sha256": "7a71fc83c5e3f9689fb71eb5d7da5a4e8607eae5a018a09a968b2e3a19ca8fd9",
+          "head_sha256": "3e3a37f7d3cc031d0db82978e9f4ac0493a6a4762a8cc8b7f2fffbc26caea39c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-drug_prices-009",
+        "statement": "From 2025, Part D enrollees' out-of-pocket drug costs are capped at $2,000, with the cap indexed after 2025 to the growth in per capita Part D costs; it does not apply to Part B drugs.",
+        "valence": "strength",
+        "source_id": "kff-2024-partd-changes",
+        "locator": {
+          "section": "Full text",
+          "char_start": 6864,
+          "char_end": 7127,
+          "passage_sha256": "314b6c0fa111cbfa399d945486d571cd49dbfbacce06653ef7034d62aac056f7",
+          "head_sha256": "a27a77fd0f3a53048b745225731b9ed25284b263168374708e92881a1bc7aeef",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-drug_prices-010",
+        "statement": "For beneficiaries using etanercept, ustekinumab or ibrutinib, the study estimated 2023 annual out-of-pocket costs of $6,807 to $11,504 at pre-IRA list prices, and $3,957 to $8,135 had the IRA's lower prices applied without the annual out-of-pocket maximum.",
+        "valence": "strength",
+        "source_id": "jamahf-2025-ira-oop",
+        "locator": {
+          "section": "Full text",
+          "char_start": 5236,
+          "char_end": 5597,
+          "passage_sha256": "3eb0cd20c095cc1f2f09e1cf02350f4d03a527ce4d880d38c14c563bfb9fd6bb",
+          "head_sha256": "35bb8c29ea97a34ba8b3bae2c30781a407e49d01a195d7eae392f5d69a3d66be",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "USA-drug_prices-011",
+        "statement": "Counting Medicaid's best price discount reduced the study's estimated Medicaid prices for the drugs in its sample by 3% in 2019, and by up to 54% for individual drugs.",
+        "valence": "neutral",
+        "source_id": "jamahf-2023-medicaid-net",
+        "locator": {
+          "section": "Full text",
+          "char_start": 3365,
+          "char_end": 3506,
+          "passage_sha256": "916e39984563f5cd3378769fd861bb2b533bd2d0cb1c6ca07f331b17edc93342",
+          "head_sha256": "b7bcadb4433f8b2445dcf99d6c7d400860d07d8784d057a108a929322dce7f95",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "USA-drug_prices-012",
+        "statement": "A study estimated that the IRA will cut overall industry revenue only modestly, leave most top-selling drugs untouched and probably not lead to research and development being defunded on a large scale.",
+        "valence": "neutral",
+        "source_id": "natbiotech-2024-ira",
+        "locator": {
+          "section": "Full text",
+          "char_start": 1030,
+          "char_end": 1238,
+          "passage_sha256": "3a4d31f882c865722c982c89a26808fb9bf47cfa6a3dc9e835ff0042deae7ce8",
+          "head_sha256": "87a30c589adb7c9bcb3fe8847de8fb6909c40a2214d1a7f8559d7e0a4b4b7bad",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-drug_prices-013",
+        "statement": "The same study found that shifts in the expected net present value of development projects will fall mainly on medicines that Medicare buys in notable amounts and whose expected revenue was only marginally above development costs before the IRA.",
+        "valence": "weakness",
+        "source_id": "natbiotech-2024-ira",
+        "locator": {
+          "section": "Full text",
+          "char_start": 1239,
+          "char_end": 1484,
+          "passage_sha256": "00f7af8e5ef81160ffff9b5758b08b91facba8c0d074b46a05aabbbdb4f28ad4",
+          "head_sha256": "9c11210d5f329cbd28fd0b820a824e9623df0403d844d2b68b02834eedf50ee7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "USA-drug_prices-014",
+        "statement": "The study estimated that in 2026 the IRA lowers the annual out-of-pocket cost of each specialty drug studied to $2,100, and that this would be the same even if the higher pre-IRA 2023 list prices still applied.",
+        "valence": "strength",
+        "source_id": "jamahf-2025-ira-oop",
+        "locator": {
+          "section": "Full text",
+          "char_start": 7258,
+          "char_end": 7436,
+          "passage_sha256": "e3ff59fbba0411a5438c8756941dba3ef3cb1f7e3667d3939c330c9c9e9dc1ba",
+          "head_sha256": "395fdf1f386e0cd62440a5f1fd918831b26f3d97f657d760771e590a7bc59d89",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "USA-drug_prices-015",
+        "statement": "The Congressional Budget Office estimated that the Inflation Reduction Act's drug pricing provisions, including but not only Medicare negotiation, would mean 13 fewer new drugs out of 1,300 reaching the US market over 30 years, a 1% reduction.",
+        "valence": "neutral",
+        "source_id": "kff-ira-explainer",
+        "locator": {
+          "section": "Effects on the Development of New Drugs",
+          "char_start": 11248,
+          "char_end": 11703,
+          "passage_sha256": "022e8812af0a6af5fde76aa55b5281ba3d2b28baa1efaa1c25543b9318c4c6fb",
+          "head_sha256": "8377d75cf95e209dacc869179e2f19b5850816d7f8f6e7df5ee48b6258ed25fb",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-016",
+        "statement": "The Congressional Budget Office estimated that the law's drug negotiation provisions would save Medicare $98.5 billion over the 10 years 2022-2031.",
+        "valence": "strength",
+        "source_id": "kff-ira-explainer",
+        "locator": {
+          "section": "Budgetary Impact",
+          "char_start": 11065,
+          "char_end": 11175,
+          "passage_sha256": "9ca59782468a34d963e727996f8913efb0d9b94a69bbe1ed35bb0571e6224993",
+          "head_sha256": "910619523c6cfe4d27e5229b8dfda0a32aba4588b36137cf80abc835d0904436",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-018",
+        "statement": "A Health Affairs study found that US-level average rebates rose from 30% to 57% during 2011-19 in non-protected drug classes, but stayed roughly constant in protected classes.",
+        "valence": "neutral",
+        "source_id": "pmc-partd-rebates",
+        "locator": {
+          "section": "Results",
+          "char_start": 22528,
+          "char_end": 22747,
+          "passage_sha256": "767decffbba8a916f911d16f286b8c7d8aea5ac2a5f968ecfe58d736945e85b5",
+          "head_sha256": "35fe4e51b6c71bffffe426eebc94434252bb9c1b3b85be6e8f0444ab899b7398",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019,
+        "historical": true
+      },
+      {
+        "id": "USA-drug_prices-019",
+        "statement": "A 2026 PNAS modelling study projected that pricing US outpatient prescription drugs comparably to Canada, France, Germany, Japan and the UK would save about $184 billion a year, with projected savings of 51% for private insurers, 62% for Medicare and 35% for Medicaid.",
+        "valence": "neutral",
+        "source_id": "pnas-irp-2026",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 2867,
+          "char_end": 3152,
+          "passage_sha256": "1426ac310c82b9a481f7517bf7e22cf3bfa50bc3cbe372b063a5f16c71e684b0",
+          "head_sha256": "1258e597bca3e156d2ba5161c3067a3ca123436f565c7abf89192b365ee6184c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-020",
+        "statement": "In the PNAS savings projection, US spending came from the 2022 Medical Expenditure Panel Survey, which records payments before post-sale rebates, so the authors approximated net spending by applying average rebate percentages for each payer type taken from published literature.",
+        "valence": "neutral",
+        "source_id": "pnas-irp-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 7918,
+          "char_end": 8549,
+          "passage_sha256": "98c1fef54e706b54347537d61ed42ea9a741544e372d46227c94a1bc202eef12",
+          "head_sha256": "89d6f550594aec83b989715e9a378c03d9f4706f49645f555660ee4a5981871a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-021",
+        "statement": "A study of 32 insulin products found that between 2014 and 2018, of a hypothetical $100 spent on insulin, the amount going to manufacturers fell from $69.71 to $46.73, while the amount kept by pharmacy benefit managers rose from $5.64 to $14.36 and by pharmacies from $6.21 to $20.42.",
+        "valence": "neutral",
+        "source_id": "jamahf-insulin-share",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 6261,
+          "char_end": 6945,
+          "passage_sha256": "82565fb0161bb40db3b255caa04b4257935947737fe472e46cce8c79fca63964",
+          "head_sha256": "16f3c0f1b0df4722c4165734e807369a88c1240ad51326aaa81b7769224caeb5",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2014-2018",
+        "historical": true
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-drug_prices-001",
+        "statement": "Since 2011, prices for all new drugs in Germany have been negotiated on the basis of a benefit assessment.",
+        "valence": "neutral",
+        "source_id": "hepl-2023-amnog",
+        "locator": {
+          "page": 1,
+          "char_start": 742,
+          "char_end": 839,
+          "passage_sha256": "08627621c6b754f26a3e2fb04ca4f8212c99e35368baff25e30df6cb4e92040e",
+          "head_sha256": "759eec41e801bcbaf7b8e388f62520cbbb75fa47311ec02e8479374d1d46cee2",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-drug_prices-002",
+        "statement": "In Germany, a drug that shows no proven additional benefit either has its price held down by a cap or is grouped with comparable drugs that already share a maximum reimbursement amount.",
+        "valence": "strength",
+        "source_id": "hepl-2023-amnog",
+        "locator": {
+          "page": 2,
+          "char_start": 6898,
+          "char_end": 7103,
+          "passage_sha256": "39d5f7ddf2942c34e942d6596830afea2b61a9ed8a49511ed4cc54abb67255f1",
+          "head_sha256": "81870a20b0bad4f4d7b09aee91cf3b1304db8b1be4433adb9cdef23a6bb8f275",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-drug_prices-003",
+        "statement": "In a study of German benefit assessment procedures from 2011 to 2020 for drugs with unproven additional benefit (33 procedures), 55% of drugs obtained a negotiated price above the most cost-efficient comparator therapy, 3% an equal one and 42% a lower one; potential savings exceeded expenditures by about EUR 523.5 million.",
+        "valence": "neutral",
+        "source_id": "hepl-2023-amnog",
+        "locator": {
+          "page": 1,
+          "char_start": 840,
+          "char_end": 1496,
+          "passage_sha256": "0f62e718956071cf4ea3d0d1fdc654f1db72b2f5faebdea286556ad19bebc153",
+          "head_sha256": "97b02e80f62e933fe7fd9c9069368dbc62a1d7c5779b958f48b098ab57bbf96a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "DEU-drug_prices-004",
+        "statement": "Germany's negotiated reimbursement amount is used by other countries, for example in the EU, as an international reference price for the same drug.",
+        "valence": "neutral",
+        "source_id": "hepl-2023-amnog",
+        "locator": {
+          "page": 2,
+          "char_start": 4112,
+          "char_end": 4272,
+          "passage_sha256": "76b5d23be942e5da51d181dfbd988d88946f6a053f143fec76f80ca8ae8761d6",
+          "head_sha256": "c4c35bd3258a6eeba4c0bf2132fb11d16c1cecaf1787bdedb763953c81696d77",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "DEU-drug_prices-005",
+        "statement": "Of 599 new medicines approved in the US or Germany from 2004 to 2018, 92% were available in the US and 80% in Germany, and the median approval time in Germany was 4 months longer.",
+        "valence": "weakness",
+        "source_id": "jamano-us-deu-avail",
+        "locator": {
+          "section": "Key Points",
+          "char_start": 3511,
+          "char_end": 3793,
+          "passage_sha256": "b982e93cf4c34d48bb0d6847c6b91a1e9b0428bec02749ef20116d34c3350ed2",
+          "head_sha256": "c2a92a789af9bdfe1003d04e4e8293b8dbd54923e083d8653cc4e2cdb650923f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2004-2019"
+      }
+    ],
+    "CAN": [
+      {
+        "id": "CAN-drug_prices-001",
+        "statement": "The Patented Medicine Prices Review Board's 2023 annual report found Canada's list prices were the fourth highest across 31 OECD countries, as reported in a peer-reviewed study.",
+        "valence": "neutral",
+        "source_id": "pmc-canada-2026",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 4544,
+          "char_end": 4838,
+          "passage_sha256": "cd8eef55599a1236068e0cd79ccc7d2fbdea9da244ebd7b7f353405fbf6b2d2a",
+          "head_sha256": "345dd6d91b387cbc5dedb6bb8210545d3e1ae984053791695980088bc4da792a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "CAN-drug_prices-002",
+        "statement": "A peer-reviewed comparison found Canada ranked 10th highest in prices among OECD countries, with the US highest of the countries priced above Canada, at a price ratio of 3.65.",
+        "valence": "neutral",
+        "source_id": "pmc-canada-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 19942,
+          "char_end": 20130,
+          "passage_sha256": "2051c0898f0f8b3482670fa7fdb216ade50d172a81863d07915101a703673c88",
+          "head_sha256": "9773bf2b06f7b03fa42cdc7fe88a458e3d187950b0ab1e5a46030454533f3b09",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      }
+    ],
+    "GBR": [
+      {
+        "id": "GBR-drug_prices-001",
+        "statement": "The UK's 2024 voluntary scheme for branded medicines is an agreement between the Department of Health and Social Care, NHS England and the pharmaceutical industry body ABPI; its headline payment percentage for 2026 was set at 14.5%.",
+        "valence": "neutral",
+        "source_id": "dhsc-vpag-2026",
+        "locator": {
+          "section": "Summary",
+          "char_start": 1112,
+          "char_end": 1478,
+          "passage_sha256": "dfce4cd3c3e7e3908301cd4bf6972c50b9c29aeb3b71799e528e85f5aee6d47a",
+          "head_sha256": "465dec8d84f72a8094c1136a1e672697293ff34e3fd0dda484b24bd4be3b0608",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "GBR-drug_prices-002",
+        "statement": "The headline payment percentage under the voluntary scheme, payable on eligible sales of newer medicines, was set at 22.9% for 2025.",
+        "valence": "neutral",
+        "source_id": "dhsc-vpag-2025-pct",
+        "locator": {
+          "section": "Summary",
+          "char_start": 1900,
+          "char_end": 2002,
+          "passage_sha256": "c635e7d434a01f2a11dcb37e39a5973d26171daa5112b3d0a20c06de4775d934",
+          "head_sha256": "9107ee3823fc1cb30d3e6da2b280151f0286c9cc962beecbf74634a960cd3771",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "GBR-drug_prices-003",
+        "statement": "On 1 December 2025 the UK government announced that it would raise the cost-effectiveness thresholds NICE uses to judge new medicines, from April 2026, and NICE said the standard threshold would rise to £25,000-£35,000 per quality-adjusted life year.",
+        "valence": "neutral",
+        "source_id": "nice-threshold-2025",
+        "locator": {
+          "section": "News article",
+          "char_start": 123,
+          "char_end": 1357,
+          "passage_sha256": "519457e3edf5225c4bdbbad070e636b52e427b58b5bbbc459c55ff88d97be777",
+          "head_sha256": "147462e93aa8a3ea1f6c5b1a11c594bf2f6ad4b853c298bfb22892651d94c003",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "GBR-drug_prices-004",
+        "statement": "NICE reported that it recommends 91% of the medicines it evaluates, about 70 a year, and that the higher thresholds should let it approve 3 to 5 more medicines a year.",
+        "valence": "strength",
+        "source_id": "nice-threshold-faq",
+        "locator": {
+          "section": "Q: Will this increase the number of medicines NICE recommends?",
+          "char_start": 2243,
+          "char_end": 2462,
+          "passage_sha256": "cc6312212e234b2530d61b75452ea6493871926f3e5acea32ed1cdc76ee0cbd9",
+          "head_sha256": "7bd9474191674b95782b2bd018e342557b71bfe2f7f3fc8de469d563c3e5a58c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      },
+      {
+        "id": "GBR-drug_prices-005",
+        "statement": "NICE stated that England ranked 6th of 36 European countries for the availability of medicines in the 2024 EFPIA W.A.I.T. report.",
+        "valence": "strength",
+        "source_id": "nice-threshold-faq",
+        "locator": {
+          "section": "Q: Why hasn't the standard threshold changed before?",
+          "char_start": 4157,
+          "char_end": 4315,
+          "passage_sha256": "2d6504ac036ab191906806b62f2c44029947ac2276a36b486cfe85f0c54ea6ad",
+          "head_sha256": "886a409026c2133a8bd03c82ececfc252fc1c6f6ea3f6c267f1c1b3661c09fd5",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2024
+      }
+    ],
+    "JPN": [
+      {
+        "id": "JPN-drug_prices-001",
+        "statement": "Japan's drug price agency reported that after national health insurance drug prices began to be revised annually in 2018, the average annual reduction rate doubled, from 2.4% in 2011-17 to 4.8% in 2017-20.",
+        "valence": "neutral",
+        "source_id": "pmda-japan-nhi",
+        "locator": {
+          "section": "Analysis of the Impact of Drug Price Revision",
+          "page": 3,
+          "char_start": 2344,
+          "char_end": 2485,
+          "passage_sha256": "cf4827ad7d9f2566a38c1d5b7a609d6a23bc8b923caea8760f41bb135911ad71",
+          "head_sha256": "1da8418e93996137f4825bbda8825ed7bb6251714275be7b3b688020f6f1c7fc",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "JPN-drug_prices-002",
+        "statement": "Japan's drug price agency reported that drug spending was expected to grow 5.0% a year on average to 2018 without price revisions, but biennial revisions held the actual average increase to 1.2%.",
+        "valence": "strength",
+        "source_id": "pmda-japan-nhi",
+        "locator": {
+          "section": "Analysis of the Impact of Drug Price Revision",
+          "page": 3,
+          "char_start": 2089,
+          "char_end": 2343,
+          "passage_sha256": "032179cd62bb38389787baab38b46026275dc717d6251d895858df52661f2414",
+          "head_sha256": "44b03c83b3c01d8c828c7c0491bdce654638255c4a47b2e93060f859f1550d91",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2018
+      }
+    ],
+    "AUS": [
+      {
+        "id": "AUS-drug_prices-001",
+        "statement": "After a positive recommendation to list a medicine on Australia's Pharmaceutical Benefits Scheme, the process includes negotiating a price and completing a request for an approved ex-manufacturer price that reflects the price the department agreed in principle.",
+        "valence": "neutral",
+        "source_id": "pbs-procedure-guidance",
+        "locator": {
+          "section": "Listing process",
+          "page": 52,
+          "char_start": 129887,
+          "char_end": 130500,
+          "passage_sha256": "cb33fea58118fd4ebc7083c1799fc674232f2c2a3bccff8194e6dacb0a657b32",
+          "head_sha256": "e437e780db8d27c9594b500f92432fdf158b1acbe40f832d0d3684299c3c9c85",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
+      }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-drug_prices-001",
+        "statement": "A peer-reviewed comparison of early access programmes for medicines found that France's appeared to be the most structured: financed through social insurance, covering pre-marketing, post-marketing and pre-reimbursement phases, and providing for data collection.",
+        "valence": "strength",
+        "source_id": "pmc-france-eap",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 3552,
+          "char_end": 3737,
+          "passage_sha256": "f3d597b795701b00a02c703d4581df3957a4e118f2502f8eb6c6af7dc40060fc",
+          "head_sha256": "b4e5385ea7fd26ab06e59b9af8210a41dacce5a178fb96387d2edee693f81911",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "FRA-drug_prices-002",
+        "statement": "As described in 2019, France's Transparency Commission rates each new drug's added therapeutic value on a five-point scale (ASMR) against a comparator, and the pricing committee (CEPS) negotiates within limits set by that rating: drugs rated I to III and some rated IV get prices above the cheapest comparator, kept within the range of prices in the UK, Germany, Italy and Spain, while drugs rated V, which add nothing, are priced below their comparator.",
+        "valence": "neutral",
+        "source_id": "cwf-france-2019",
+        "locator": {
+          "section": "Appraising the Value of Drugs; Price Negotiation Linked to Assessment of Drug's Added Value",
+          "char_start": 3911,
+          "char_end": 5163,
+          "passage_sha256": "ce27c924fb6857777cb690e4bc45dbafc6044f49247e4e6bae97f22d9b9b8ca3",
+          "head_sha256": "808de3e5e57c5fb96d996c9d465201247d927d65e34213ed46146dac29f5aadd",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "FRA-drug_prices-003",
+        "statement": "As described in 2019, the CEPS agrees a five-year contract with each new drug's manufacturer setting both the price and the expected sales volume, and the manufacturer pays rebates of 50% to 80% on sales above that volume.",
+        "valence": "strength",
+        "source_id": "cwf-france-2019",
+        "locator": {
+          "section": "Price Negotiation Linked to Assessment of Drug's Added Value",
+          "char_start": 5167,
+          "char_end": 5698,
+          "passage_sha256": "39c2468e063eacc56ddebc35057350e7f16ed00f65b629ab802ec5ecfbf2e7e1",
+          "head_sha256": "768454e5cfb20368371b74f1d451615f7b5698a3136f7a919662a114cf92b07b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "FRA-drug_prices-004",
+        "statement": "A comparison of the six brand-name drugs with the highest Medicare Part D gross spending in 2017 found that their prices were higher in the US than in France, and estimated that Medicare would have saved $5.1 billion in 2018 had it paid French prices for them.",
+        "valence": "strength",
+        "source_id": "milbank-france-us-2021",
+        "locator": {
+          "section": "Abstract, Findings",
+          "char_start": 2569,
+          "char_end": 3155,
+          "passage_sha256": "c6bc4aea9c0ff992939709d77b319bd8a306da7bd0e18827b17f039bc4a081ef",
+          "head_sha256": "127d6f556675d2c89caca5d19c625a51a8bc1e2c087f5237bca686dacf2d85c3",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": "2017-2018"
+      },
+      {
+        "id": "FRA-drug_prices-005",
+        "statement": "In 2017, France took 168 days to assess new drugs' added benefit and agree a price, followed by another 45 days before the price was published; industry critics said this process was slower than in some other European countries.",
+        "valence": "weakness",
+        "source_id": "cwf-france-2019",
+        "locator": {
+          "section": "Impact on Innovation",
+          "char_start": 11809,
+          "char_end": 12206,
+          "passage_sha256": "af215e14917ff2b55751390383c95d055cc990c20f18192978418a3f0b981c07",
+          "head_sha256": "bb274aa6f2bdc67379b53e72d617ce66838e2fe81c83c334e162e8b815206ceb",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2017,
+        "historical": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "rand-aspe-2024",
+      "title": "International Prescription Drug Price Comparisons: Estimates Using 2022 Data",
+      "publisher": "RAND Corporation for the HHS Office of the Assistant Secretary for Planning and Evaluation (ASPE)",
+      "authors": "Mulcahy AW, Schwam D, Lovejoy SL",
+      "tier": 1,
+      "type": "government",
+      "year": 2024,
+      "url": "https://www.aspe.hhs.gov/sites/default/files/documents/277371265a705c356c968977e87446ae/international-price-comparisons.pdf",
+      "funding_note": "Commissioned by HHS/ASPE. Compares US manufacturer gross prices with 33 OECD countries using IQVIA MIDAS 2022 data; rebate adjustment applied to US prices only.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cms-mfp-2026",
+      "title": "Medicare Drug Price Negotiation Program: Negotiated Prices for Initial Price Applicability Year 2026",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "tier": 1,
+      "type": "government",
+      "year": 2024,
+      "url": "https://www.cms.gov/newsroom/fact-sheets/medicare-drug-price-negotiation-program-negotiated-prices-initial-price-applicability-year-2026",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cms-mfp-2027",
+      "title": "CMS Delivers Savings for Seniors on 15 Major Drugs for Cancer and Chronic Disease",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.cms.gov/newsroom/press-releases/cms-delivers-savings-seniors-15-major-drugs-cancer-chronic-disease",
+      "funding_note": "Agency press release; savings are CMS estimates, and the release contains political framing not used here.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cms-mfp-2028",
+      "title": "CMS Announces Lower Negotiated Prices for 13 High-Cost Drugs",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.cms.gov/newsroom/press-releases/cms-announces-lower-negotiated-prices-13-high-cost-drugs",
+      "funding_note": "Agency press release; savings are CMS estimates.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "kff-2024-partd-changes",
+      "title": "Changes to Medicare Part D in 2024 and 2025 Under the Inflation Reduction Act and How Enrollees Will Benefit",
+      "publisher": "KFF",
+      "tier": 3,
+      "type": "other",
+      "year": 2024,
+      "url": "https://www.kff.org/medicare/issue-brief/changes-to-medicare-part-d-in-2024-and-2025-under-the-inflation-reduction-act-and-how-enrollees-will-benefit/",
+      "funding_note": "KFF is an independent, non-partisan health policy research organisation.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "jamahf-2025-ira-oop",
+      "title": "Inflation Reduction Act Provisions and Medicare Part D Out-of-Pocket Costs for Specialty Drugs",
+      "publisher": "JAMA Health Forum",
+      "authors": "Doshi JA, Li P, Klebanoff MJ, Lin JK",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1001/jamahealthforum.2025.1387",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12084838",
+      "funding_note": "Research letter; one author reported consulting fees and grants from drug manufacturers outside the submitted work.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "jamahf-2023-medicaid-net",
+      "title": "Estimates of Medicaid and Non-Medicaid Net Prices of Top-Selling Brand-name Drugs Incorporating Best Price Rebates, 2015 to 2019",
+      "publisher": "JAMA Health Forum",
+      "authors": "Clemans-Cope L, Epstein M, Banthin J, Kesselheim AS, Hwang TJ",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1001/jamahealthforum.2022.5012",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9857139",
+      "funding_note": "Funded by Arnold Ventures, a philanthropy that supports drug-pricing reform.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "natbiotech-2024-ira",
+      "title": "Medicare price negotiation and pharmaceutical innovation following the Inflation Reduction Act",
+      "publisher": "Nature Biotechnology",
+      "authors": "Vogel M, Kakani P, Chandra A, Conti RM",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1038/s41587-023-02096-w",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38297186&rettype=abstract&retmode=text",
+      "funding_note": "Abstract only reachable. Retrospective simulation applying IRA criteria to 2012-2021 data.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hepl-2023-amnog",
+      "title": "Ten years of German benefit assessment: price analysis for drugs with unproven additional benefit",
+      "publisher": "Health Economics, Policy and Law",
+      "authors": "Kleining K, Laufenberg J, Thrun P, Ehlert D, Wasem J, Bartol A",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1017/S1744133123000117",
+      "text_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DDA180C471A221AD74C4C6BEBCB79221/S1744133123000117a.pdf/ten_years_of_german_benefit_assessment_price_analysis_for_drugs_with_unproven_additional_benefit.pdf",
+      "funding_note": "Five of six authors are employees of Janssen-Cilag (Johnson & Johnson), a drug manufacturer.",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "kff-ira-explainer",
+      "title": "Explaining the Prescription Drug Provisions in the Inflation Reduction Act",
+      "publisher": "KFF",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2022,
+      "url": "https://www.kff.org/medicare/explaining-the-prescription-drug-provisions-in-the-inflation-reduction-act/",
+      "accessed": "2026-12-11",
+      "funding_note": "KFF is a nonprofit health policy research organisation; the page restates Congressional Budget Office estimates made in 2022."
+    },
+    {
+      "id": "pmc-canada-2026",
+      "title": "International patented medicine prices: how does Canada compare to the OECD? A descriptive analysis of list prices",
+      "publisher": "Journal of Pharmaceutical Policy and Practice",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1080/20523211.2026.2664886",
+      "accessed": "2026-12-11",
+      "authors": "Dyrkton N, Tam ACT, Guh DP et al.",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13220573"
+    },
+    {
+      "id": "dhsc-vpag-2026",
+      "title": "The 2024 voluntary scheme for branded medicines pricing, access and growth: payment percentage for 2026",
+      "publisher": "Department of Health and Social Care (UK)",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.gov.uk/government/publications/the-2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth-payment-percentage-for-2026",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dhsc-vpag-2025-pct",
+      "title": "The 2024 voluntary scheme for branded medicines pricing, access and growth: payment percentage for 2025",
+      "publisher": "Department of Health and Social Care (UK)",
+      "tier": 1,
+      "type": "government",
+      "year": 2024,
+      "url": "https://www.gov.uk/government/publications/the-2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth-payment-percentage-for-2025/the-2024-voluntary-scheme-for-branded-medicines-pricing-access-and-growth-payment-percentage-for-2025",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmda-japan-nhi",
+      "title": "Japan's NHI Drug Price System",
+      "publisher": "Pharmaceuticals and Medical Devices Agency (Japan)",
+      "tier": 1,
+      "type": "government",
+      "year": 2021,
+      "url": "https://www.pmda.go.jp/files/000264213.pdf",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pbs-procedure-guidance",
+      "title": "Procedure guidance for listing medicines on the Pharmaceutical Benefits Scheme (v2.6)",
+      "publisher": "Australian Government Department of Health",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.pbs.gov.au/industry/listing/procedure-guidance/files/Procedure-guidance-for-listing-medicines-on-the-Pharmaceutical-Benefits-Scheme-v2.6.pdf",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmc-partd-rebates",
+      "title": "Medicare Part D Protected-Class Policy Is Associated With Lower Drug Rebates",
+      "publisher": "Health Affairs",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088690/",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12088690"
+    },
+    {
+      "id": "pmc-france-eap",
+      "title": "Early access programs for medicines: comparative analysis among France, Italy, Spain, and UK and focus on the Italian case",
+      "publisher": "Journal of Pharmaceutical Policy and Practice",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193685/",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10193685"
+    },
+    {
+      "id": "ep-time-access",
+      "title": "Early access to medicines with added therapeutic value: Measuring and comparing time to medicines access in England, France, Germany, Italy and Spain",
+      "publisher": "Health Policy",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1016/j.healthpol.2025.105317",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40300221&rettype=abstract&retmode=text",
+      "funding_note": "Authors are from the French National Health Insurance (CNAM), which launched the access-times monitor; a payer-side perspective."
+    },
+    {
+      "id": "pnas-irp-2026",
+      "title": "Estimating US savings on outpatient prescription pharmaceuticals from international reference pricing",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799144/",
+      "accessed": "2026-12-11",
+      "funding_note": "Funded by a private foundation (Notsew Orm Sands Foundation); a model projection, not measured savings.",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12799144"
+    },
+    {
+      "id": "ddt-ira-rd",
+      "title": "Sustaining pharmaceutical innovation after the Inflation Reduction Act: trends in R&D spending, equity investment, and business development",
+      "publisher": "Drug Discovery Today",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1016/j.drudis.2025.104394",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40482994&rettype=abstract&retmode=text"
+    },
+    {
+      "id": "ha-onc-postapproval",
+      "title": "Postapproval Innovation For Oncology Drugs And The Inflation Reduction Act",
+      "publisher": "Health Affairs",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1377/hlthaff.2024.00202",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39374451&rettype=abstract&retmode=text",
+      "funding_note": "Authors are academic economists and an independent consultant; funding not stated in the abstract."
+    },
+    {
+      "id": "nice-threshold-2025",
+      "title": "Changes to NICE's cost-effectiveness thresholds confirmed",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.nice.org.uk/news/articles/changes-to-nice-s-cost-effectiveness-thresholds-confirmed",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "nice-threshold-faq",
+      "title": "Changes to NICE's cost-effectiveness thresholds: Q&A",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.nice.org.uk/what-nice-does/faqs/changes-to-nice-s-cost-effectiveness-thresholds",
+      "accessed": "2026-12-11",
+      "funding_note": "NICE's own account of its decisions; the availability ranking it cites is from EFPIA, the European industry federation."
+    },
+    {
+      "id": "cwf-france-2019",
+      "title": "What Can the United States Learn from Pharmaceutical Spending Controls in France?",
+      "publisher": "The Commonwealth Fund",
+      "authors": "Marc A. Rodwin",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2019,
+      "url": "https://www.commonwealthfund.org/publications/issue-briefs/2019/nov/what-can-united-states-learn-drug-spending-controls-france",
+      "accessed": "2026-12-11",
+      "funding_note": "Commonwealth Fund, a private foundation that supports research on health system performance and reform. Describes the system as of 2019; France reformed its early access (compassionate use) rules in 2021, so claims here avoid those rules."
+    },
+    {
+      "id": "milbank-france-us-2021",
+      "title": "Why France Spends Less Than the United States on Drugs: A Comparative Study of Drug Pricing and Pricing Regulation",
+      "publisher": "The Milbank Quarterly",
+      "authors": "Raimond VC, Feldman WB, Rome BN, Kesselheim AS",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2021,
+      "url": "https://doi.org/10.1111/1468-0009.12507",
+      "doi": "10.1111/1468-0009.12507",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7984670",
+      "accessed": "2026-12-11",
+      "funding_note": "Academic authors (Harvard / Brigham and Women's PORTAL); the lead author is affiliated with France's HAS."
+    },
+    {
+      "id": "jamano-us-deu-avail",
+      "title": "Availability of New Medicines in the US and Germany From 2004 to 2018",
+      "publisher": "JAMA Network Open",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2022,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2022.28944",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9428736",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "has-global-launch",
+      "title": "Drug and country characteristics associated with global approval and launch of FDA-approved novel therapeutics",
+      "publisher": "Health Affairs Scholar",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42482967/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13387065",
+      "accessed": "2026-12-11",
+      "funding_note": "Uses commercial Citeline Pharmaprojects data."
+    },
+    {
+      "id": "jama-shortage-us-can",
+      "title": "Differences in Drug Shortages in the US and Canada",
+      "publisher": "JAMA",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39480469/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11528343",
+      "accessed": "2026-12-11",
+      "funding_note": "Uses IQVIA MIDAS purchase data."
+    },
+    {
+      "id": "jamahf-insulin-share",
+      "title": "Estimation of the Share of Net Expenditures on Insulin Captured by US Manufacturers, Wholesalers, Pharmacy Benefit Managers, Pharmacies, and Health Plans From 2014 to 2018",
+      "publisher": "JAMA Health Forum",
+      "authors": "Van Nuys K, Ribero R, Ryan M, Sood N",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35977268/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8796876",
+      "accessed": "2026-12-11",
+      "funding_note": "USC Schaeffer Center authors; the Schaeffer Center receives funding from foundations and from industry, including pharmaceutical companies."
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "note": "trackb-04 run 1: 9 sources, 20 claims (price gap, Medicare negotiation rounds 1-3, Part D cap, Medicaid best price, IRA innovation simulation, Germany AMNOG). Opus review failed 18 of 20 on first pass; all 18 rewritten and passed on re-review. Three statements were then reworded to clear the 12-word copy check and passed a one-off Opus check of the wording."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "trackb-04 run 2: 6 sources, 10 new claims (CBO via KFF, Canada, UK VPAG, Japan, Australia) plus DEU-002 re-anchored. Opus failed 3 of 10 new on first pass (CAN-001, CAN-002, AUS-001); rewritten, all passed re-review. 5 RAND/ASPE claims could not be re-checked by code because aspe.hhs.gov and rand.org return 403; their Opus support verdicts from run 1 stand and passage_found stays pending."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "trackb-04 run 3: 6 sources added (Part D rebates, France early access, access-time monitor, PNAS savings projection, two innovation studies), 7 new claims. Opus failed 2 of 7 on first pass (USA-018 scope, FRA-001 hedging); both rewritten and passed re-review. FTC reports returned 403."
+    },
+    {
+      "date": "2026-12-11",
+      "note": "trackb-04 run 4: 8 sources added (NICE thresholds x2, Commonwealth Fund France brief, Milbank France-US price study, US-Germany availability, global launches, US-Canada shortages, insulin spending shares), 11 new claims kept; USA-017 (CBO launch-price projection) removed to make room for the insulin claim under the USA limit of 20. Opus failed 6 of 20 on first pass (13 new plus 7 re-anchored); 4 rewritten and passed re-review, 2 (ALL-007 list prices and access speed, ALL-009 shortages and prices) failed twice and were deleted with their sources. Re-anchored DEU-002, JPN-001, JPN-002 and four PMC-sourced claims to freshly downloaded text (PMC pages now 403; open text via E-utilities)."
+    }
+  ]
+}

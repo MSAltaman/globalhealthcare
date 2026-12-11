@@ -103,6 +103,15 @@ def main() -> None:
     for f in sorted((DATA / "topics").glob("*.json")):
         shutil.copy(f, OUT / "topics" / f.name)
 
+    # Drug price comparisons (data/drug_prices/<edition>.json); the newest edition is
+    # also written as latest.json, which the Drug prices page reads.
+    editions = sorted((DATA / "drug_prices").glob("*.json")) if (DATA / "drug_prices").exists() else []
+    if editions:
+        (OUT / "drug_prices").mkdir()
+        for f in editions:
+            shutil.copy(f, OUT / "drug_prices" / f.name)
+        shutil.copy(editions[-1], OUT / "drug_prices" / "latest.json")
+
     (OUT / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     research = research_reports() if RESEARCH.exists() else []
     (OUT / "research.json").write_text(json.dumps(research, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

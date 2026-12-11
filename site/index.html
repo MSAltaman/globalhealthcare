@@ -223,6 +223,33 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--mute
 .om-picker { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .om-picker select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; }
 .om-src { font-size: .82rem; color: var(--muted); margin: 0; }
+/* Drug prices (#drugs) */
+.dp-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.dp-controls select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; max-width: 100%; }
+.dp-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.dp-seg button { font: inherit; font-size: .85rem; padding: .4rem .7rem; border: 0; border-right: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
+.dp-seg button:last-child { border-right: 0; }
+.dp-seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.dp-take { font-size: 1.15rem; margin: 0; max-width: 46rem; }
+.dp-take b { font-family: var(--mono); font-weight: 500; }
+.dp-chart { display: grid; gap: .4rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; }
+.dp-row { display: grid; grid-template-columns: 11rem 1fr 6.5rem; gap: .6rem; align-items: center; }
+.dp-row .name { font-size: .95rem; }
+.dp-row .name small { color: var(--muted); }
+.dp-row .track { height: 1.3rem; position: relative; }
+.dp-row .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+.dp-row.is-us .track i { background: var(--bad); }
+.dp-row.is-bio .track i { opacity: .55; }
+.dp-row.is-us .name { font-weight: 600; }
+.dp-row .mono { text-align: right; }
+.dp-missing { font-size: .85rem; color: var(--muted); margin: .3rem 0 0; }
+@media (max-width: 560px) { .dp-row { grid-template-columns: 1fr 5.5rem; } .dp-row .name { grid-column: 1 / -1; } }
+.dp-table tbody tr.dp-drug { cursor: pointer; }
+.dp-table tbody tr.dp-drug:hover td { outline: 1px solid var(--rule); }
+.dp-table tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+.dp-table tr.group td { text-align: left; color: var(--muted); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; background: var(--bg); }
+.dp-table td:first-child, .dp-table th:first-child { text-align: left; }
+.dp-table table { min-width: 52rem; }
 </style>
 
 <div class="wrap">
@@ -724,6 +751,155 @@ async function renderFinancing(index) {
   document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "FINANCING" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
+// Drug prices (#drugs): data/drug_prices/latest.json, built by scripts/fetch_drug_prices.py.
+const DP_COUNTRIES = [["USA", "United States"], ["CAN", "Canada (BC)"], ["JPN", "Japan"], ["FRA", "France"], ["AUS", "Australia"], ["GBR", "UK (England)"], ["CHE", "Switzerland"], ["NLD", "Netherlands (max.)"]];
+const DP_MEASURES = [
+  ["monthly", "Monthly cost, USD", "Maintenance year ÷ 12, at market exchange rates. One-time treatments are shown per treatment."],
+  ["extra", "US pays more, USD a month", "US monthly cost minus the country's. One-time treatments: per treatment."],
+  ["multiple", "US multiple", "US cost ÷ the country's cost (maintenance year; one-time treatments: the treatment)."],
+  ["ppp", "Monthly cost, USD at PPP", "Adjusted for price levels in each economy (World Bank GDP purchasing power parity)."],
+  ["year1", "Year 1 cost, USD", "Includes loading or induction doses."],
+];
+const dpState = { drug: "guselkumab", measure: "monthly" };
+
+function dpRows(data) {
+  // One row per drug, country and brand/biosimilar; US reference-only rows (e.g. Medicare negotiated prices) are left out.
+  const names = Object.fromEntries(DP_COUNTRIES);
+  const rows = [];
+  for (const d of data.drugs) {
+    const one = !!d.one_time;
+    const base = d.prices.find(e => e.country === "USA" && e.us_reference && e.status === "ok");
+    const usM = base ? (one ? base.year1_usd : base.monthly_usd) : null;
+    for (const e of d.prices) {
+      if (e.status !== "ok" || (e.country === "USA" && !e.us_reference)) continue;
+      const m = one ? e.year1_usd : e.monthly_usd;
+      const ppp = one ? e.year1_usd_ppp : (e.maintenance_usd_ppp != null ? e.maintenance_usd_ppp / 12 : null);
+      rows.push({ drug: d, e, country: e.country, countryName: names[e.country] || e.country, bio: e.kind === "biosimilar", one,
+        monthly: m, ppp, year1: e.year1_usd,
+        extra: usM != null && m != null && e.country !== "USA" ? usM - m : null,
+        multiple: e.country !== "USA" ? (e.us_ratio ?? null) : null });
+    }
+  }
+  return rows;
+}
+
+function dpFmt(v, measure) {
+  if (v === null || v === undefined || Number.isNaN(+v)) return "–";
+  if (measure === "multiple") return (+v).toFixed(1) + "×";
+  const a = Math.abs(v);
+  const s = a >= 1e6 ? "$" + (a / 1e6).toFixed(2) + "M" : "$" + Math.round(a).toLocaleString("en-US");
+  return measure === "extra" ? (v >= 0 ? "+" : "−") + s : s;
+}
+
+async function renderDrugs() {
+  const view = document.getElementById("view");
+  const data = await getJSON("data/drug_prices/latest.json");
+  const rows = dpRows(data);
+  const drugs = data.drugs.filter(d => rows.some(r => r.drug === d));
+  if (!drugs.some(d => d.id === dpState.drug)) dpState.drug = drugs[0]?.id;
+  const groups = [...new Set(drugs.map(d => d.group || "Other"))];
+  const sameBrand = b => drugs.filter(d => d.brand === b).length > 1;
+  const optLabel = d => sameBrand(d.brand) ? `${d.brand} (${d.ingredient}) · ${d.regimen}` : `${d.brand} (${d.ingredient})`;
+  const fx = data.exchange_rates || {};
+
+  view.innerHTML = `<article style="display:grid;gap:1.6rem">
+    <div class="country-head">
+      <span class="label">Drug prices · official price lists · ${esc(data.edition)}</span>
+      <h2>What the same specialty drug costs in each country</h2>
+      <div class="model">Official public prices for ${new Set(drugs.map(d => d.ingredient)).size} high-priced specialty drugs in ${DP_COUNTRIES.length} countries, converted to US dollars for one patient on the standard adult dose. Confidential discounts exist everywhere and are not included. Germany is left out because its official prices are licensed and cannot be republished.</div>
+    </div>
+    <div class="dp-controls">
+      <label class="label" for="dp-drug">Drug</label>
+      <select id="dp-drug">${groups.map(g => `<optgroup label="${esc(g)}">${drugs.filter(d => (d.group || "Other") === g).map(d => `<option value="${esc(d.id)}">${esc(optLabel(d))}</option>`).join("")}</optgroup>`).join("")}</select>
+      <div class="dp-seg" role="group" aria-label="Measure">${DP_MEASURES.map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${k === dpState.measure}">${esc(l)}</button>`).join("")}</div>
+    </div>
+    <p class="dp-take" id="dp-take"></p>
+    <section style="display:grid;gap:.6rem">
+      <h3 style="font-size:1.45rem" id="dp-title"></h3>
+      <p class="caption" id="dp-sub" style="margin:0"></p>
+      <div class="dp-chart" id="dp-chart" role="img"></div>
+    </section>
+    <section style="display:grid;gap:.6rem">
+      <h3 style="font-size:1.45rem">All drugs, by country</h3>
+      <p class="caption" style="margin:0">The measure chosen above. Shading shows how many times more the US pays. ᵇ = only a biosimilar is listed there; – = not in that country's price list. Click a row to chart that drug.</p>
+      <div class="rank-table dp-table"><table>
+        <thead><tr><th>Drug</th>${DP_COUNTRIES.map(([, n]) => `<th>${esc(n)}</th>`).join("")}</tr></thead>
+        <tbody id="dp-tbody"></tbody></table></div>
+    </section>
+    <section class="about" style="gap:1rem">
+      <h3>How these numbers are made</h3>
+      <ul>${Object.entries(data.method || {}).map(([k, v]) => `<li><b>${esc(k)}.</b> ${esc(v)}</li>`).join("")}
+        <li><b>Exchange rates.</b> ${esc(fx.year || "")} market rates (${esc(fx.market?.indicator || "")}) and GDP PPP (${esc(fx.ppp?.indicator || "")}) from the World Bank.</li></ul>
+      <details class="src-group"><summary>Price lists used <span class="n">${Object.keys(data.sources).length} sources</span></summary>
+        <ol>${Object.values(data.sources).map(s => `<li>${/^https:\/\//.test(s.url) ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.title)}</a>` : esc(s.title)}. ${esc(s.publisher)}${s.as_of ? `, as of ${esc(s.as_of)}` : ""}.<span class="src-note">${esc(s.price_basis || "")}</span></li>`).join("")}</ol></details>
+      <p class="caption" style="margin:0">Full tables with every product code and price-list location: <code>data/drug_prices/${esc(data.edition)}.md</code> in the atlas repository.</p>
+    </section></article>`;
+
+  const sel = document.getElementById("dp-drug");
+  sel.value = dpState.drug;
+  sel.addEventListener("change", () => { dpState.drug = sel.value; draw(); });
+  view.querySelectorAll(".dp-seg button").forEach(b => b.addEventListener("click", () => {
+    dpState.measure = b.dataset.m;
+    view.querySelectorAll(".dp-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    draw();
+  }));
+
+  function draw() {
+    const m = dpState.measure;
+    const [, mLabel, mSub] = DP_MEASURES.find(x => x[0] === m);
+    const d = drugs.find(x => x.id === dpState.drug);
+    const mine = rows.filter(r => r.drug === d);
+    const us = mine.find(r => r.country === "USA");
+    const others = mine.filter(r => r.country !== "USA" && r.monthly != null);
+    const low = others.reduce((a, r) => (a && a.monthly <= r.monthly ? a : r), null);
+    const per = d.one_time ? " for the one-time treatment" : " a month";
+    document.getElementById("dp-take").innerHTML = us
+      ? `${esc(d.brand)}: the US pays <b>${dpFmt(us.monthly, "monthly")}</b>${per}.` + (low ? ` The lowest of the other countries is ${esc(low.countryName)}${low.bio ? " (biosimilar)" : ""} at <b>${dpFmt(low.monthly, "monthly")}</b>${low.multiple ? `, so the US pays <b>${low.multiple.toFixed(1)}×</b> as much` : ""}.` : "")
+      : `${esc(d.brand)}: no US comparison price.`;
+    document.getElementById("dp-title").textContent = `${d.brand} · ${mLabel}`;
+    document.getElementById("dp-sub").textContent = `${d.condition}. ${d.regimen} ${mSub}`;
+
+    const order = DP_COUNTRIES.map(([c]) => c);
+    const shown = mine.filter(r => r[m] != null).sort((a, b) => order.indexOf(a.country) - order.indexOf(b.country) || a.bio - b.bio);
+    const vals = shown.map(r => r[m]);
+    const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals) || 1;
+    const pos = v => (100 * (v - lo) / (hi - lo));
+    const chart = document.getElementById("dp-chart");
+    chart.setAttribute("aria-label", `${mLabel} for ${d.brand}: ` + shown.map(r => `${r.countryName}${r.bio ? " biosimilar" : ""} ${dpFmt(r[m], m)}`).join(", "));
+    const missing = DP_COUNTRIES.filter(([c]) => !mine.some(r => r.country === c)).map(([, n]) => n);
+    chart.innerHTML = (shown.length ? shown.map(r => {
+      const a = pos(Math.min(0, r[m])), b = pos(Math.max(0, r[m]));
+      const tip = `${r.countryName}: ${r.e.product}. Price per item ${r.e.currency} ${(+r.e.item_price).toLocaleString("en-US", { maximumFractionDigits: 2 })}. ${data.sources[r.e.source]?.title || ""}`;
+      return `<div class="dp-row ${r.country === "USA" ? "is-us" : ""} ${r.bio ? "is-bio" : ""}" title="${esc(tip)}">
+        <span class="name">${esc(r.countryName)}${r.bio ? " <small>biosimilar</small>" : ""}</span>
+        <span class="track"><i style="left:${a.toFixed(2)}%;width:${Math.max(.4, b - a).toFixed(2)}%"></i></span>
+        <span class="mono">${dpFmt(r[m], m)}</span></div>`;
+    }).join("") : `<p class="empty">No country has a value for this measure (the US multiple and difference are not shown for the US itself).</p>`)
+      + (missing.length ? `<p class="dp-missing">Not in the price list: ${missing.map(esc).join(", ")}.</p>` : "");
+
+    let html = "", g = null;
+    for (const dd of drugs) {
+      if ((dd.group || "Other") !== g) { g = dd.group || "Other"; html += `<tr class="group"><td colspan="${DP_COUNTRIES.length + 1}">${esc(g)}</td></tr>`; }
+      const rs = rows.filter(r => r.drug === dd);
+      html += `<tr class="dp-drug ${dd.id === d.id ? "sel" : ""}" data-id="${esc(dd.id)}" tabindex="0"><td>${esc(optLabel(dd))}${dd.one_time ? " <span class=\"tag\">once</span>" : ""}</td>` + DP_COUNTRIES.map(([c]) => {
+        const r = rs.find(x => x.country === c && !x.bio) || rs.find(x => x.country === c);
+        if (!r || r[m] == null) return `<td class="mono">–</td>`;
+        const t = c !== "USA" && r.multiple > 1 ? Math.min(1, Math.log(r.multiple) / Math.log(20)) : 0;
+        return `<td class="mono"${t ? ` style="background:color-mix(in srgb, var(--bad) ${Math.round(t * 35)}%, transparent)"` : ""}>${dpFmt(r[m], m)}${r.bio ? "ᵇ" : ""}</td>`;
+      }).join("") + `</tr>`;
+    }
+    const tb = document.getElementById("dp-tbody");
+    tb.innerHTML = html;
+    tb.querySelectorAll("tr.dp-drug").forEach(tr => {
+      const go = () => { dpState.drug = tr.dataset.id; sel.value = dpState.drug; draw(); document.getElementById("dp-take").scrollIntoView({ behavior: "smooth", block: "start" }); };
+      tr.addEventListener("click", go);
+      tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
+    });
+  }
+  draw();
+  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "DRUGS" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+
 // Fewer sources than this and a profile is listed, but marked as too thin to analyse properly.
 const MIN_SOURCES = 5;
 const limitedNote = n => `Limited evidence: this profile rests on ${n} source${n === 1 ? "" : "s"}, fewer than the ${MIN_SOURCES} the atlas needs to analyse a system properly. Its statements are verified, but treat the picture as incomplete until more sources are added.`;
@@ -1003,7 +1179,7 @@ async function start() {
       .concat([["Other", others.filter(r => !placed.has(r.iso3))]])
       .filter(([, rows]) => rows.length);
     const option = r => `<option value="${r.iso3}">${esc(r.name)}${r.sources < MIN_SOURCES ? " (limited evidence)" : ""}</option>`;
-    nav.innerHTML = `<a href="#ranking" data-iso3="RANKING" class="rank-link">Ranking</a><a href="#financing" data-iso3="FINANCING" class="rank-link">Who pays</a><a href="#access" data-iso3="ACCESS" class="rank-link">Access</a><a href="#workforce" data-iso3="WORKFORCE" class="rank-link">Doctors and nurses</a><a href="#outcomes" data-iso3="OUTCOMES" class="rank-link">How outcomes are scored</a><a href="#research" data-iso3="RESEARCH" class="rank-link">Research</a><a href="#about" data-iso3="ABOUT" class="rank-link">About and sources</a>`
+    nav.innerHTML = `<a href="#ranking" data-iso3="RANKING" class="rank-link">Ranking</a><a href="#financing" data-iso3="FINANCING" class="rank-link">Who pays</a><a href="#drugs" data-iso3="DRUGS" class="rank-link">Drug prices</a><a href="#access" data-iso3="ACCESS" class="rank-link">Access</a><a href="#workforce" data-iso3="WORKFORCE" class="rank-link">Doctors and nurses</a><a href="#outcomes" data-iso3="OUTCOMES" class="rank-link">How outcomes are scored</a><a href="#research" data-iso3="RESEARCH" class="rank-link">Research</a><a href="#about" data-iso3="ABOUT" class="rank-link">About and sources</a>`
       + (baseline ? `<a href="#${baseline.iso3.toLowerCase()}" data-iso3="${baseline.iso3}">${baseline.iso3}<span class="n">${esc(baseline.name)} (baseline)</span></a>` : "")
       + `<span class="picker"><label for="country-pick">Country</label><select id="country-pick"><option value="">Choose one of ${others.length}…</option>`
       + groups.map(([label, rows]) => `<optgroup label="${esc(label)}">${rows.sort((a, b) => a.name.localeCompare(b.name)).map(option).join("")}</optgroup>`).join("")
@@ -1016,6 +1192,7 @@ async function start() {
       if (h === "ABOUT") { renderAbout(index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load sources: ${esc(err.message)}</p>`; }); return; }
       if (h === "OUTCOMES" || h.startsWith("OUTCOMES-")) { renderOutcomes(index, h.slice(9)).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load outcome scores: ${esc(err.message)}</p>`; }); return; }
       if (h === "RESEARCH" || h.startsWith("RESEARCH-")) { renderResearch(index, h.slice(9)).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load research: ${esc(err.message)}</p>`; }); return; }
+      if (h === "DRUGS") { renderDrugs().catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load drug prices: ${esc(err.message)}</p>`; }); return; }
       if (h === "FINANCING") { renderFinancing(index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load financing data: ${esc(err.message)}</p>`; }); return; }
       if (TOPICS[h]) { renderTopic(h, index).catch(err => { document.getElementById("view").innerHTML = `<p class="empty">Could not load data: ${esc(err.message)}</p>`; }); return; }
       if (!index.some(r => r.iso3 === h)) {

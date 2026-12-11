@@ -51,6 +51,63 @@
           "note": "Source text unavailable for checking."
         },
         "data_year": 2022
+      },
+      {
+        "id": "ALL-drug_prices-003",
+        "statement": "A monitor launched by the French national health insurer analysed time to patient access for 50 medicines with a therapeutic improvement in England, France, Germany, Italy and Spain over 2017-2023. It concluded that early access schemes play a crucial role in accelerating access, and that such schemes are particularly prevalent where reimbursement depends on health technology assessment and price negotiation: France, Italy and Spain.",
+        "valence": "neutral",
+        "source_id": "ep-time-access",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1139,
+          "char_end": 2110,
+          "passage_sha256": "fd3b2cc6ff7c297862e13f1fc5eb2d6a144994efe7bb6713d5718dc31be31470",
+          "head_sha256": "244aab52d07358b67190c70e5a7b8563d2502bfb39e6324522f55726cf5bac76",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-drug_prices-004",
+        "statement": "A Bentley University study reported that after the Inflation Reduction Act passed, drug manufacturers' R&D spending, biotechnology investment, acquisitions of clinical-stage firms and drug licensing all rose in the six quarters that followed compared with the six quarters before.",
+        "valence": "neutral",
+        "source_id": "ddt-ira-rd",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 645,
+          "char_end": 1345,
+          "passage_sha256": "1e28c6db8fcf5b13bb20df6cf2c2de25d1bdc0ad32eee9bebec4d2c86a8ba495",
+          "head_sha256": "9d81aa40fd154f9bcf609c0674ec0300dedd25dfa3754284582234eb6a88c46f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-drug_prices-005",
+        "statement": "Among 155 oncology drugs approved in 2000-21, 57% of labelled indications and 68% of industry-sponsored clinical trials occurred after approval, often near or after the dates when drugs are selected for Medicare price negotiation.",
+        "valence": "neutral",
+        "source_id": "ha-onc-postapproval",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 893,
+          "char_end": 1187,
+          "passage_sha256": "b8680348e1d44b8f65b2b3d5ae4bf483e1befce1c105c2559c47ffb48cd118d0",
+          "head_sha256": "e0b462ebcec661550769d58b9bb239f4e6b1046b36014037a867b5d975bd806e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2021
       }
     ],
     "USA": [
@@ -410,6 +467,64 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-018",
+        "statement": "A Health Affairs study found that US-level average rebates (across all payers) rose from 30% to 57% between 2011 and 2019 in non-protected drug classes, but stayed roughly constant in the protected classes.",
+        "valence": "neutral",
+        "source_id": "pmc-partd-rebates",
+        "locator": {
+          "section": "Results",
+          "char_start": 22606,
+          "char_end": 22747,
+          "passage_sha256": "7b3b27059677c90b25a59ceda96fd51c4855bb96bbd7fa23eb7f6a11d1e2f66d",
+          "head_sha256": "cbe22f77f141b09c3dcd46ce18d22376c76280b7a102e1b74161bad98d03e751",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2019,
+        "historical": true
+      },
+      {
+        "id": "USA-drug_prices-019",
+        "statement": "A 2026 PNAS modelling study projected that pricing US outpatient prescription drugs comparably to Canada, France, Germany, Japan and the UK would save about $184 billion a year, with projected savings of 51% for private insurers, 62% for Medicare and 35% for Medicaid.",
+        "valence": "neutral",
+        "source_id": "pnas-irp-2026",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 2867,
+          "char_end": 3328,
+          "passage_sha256": "e26213ddb248b70525a715728a5d7e993d7307f4405ac5adcf29fa9870f72fbd",
+          "head_sha256": "1258e597bca3e156d2ba5161c3067a3ca123436f565c7abf89192b365ee6184c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "USA-drug_prices-020",
+        "statement": "In the PNAS savings projection, US spending came from the 2022 Medical Expenditure Panel Survey, which records payments before post-sale rebates, so the authors approximated net spending by applying average rebate percentages for each payer type taken from published literature.",
+        "valence": "neutral",
+        "source_id": "pnas-irp-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 7918,
+          "char_end": 8549,
+          "passage_sha256": "98c1fef54e706b54347537d61ed42ea9a741544e372d46227c94a1bc202eef12",
+          "head_sha256": "89d6f550594aec83b989715e9a378c03d9f4706f49645f555660ee4a5981871a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2022
       }
     ],
     "DEU": [
@@ -651,6 +766,27 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-drug_prices-001",
+        "statement": "A 2023 comparison of early access programmes for medicines in France, Italy, Spain and the UK found France's to be the most structured: paid for through social insurance, covering the periods before and after marketing authorisation and before reimbursement, and collecting data on use.",
+        "valence": "strength",
+        "source_id": "pmc-france-eap",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 3552,
+          "char_end": 3737,
+          "passage_sha256": "f3d597b795701b00a02c703d4581df3957a4e118f2502f8eb6c6af7dc40060fc",
+          "head_sha256": "b4e5385ea7fd26ab06e59b9af8210a41dacce5a178fb96387d2edee693f81911",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pending",
+          "supports": "pending"
+        },
+        "data_year": 2023
+      }
     ]
   },
   "sources": [
@@ -823,6 +959,72 @@
       "year": 2025,
       "url": "https://www.pbs.gov.au/industry/listing/procedure-guidance/files/Procedure-guidance-for-listing-medicines-on-the-Pharmaceutical-Benefits-Scheme-v2.6.pdf",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmc-partd-rebates",
+      "title": "Medicare Part D Protected-Class Policy Is Associated With Lower Drug Rebates",
+      "publisher": "Health Affairs",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088690/",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmc-france-eap",
+      "title": "Early access programs for medicines: comparative analysis among France, Italy, Spain, and UK and focus on the Italian case",
+      "publisher": "Journal of Pharmaceutical Policy and Practice",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193685/",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "ep-time-access",
+      "title": "Early access to medicines with added therapeutic value: Measuring and comparing time to medicines access in England, France, Germany, Italy and Spain",
+      "publisher": "Health Policy",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1016/j.healthpol.2025.105317",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40300221&rettype=abstract&retmode=text",
+      "funding_note": "Authors are from the French National Health Insurance (CNAM), which launched the access-times monitor; a payer-side perspective."
+    },
+    {
+      "id": "pnas-irp-2026",
+      "title": "Estimating US savings on outpatient prescription pharmaceuticals from international reference pricing",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799144/",
+      "accessed": "2026-12-11",
+      "funding_note": "Funded by a private foundation (Notsew Orm Sands Foundation); a model projection, not measured savings."
+    },
+    {
+      "id": "ddt-ira-rd",
+      "title": "Sustaining pharmaceutical innovation after the Inflation Reduction Act: trends in R&D spending, equity investment, and business development",
+      "publisher": "Drug Discovery Today",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1016/j.drudis.2025.104394",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40482994&rettype=abstract&retmode=text"
+    },
+    {
+      "id": "ha-onc-postapproval",
+      "title": "Postapproval Innovation For Oncology Drugs And The Inflation Reduction Act",
+      "publisher": "Health Affairs",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "url": "https://doi.org/10.1377/hlthaff.2024.00202",
+      "accessed": "2026-12-11",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39374451&rettype=abstract&retmode=text",
+      "funding_note": "Authors are academic economists and an independent consultant; funding not stated in the abstract."
     }
   ],
   "changelog": [

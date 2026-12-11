@@ -392,5 +392,145 @@
         "pct_gdp": 0.015
       }
     ]
+  },
+  "spending_by_provider": {
+    "source": "OECD Health Statistics, System of Health Accounts: current expenditure on health by provider and by function",
+    "label": "Where the money goes: spending by type of provider",
+    "note": "OECD System of Health Accounts (SHA 2011). Shares are of current health spending; dollars are per person, converted at purchasing power parities (current prices). Each country classifies its own providers, so a category such as administration can hold slightly different things in different countries.",
+    "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,/.A.EXP_HEALTH.PT_EXP_HLTH+USD_PPP_PS._T._Z._T._T.._Z._Z.V+_Z",
+    "year": 2025,
+    "total_usd_per_person": 5288.4,
+    "segments": [
+      {
+        "id": "hospitals",
+        "label": "Hospitals",
+        "pct": 41.561,
+        "usd_per_person": 2197.9
+      },
+      {
+        "id": "practices",
+        "label": "Doctors' and dentists' practices",
+        "pct": 26.496,
+        "usd_per_person": 1401.2
+      },
+      {
+        "id": "outpatient_other",
+        "label": "Other outpatient care (clinics, home health, therapists) or outpatient not split",
+        "pct": 4.422,
+        "usd_per_person": 233.9
+      },
+      {
+        "id": "ltc",
+        "label": "Nursing homes and residential care",
+        "pct": 4.248,
+        "usd_per_person": 224.6
+      },
+      {
+        "id": "ancillary",
+        "label": "Labs, imaging and patient transport",
+        "pct": 1.584,
+        "usd_per_person": 83.8
+      },
+      {
+        "id": "retail",
+        "label": "Pharmacies and medical goods retailers",
+        "pct": 15.711,
+        "usd_per_person": 830.9
+      },
+      {
+        "id": "prevention",
+        "label": "Public health and prevention providers",
+        "pct": 1.835,
+        "usd_per_person": 97.0
+      },
+      {
+        "id": "admin_public",
+        "label": "Administration: government and social insurance agencies",
+        "pct": 2.443,
+        "usd_per_person": 129.2
+      },
+      {
+        "id": "admin_private",
+        "label": "Administration: private insurers",
+        "pct": 1.376,
+        "usd_per_person": 72.8
+      },
+      {
+        "id": "admin_other",
+        "label": "Administration not split by payer",
+        "pct": 0.0,
+        "usd_per_person": 0.0
+      },
+      {
+        "id": "other",
+        "label": "Other and unknown",
+        "pct": 0.325,
+        "usd_per_person": 17.2
+      }
+    ]
+  },
+  "spending_by_function": {
+    "source": "OECD Health Statistics, System of Health Accounts: current expenditure on health by provider and by function",
+    "label": "Where the money goes: spending by type of care",
+    "note": "OECD System of Health Accounts (SHA 2011). Shares are of current health spending; dollars are per person, converted at purchasing power parities (current prices). Each country classifies its own providers, so a category such as administration can hold slightly different things in different countries.",
+    "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,/.A.EXP_HEALTH.PT_EXP_HLTH+USD_PPP_PS._T._Z.._T._T._Z._Z.V+_Z",
+    "year": 2025,
+    "total_usd_per_person": 5288.4,
+    "segments": [
+      {
+        "id": "curative",
+        "label": "Treatment and rehabilitation",
+        "pct": 57.205,
+        "usd_per_person": 3025.2
+      },
+      {
+        "id": "ltc",
+        "label": "Long-term care (health)",
+        "pct": 13.044,
+        "usd_per_person": 689.8
+      },
+      {
+        "id": "ancillary",
+        "label": "Labs, imaging and transport billed separately",
+        "pct": 1.662,
+        "usd_per_person": 87.9
+      },
+      {
+        "id": "medicines",
+        "label": "Medicines and other non-durable goods",
+        "pct": 18.98,
+        "usd_per_person": 1003.7
+      },
+      {
+        "id": "devices",
+        "label": "Medical devices and appliances",
+        "pct": 1.699,
+        "usd_per_person": 89.8
+      },
+      {
+        "id": "goods_other",
+        "label": "Medical goods not split",
+        "pct": 0.0,
+        "usd_per_person": 0.0
+      },
+      {
+        "id": "prevention",
+        "label": "Prevention",
+        "pct": 4.144,
+        "usd_per_person": 219.1
+      },
+      {
+        "id": "admin",
+        "label": "Governance and administration of financing",
+        "pct": 3.267,
+        "usd_per_person": 172.8
+      },
+      {
+        "id": "other",
+        "label": "Other and unknown",
+        "pct": 0,
+        "usd_per_person": 0
+      }
+    ]
   }
 }

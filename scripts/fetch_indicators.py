@@ -10,6 +10,8 @@ the original source organization (e.g. WHO Global Health Expenditure Database).
                                                    # existing files (no World Bank calls); --oecd-only
                                                    # is the old name. OECD_CACHE=<dir> reuses downloaded
                                                    # <dataflow id>.csv files
+  python scripts/fetch_indicators.py --spending-only  # refresh only spending by provider and by
+                                                     # function (OECD) in every saved country file
 
 Writes data/indicators/<ISO3>.json.
 """
@@ -142,6 +144,85 @@ def financing_mix(rows: list[dict], iso3: str, spec: dict, min_year: int = 0) ->
         "total_pct_gdp": vals["_T"],
         "segments": [{"id": g["id"], "label": g["label"], "pct_gdp": round(segs[g["id"]], 3)} for g in spec["segments"]],
     }
+
+
+def oecd_query(dataflow: str, key: str, start: int, session) -> list[dict]:
+    """Rows of an OECD SDMX dataflow for one series key (all countries), as labelled CSV records (cached per run)."""
+    cache_key = dataflow + "/" + key
+    if cache_key not in _oecd_cache:
+        import csv
+        import io
+        url = f"{OECD}/{dataflow}/{key}?startPeriod={start}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+        resp = session.get(url, headers={"User-Agent": USER_AGENT}, timeout=180)
+        resp.raise_for_status()
+        _oecd_cache[cache_key] = list(csv.DictReader(io.StringIO(resp.content.decode("utf-8-sig"))))
+    return _oecd_cache[cache_key]
+
+
+def _segment_values(vals: dict[str, float], segments: list[dict]) -> dict[str, float]:
+    """Sum each segment's codes. A `rest_of` segment takes its parent code minus the listed
+    children (all of the parent when no child is reported); the `residual` segment also takes
+    whatever is left of the total, so the segments add up to it."""
+    out: dict[str, float] = {}
+    for s in segments:
+        if "codes" in s:
+            codes = [c for c in s["codes"] if c in vals] or [c for c in s.get("alt", []) if c in vals]
+            out[s["id"]] = sum(vals[c] for c in codes)
+        else:
+            parent = vals.get(s["rest_of"])
+            out[s["id"]] = 0.0 if parent is None else max(0.0, parent - sum(vals.get(c, 0.0) for c in s["children"]))
+    if "_T" in vals:
+        rest = vals["_T"] - sum(out.values())
+        for s in segments:
+            if s.get("residual") and rest > 0:
+                out[s["id"]] += rest
+    return out
+
+
+def spending_breakdown(rows: list[dict], iso3: str, spec: dict, min_year: int = 0) -> dict | None:
+    """Current health spending split by provider or by function for the latest year with a total:
+    each segment's share of spending (%) and dollars per person (PPP, current prices)."""
+    by_year: dict[int, dict[str, dict[str, float]]] = {}
+    for r in rows:
+        if r.get("REF_AREA") != iso3 or not r.get("OBS_VALUE"):
+            continue
+        unit = {"PT_EXP_HLTH": "pct", "USD_PPP_PS": "usd"}.get(r.get("UNIT_MEASURE"))
+        if not unit or (unit == "usd" and r.get("PRICE_BASE") != "V"):
+            continue
+        by_year.setdefault(int(r["TIME_PERIOD"][:4]), {}).setdefault(unit, {})[r[spec["dim"]]] = float(r["OBS_VALUE"])
+    years = [y for y, v in by_year.items() if y >= min_year and "_T" in v.get("pct", {}) and len(v["pct"]) > 1]
+    if not years:
+        return None
+    year = max(years)
+    pct = _segment_values(by_year[year]["pct"], spec["segments"])
+    usd_vals = by_year[year].get("usd", {})
+    usd = _segment_values(usd_vals, spec["segments"]) if "_T" in usd_vals else None
+    return {
+        "year": year,
+        "total_usd_per_person": round(usd_vals["_T"], 1) if "_T" in usd_vals else None,
+        "segments": [{"id": s["id"], "label": s["label"], "pct": round(pct[s["id"]], 3),
+                      "usd_per_person": round(usd[s["id"]], 1) if usd else None} for s in spec["segments"]],
+    }
+
+
+def spending_records(iso3: str, start: int, session) -> dict:
+    """The spending_by_provider and spending_by_function entries of a country file."""
+    sp = CONFIG.get("oecd_spending")
+    out = {}
+    if not sp:
+        return out
+    min_year = dt.date.today().year - MAX_DATA_AGE_YEARS
+    for name in ("by_provider", "by_function"):
+        spec = sp[name]
+        try:
+            rows = oecd_query(sp["dataflow"], spec["key"], start, session)
+            mix = spending_breakdown(rows, iso3, spec, min_year)
+        except Exception as e:
+            print(f"  {iso3} spending {name}: {e}; recorded as missing")
+            mix = None
+        out["spending_" + name] = {"source": sp["source"], "label": spec["label"], "note": sp["note"],
+                                   "api_url": f"{OECD}/{sp['dataflow']}/{spec['key']}", **(mix or {"year": None})}
+    return out
 
 
 _reference: dict | None = None
@@ -338,6 +419,7 @@ def fetch_country(iso3: str, session, meta_cache: dict) -> dict:
                             min_year=dt.date.today().year - MAX_DATA_AGE_YEARS)
         out["financing_revenue"] = {"source": "OECD Health Statistics, System of Health Accounts: revenues of financing schemes",
                                     "api_url": f"{OECD}/{fin['dataflow']}/all", "note": fin["note"], **(mix or {"year": None})}
+    out.update(spending_records(iso3, start, session))
     return out
 
 
@@ -345,6 +427,14 @@ def main(argv: list[str]) -> int:
     import requests
 
     session = requests.Session()
+    if argv[:1] == ["--spending-only"]:
+        start = dt.date.today().year - CONFIG["lookback_years"]
+        for path in sorted(OUT.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data.update(spending_records(data["iso3"], start, session))
+            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            print(f"{path.stem}: spending by provider and function refreshed")
+        return 0
     if argv[:1] in (["--oecd-only"], ["--stats-only"]):
         for path in sorted(OUT.glob("*.json")):
             refresh_oecd(path, session)

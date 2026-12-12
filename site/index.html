@@ -1369,7 +1369,7 @@ async function renderGrowth(index) {
           <i style="width:${(Math.max(0, x.s.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.health}"></i>
           <i style="width:${(Math.max(0, x.u.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.us}"></i></span>
         <span class="mono">${pct(x.s.real)} / yr<br>US ${pct(x.u.real)} / yr</span></div>`).join("") || '<p class="empty">No country has both an adoption year and a long enough series yet.</p>'}</div>
-      <p class="caption" style="margin:0">Adoption years come from verified statements in each country's profile; countries without one are left out until research adds it. Growth above inflation is health spending per person in national currency divided by the consumer price index. Atlas arithmetic from the statistics below.</p>
+      <p class="caption" style="margin:0">Adoption years come from verified statements in each country's profile or the atlas's coverage-history research, and mark when coverage became universal or compulsory for everyone, not earlier laws that covered only some groups; countries without one are left out until research adds it. Growth above inflation is health spending per person in national currency divided by the consumer price index. Atlas arithmetic from the statistics below.</p>
     </section>
 
     <section style="display:grid;gap:.8rem">

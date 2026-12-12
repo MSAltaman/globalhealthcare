@@ -1031,8 +1031,11 @@ async function renderGrowth(index) {
 
   // Since adoption: growth above inflation, country against the US over the same years.
   const since = countries.filter(c => c.uhc && c.iso3 !== BASELINE).map(c => {
-    const w = grWindow(c.m, c.uhc.year);
-    if (!w || w.y1 - w.y0 < 5 || !us) return null;
+    if (!us) return null;
+    const usLast = grWindow(us.m, 0)?.y1;
+    const w0 = grWindow(c.m, c.uhc.year);
+    const w = w0 && grWindow(c.m, w0.y0, Math.min(w0.y1, usLast));
+    if (!w || w.y1 - w.y0 < 5) return null;
     const uw = grWindow(us.m, w.y0, w.y1);
     if (!uw || uw.y0 !== w.y0 || uw.y1 !== w.y1) return null;
     return { c, w, s: grStats(c.m, w), u: grStats(us.m, uw) };
@@ -1079,7 +1082,7 @@ async function renderGrowth(index) {
         </div>
       </div>
       <p id="gr-note" style="margin:0;max-width:48rem"></p>
-      <div class="gr-key"><span style="--c:${GR_COLORS.health}">Health spending per person</span><span style="--c:${GR_COLORS.cpi}">Consumer prices (inflation)</span><span style="--c:${GR_COLORS.gdp}">GDP per person</span><span class="dash" style="--c:${GR_COLORS.us}">US health spending per person</span></div>
+      <div class="gr-key"><span style="--c:${GR_COLORS.health}">Health spending per person</span><span style="--c:${GR_COLORS.cpi}">Consumer prices (inflation)</span><span style="--c:${GR_COLORS.gdp}">GDP per person</span></div>
       <div class="gr-chart" id="gr-chart"></div>
       <div class="gr-stats" id="gr-stats"></div>
     </section>
@@ -1120,11 +1123,7 @@ async function renderGrowth(index) {
       { key: "c", color: GR_COLORS.cpi, label: "Prices", pts: idx("c", c.m, w.ys) },
       { key: "g", color: GR_COLORS.gdp, label: "GDP", pts: idx("g", c.m, w.ys) },
     ];
-    if (us && c.iso3 !== BASELINE) {
-      const uw = grWindow(us.m, w.y0, w.y1);
-      if (uw && uw.y0 === w.y0) lines.push({ key: "us", color: GR_COLORS.us, label: "US health", dash: true, pts: idx("h", us.m, uw.ys) });
-    }
-    const W = Math.max(320, chart.clientWidth - 24), H = 300, pad = { l: 44, r: 78, t: 10, b: 26 };
+    const W = Math.max(320, chart.clientWidth - 24), H = 300, pad = { l: 44, r: 96, t: 10, b: 26 };
     const xs = w.ys, vmax = Math.max(...lines.flatMap(l => l.pts.map(p => p.v))), vmin = Math.min(100, ...lines.flatMap(l => l.pts.map(p => p.v)));
     const X = y => pad.l + (y - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - pad.l - pad.r);
     const Y = v => pad.t + (1 - (v - vmin) / (vmax - vmin || 1)) * (H - pad.t - pad.b);
@@ -1143,6 +1142,14 @@ async function renderGrowth(index) {
       ${ends.map(e => `<text class="lbl" x="${W - pad.r + 6}" y="${e.y + 4}" style="fill:${e.l.color}">${esc(e.l.label)} ${Math.round(e.l.pts[e.l.pts.length - 1].v)}</text>`).join("")}
       <text x="${pad.l}" y="${pad.t + 2}" dy="10">${w.y0} = 100</text></svg>`;
     const s = grStats(c.m, w);
+    let usLine = "";
+    if (us && c.iso3 !== BASELINE) {
+      const uw = grWindow(us.m, w.y0, w.y1);
+      if (uw && uw.y0 === w.y0) {
+        const u = grStats(us.m, uw);
+        usLine = `<div style="border-color:${GR_COLORS.us}"><b>${pct(u.real)} / yr</b><span>US health spending above US inflation, ${uw.y0}–${uw.y1}</span></div>`;
+      }
+    }
     const realLine = c.m.get(w.y0).real != null && c.m.get(w.y1).real != null ? `<div><b>${"$" + Math.round(c.m.get(w.y0).real).toLocaleString("en-US")} → $${Math.round(c.m.get(w.y1).real).toLocaleString("en-US")}</b><span>Real spending per person, 2020 PPP dollars (OECD)</span></div>` : "";
     stats.innerHTML = `
       <div><b>${s.mult.toFixed(1)}×</b><span>Health spending per person, ${w.y0}–${w.y1} (national currency)</span></div>
@@ -1150,7 +1157,7 @@ async function renderGrowth(index) {
       <div><b>${pct(s.real)} / yr</b><span>Health spending growth above inflation</span></div>
       <div><b>${pct(s.excess)} / yr</b><span>Faster than GDP per person</span></div>
       <div><b>${s.share0 != null ? s.share0.toFixed(1) + "%" : "–"} → ${s.share1 != null ? s.share1.toFixed(1) + "%" : "–"}</b><span>Health spending, share of GDP</span></div>
-      ${realLine}`;
+      ${realLine}${usLine}`;
   }
   drawOne();
 }

@@ -24,7 +24,7 @@ if not BUNDLE.exists():
     pytest.skip("site data not built; run scripts/build_site_data.py", allow_module_level=True)
 
 WIDTHS = {"desktop": 1280, "phone": 390}
-TOP_PAGES = ["", "blueprint", "ranking", "research", "financing", "spending", "access", "workforce", "drugs", "outcomes", "countries", "about"]
+TOP_PAGES = ["", "blueprint", "ranking", "research", "financing", "spending", "growth", "access", "workforce", "drugs", "outcomes", "countries", "about"]
 
 
 def country_hashes():
@@ -94,4 +94,33 @@ def test_about_lists_sources(browser):
     page, errors = open_page(browser, 1280)
     text = visit(page, "about")
     assert re.search(r"source", text, re.I)
+    assert not errors, errors
+
+
+def test_countries_map_opens_profile_window(browser):
+    """The Countries page draws the map; clicking a country opens its profile in a window
+    and leaves the page where it was."""
+    page, errors = open_page(browser, 1280)
+    page.goto(f"{SITE.as_uri()}#countries")
+    page.wait_for_selector("#atlas-map path.leaflet-interactive", timeout=20_000)
+    page.click("a.part[href='#fra']")
+    page.wait_for_selector("dialog#profile-window[open] h2", timeout=10_000)
+    assert "France" in page.inner_text("dialog#profile-window h2")
+    assert page.evaluate("location.hash") == "#countries"
+    page.click("#pw-close")
+    assert not page.evaluate("document.getElementById('profile-window').open")
+    assert not errors, errors
+
+
+def test_growth_map_opens_cost_window(browser):
+    """The Cost growth page draws its map; clicking a country opens its cost breakdown in a window."""
+    page, errors = open_page(browser, 1280)
+    page.goto(f"{SITE.as_uri()}#growth")
+    page.wait_for_selector("#growth-map path.leaflet-interactive", timeout=20_000)
+    page.evaluate("document.querySelector('#growth-map').scrollIntoView()")
+    box = page.query_selector("#growth-map").bounding_box()
+    page.mouse.click(box["x"] + box["width"] * 0.49, box["y"] + box["height"] * 0.43)  # Spain
+    page.wait_for_selector("dialog#profile-window[open] .gr-chart svg", timeout=10_000)
+    assert "cost growth" in page.inner_text("dialog#profile-window h2")
+    assert page.evaluate("location.hash") == "#growth"
     assert not errors, errors

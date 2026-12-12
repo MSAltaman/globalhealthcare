@@ -217,6 +217,62 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--mute
 .sp-row.is-us .sp-stack { outline: 2px solid var(--navy); outline-offset: 1px; }
 .gap-bar { display: inline-block; height: .6rem; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
 @media (max-width: 560px) { .sp-row { grid-template-columns: 1fr 4.5rem; } .sp-row .name { grid-column: 1 / -1; } }
+/* Cost growth (#growth) */
+.gr-chart { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 12px 6px; }
+.gr-chart svg { display: block; width: 100%; height: auto; }
+.gr-chart text { font: 12px var(--body); fill: var(--muted); }
+.gr-chart .lbl { font-weight: 600; }
+.gr-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 10px; }
+.gr-stats div { border-left: 2px solid #b8d3f4; padding-left: 12px; }
+.gr-stats b { display: block; font-size: 1.35rem; color: #183d65; font-variant-numeric: tabular-nums; }
+.gr-stats span { font-size: 12px; color: var(--muted); }
+.gr-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.gr-key span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.gr-key span.dash::before { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.gr-bars { display: grid; gap: 8px; }
+.gr-bar { display: grid; grid-template-columns: 12rem 1fr 7.5rem; gap: .6rem; align-items: center; font-size: .92rem; }
+.gr-bar .track { display: grid; gap: 3px; }
+.gr-bar .track i { display: block; height: .55rem; border-radius: 2px; }
+.gr-bar .mono { text-align: right; font-size: .82rem; line-height: 1.3; }
+@media (max-width: 600px) { .gr-bar { grid-template-columns: 1fr 6.5rem; } .gr-bar .name { grid-column: 1 / -1; } }
+/* Countries map */
+.map-wrap { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+.atlas-map, .atlas-map.leaflet-container { height: 520px; background: #dceaf5; }
+.leaflet-container { font-family: var(--body); }
+.leaflet-control-attribution { font-size: 9px !important; }
+.map-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+.map-scale { display: flex; align-items: center; gap: 6px; }
+.map-scale i { display: inline-block; width: 120px; height: 9px; border-radius: 2px; }
+.map-tip.leaflet-tooltip { background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px #07142630; padding: 12px 14px; width: 21rem; white-space: normal; }
+.map-tip .tip-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.map-tip strong { font-size: 15px; color: #183d65; }
+.map-tip .tip-model { font-size: 12px; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.map-tip dt { white-space: nowrap; }
+.map-tip dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 0; font-size: 12px; }
+.map-tip dt { color: var(--muted); }
+.map-tip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.map-tip .tip-us { color: var(--muted); font-weight: 400; }
+.map-tip .tip-card { display: grid; gap: 6px; }
+.map-tip .tip-card .num { font-size: 10px; color: #4d74a0; letter-spacing: .1em; text-transform: uppercase; }
+.map-tip .tip-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.map-tip .status { justify-self: start; }
+.map-tip .gr-tip-bars { display: grid; gap: 3px; margin: 2px 0; }
+.map-tip .gr-tip-bars i { display: block; height: 7px; border-radius: 2px; }
+.map-tip svg { display: block; width: 100%; height: auto; }
+.map-tip .tip-cta { margin-top: 8px; font-size: 11px; color: var(--accent); font-weight: 600; }
+dialog.profile-window { width: min(64rem, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 14px; box-shadow: 0 30px 80px #07142680; }
+dialog.profile-window::backdrop { background: #071426a6; }
+.pw-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--navy); color: #fff; padding: 10px 16px; }
+.pw-bar a { color: #bdd5f3; font-size: 13px; }
+.pw-bar button { font: inherit; font-size: 13px; color: #fff; background: transparent; border: 1px solid #526b89; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.pw-body { padding: 22px 24px 28px; background: var(--bg); }
+.pw-body .country-head { background: radial-gradient(ellipse at 90% 0, #1a4269, transparent 70%), var(--navy); color: #fff; margin: -22px -24px 0; padding: 22px 24px; }
+.pw-body .country-head h2 { color: #fff; }
+.pw-body .country-head .label { color: #88b9f8; }
+.pw-body .country-head .model, .pw-body .country-head .facts { color: #b7cce5; }
+.pw-body .country-head .pill.verified { color: #6fc398; }
+.pw-body .country-head a { color: #bdd5f3; }
+@media (max-width: 700px) { .atlas-map { height: 380px; } }
 /* Drug prices (#drugs) */
 .dp-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .dp-controls select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; max-width: 100%; }
@@ -962,6 +1018,239 @@ async function renderSpending(index) {
   draw();
 }
 
+// Cost growth (#growth): health spending per person against consumer prices and GDP per person,
+// from data/indicators/<ISO3>.json (cost_growth) and the adoption years in config/uhc_years.json.
+const GR_COLORS = { health: "#1f4e8c", cpi: "#c7772c", gdp: "#2f8f86", us: "#a6402d" };
+const grState = { iso3: null, from: "uhc" };
+const grMapState = { measure: "uhc" };
+
+function grSeries(ind) {
+  const s = ind?.cost_growth?.series;
+  if (!s) return null;
+  const m = new Map();
+  s.year.forEach((y, i) => m.set(y, { h: s.health_pc_lcu[i], basis: s.health_pc_basis[i], real: s.health_pc_ppp_real[i], share: s.health_pct_gdp[i], c: s.cpi[i], g: s.gdp_pc_lcu[i] }));
+  return m;
+}
+function grWindow(m, from, to) {
+  const ok = y => { const r = m.get(y); return r && r.h != null && r.c != null && r.g != null; };
+  const ys = [...m.keys()].filter(ok).sort((a, b) => a - b);
+  const y0 = ys.find(y => y >= from);
+  const y1 = to != null ? [...ys].reverse().find(y => y <= to) : ys[ys.length - 1];
+  return y0 != null && y1 != null && y1 > y0 ? { y0, y1, ys: ys.filter(y => y >= y0 && y <= y1) } : null;
+}
+const grRate = (a, b, n) => (a > 0 && b > 0 && n > 0) ? (Math.pow(b / a, 1 / n) - 1) * 100 : null;
+function grStats(m, w) {
+  const a = m.get(w.y0), b = m.get(w.y1), n = w.y1 - w.y0;
+  const h = grRate(a.h, b.h, n), c = grRate(a.c, b.c, n), g = grRate(a.g, b.g, n);
+  const real = (a.h && b.h && a.c && b.c) ? grRate(a.h / a.c, b.h / b.c, n) : null;
+  return { n, h, c, g, real, excess: h != null && g != null ? (1 + h / 100) / (1 + g / 100) * 100 - 100 : null, share0: a.share, share1: b.share, mult: b.h / a.h, cmult: b.c / a.c };
+}
+const pct = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+
+// The claim behind an adoption year: in the country profile, or in a topic study (uhc-history).
+async function grClaimText(c) {
+  if (!c.uhc) return { text: "", href: "" };
+  const p = await getJSON(c.uhc.topic ? `data/topics/${c.uhc.topic}.json` : `data/countries/${c.iso3}.json`).catch(() => null);
+  const cl = p && Object.values(p.sections).flat().find(x => x.id === c.uhc.claim);
+  const src = cl && p.sources?.find(s => s.id === cl.source_id);
+  return { text: cl ? cl.statement : "", href: c.uhc.topic ? (src?.url || "") : `#${c.iso3.toLowerCase()}` };
+}
+
+// Health spending, prices and GDP per person, indexed to 100 at the window's first year.
+function grLines(c, w) {
+  const idx = k => w.ys.map(y => ({ y, v: c.m.get(y)[k] / c.m.get(w.y0)[k] * 100 }));
+  return [
+    { color: GR_COLORS.health, label: "Health", pts: idx("h") },
+    { color: GR_COLORS.cpi, label: "Prices", pts: idx("c") },
+    { color: GR_COLORS.gdp, label: "GDP", pts: idx("g") },
+  ];
+}
+function grSpark(c, w, W = 300, H = 70) {
+  const lines = grLines(c, w);
+  const vals = lines.flatMap(l => l.pts.map(p => p.v)), vmax = Math.max(...vals), vmin = Math.min(100, ...vals);
+  const X = y => 4 + (y - w.y0) / (w.y1 - w.y0) * (W - 70), Y = v => 4 + (1 - (v - vmin) / (vmax - vmin || 1)) * (H - 8);
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${lines.map(l => `<polyline fill="none" stroke="${l.color}" stroke-width="2" points="${l.pts.map(p => `${X(p.y).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ")}"/>
+    <text x="${W - 62}" y="${Y(l.pts[l.pts.length - 1].v) + 4}" style="font:600 10px var(--body);fill:${l.color}">${l.label} ${Math.round(l.pts[l.pts.length - 1].v)}</text>`).join("")}</svg>`;
+}
+
+// One country's cost growth: period buttons, adoption note, indexed chart and figures. Used on the
+// page and in the map's window.
+async function grCountryPanel(box, c, us) {
+  box.innerHTML = `<div class="dp-seg" role="group" aria-label="From" style="justify-self:start">
+      <button type="button" data-f="uhc">Since universal coverage</button>
+      <button type="button" data-f="2000">Since 2000</button>
+      <button type="button" data-f="10">Last 10 years</button></div>
+    <p class="gr-note" style="margin:0;max-width:48rem"></p>
+    <div class="gr-key"><span style="--c:${GR_COLORS.health}">Health spending per person</span><span style="--c:${GR_COLORS.cpi}">Consumer prices (inflation)</span><span style="--c:${GR_COLORS.gdp}">GDP per person</span></div>
+    <div class="gr-chart"></div>
+    <div class="gr-stats"></div>`;
+  const q = s => box.querySelector(s);
+  box.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { grState.from = b.dataset.f; draw(); }));
+  async function draw() {
+    box.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === grState.from)));
+    const latest = grWindow(c.m, 0);
+    const from = grState.from === "uhc" ? (c.uhc ? c.uhc.year : 0) : grState.from === "2000" ? 2000 : (latest ? latest.y1 - 10 : 0);
+    const w = grWindow(c.m, from);
+    const note = q(".gr-note"), chart = q(".gr-chart"), stats = q(".gr-stats");
+    if (!w) { chart.innerHTML = '<p class="empty">Not enough data for this period.</p>'; stats.innerHTML = ""; note.textContent = ""; return; }
+    const ct = await grClaimText(c);
+    note.innerHTML = grState.from === "uhc"
+      ? (c.uhc ? `<b>${c.uhc.year}:</b> ${esc(c.uhc.label)}.${w.y0 !== c.uhc.year ? ` The series starts in ${w.y0}.` : ""} <span class="caption">${esc(ct.text)}${/^(#|https:\/\/)/.test(ct.href) ? ` <a href="${esc(ct.href)}"${ct.href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>Source</a>.` : ""}</span>`
+        : `No verified adoption year for ${esc(c.name)} yet; shown from the first year with data, ${w.y0}.`)
+      : `${w.y0} to ${w.y1}.`;
+    const lines = grLines(c, w);
+    const W = Math.max(320, chart.clientWidth - 24), H = 300, pad = { l: 44, r: 96, t: 10, b: 26 };
+    const xs = w.ys, vmax = Math.max(...lines.flatMap(l => l.pts.map(p => p.v))), vmin = Math.min(100, ...lines.flatMap(l => l.pts.map(p => p.v)));
+    const X = y => pad.l + (y - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - pad.l - pad.r);
+    const Y = v => pad.t + (1 - (v - vmin) / (vmax - vmin || 1)) * (H - pad.t - pad.b);
+    const step = (vmax - vmin) > 1500 ? 500 : (vmax - vmin) > 600 ? 200 : (vmax - vmin) > 250 ? 100 : (vmax - vmin) > 100 ? 50 : 20;
+    let grid = "";
+    for (let v = Math.ceil(vmin / step) * step; v <= vmax; v += step) grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6edf5"/><text x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    const span = xs[xs.length - 1] - xs[0], ystep = span > 30 ? 10 : span > 12 ? 5 : 2;
+    let xt = "";
+    for (let y = Math.ceil(xs[0] / ystep) * ystep; y <= xs[xs.length - 1]; y += ystep) xt += `<text x="${X(y)}" y="${H - 6}" text-anchor="middle">${y}</text>`;
+    const ends = lines.map(l => ({ l, y: Y(l.pts[l.pts.length - 1].v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.name)}, ${w.y0} = 100: ${lines.map(l => `${l.label} ${Math.round(l.pts[l.pts.length - 1].v)}`).join(", ")}">
+      ${grid}<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="#b7c4d4"/>${xt}
+      ${lines.map(l => `<polyline fill="none" stroke="${l.color}" stroke-width="2.5" points="${l.pts.map(p => `${X(p.y).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ")}"><title>${esc(l.label)}</title></polyline>
+        ${l.pts.map(p => `<circle cx="${X(p.y).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5" fill="transparent"><title>${esc(l.label)} ${p.y}: ${Math.round(p.v)} (${w.y0} = 100)</title></circle>`).join("")}`).join("")}
+      ${ends.map(e => `<text class="lbl" x="${W - pad.r + 6}" y="${e.y + 4}" style="fill:${e.l.color}">${esc(e.l.label)} ${Math.round(e.l.pts[e.l.pts.length - 1].v)}</text>`).join("")}
+      <text x="${pad.l}" y="${pad.t + 2}" dy="10">${w.y0} = 100</text></svg>`;
+    const s = grStats(c.m, w);
+    let usLine = "";
+    if (us && c.iso3 !== BASELINE) {
+      const uw = grWindow(us.m, w.y0, w.y1);
+      if (uw && uw.y0 === w.y0) {
+        const u = grStats(us.m, uw);
+        usLine = `<div style="border-color:${GR_COLORS.us}"><b>${pct(u.real)} / yr</b><span>US health spending above US inflation, ${uw.y0}–${uw.y1}</span></div>`;
+      }
+    }
+    const realLine = c.m.get(w.y0).real != null && c.m.get(w.y1).real != null ? `<div><b>${"$" + Math.round(c.m.get(w.y0).real).toLocaleString("en-US")} → $${Math.round(c.m.get(w.y1).real).toLocaleString("en-US")}</b><span>Real spending per person, 2020 PPP dollars (OECD)</span></div>` : "";
+    stats.innerHTML = `
+      <div><b>${s.mult.toFixed(1)}×</b><span>Health spending per person, ${w.y0}–${w.y1} (national currency)</span></div>
+      <div><b>${s.cmult.toFixed(1)}×</b><span>Consumer prices over the same years</span></div>
+      <div><b>${pct(s.real)} / yr</b><span>Health spending growth above inflation</span></div>
+      <div><b>${pct(s.excess)} / yr</b><span>Faster than GDP per person</span></div>
+      <div><b>${s.share0 != null ? s.share0.toFixed(1) + "%" : "–"} → ${s.share1 != null ? s.share1.toFixed(1) + "%" : "–"}</b><span>Health spending, share of GDP</span></div>
+      ${realLine}${usLine}`;
+  }
+  await draw();
+}
+
+async function renderGrowth(index) {
+  const view = document.getElementById("view");
+  const [scores, uhc] = await Promise.all([getJSON("data/scores.json"), getJSON("data/uhc_years.json").catch(() => ({ countries: {} }))]);
+  const profiles = new Set(index.map(r => r.iso3));
+  const countries = [];
+  for (const r of scores.rows) {
+    const ind = await getJSON(`data/indicators/${r.iso3}.json`).catch(() => null);
+    const m = grSeries(ind);
+    if (m) countries.push({ iso3: r.iso3, name: r.name, m, ind, uhc: uhc.countries[r.iso3] || null });
+  }
+  const us = countries.find(c => c.iso3 === BASELINE);
+  if (!grState.iso3) grState.iso3 = (countries.find(c => c.iso3 === "CHE") || countries.find(c => c.uhc) || countries[0])?.iso3;
+
+  // Since adoption: growth above inflation, country against the US over the same years.
+  const since = countries.filter(c => c.uhc && c.iso3 !== BASELINE).map(c => {
+    if (!us) return null;
+    const usLast = grWindow(us.m, 0)?.y1;
+    const w0 = grWindow(c.m, c.uhc.year);
+    const w = w0 && grWindow(c.m, w0.y0, Math.min(w0.y1, usLast));
+    if (!w || w.y1 - w.y0 < 5) return null;
+    const uw = grWindow(us.m, w.y0, w.y1);
+    if (!uw || uw.y0 !== w.y0 || uw.y1 !== w.y1) return null;
+    return { c, w, s: grStats(c.m, w), u: grStats(us.m, uw) };
+  }).filter(Boolean).sort((a, b) => a.c.uhc.year - b.c.uhc.year);
+  const maxR = Math.max(...since.flatMap(x => [x.s.real, x.u.real]).filter(v => v != null).map(Math.abs), 1);
+  const link = c => profiles.has(c.iso3) ? `<a href="#${c.iso3.toLowerCase()}">${esc(c.name)}</a>` : esc(c.name);
+
+  // Last ten years, every country.
+  const last = countries.map(c => {
+    const latest = grWindow(c.m, 0);
+    if (!latest) return null;
+    const w = grWindow(c.m, latest.y1 - 10, latest.y1);
+    return w && w.y1 - w.y0 >= 5 ? { c, w, s: grStats(c.m, w) } : null;
+  }).filter(Boolean).sort((a, b) => (b.s.real ?? -99) - (a.s.real ?? -99));
+
+  view.innerHTML = `<article style="display:grid;gap:2.25rem">
+    <div class="country-head">
+      <span class="label">Cost growth · official statistics</span>
+      <h2>How fast health costs have grown</h2>
+      <div class="model">Health spending per person has risen in every country, as it has in the US. This page compares that rise with general inflation and with the growth of the whole economy, for each country, from the year it moved to universal coverage and over the last ten years. Spending that grows faster than prices is buying more or costlier care; spending that grows faster than the economy takes a larger share of national income.</div>
+    </div>
+
+    <section class="map-wrap" id="gr-map" aria-label="Map of cost growth"></section>
+
+    <section style="display:grid;gap:.8rem">
+      <h3 style="font-size:1.45rem">Since each country's move to universal coverage</h3>
+      <p style="margin:0;max-width:46rem">Growth of health spending per person above inflation, per year, from the adoption year (or the first year with data) to the latest year, against the US over exactly the same years. The US has no universal coverage, so it shows what happened without the change.</p>
+      <div class="gr-key"><span style="--c:${GR_COLORS.health}">Country</span><span style="--c:${GR_COLORS.us}">United States, same years</span></div>
+      <div class="gr-bars">${since.map(x => `<div class="gr-bar"><span class="name">${link(x.c)} <span class="caption">${x.w.y0}–${x.w.y1}${x.w.y0 !== x.c.uhc.year ? ` (adopted ${x.c.uhc.year})` : ""}</span></span>
+        <span class="track" role="img" aria-label="${esc(x.c.name)} ${pct(x.s.real)} a year above inflation; US ${pct(x.u.real)}">
+          <i style="width:${(Math.max(0, x.s.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.health}"></i>
+          <i style="width:${(Math.max(0, x.u.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.us}"></i></span>
+        <span class="mono">${pct(x.s.real)} / yr<br>US ${pct(x.u.real)} / yr</span></div>`).join("") || '<p class="empty">No country has both an adoption year and a long enough series yet.</p>'}</div>
+      <p class="caption" style="margin:0">Adoption years come from verified statements in each country's profile; countries without one are left out until research adds it. Growth above inflation is health spending per person in national currency divided by the consumer price index. Atlas arithmetic from the statistics below.</p>
+    </section>
+
+    <section style="display:grid;gap:.8rem">
+      <h3 style="font-size:1.45rem">One country at a time</h3>
+      <div class="sp-controls">
+        <label class="label" for="gr-country">Country</label>
+        <select id="gr-country" class="country-filter" style="max-width:18rem">${countries.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.iso3}">${esc(c.name)}${c.uhc ? ` (${c.uhc.year})` : ""}</option>`).join("")}</select>
+      </div>
+      <div id="gr-one" style="display:grid;gap:.8rem"></div>
+    </section>
+
+    <section style="display:grid;gap:.6rem">
+      <h3 style="font-size:1.45rem">The last ten years, every country</h3>
+      <p style="margin:0;max-width:46rem">Average yearly growth over each country's latest ten years of data, sorted by growth above inflation. "Faster than the economy" is how much faster health spending per person grew than GDP per person each year; a positive figure means health took a growing share of national income.</p>
+      <div class="rank-table"><table style="min-width:44rem">
+        <thead><tr><th style="text-align:left">Country</th><th>Years</th><th>Health spending per person</th><th>Inflation</th><th>GDP per person</th><th>Health above inflation</th><th>Faster than the economy</th><th>Share of GDP</th></tr></thead>
+        <tbody>${last.map(x => `<tr class="${x.c.iso3 === BASELINE ? "is-us" : ""}"><td style="text-align:left">${link(x.c)}</td><td class="mono">${x.w.y0}–${x.w.y1}</td><td class="mono">${pct(x.s.h)}</td><td class="mono">${pct(x.s.c)}</td><td class="mono">${pct(x.s.g)}</td><td class="mono"><b>${pct(x.s.real)}</b></td><td class="mono">${pct(x.s.excess)}</td><td class="mono">${x.s.share0 != null && x.s.share1 != null ? `${x.s.share0.toFixed(1)}% → ${x.s.share1.toFixed(1)}%` : "–"}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="caption" style="margin:0">${esc(countries[0]?.ind.cost_growth.note || "")} Source: ${esc(countries[0]?.ind.cost_growth.source || "")} Growth rates are atlas arithmetic. Where inflation is very high (for example Argentina) nominal figures are large; compare the column above inflation.</p>
+    </section></article>`;
+
+  const sel = document.getElementById("gr-country");
+  sel.value = grState.iso3;
+  const one = () => grCountryPanel(document.getElementById("gr-one"), countries.find(x => x.iso3 === grState.iso3), us);
+  sel.addEventListener("change", () => { grState.iso3 = sel.value; one(); });
+  one();
+
+  // Map: shaded by growth above inflation; hover shows a subset of the country's cost data; click
+  // opens the full single-country view in a window.
+  const byIso = Object.fromEntries(countries.map(c => [c.iso3, c]));
+  const sinceBy = Object.fromEntries(since.map(x => [x.c.iso3, x]));
+  const lastBy = Object.fromEntries(last.map(x => [x.c.iso3, x]));
+  const usLast = us ? grStats(us.m, grWindow(us.m, grWindow(us.m, 0).y1 - 10)) : null;
+  drawAtlasMap(document.getElementById("gr-map"), {
+    mapId: "growth-map", atlas: new Set(countries.map(c => c.iso3)), state: grMapState,
+    measures: [
+      { id: "uhc", label: "Above inflation since universal coverage", value: iso3 => sinceBy[iso3]?.s.real ?? null, fmt: v => pct(v) + "/yr", better: null },
+      { id: "ten", label: "Above inflation, last 10 years", value: iso3 => lastBy[iso3]?.s.real ?? null, fmt: v => pct(v) + "/yr", better: null },
+    ],
+    help: "Darker: health spending grew faster above inflation. Hover for a summary; click for the full breakdown.",
+    noValue: "light grey: no verified adoption year yet",
+    tip: iso3 => {
+      const c = byIso[iso3], x = sinceBy[iso3], l = lastBy[iso3];
+      const max = Math.max(...[x?.s.real, x?.u.real, l?.s.real, usLast?.real].filter(v => v != null).map(Math.abs), 1);
+      const bars = (a, b) => `<div class="gr-tip-bars"><i style="width:${Math.max(2, Math.max(0, a) / max * 100)}%;background:${GR_COLORS.health}"></i><i style="width:${Math.max(2, Math.max(0, b) / max * 100)}%;background:${GR_COLORS.us}"></i></div>`;
+      const w = x ? x.w : l?.w;
+      return `<div class="tip-card"><span class="num">${esc(iso3)}${c.uhc ? ` · universal coverage ${c.uhc.year}` : ""}</span><strong>${esc(c.name)}</strong>
+        ${c.uhc ? `<p>${esc(c.uhc.label)}</p>` : `<p>No verified adoption year yet.</p>`}
+        ${x ? `<dl><dt>Above inflation, ${x.w.y0}–${x.w.y1}</dt><dd>${pct(x.s.real)}/yr <span class="tip-us">US ${pct(x.u.real)}</span></dd></dl>${bars(x.s.real, x.u.real)}` : ""}
+        ${l ? `<dl><dt>Above inflation, ${l.w.y0}–${l.w.y1}</dt><dd>${pct(l.s.real)}/yr${usLast && iso3 !== BASELINE ? ` <span class="tip-us">US ${pct(usLast.real)}</span>` : ""}</dd>
+          <dt>Share of GDP</dt><dd>${l.s.share0 != null && l.s.share1 != null ? `${l.s.share0.toFixed(1)}% → ${l.s.share1.toFixed(1)}%` : "–"}</dd></dl>` : `<p>Not enough data to compare.</p>`}
+        ${w ? grSpark(c, w) : ""}
+        <div class="tip-cta">Click for the full breakdown →</div></div>`;
+    },
+    onClick: iso3 => openAtlasWindow({ label: `${byIso[iso3].name}: cost growth`, pageHref: "#" + iso3.toLowerCase(), pageText: "Open the country profile ↗",
+      render: body => { body.innerHTML = `<h2 style="margin:0 0 .8rem">${esc(byIso[iso3].name)}: cost growth</h2><div style="display:grid;gap:.8rem"></div>`; return grCountryPanel(body.lastElementChild, byIso[iso3], us); } }),
+  }).catch(err => { document.getElementById("gr-map").innerHTML = `<p class="empty" style="padding:1rem">The map could not load (${esc(err.message)}); every country is in the sections below.</p>`; });
+}
+
 // Drug prices (#drugs): data/drug_prices/latest.json, built by scripts/fetch_drug_prices.py.
 const DP_COUNTRIES = [["USA", "United States"], ["CAN", "Canada (BC)"], ["JPN", "Japan"], ["FRA", "France"], ["AUS", "Australia"], ["GBR", "UK (England)"], ["CHE", "Switzerland"], ["NLD", "Netherlands (max.)"]];
 const DP_MEASURES = [
@@ -1115,8 +1404,8 @@ async function renderDrugs() {
 const MIN_SOURCES = 5;
 const limitedNote = n => `Limited evidence: this profile rests on ${n} source${n === 1 ? "" : "s"}, fewer than the ${MIN_SOURCES} the atlas needs to analyse a system properly. Its statements are verified, but treat the picture as incomplete until more sources are added.`;
 
-async function renderCountry(iso3, index) {
-  const view = document.getElementById("view");
+async function renderCountry(iso3, index, target) {
+  const view = target || document.getElementById("view");
   const row = index.find(r => r.iso3 === iso3);
   if (!row) { view.innerHTML = `<p class="empty">No profile for ${esc(iso3)} yet.</p>`; return; }
   const [p, ind, base, scores] = await Promise.all([
@@ -1381,6 +1670,7 @@ const STORY = [
   { id: "RESEARCH", hash: "research", label: "How the US could get there", menu: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
   { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
   { id: "SPENDING", hash: "spending", label: "Where the money goes", group: "Evidence", blurb: "Hospitals, doctors, pharmacies, nursing homes and administration: what each receives, and where the extra US dollars go." },
+  { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
   { id: "ACCESS", hash: "access", label: "Access", group: "Evidence", blurb: "Waiting times, unmet need and care skipped because of cost." },
   { id: "WORKFORCE", hash: "workforce", label: "Doctors and nurses", group: "Evidence", blurb: "How many there are, how they are paid and where they trained." },
   { id: "DRUGS", hash: "drugs", label: "Drug prices", group: "Evidence", blurb: "What the same specialty medicine costs in each country, from official price lists." },
@@ -1500,10 +1790,20 @@ async function renderCountries(index) {
       <h2>Countries</h2>
       <div class="model">Every country profile: how the system is organised and paid for, what it covers, what works and what doesn't, each statement linked to its source. The United States is the baseline every country is compared against.</div>
     </div>
+    <section class="map-wrap" id="map-wrap"></section>
     <input class="country-filter" id="country-filter" type="search" placeholder="Find a country or type of system" aria-label="Find a country">
     ${baseline ? `<section class="region"><h3>Baseline</h3><div class="parts">${card(baseline)}</div></section>` : ""}
     ${groups.map(([label, rows]) => `<section class="region"><h3>${esc(label)}</h3><div class="parts">${rows.sort((a, b) => a.name.localeCompare(b.name)).map(card).join("")}</div></section>`).join("")}
   </article>`;
+  drawCountriesMap(index, document.getElementById("map-wrap")).catch(err => {
+    document.getElementById("map-wrap").innerHTML = `<p class="empty" style="padding:1rem">The map could not load (${esc(err.message)}); every country is listed below.</p>`;
+  });
+  // Cards open the same profile window as the map; the full page stays one click away inside it.
+  view.querySelectorAll("a.part[href^='#']").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openProfileWindow(a.getAttribute("href").slice(1).toUpperCase(), index);
+  }));
   const input = document.getElementById("country-filter");
   input.addEventListener("input", () => {
     const q = input.value.trim().toLowerCase();
@@ -1515,6 +1815,132 @@ async function renderCountries(index) {
   });
 }
 
+// Atlas maps: Leaflet (as on johnbojanski.com/experience) with Natural Earth outlines, both loaded
+// only when a page with a map opens. Each map shades atlas countries by a chosen measure, shows a
+// summary card on hover and opens a window on click, without leaving the page.
+const ISO2_TO_3 = { AR: "ARG", AT: "AUT", AU: "AUS", BE: "BEL", BG: "BGR", BR: "BRA", CA: "CAN", CH: "CHE", CL: "CHL", CN: "CHN", CO: "COL", CR: "CRI", CU: "CUB", CY: "CYP", CZ: "CZE", DE: "DEU", DK: "DNK", DO: "DOM", EC: "ECU", EE: "EST", ES: "ESP", FI: "FIN", FR: "FRA", GB: "GBR", GR: "GRC", HR: "HRV", HU: "HUN", IE: "IRL", IL: "ISR", IS: "ISL", IT: "ITA", JP: "JPN", KR: "KOR", LT: "LTU", LU: "LUX", LV: "LVA", MT: "MLT", MX: "MEX", NL: "NLD", NO: "NOR", NZ: "NZL", PA: "PAN", PE: "PER", PL: "POL", PT: "PRT", RO: "ROU", SE: "SWE", SG: "SGP", SI: "SVN", SK: "SVK", TH: "THA", TR: "TUR", TW: "TWN", US: "USA", UY: "URY" };
+function loadScript(src) {
+  return new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src)); document.head.appendChild(s); });
+}
+function loadCss(href) { if (!document.querySelector(`link[href="${href}"]`)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); } }
+const mapRamp = t => { // light blue to navy, the site's palette
+  const a = [220, 234, 248], b = [14, 47, 102];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
+};
+
+// opts: { mapId, atlas: Set of ISO3 in the atlas, measures: [{ id, label, value(iso3), fmt, better }],
+//         state: { measure }, tip(iso3) → html, onClick(iso3), help, noValue }
+async function drawAtlasMap(el, opts) {
+  loadCss("vendor/leaflet/leaflet.css");
+  if (!window.L) await loadScript("vendor/leaflet/leaflet.js");
+  if (!window.ATLAS_WORLD) await loadScript("assets/world.js");
+  const selId = opts.mapId + "-measure", scaleId = opts.mapId + "-scale";
+  el.innerHTML = `<div id="${opts.mapId}" class="atlas-map" role="region" aria-label="Map of atlas countries; every country is also listed on the page"></div>
+    <div class="map-bar"><label class="label" for="${selId}">Colour by</label>
+      <select id="${selId}" class="country-filter" style="max-width:20rem;padding:.35rem .5rem">${opts.measures.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join("")}</select>
+      <span class="map-scale" id="${scaleId}"></span>
+      <span>${esc(opts.help || "Hover a country for a summary; click to open its window.")}</span></div>`;
+  const map = L.map(opts.mapId, { minZoom: 1, maxZoom: 6, zoomSnap: .25, scrollWheelZoom: false, worldCopyJump: false, maxBounds: [[-80, -190], [85, 190]], maxBoundsViscosity: 1 });
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('Country boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+  const iso = f => ISO2_TO_3[f.properties.iso2];
+  const inAtlas = f => iso(f) && opts.atlas.has(iso(f));
+  const measure = () => opts.measures.find(m => m.id === opts.state.measure) || opts.measures[0];
+  let range = [0, 1];
+  const colourFor = f => {
+    if (!inAtlas(f)) return "#e6ebf1";
+    const v = measure().value(iso(f));
+    if (v == null) return "#c9d3df";
+    let t = (v - range[0]) / (range[1] - range[0] || 1);
+    if (measure().better === "low") t = 1 - t;
+    return mapRamp(Math.max(0, Math.min(1, t)));
+  };
+  const style = f => ({ weight: iso(f) === BASELINE ? 2.5 : .7, color: iso(f) === BASELINE ? "#a6402d" : "#ffffff", fillColor: colourFor(f), fillOpacity: 1 });
+  const layer = L.geoJSON(window.ATLAS_WORLD, {
+    style,
+    onEachFeature: (f, l) => {
+      if (!inAtlas(f)) { l.bindTooltip(esc(f.properties.name) + " · not in the atlas", { sticky: true }); return; }
+      l.bindTooltip(() => opts.tip(iso(f)), { sticky: true, className: "map-tip", direction: "auto", offset: [14, 0] });
+      l.on("mouseover", () => l.setStyle({ weight: 2.5, color: "#2f80ed" }));
+      l.on("mouseout", () => layer.resetStyle(l));
+      l.on("click", () => opts.onClick(iso(f)));
+    },
+  }).addTo(map);
+  map.fitBounds([[-50, -165], [75, 180]]);
+  const recolour = () => {
+    const m = measure();
+    const vals = [...opts.atlas].map(m.value).filter(v => v != null);
+    range = vals.length ? [Math.min(...vals), Math.max(...vals)] : [0, 1];
+    layer.setStyle(style);
+    const lo = m.fmt(range[0]), hi = m.fmt(range[1]);
+    const [left, right] = m.better === "low" ? [hi, lo] : [lo, hi];
+    document.getElementById(scaleId).innerHTML = `<span>${left}</span><i style="background:linear-gradient(90deg, ${mapRamp(0)}, ${mapRamp(1)})"></i><span>${right}</span><span class="caption">${m.better ? `darker is ${m.better === "low" ? "lower" : "higher"} · ` : ""}US outlined in red${opts.noValue ? ` · ${esc(opts.noValue)}` : ""}</span>`;
+  };
+  const sel = document.getElementById(selId);
+  sel.value = measure().id;
+  sel.addEventListener("change", () => { opts.state.measure = sel.value; recolour(); });
+  recolour();
+  setTimeout(() => map.invalidateSize(), 0);
+}
+
+// A window over the page (a modal dialog). render(body) draws its content.
+function openAtlasWindow({ label, pageHref, pageText, render }) {
+  let dlg = document.getElementById("profile-window");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "profile-window";
+    dlg.className = "profile-window";
+    dlg.innerHTML = `<div class="pw-bar"><a id="pw-link" href="#"></a><button type="button" id="pw-close">Close ✕</button></div><div class="pw-body" id="pw-body"></div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector("#pw-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  }
+  dlg.setAttribute("aria-label", label);
+  const body = dlg.querySelector("#pw-body");
+  body.innerHTML = '<p class="empty">Loading…</p>';
+  const a = dlg.querySelector("#pw-link");
+  a.textContent = pageText || "Open as its own page ↗";
+  a.href = pageHref;
+  a.onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  Promise.resolve(render(body)).catch(err => { body.innerHTML = `<p class="empty">Could not load: ${esc(err.message)}</p>`; });
+}
+
+function openProfileWindow(iso3, index) {
+  openAtlasWindow({ label: "Country profile", pageHref: "#" + iso3.toLowerCase(), render: body => renderCountry(iso3, index, body) });
+}
+
+// Countries page map: hover shows what the country cards show.
+const countriesMapState = { measure: "score" };
+async function drawCountriesMap(index, el) {
+  const scores = await getJSON("data/scores.json").catch(() => ({ rows: [] }));
+  const by = {};
+  for (const r of index) {
+    const ind = await getJSON(`data/indicators/${r.iso3}.json`).catch(() => null);
+    by[r.iso3] = { row: r, score: scores.rows.find(s => s.iso3 === r.iso3), ind: Object.fromEntries((ind?.indicators || []).map(i => [i.id, i])) };
+  }
+  const v = id => iso3 => by[iso3]?.ind[id]?.value ?? null;
+  await drawAtlasMap(el, {
+    mapId: "atlas-map", atlas: new Set(index.map(r => r.iso3)), state: countriesMapState,
+    measures: [
+      { id: "score", label: "Atlas score", value: iso3 => by[iso3]?.score?.overall ?? null, fmt: x => x.toFixed(1), better: "high" },
+      { id: "spend", label: "Health spending per person", value: v("SH.XPD.CHEX.PP.CD"), fmt: x => "$" + Math.round(x).toLocaleString("en-US"), better: null },
+      { id: "life", label: "Life expectancy", value: v("SP.DYN.LE00.IN"), fmt: x => x.toFixed(1) + " yrs", better: "high" },
+      { id: "oop", label: "Paid out of pocket", value: v("SH.XPD.OOPC.CH.ZS"), fmt: x => x.toFixed(1) + "%", better: "low" },
+    ],
+    help: "Hover a country for its summary; click to open its profile in a window. Grey: not in the atlas.",
+    tip: iso3 => {
+      const r = by[iso3].row;
+      return `<div class="tip-card"><span class="num">${esc(r.iso3)}${r.is_baseline ? " · baseline" : ""}</span><strong>${esc(r.name)}</strong>
+        <p>${esc(r.model || "")}</p>
+        ${r.sources < MIN_SOURCES ? `<span class="status planned">Limited evidence</span>` : `<span class="status profiles">${(r.verified || 0).toLocaleString("en-US")} verified statements</span>`}
+        <div class="tip-cta">Click to open the profile →</div></div>`;
+    },
+    onClick: iso3 => openProfileWindow(iso3, index),
+  });
+}
+
 const PAGES = {
   HOME: index => renderHome(index),
   BLUEPRINT: () => renderBlueprint(),
@@ -1522,6 +1948,7 @@ const PAGES = {
   RESEARCH: (index, h) => renderResearch(index, h.slice(9)),
   FINANCING: index => renderFinancing(index),
   SPENDING: index => renderSpending(index),
+  GROWTH: index => renderGrowth(index),
   ACCESS: index => renderTopic("ACCESS", index),
   WORKFORCE: index => renderTopic("WORKFORCE", index),
   DRUGS: () => renderDrugs(),

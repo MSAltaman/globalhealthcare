@@ -597,5 +597,17 @@
         }
       ]
     }
+  },
+  "cost_growth": {
+    "start_year": 1970,
+    "oecd_dataflow": "OECD.ELS.HD,DSD_SHA@DF_SHA,",
+    "oecd_key": ".A.EXP_HEALTH.XDC_PS+USD_PPP_PS+PT_B1GQ._T._Z._T._T._T._Z._Z.V+Q+_Z",
+    "world_bank": {
+      "cpi": "FP.CPI.TOTL",
+      "gdp_pc_lcu": "NY.GDP.PCAP.CN",
+      "health_pct_gdp": "SH.XPD.CHEX.GD.ZS"
+    },
+    "source": "OECD Health Statistics (System of Health Accounts) for health spending; World Bank World Development Indicators for consumer prices (FP.CPI.TOTL), GDP per person in national currency (NY.GDP.PCAP.CN) and, where the OECD has no series, health spending as % of GDP (SH.XPD.CHEX.GD.ZS, WHO Global Health Expenditure Database).",
+    "note": "Health spending per person in national currency at current prices comes from the OECD where it reports one; otherwise the atlas computes it as WHO's health spending share of GDP times World Bank GDP per person (from 2000). Real spending per person is the OECD's constant-price series in 2020 PPP dollars. Inflation is the change in the consumer price index."
   }
 }

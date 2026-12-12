@@ -10,6 +10,8 @@ the original source organization (e.g. WHO Global Health Expenditure Database).
                                                    # existing files (no World Bank calls); --oecd-only
                                                    # is the old name. OECD_CACHE=<dir> reuses downloaded
                                                    # <dataflow id>.csv files
+  python scripts/fetch_indicators.py --growth-only  # refresh only the cost growth series (health
+                                                   # spending, consumer prices, GDP per person)
   python scripts/fetch_indicators.py --spending-only  # refresh only spending by provider and by
                                                      # function (OECD) in every saved country file
 
@@ -225,6 +227,72 @@ def spending_records(iso3: str, start: int, session) -> dict:
     return out
 
 
+def wb_series(iso3: str, indicator: str, start: int, end: int, session) -> dict[int, float]:
+    """Every non-null yearly value of a World Bank series for one country, {year: value}."""
+    out: dict[int, float] = {}
+    page, pages = 1, 1
+    while page <= pages:
+        payload = get_json(series_url(iso3, indicator, start, end) + f"&page={page}", session)
+        if not isinstance(payload, list) or len(payload) < 2 or not payload[1]:
+            break
+        pages = payload[0].get("pages", 1)
+        for r in payload[1]:
+            if r.get("value") is not None:
+                out[int(r["date"])] = float(r["value"])
+        page += 1
+    return out
+
+
+def cost_growth_record(iso3: str, session) -> dict | None:
+    """Yearly series to compare health spending growth with inflation and the economy:
+    health spending per person (national currency, current prices), real health spending per
+    person (OECD, 2020 PPP dollars), health spending as % of GDP, consumer prices and GDP per
+    person in national currency."""
+    spec = CONFIG.get("cost_growth")
+    if not spec:
+        return None
+    start, end = spec["start_year"], dt.date.today().year
+    oecd: dict[str, dict[int, float]] = {"XDC_PS": {}, "USD_PPP_PS": {}, "PT_B1GQ": {}}
+    try:
+        for r in oecd_query(spec["oecd_dataflow"], spec["oecd_key"], start, session):
+            if r.get("REF_AREA") != iso3 or not r.get("OBS_VALUE"):
+                continue
+            unit, price = r.get("UNIT_MEASURE"), r.get("PRICE_BASE")
+            if (unit == "XDC_PS" and price == "V") or (unit == "USD_PPP_PS" and price == "Q") or unit == "PT_B1GQ":
+                oecd[unit][int(r["TIME_PERIOD"][:4])] = float(r["OBS_VALUE"])
+    except Exception as e:
+        print(f"  {iso3} cost growth (OECD): {e}; using World Bank only")
+    wb = {}
+    for key, ind in spec["world_bank"].items():
+        try:
+            wb[key] = wb_series(iso3, ind, start, end, session)
+        except Exception as e:
+            print(f"  {iso3} cost growth ({ind}): {e}; recorded as missing")
+            wb[key] = {}
+    years = sorted(set(oecd["XDC_PS"]) | set(oecd["USD_PPP_PS"]) | set(wb["cpi"]) | set(wb["gdp_pc_lcu"]))
+    if not years:
+        return None
+    rows = {"year": [], "health_pc_lcu": [], "health_pc_basis": [], "health_pc_ppp_real": [], "health_pct_gdp": [], "cpi": [], "gdp_pc_lcu": []}
+    for y in years:
+        gdp_pc = wb["gdp_pc_lcu"].get(y)
+        share = oecd["PT_B1GQ"].get(y, wb["health_pct_gdp"].get(y))
+        if y in oecd["XDC_PS"]:
+            hpc, basis = oecd["XDC_PS"][y], "oecd"
+        elif share is not None and gdp_pc is not None and y in wb["health_pct_gdp"]:
+            hpc, basis = share / 100 * gdp_pc, "computed"
+        else:
+            hpc, basis = None, None
+        rows["year"].append(y)
+        rows["health_pc_lcu"].append(round(hpc, 2) if hpc is not None else None)
+        rows["health_pc_basis"].append(basis)
+        rows["health_pc_ppp_real"].append(round(oecd["USD_PPP_PS"][y], 1) if y in oecd["USD_PPP_PS"] else None)
+        rows["health_pct_gdp"].append(round(share, 3) if share is not None else None)
+        rows["cpi"].append(round(wb["cpi"][y], 3) if y in wb["cpi"] else None)
+        rows["gdp_pc_lcu"].append(round(gdp_pc, 2) if gdp_pc is not None else None)
+    return {"source": spec["source"], "note": spec["note"], "retrieved": dt.date.today().isoformat(),
+            "api_url": f"{OECD}/{spec['oecd_dataflow']}/{spec['oecd_key']}", "series": rows}
+
+
 _reference: dict | None = None
 
 
@@ -420,6 +488,9 @@ def fetch_country(iso3: str, session, meta_cache: dict) -> dict:
         out["financing_revenue"] = {"source": "OECD Health Statistics, System of Health Accounts: revenues of financing schemes",
                                     "api_url": f"{OECD}/{fin['dataflow']}/all", "note": fin["note"], **(mix or {"year": None})}
     out.update(spending_records(iso3, start, session))
+    growth = cost_growth_record(iso3, session)
+    if growth:
+        out["cost_growth"] = growth
     return out
 
 
@@ -427,6 +498,15 @@ def main(argv: list[str]) -> int:
     import requests
 
     session = requests.Session()
+    if argv[:1] == ["--growth-only"]:
+        for path in sorted(OUT.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            growth = cost_growth_record(data["iso3"], session)
+            if growth:
+                data["cost_growth"] = growth
+            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            print(f"{path.stem}: cost growth series {'refreshed' if growth else 'not available'}")
+        return 0
     if argv[:1] == ["--spending-only"]:
         start = dt.date.today().year - CONFIG["lookback_years"]
         for path in sorted(OUT.glob("*.json")):

@@ -236,9 +236,57 @@
       },
       "max_cross_country_claims": 4,
       "max_claims_per_run": 18
+    },
+    "financing-design": {
+      "kind": "investigation",
+      "title": "Financing design: which taxes, and who pays more",
+      "question": "If the US replaced most private premiums and out-of-pocket costs with public financing, which revenue sources could raise the money, who would pay more and who would pay less than today, and what do peer countries and the evidence show about the economic effects of each choice?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-06-financing.md",
+      "report": "docs/research/trackb-06-financing.md",
+      "label": "Track B, investigation 6",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-01b-standardization.md",
+        "docs/research/trackb-05-money-flows.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: how the US pays today and who bears it, financing options and modelled effects, peer-country revenue mix and split, lessons from financing changes, who pays more and who pays less"
+      ],
+      "preferred_sources": [
+        "CMS NHE, CBO, JCT, Treasury, Census, GAO, state fiscal analyses",
+        "Peer-reviewed incidence and financing studies",
+        "Urban Institute, RAND, Commonwealth Fund, KFF, Tax Policy Center, Brookings, AEI, Cato (stance noted)",
+        "European Observatory, OECD Revenue Statistics, WHO, national ministries and social security bodies"
+      ],
+      "max_claims_per_country": 2,
+      "max_claims_by_section": {
+        "USA": 12
+      },
+      "max_cross_country_claims": 4,
+      "max_claims_per_run": 20
     }
   },
   "queue": [
+    {
+      "id": "trackb-06",
+      "topic": "financing-design",
+      "countries": [
+        "USA",
+        "DEU",
+        "FRA",
+        "NLD",
+        "CHE",
+        "CAN",
+        "GBR",
+        "JPN",
+        "TWN"
+      ],
+      "status": "open",
+      "note": "One run, two at most. Reuse profile financing claims."
+    },
     {
       "id": "trackb-01b",
       "topic": "standardization",

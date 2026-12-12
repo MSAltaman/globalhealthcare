@@ -1,10 +1,12 @@
 # What the research scripts and tests need, plus the run wrapper's storage client.
-requests
-beautifulsoup4
-pypdf
-jsonschema
-pytest
-sqlglot
-duckdb
-markdown
-google-cloud-storage
+# Keep these pins identical to ../requirements.txt (tests/test_scripts.py checks it):
+# pypdf and beautifulsoup4 versions decide the text that claim anchors fingerprint.
+pypdf==6.17.0
+beautifulsoup4==4.15.0
+requests==2.34.2
+jsonschema==4.26.0
+pytest==9.1.1
+markdown==3.11
+sqlglot==30.40.0
+duckdb==2.0.1
+google-cloud-storage==3.18.1

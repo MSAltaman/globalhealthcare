@@ -91,7 +91,12 @@ def verify_profile(profile: dict, fetch_missing: bool, today: str) -> dict:
         ver["passage_found"] = "pass" if ok else "fail"
         ver["checked_on"] = today
         if not ok:
-            ver["note"] = "Passage missing or changed in current source; re-extract."
+            then, now = loc.get("extracted_with"), sourcetext.extracted_with(sid)
+            if then and now and then != now:
+                ver["note"] = (f"Passage not found: anchored with text from {then}, checked with {now}. "
+                               "Likely an extraction difference, not a source change; install requirements.txt and re-check.")
+            else:
+                ver["note"] = "Passage missing or changed in current source; re-extract."
         elif copied_run(claim["statement"], text):
             ver["passage_found"] = "fail"
             ver["note"] = f"Statement copies {COPY_RUN_WORDS}+ consecutive words from the source; rewrite in own words."

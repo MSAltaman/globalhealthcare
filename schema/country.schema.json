@@ -327,6 +327,10 @@
             "head_len": {
               "type": "integer",
               "minimum": 1
+            },
+            "extracted_with": {
+              "type": "string",
+              "description": "Library and version that extracted the source text when the claim was anchored, e.g. 'pypdf 6.17.0' (see requirements.txt)."
             }
           }
         },

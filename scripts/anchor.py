@@ -83,6 +83,11 @@ def main() -> int:
     if not any(k in loc for k in ("page", "section", "table", "figure")):
         loc["section"] = "Full text"
     loc.update(anchor)
+    extractor = sourcetext.extracted_with(claim["source_id"])
+    if extractor:
+        loc["extracted_with"] = extractor
+    else:
+        loc.pop("extracted_with", None)
     claim["locator"] = loc
     claim.setdefault("verification", {})
     claim["verification"]["passage_found"] = "pending"

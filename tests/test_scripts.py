@@ -273,3 +273,35 @@ def test_research_charts_rest_on_verified_claims():
             if "value" in row and not row.get("check") and not row.get("display"):
                 check = f"{row['value']:g}" if row["value"] != int(row["value"]) else f"{int(row['value'])}"
             assert check in c["statement"], f"{check} not in {row['claim']}"
+
+
+def _pins(path):
+    pins = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.split("#")[0].strip()
+        if line:
+            assert "==" in line, f"{path.name}: unpinned requirement {line!r}"
+            name, ver = line.split("==")
+            pins[name.lower()] = ver
+    return pins
+
+
+def test_requirements_pinned_and_identical_everywhere():
+    """Anchors fingerprint extracted text, so every environment must extract with the same versions."""
+    root = _pins(ROOT / "requirements.txt")
+    agent = _pins(ROOT / "agent" / "requirements.txt")
+    for name in ("pypdf", "beautifulsoup4"):
+        assert name in root
+    for name, ver in root.items():
+        assert agent.get(name) == ver, f"agent/requirements.txt pins {name} {agent.get(name)}, root pins {ver}"
+    assert "pip install -r requirements.txt" in (ROOT / ".github" / "workflows" / "site.yml").read_text(encoding="utf-8")
+
+
+def test_cached_source_records_extractor(tmp_path, monkeypatch):
+    import sourcetext
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path)
+    f = tmp_path / "page.html"
+    f.write_text("<html><body><p>Health spending rose by four percent in the year under review.</p></body></html>", encoding="utf-8")
+    sourcetext.cache_file("demo", str(f))
+    assert sourcetext.load("demo").strip().startswith("Health spending")
+    assert sourcetext.extracted_with("demo").startswith("beautifulsoup4 ")

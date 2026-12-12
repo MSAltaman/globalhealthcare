@@ -110,3 +110,17 @@ def test_countries_map_opens_profile_window(browser):
     page.click("#pw-close")
     assert not page.evaluate("document.getElementById('profile-window').open")
     assert not errors, errors
+
+
+def test_growth_map_opens_cost_window(browser):
+    """The Cost growth page draws its map; clicking a country opens its cost breakdown in a window."""
+    page, errors = open_page(browser, 1280)
+    page.goto(f"{SITE.as_uri()}#growth")
+    page.wait_for_selector("#growth-map path.leaflet-interactive", timeout=20_000)
+    page.evaluate("document.querySelector('#growth-map').scrollIntoView()")
+    box = page.query_selector("#growth-map").bounding_box()
+    page.mouse.click(box["x"] + box["width"] * 0.49, box["y"] + box["height"] * 0.43)  # Spain
+    page.wait_for_selector("dialog#profile-window[open] .gr-chart svg", timeout=10_000)
+    assert "cost growth" in page.inner_text("dialog#profile-window h2")
+    assert page.evaluate("location.hash") == "#growth"
+    assert not errors, errors

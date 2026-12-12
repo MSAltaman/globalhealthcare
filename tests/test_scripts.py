@@ -253,3 +253,23 @@ def test_research_highlights_rest_on_verified_claims():
             parts = h.get("arithmetic") or [h["value"].lstrip("~$").rstrip("B")]  # atlas arithmetic: each input must be in the claim
             for part in parts:
                 assert part in c["statement"], f"{part} not in {h['claim']}"
+
+
+def test_research_charts_rest_on_verified_claims():
+    """Each bar in a report chart is a verified claim containing its figure, a pulled indicator, or the reference line."""
+    plan = json.loads((ROOT / "config" / "research_plan.json").read_text(encoding="utf-8"))
+    for step in plan["track_b"]:
+        for row in step.get("chart", {}).get("rows", []):
+            if row.get("reference"):
+                continue
+            if "indicator" in row:
+                ind = json.loads((ROOT / "data" / "indicators" / f"{row['indicator']['iso3']}.json").read_text(encoding="utf-8"))
+                assert any(i["id"] == row["indicator"]["id"] and i["value"] is not None for i in ind["indicators"]), row
+                continue
+            doc = json.loads((ROOT / "data" / "topics" / f"{row['topic']}.json").read_text(encoding="utf-8"))
+            c = {c["id"]: c for cs in doc["sections"].values() for c in cs}.get(row["claim"])
+            assert c and c["verification"]["passage_found"] == "pass" and c["verification"]["supports"] == "pass", row
+            check = row.get("check") or row.get("display", "").replace("about ", "") or f"{row['value']:g}"
+            if "value" in row and not row.get("check") and not row.get("display"):
+                check = f"{row['value']:g}" if row["value"] != int(row["value"]) else f"{int(row['value'])}"
+            assert check in c["statement"], f"{check} not in {row['claim']}"

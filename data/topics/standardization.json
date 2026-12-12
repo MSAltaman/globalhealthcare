@@ -3,14 +3,14 @@
   "title": "What standard prices and standard billing actually save",
   "question": "How much have standard prices (one fee schedule or rate for all payers) and standard billing and claims processing actually reduced health spending or administrative cost, in the US and in peer countries, and how far do the models that project such savings agree with what has been measured?",
   "blueprint_part": 8,
-  "status": "draft",
+  "status": "verified",
   "updated": "2026-12-11",
   "indicators": [],
   "sections": {
     "cross_country": [
       {
         "id": "ALL-standardization-001",
-        "statement": "A study costing billing and insurance-related work at provider sites in Australia, Canada, Germany, the Netherlands, Singapore and the US found that the cost per inpatient surgical bill ranged from $6 in Canada to $215 in the US (adjusted for purchasing power).",
+        "statement": "A study costing billing and insurance-related work at six provider locations in Australia, Canada, Germany, the Netherlands and Singapore, alongside its authors' earlier US measurement, found costs for inpatient bills ranging from $6 in Canada to, for an inpatient surgical bill, $215 in the US (adjusted for purchasing power).",
         "valence": "weakness",
         "source_id": "hlthaff-2022-bir",
         "locator": {
@@ -23,8 +23,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -42,8 +43,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       }
     ],
@@ -64,28 +66,30 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "USA-standardization-002",
-        "statement": "CMS reported in its 2026 final rule on claims attachments that, although HIPAA transaction standards exist, sending these attachments has stayed mostly manual, often by fax, mail or portal upload.",
+        "statement": "CMS reported in its 2026 final rule that, even with HIPAA transaction standards broadly in place, claims attachments have still mostly been exchanged by hand-driven methods, often fax, mail or portal upload.",
         "valence": "weakness",
         "source_id": "fedreg-2026-attachments",
         "locator": {
           "section": "Executive summary",
           "page": 1,
-          "char_start": 2139,
+          "char_start": 2029,
           "char_end": 2364,
-          "passage_sha256": "032ae29d4a90187b0ca82d3635d475161b9240c9b458fc59ceb40f5b4f40f18d",
-          "head_sha256": "51e44a3366e7083e0d9cce185d5b5c108398093bdecff99d83a1c3e08fc3a2aa",
+          "passage_sha256": "f749f181f83cbcae38b5766533f392ae4dbf561d0c9a16ee968991f7b04c2c51",
+          "head_sha256": "a01e54694614c32ead0c6994ab3152e955a4e648bf9c30537693aa93cd3f6aa3",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2026
       },
@@ -105,8 +109,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -124,8 +129,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2017
       },
@@ -144,8 +150,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2017
       },
@@ -164,8 +171,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -183,32 +191,34 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "USA-standardization-008",
-        "statement": "A systematic review of cost analyses of 22 single-payer plans found that 19 predicted net savings in the first year, and that simpler payment administration was the largest source of savings, at a median of 8.8% of costs.",
+        "statement": "A systematic review found that every single-payer cost analysis it compared projected savings from simpler payment administration, ranging from 1.2% to 16.4% of health spending with a median of 8.8%.",
         "valence": "neutral",
         "source_id": "plosmed-2020-cai",
         "locator": {
-          "section": "Results, overview",
-          "char_start": 4463,
-          "char_end": 5039,
-          "passage_sha256": "18fe058de16c0fbe3171da4909e3aba4be6e4b686dc19393345d823ab10fa33f",
-          "head_sha256": "713391fe0f5704c3573212fe1afbcd25fc5ad2a1ca7872ef30b54a6e13cb9a01",
+          "section": "Results, savings by category",
+          "char_start": 23624,
+          "char_end": 23991,
+          "passage_sha256": "a850e24f946899b34d33a663059bbb4de11a6bece11b47e06db8eb2ccdc4a131",
+          "head_sha256": "e60de9245cf5d54f74c14b9690bd3f79ffb9609b1b6b59c5f14f48aa8115d04b",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
         "id": "USA-standardization-009",
-        "statement": "The same review says there is no direct evidence that all of the excess of US billing-related administrative costs over Canada's could be captured, although it judges that data from other countries support expecting a sharp fall.",
+        "statement": "The same review says there is no direct evidence that all of the excess of US billing-related administrative costs over Canada's could be captured, but judges that data from Canada and other OECD countries support expecting a sharp fall in administrative costs if today's burdensome payment processes are removed or streamlined.",
         "valence": "neutral",
         "source_id": "plosmed-2020-cai",
         "locator": {
@@ -221,8 +231,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         }
       },
       {
@@ -241,8 +252,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "1970s-1980s",
         "historical": true
@@ -263,15 +275,16 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "1990s",
         "historical": true
       },
       {
         "id": "USA-standardization-012",
-        "statement": "A descriptive study found that between 2020 and 2025, a period covering the start of the Colorado Option in 2023, benchmark silver Marketplace premiums in Colorado rose by $295.84, more than in comparison states, and the gap to the cheapest silver plan also widened by more.",
+        "statement": "A descriptive study found that between 2020 and 2025, a period covering the start of the Colorado Option in 2023, benchmark silver Marketplace premiums in Colorado rose by $295.84 and the gap between that benchmark and the lowest-premium plan also widened, both by more than in comparison states.",
         "valence": "weakness",
         "source_id": "haschl-2025-colorado",
         "locator": {
@@ -284,8 +297,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": "2020-2025"
       }
@@ -307,8 +321,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       },
@@ -328,8 +343,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
       }
@@ -350,10 +366,33 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2024
+      }
+    ],
+    "JPN": [
+      {
+        "id": "JPN-standardization-001",
+        "statement": "Japan's health ministry revises a national fee schedule every two years, and all providers, public or private, have to follow it, which standardizes prices across them.",
+        "valence": "neutral",
+        "source_id": "cwf-jpn",
+        "locator": {
+          "section": "The Role of Public Health Insurance",
+          "char_start": 5186,
+          "char_end": 5398,
+          "passage_sha256": "5fa0af6b98908d133a551f3665d012494cf63dbe08e126596d257d92d0e3c44a",
+          "head_sha256": "7990249b1d706efaf4b4960d357ef7bead197a5f2d3e0c7c14446a384c30a5b1",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        }
       }
     ]
   },
@@ -487,7 +526,24 @@
       "url": "https://www.bag.admin.ch/de/jahresabschluesse-2024-der-versicherer-liegen-vor",
       "accessed": "2026-12-11",
       "content_sha256": "67c30c3aeb6fb80dc28917a8b2c1c4af79bcb0662e23a1a8403bd194bc136d16"
+    },
+    {
+      "id": "cwf-jpn",
+      "title": "International Health Care System Profiles: Japan",
+      "publisher": "The Commonwealth Fund",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/japan",
+      "funding_note": "Private foundation that funds research on health system performance; the profile states it reflects data as of January 2026.",
+      "accessed": "2026-12-11",
+      "content_sha256": "f491c5a4ac014a4aa0d944e73613c58f6206e988460a2f1640bbd5ed90d4db5b"
     }
   ],
-  "changelog": []
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "note": "Queue item trackb-01b: 18 claims (USA 12, FRA 2, CHE 1, JPN 1, cross-country 2), 10 new sources plus one reused (Commonwealth Fund Japan profile). Opus review failed 6 of 18 first time; all 6 were rewritten and passed re-review."
+    }
+  ]
 }

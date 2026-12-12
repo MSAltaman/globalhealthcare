@@ -273,6 +273,68 @@ dialog.profile-window::backdrop { background: #071426a6; }
 .pw-body .country-head .pill.verified { color: #6fc398; }
 .pw-body .country-head a { color: #bdd5f3; }
 @media (max-width: 700px) { .atlas-map { height: 380px; } }
+/* US options (#research) */
+.ro-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; }
+.ro-path::before { content: ""; position: absolute; left: 23px; top: 20px; bottom: 20px; width: 2px; background: var(--rule); }
+.ro-step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; text-decoration: none; color: inherit; position: relative; }
+.ro-n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--navy); color: #fff; border: 3px solid var(--bg); z-index: 1; }
+.todo .ro-n { background: #fff; color: var(--muted); border: 2px dashed #b7c4d4; }
+.ro-main { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+a.ro-step:hover .ro-main { border-color: #2f80ed; }
+.todo .ro-main { background: transparent; border-style: dashed; padding: 12px 18px; }
+.ro-kicker { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #4d74a0; font-weight: 700; }
+.ro-main h3 { font-size: 20px; margin: 0; }
+.todo .ro-main h3 { font-size: 16px; color: var(--muted); }
+.ro-answer { margin: 0; color: var(--ink); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ro-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 10px; }
+.ro-fig { border-left: 2px solid #b8d3f4; padding-left: 12px; }
+.ro-fig b { display: block; font-size: 1.5rem; color: #183d65; letter-spacing: -.02em; }
+.ro-fig span { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+.ro-read { font-size: 13px; color: var(--accent); }
+.ro-tracka { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+.ro-tracka h3 { margin: 0 0 4px; font-size: 20px; }
+.ro-tracka p { margin: 0; color: var(--muted); max-width: 40rem; }
+.wrap:has(.ro-report) { max-width: 76rem; }
+.ro-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+.ro-toc { position: sticky; top: 1rem; display: grid; gap: .5rem; font-size: 13px; max-height: calc(100vh - 2rem); overflow: auto; }
+.ro-toc .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.ro-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 2px solid var(--rule); }
+.ro-toc a { display: block; padding: 5px 10px; text-decoration: none; color: var(--muted); margin-left: -2px; border-left: 2px solid transparent; line-height: 1.35; }
+.ro-toc a:hover { color: var(--ink); }
+.ro-toc a.on { color: #183d65; border-left-color: #2f80ed; font-weight: 600; }
+.ro-content { min-width: 0; max-width: 48rem; }
+.ro-figs-top { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; margin-bottom: 1.5rem; }
+.ro-report .research-body h2 { scroll-margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.ro-report .research-body h2:first-child { border-top: 0; padding-top: 0; }
+.ro-table { overflow-x: auto; background: #fff; border: 1px solid var(--rule); border-radius: 8px; margin: 1rem 0; }
+.ro-table table { display: table; margin: 0; }
+.ro-table th { white-space: nowrap; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #f3f6fa; }
+.ro-evidence { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 1rem; }
+.ro-evidence summary { cursor: pointer; font-weight: 600; color: #183d65; }
+.ro-pop { display: none; position: absolute; z-index: 60; background: #fff; border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 34px #07142633; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+.ro-pop .ro-pop-n { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #4d74a0; font-weight: 700; margin-bottom: 4px; }
+.ro-pop .ev-meta { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.ro-main.has-chart { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ro-text { display: grid; gap: 8px; }
+.ro-chart { margin: 0 0 1.5rem; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 5px; }
+.ro-chart.compact { margin: 0; background: #f7f9fc; padding: 10px 12px; gap: 3px; }
+.ro-chart figcaption { font-weight: 700; color: #183d65; font-size: 15px; margin-bottom: 4px; }
+.ro-chart.compact figcaption { font-size: 12px; }
+.roc-group { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #4d74a0; font-weight: 700; margin-top: 6px; }
+.roc-row { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr 5.5rem; gap: 10px; align-items: center; font-size: 13px; }
+.ro-chart.compact .roc-row { grid-template-columns: minmax(6rem, 9rem) 1fr 4rem; font-size: 11px; gap: 6px; }
+.roc-l { color: var(--ink); line-height: 1.3; }
+.roc-t { position: relative; height: 12px; background: #eef3f9; border-radius: 2px; }
+.ro-chart.compact .roc-t { height: 8px; }
+.roc-t i { position: absolute; left: 0; top: 0; bottom: 0; background: #8fb8ef; border-radius: 2px; }
+.roc-row.hl .roc-t i { background: #1f4e8c; }
+.roc-row.muted .roc-t i { background: repeating-linear-gradient(45deg, #c9d3df 0 4px, #e6ebf1 4px 8px); }
+.roc-row.ref .roc-t i { background: #b7c4d4; }
+.roc-t em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #a6402d; }
+.roc-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #183d65; }
+.roc-row.muted .roc-v { color: var(--muted); }
+@media (max-width: 760px) { .ro-main.has-chart { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .ro-layout { grid-template-columns: 1fr; } .ro-toc { position: static; max-height: none; } }
 /* Drug prices (#drugs) */
 .dp-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .dp-controls select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; max-width: 100%; }
@@ -810,38 +872,154 @@ async function renderTopic(key, index) {
   document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
+// A report's chart: horizontal bars from config/research_plan.json, each bar a verified claim or a
+// pulled indicator. compact draws the small version for the path cards.
+function roFmt(v, unit) { return unit === "$" ? "$" + Math.round(v).toLocaleString("en-US") : unit === "$B" ? "$" + v.toFixed(1) + "B" : unit === "%" ? Math.round(v) + "%" : String(v); }
+function roChart(ch, compact) {
+  if (!ch) return "";
+  const rows = ch.rows.filter(r => compact ? !r.muted || true : true);
+  const vals = rows.filter(r => r.bar !== false).map(r => r._value ?? r.value).filter(v => v != null);
+  const max = Math.max(...vals, ch.baseline || 0) || 1;
+  let group = null;
+  const body = rows.map(r => {
+    const v = r._value ?? r.value;
+    let g = "";
+    if (r.group && r.group !== group) { group = r.group; g = `<div class="roc-group">${esc(r.group)}</div>`; }
+    const w = v != null && r.bar !== false ? Math.max(1, v / max * 100) : 0;
+    const label = r.display || (v != null ? roFmt(v, ch.unit) : "–");
+    return g + `<div class="roc-row${r.highlight ? " hl" : ""}${r.muted ? " muted" : ""}${r.reference ? " ref" : ""}">
+      <span class="roc-l">${esc(r.label)}</span>
+      <span class="roc-t">${r.bar !== false ? `<i style="width:${w.toFixed(1)}%"></i>` : ""}${ch.baseline ? `<em style="left:${(ch.baseline / max * 100).toFixed(1)}%"></em>` : ""}</span>
+      <span class="roc-v">${esc(label)}</span></div>`;
+  }).join("");
+  return `<figure class="ro-chart${compact ? " compact" : ""}" role="img" aria-label="${esc(ch.title)}: ${esc(rows.map(r => `${r.label} ${r.display || roFmt(r._value ?? r.value, ch.unit)}`).join("; "))}">
+    <figcaption>${esc(ch.title)}</figcaption>${body}
+    ${compact ? "" : `<p class="caption" style="margin:.6rem 0 0">${ch.legend ? `<b>${esc(ch.legend)}</b> ` : ""}${esc(ch.note || "")}</p>`}</figure>`;
+}
+
 async function renderResearch(index, slug) {
   const view = document.getElementById("view");
-  const reports = await getJSON("data/research.json");
-  const mark = () => document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "RESEARCH" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  const r = slug && reports.find(x => x.slug.toUpperCase() === slug);
-  if (r) {
-    view.innerHTML = `<article class="research" style="display:grid;gap:1rem;max-width:52rem">
-      <div class="country-head">
-        <span class="label">${esc(r.label)} · ${esc(r.date)} · ${esc(r.track)}</span>
-        <h2>${esc(r.title)}</h2>
-        <div class="model">${esc(r.summary)}</div>
-      </div>
-      <div class="research-body">${r.html}</div>
-      <p class="caption"><a href="#research">All research</a></p>
-    </article>`;
-    mark(); window.scrollTo(0, 0); return;
+  const [reports, plan] = await Promise.all([getJSON("data/research.json"), getJSON("data/research_plan.json").catch(() => ({ track_b: [] }))]);
+  const bySlug = Object.fromEntries(reports.map(r => [r.slug, r]));
+  const steps = plan.track_b.map(s => ({ ...s, report: s.slug ? bySlug[s.slug] : null }));
+  for (const s of steps) for (const row of s.chart?.rows || []) {
+    if (row.indicator && row._value == null) {
+      const ind = await getJSON(`data/indicators/${row.indicator.iso3}.json`).catch(() => null);
+      row._value = ind?.indicators.find(i => i.id === row.indicator.id)?.value ?? null;
+    }
   }
-  const cards = reports.map(x => `<a class="research-card" href="#research-${esc(x.slug)}">
-      <span class="label">${esc(x.label)} · ${esc(x.date)}</span>
-      <strong>${esc(x.title)}</strong>
-      <span>${esc(x.summary)}</span>
-      <span class="caption">${esc(x.track)}</span></a>`).join("");
-  view.innerHTML = `<article style="display:grid;gap:1.5rem">
+  const others = reports.filter(r => !steps.some(s => s.slug === r.slug));
+  const r = slug && reports.find(x => x.slug.toUpperCase() === slug);
+  if (r) return renderReport(view, r, steps);
+
+  const chip = h => `<div class="ro-fig"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`;
+  const done = steps.filter(s => s.report).length;
+  view.innerHTML = `<article style="display:grid;gap:2.25rem">
     <div class="country-head">
-      <span class="label">Research · atlas analysis</span>
-      <h2>Investigations and reviews</h2>
-      <div class="model">Longer pieces of analysis that build on the country data. Track A asks what the ideal health system looks like, part by part. Track B asks how the best available options could be brought into the current US system. Every figure links to its source; advocacy sources and projections are labelled as such.</div>
-      <p class="caption" style="margin:0"><strong>Where the tracks stand:</strong> Track A, the ideal system, is <a href="#blueprint">filled in part by part</a> as topics are scored. Track B has ${reports.filter(x => /Track B/.test(x.track || "")).length} investigations published here.</p>
+      <span class="label">US options · Track B</span>
+      <h2>How the US could get there</h2>
+      <div class="model">One question at a time, the most consequential first. Each investigation is a sourced report that starts where the last one stopped; together they build toward a policy plan for bringing the best options into the US system.</div>
+      <div class="hero-proof" style="margin-top:18px;padding-top:16px"><div><b>${done} of ${steps.length}</b><span>investigations published</span></div><div><b>${steps.find(s => !s.report)?.n ? String(steps.find(s => !s.report).n).padStart(2, "0") : "–"}</b><span>next: ${esc(steps.find(s => !s.report)?.short || "")}</span></div></div>
     </div>
-    <div class="research-list">${cards || '<p class="empty">No reports yet.</p>'}</div>
+    <section style="display:grid;gap:1rem">
+      <div class="section-intro"><p class="eyebrow on-light">The path so far</p><h2>Nine questions, in order</h2>
+        <p>Each figure comes from a verified claim in the report it summarises.</p></div>
+      <ol class="ro-path">${steps.map(s => s.report ? `
+        <li class="done"><a class="ro-step" href="#research-${esc(s.slug)}">
+          <span class="ro-n">${String(s.n).padStart(2, "0")}</span>
+          <div class="ro-main${s.chart ? " has-chart" : ""}"><div class="ro-text"><span class="ro-kicker">${esc(s.report.label)} · ${esc(s.report.date)}</span>
+            <h3>${esc(s.report.title)}</h3>
+            <p class="ro-answer">${esc(s.report.summary)}</p>
+            ${(s.highlights || []).length ? `<div class="ro-figs">${s.highlights.map(chip).join("")}</div>` : ""}
+            <b class="ro-read">Read the report →</b></div>${roChart(s.chart, true)}</div></a></li>` : `
+        <li class="todo"><div class="ro-step"><span class="ro-n">${String(s.n).padStart(2, "0")}</span>
+          <div class="ro-main"><span class="ro-kicker">${esc(s.status || "Queued")}</span><h3>${esc(s.short)}</h3></div></div></li>`).join("")}
+      </ol>
+    </section>
+    <section class="ro-tracka">
+      <div><p class="eyebrow on-light">Track A</p><h3>The ideal system, part by part</h3>
+        <p>The other track asks what the best system looks like without starting from the US. It fills in as each part is scored.</p></div>
+      <a class="button primary" href="#blueprint">See the ideal system →</a>
+    </section>
+    ${others.length ? `<section style="display:grid;gap:.8rem"><h3 style="font-size:1.3rem">Other reviews</h3><div class="research-list">${others.map(x => `<a class="research-card" href="#research-${esc(x.slug)}"><span class="label">${esc(x.label)} · ${esc(x.date)}</span><strong>${esc(x.title)}</strong><span>${esc(x.summary)}</span></a>`).join("")}</div></section>` : ""}
   </article>`;
-  mark();
+}
+
+// One report: a section menu that follows the reading position, the key figures first, citations
+// that show their evidence on hover, the evidence list folded away, and the next investigation.
+function renderReport(view, r, steps) {
+  const step = steps.find(s => s.slug === r.slug);
+  const i = steps.indexOf(step);
+  const prev = i > 0 ? steps[i - 1] : null, next = i >= 0 ? steps[i + 1] : null;
+  view.innerHTML = `<article class="research ro-report">
+    <div class="country-head">
+      <span class="label">${esc(r.label)} · ${esc(r.date)}</span>
+      <h2>${esc(r.title)}</h2>
+      <div class="model">${esc(r.summary)}</div>
+      <p class="caption" style="margin:0"><a href="#research">← All US options</a></p>
+    </div>
+    <div class="ro-layout">
+      <nav class="ro-toc" aria-label="Sections"><span class="lbl">In this report</span><ol id="ro-toc"></ol></nav>
+      <div class="ro-content">
+        ${(step?.highlights || []).length ? `<div class="ro-figs ro-figs-top">${step.highlights.map(h => `<div class="ro-fig"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`).join("")}</div>` : ""}
+        ${step?.chart ? roChart(step.chart, false) : ""}
+        <div class="research-body" id="ro-body">${r.html}</div>
+        <nav class="next-step" style="margin-top:2rem">
+          ${prev?.report ? `<a class="prev" href="#research-${esc(prev.slug)}"><span>Previous investigation</span><strong>← ${esc(prev.short)}</strong></a>` : `<a class="prev" href="#research"><span>Back to</span><strong>← All US options</strong></a>`}
+          ${next ? (next.report ? `<a class="next" href="#research-${esc(next.slug)}"><span>Next investigation</span><strong>${esc(next.short)} →</strong></a>` : `<span class="next" style="text-align:right;margin-left:auto"><span class="caption">Next, ${esc(next.status || "queued")}</span><br><strong style="color:var(--muted)">${String(next.n).padStart(2, "0")} · ${esc(next.short)}</strong></span>`) : ""}
+        </nav>
+      </div>
+    </div>
+  </article>`;
+  const body = view.querySelector("#ro-body");
+  // Fold the evidence list away.
+  const evH = [...body.querySelectorAll("h2")].find(h => /^evidence$/i.test(h.textContent.trim()));
+  const evList = body.querySelector("ol.evidence");
+  if (evH && evList) {
+    const det = document.createElement("details");
+    det.className = "ro-evidence";
+    det.innerHTML = `<summary>Evidence: ${evList.children.length} verified claims, each with its source</summary>`;
+    evH.replaceWith(det); det.appendChild(evList);
+  }
+  // Tables in a scrolling frame.
+  body.querySelectorAll("table").forEach(tb => { const w = document.createElement("div"); w.className = "ro-table"; tb.replaceWith(w); w.appendChild(tb); });
+  // Section menu.
+  const heads = [...body.querySelectorAll("h2")];
+  heads.forEach((h, k) => { h.id = "ro-sec-" + k; });
+  const toc = view.querySelector("#ro-toc");
+  toc.innerHTML = heads.map((h, k) => `<li><a href="#research-${esc(r.slug)}" data-sec="${k}">${esc(h.textContent.replace(/^\d+\.\s*/, ""))}</a></li>`).join("") + (evList ? `<li><a href="#research-${esc(r.slug)}" data-sec="ev">Evidence</a></li>` : "");
+  toc.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const target = a.dataset.sec === "ev" ? body.querySelector(".ro-evidence") : document.getElementById("ro-sec-" + a.dataset.sec);
+    if (a.dataset.sec === "ev") target.open = true;
+    target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) toc.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.sec === en.target.id.replace("ro-sec-", "")));
+    }), { rootMargin: "0px 0px -70% 0px" });
+    heads.forEach(h => io.observe(h));
+  }
+  // Citations show their evidence on hover or focus.
+  const items = evList ? [...evList.children] : [];
+  let pop = document.getElementById("ro-pop");
+  if (!pop) { pop = document.createElement("div"); pop.id = "ro-pop"; pop.className = "ro-pop"; pop.setAttribute("role", "tooltip"); document.body.appendChild(pop); }
+  const hide = () => { pop.style.display = "none"; };
+  body.querySelectorAll("sup.cite a").forEach(a => {
+    const li = items[parseInt(a.textContent, 10) - 1];
+    if (!li) return;
+    const show = () => {
+      pop.innerHTML = `<span class="ro-pop-n">Evidence ${esc(a.textContent)}</span>${li.innerHTML}`;
+      pop.style.display = "block";
+      const b = a.getBoundingClientRect(), w = Math.min(380, innerWidth - 24);
+      pop.style.width = w + "px";
+      pop.style.left = Math.max(12, Math.min(b.left + scrollX - w / 2, scrollX + innerWidth - w - 12)) + "px";
+      pop.style.top = (b.bottom + scrollY + 8) + "px";
+    };
+    a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
+    a.addEventListener("mouseleave", hide); a.addEventListener("blur", hide);
+  });
+  window.scrollTo(0, 0);
 }
 
 async function renderFinancing(index) {

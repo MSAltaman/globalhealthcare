@@ -1,0 +1,388 @@
+{
+  "note": "The order of the Track B investigations on the US options page, the questions still to come, and the headline figures shown for each published report. Every figure names the verified claim it comes from (tested); a figure without a claim is a plain-words reading of the report's own summary.",
+  "track_b": [
+    {
+      "n": 1,
+      "slug": "trackb-01-zero-cost-sharing-feasibility",
+      "short": "Free care at the point of use",
+      "highlights": [
+        {
+          "value": "Yes, if…",
+          "label": "prices fall, one set of billing rules and all-payer drug negotiation come with it"
+        }
+      ],
+      "chart": {
+        "title": "Health spending per person: the US against peers",
+        "unit": "$",
+        "note": "Current US dollars adjusted for price levels (PPP), latest year. World Bank / WHO Global Health Expenditure Database, pulled by code.",
+        "rows": [
+          {
+            "label": "United States",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "USA"
+            },
+            "highlight": true
+          },
+          {
+            "label": "Switzerland",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "CHE"
+            }
+          },
+          {
+            "label": "Germany",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "DEU"
+            }
+          },
+          {
+            "label": "Netherlands",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "NLD"
+            }
+          },
+          {
+            "label": "France",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "FRA"
+            }
+          },
+          {
+            "label": "Canada",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "CAN"
+            }
+          },
+          {
+            "label": "United Kingdom",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "GBR"
+            }
+          },
+          {
+            "label": "Japan",
+            "indicator": {
+              "id": "SH.XPD.CHEX.PP.CD",
+              "iso3": "JPN"
+            }
+          }
+        ],
+        "legend": "Darker bar: the United States."
+      }
+    },
+    {
+      "n": 2,
+      "slug": "trackb-02-market-structure",
+      "short": "Who owns what: the rules any reform needs",
+      "highlights": [
+        {
+          "value": "$9.5B",
+          "label": "Optum's 2025 operating earnings, slightly more than UnitedHealthcare's insurance",
+          "claim": "USA-market_structure-001",
+          "topic": "market-structure"
+        },
+        {
+          "value": "14%",
+          "label": "higher Medicare Advantage risk scores from more intensive coding (2024)",
+          "claim": "USA-market_structure-015",
+          "topic": "market-structure"
+        }
+      ],
+      "chart": {
+        "title": "Where the integrated insurers earn, 2025",
+        "unit": "$B",
+        "note": "Operating earnings (UnitedHealth), adjusted operating income (CVS) and pre-tax adjusted income (Cigna) by segment, from the companies' filings. Definitions differ between companies.",
+        "rows": [
+          {
+            "group": "UnitedHealth",
+            "label": "Optum (care, pharmacy, data)",
+            "value": 9.5,
+            "claim": "USA-market_structure-001",
+            "topic": "market-structure",
+            "highlight": true
+          },
+          {
+            "group": "UnitedHealth",
+            "label": "UnitedHealthcare (insurance)",
+            "value": 9.4,
+            "claim": "USA-market_structure-001",
+            "topic": "market-structure"
+          },
+          {
+            "group": "CVS Health",
+            "label": "Health Services (incl. Caremark)",
+            "value": 7.2,
+            "claim": "USA-market_structure-004",
+            "topic": "market-structure",
+            "highlight": true
+          },
+          {
+            "group": "CVS Health",
+            "label": "Pharmacy & Consumer Wellness",
+            "value": 6.0,
+            "claim": "USA-market_structure-004",
+            "topic": "market-structure",
+            "highlight": true
+          },
+          {
+            "group": "CVS Health",
+            "label": "Health Care Benefits (Aetna insurance)",
+            "value": 2.9,
+            "claim": "USA-market_structure-004",
+            "topic": "market-structure"
+          },
+          {
+            "group": "Cigna",
+            "label": "Evernorth (pharmacy services)",
+            "value": 7.2,
+            "claim": "USA-market_structure-005",
+            "topic": "market-structure",
+            "highlight": true
+          },
+          {
+            "group": "Cigna",
+            "label": "Cigna Healthcare (insurance)",
+            "value": 4.2,
+            "claim": "USA-market_structure-005",
+            "topic": "market-structure"
+          }
+        ],
+        "legend": "Darker bars: businesses outside insurance."
+      }
+    },
+    {
+      "n": 3,
+      "slug": "trackb-03-price-level",
+      "short": "The price level that keeps providers viable",
+      "highlights": [
+        {
+          "value": "200%",
+          "label": "of Medicare: Oregon's hospital payment cap, with no measured harm to hospital finances",
+          "claim": "USA-price_level-016",
+          "topic": "price-level"
+        },
+        {
+          "value": "140%",
+          "label": "of Medicare: a reference-pricing program that cut prices sharply",
+          "claim": "USA-price_level-019",
+          "topic": "price-level"
+        }
+      ],
+      "chart": {
+        "title": "What payers pay hospitals, as a share of Medicare",
+        "unit": "%",
+        "baseline": 100,
+        "note": "Medicare's price = 100%. Each figure from the study cited in the report.",
+        "rows": [
+          {
+            "label": "Medicare (the baseline)",
+            "value": 100,
+            "reference": true
+          },
+          {
+            "label": "Reference-pricing program",
+            "value": 140,
+            "claim": "USA-price_level-019",
+            "topic": "price-level"
+          },
+          {
+            "label": "Oregon state employee cap",
+            "value": 200,
+            "claim": "USA-price_level-016",
+            "topic": "price-level"
+          },
+          {
+            "label": "Montana state employee cap",
+            "value": 235,
+            "claim": "USA-price_level-009",
+            "topic": "price-level"
+          },
+          {
+            "label": "Employer and private plans, average (2022)",
+            "value": 254,
+            "claim": "USA-price_level-007",
+            "topic": "price-level",
+            "highlight": true
+          }
+        ],
+        "legend": "Red line: Medicare's price (100%). Darker bar: what employer and private plans pay."
+      }
+    },
+    {
+      "n": 4,
+      "slug": "trackb-04-drug-prices",
+      "short": "Drug prices and how to reach peer levels",
+      "highlights": [
+        {
+          "value": "308%",
+          "label": "US brand-name drug prices against peers, after rebates (2022)",
+          "claim": "USA-drug_prices-002",
+          "topic": "drug-prices"
+        },
+        {
+          "value": "22%",
+          "label": "lower net Medicare cost for the first negotiated drugs (CMS estimate)",
+          "claim": "USA-drug_prices-004",
+          "topic": "drug-prices"
+        }
+      ],
+      "chart": {
+        "title": "US brand-name drug prices against each country, 2022",
+        "unit": "%",
+        "baseline": 100,
+        "note": "Manufacturer gross prices; the other country's price = 100%. After rebates the US was still 308% of the peer average.",
+        "rows": [
+          {
+            "label": "Japan",
+            "value": 464,
+            "claim": "ALL-drug_prices-001",
+            "topic": "drug-prices"
+          },
+          {
+            "label": "France",
+            "value": 445,
+            "claim": "ALL-drug_prices-001",
+            "topic": "drug-prices"
+          },
+          {
+            "label": "Germany",
+            "value": 387,
+            "claim": "ALL-drug_prices-001",
+            "topic": "drug-prices"
+          },
+          {
+            "label": "United Kingdom",
+            "value": 385,
+            "claim": "ALL-drug_prices-001",
+            "topic": "drug-prices"
+          },
+          {
+            "label": "Canada",
+            "value": 324,
+            "claim": "ALL-drug_prices-001",
+            "topic": "drug-prices"
+          },
+          {
+            "label": "Peer average, after US rebates",
+            "value": 308,
+            "claim": "USA-drug_prices-002",
+            "topic": "drug-prices",
+            "highlight": true
+          }
+        ],
+        "legend": "Red line: the other country's price (100%). Darker bar: the peer average after US rebates."
+      }
+    },
+    {
+      "n": 5,
+      "slug": "trackb-05-money-flows",
+      "short": "Where the health dollar goes, and who keeps it",
+      "highlights": [
+        {
+          "value": "~30%",
+          "label": "of excess US spending over peers goes to administration (atlas arithmetic: 15% insurers + 15% providers)",
+          "claim": "ALL-money_flows-001",
+          "topic": "money-flows",
+          "arithmetic": [
+            "15%",
+            "15%"
+          ]
+        },
+        {
+          "value": "~half",
+          "label": "of the excess remains unexplained by the best estimate",
+          "claim": "ALL-money_flows-003",
+          "topic": "money-flows"
+        }
+      ],
+      "chart": {
+        "title": "Why the US spends more than its peers",
+        "unit": "%",
+        "note": "Share of excess US health spending over peer countries attributed to each cause (Commonwealth Fund, 2023 brief, mostly 2020 data). Figures are the brief's approximations.",
+        "rows": [
+          {
+            "label": "Insurer administration",
+            "value": 15,
+            "display": "about 15%",
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows",
+            "highlight": true
+          },
+          {
+            "label": "Provider administration",
+            "value": 15,
+            "display": "about 15%",
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows",
+            "highlight": true
+          },
+          {
+            "label": "Prescription drugs",
+            "value": 10,
+            "display": "about 10%",
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows"
+          },
+          {
+            "label": "Physician wages",
+            "value": 10,
+            "display": "about 10%",
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows"
+          },
+          {
+            "label": "Nurse wages",
+            "value": 5,
+            "display": "about 5%",
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows"
+          },
+          {
+            "label": "Medical equipment",
+            "display": "under 5%",
+            "bar": false,
+            "claim": "ALL-money_flows-001",
+            "topic": "money-flows"
+          },
+          {
+            "label": "Unexplained",
+            "value": 50,
+            "display": "about half",
+            "check": "half",
+            "claim": "ALL-money_flows-003",
+            "topic": "money-flows",
+            "muted": true
+          }
+        ],
+        "legend": "Darker bars: administration. Hatched: unexplained."
+      }
+    },
+    {
+      "n": 6,
+      "short": "Financing design: which taxes, and who pays more",
+      "status": "Next"
+    },
+    {
+      "n": 7,
+      "short": "Workforce and capacity to absorb extra care",
+      "status": "Queued"
+    },
+    {
+      "n": 8,
+      "short": "Benefit scope: dental and long-term care",
+      "status": "Queued"
+    },
+    {
+      "n": 9,
+      "short": "The legal and political path, and the order of the transition",
+      "status": "Queued"
+    }
+  ]
+}

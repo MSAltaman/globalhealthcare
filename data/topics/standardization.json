@@ -1,0 +1,493 @@
+{
+  "id": "standardization",
+  "title": "What standard prices and standard billing actually save",
+  "question": "How much have standard prices (one fee schedule or rate for all payers) and standard billing and claims processing actually reduced health spending or administrative cost, in the US and in peer countries, and how far do the models that project such savings agree with what has been measured?",
+  "blueprint_part": 8,
+  "status": "draft",
+  "updated": "2026-12-11",
+  "indicators": [],
+  "sections": {
+    "cross_country": [
+      {
+        "id": "ALL-standardization-001",
+        "statement": "A study costing billing and insurance-related work at provider sites in Australia, Canada, Germany, the Netherlands, Singapore and the US found that the cost per inpatient surgical bill ranged from $6 in Canada to $215 in the US (adjusted for purchasing power).",
+        "valence": "weakness",
+        "source_id": "hlthaff-2022-bir",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1258,
+          "char_end": 1704,
+          "passage_sha256": "03acefa2184629b6c9a938e6553b312bb39cf3a70b4bface2295094fe322d6d2",
+          "head_sha256": "f7353a677c14bf7c239b37947550a449691be7f1db074b4aaf9b2eca0d5ed42b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "ALL-standardization-002",
+        "statement": "The same study attributed much of the savings some nations achieve to giving billing tasks to lower-skill job categories, but most of the savings to more efficient billing and insurance-related processes.",
+        "valence": "neutral",
+        "source_id": "hlthaff-2022-bir",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 1900,
+          "char_end": 2190,
+          "passage_sha256": "0d3fd33cd4b41a874190e0b6ea008727b8db0b876ffd5369ef102c158e1d7c79",
+          "head_sha256": "f1dc992eff8c873b6f90255e4692e7fab09b772e8fd1bd531b5d5810ee64b17a",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      }
+    ],
+    "USA": [
+      {
+        "id": "USA-standardization-001",
+        "statement": "CAQH, an industry body, puts the administrative costs the US health industry avoided through electronic transactions and related automation at $258 billion in its 2025 Index, 17% more than a year earlier, with a further $21 billion still available from more automation.",
+        "valence": "strength",
+        "source_id": "caqh-index-2025",
+        "locator": {
+          "section": "Overview",
+          "page": 4,
+          "char_start": 5314,
+          "char_end": 5639,
+          "passage_sha256": "eb29f63c33f08f627f6092d2b18a9e8347be10d7928f10e140e435fee654e4cb",
+          "head_sha256": "d027da2e9a4731eb308b56ae46bbc19785d5975f1f44a4aa5ff254b06456297c",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-002",
+        "statement": "CMS reported in its 2026 final rule on claims attachments that, although HIPAA transaction standards exist, sending these attachments has stayed mostly manual, often by fax, mail or portal upload.",
+        "valence": "weakness",
+        "source_id": "fedreg-2026-attachments",
+        "locator": {
+          "section": "Executive summary",
+          "page": 1,
+          "char_start": 2139,
+          "char_end": 2364,
+          "passage_sha256": "032ae29d4a90187b0ca82d3635d475161b9240c9b458fc59ceb40f5b4f40f18d",
+          "head_sha256": "51e44a3366e7083e0d9cce185d5b5c108398093bdecff99d83a1c3e08fc3a2aa",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2026
+      },
+      {
+        "id": "USA-standardization-003",
+        "statement": "For that 2026 rule, which sets electronic standards for claims attachments, CMS projects annualized savings to the industry of about $782 million against annualized costs of about $478 million (discounted at 7%).",
+        "valence": "neutral",
+        "source_id": "fedreg-2026-attachments",
+        "locator": {
+          "section": "I.D Summary of Costs and Savings",
+          "page": 2,
+          "char_start": 7334,
+          "char_end": 7885,
+          "passage_sha256": "40be3d696df4cf65f19fa94f3cf5e77c03b39f7e038ddd037669d7eff16eb57c",
+          "head_sha256": "ae43b54ee041c8f719daf56cd0f464840f895d0a2fb7ad0085072ce270894da6",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-004",
+        "statement": "A time-driven costing study at one large academic health system with a certified electronic health record (interviews in 2016-2017) estimated billing and insurance-related work at 13 minutes and $20.49 for a primary care visit and 100 minutes and $215.10 for an inpatient surgical procedure.",
+        "valence": "weakness",
+        "source_id": "jama-2018-tseng",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 4017,
+          "char_end": 5454,
+          "passage_sha256": "22ada18a1cc9947a731696924071bbe2b7d27bb25be9a2fd91c55737e0edfdf5",
+          "head_sha256": "9a41a41cfd063a36997d9580e945fec5cb56dfdb3c9172adfba8c0363739e322",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2017
+      },
+      {
+        "id": "USA-standardization-005",
+        "statement": "In the same academic health system, estimated professional billing costs ranged from 3.1% of professional revenue for inpatient surgery to 25.2% for emergency department visits.",
+        "valence": "weakness",
+        "source_id": "jama-2018-tseng",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 5813,
+          "char_end": 6091,
+          "passage_sha256": "98ff1c59b72ab2a1305b0ee6e9ef710ff59abe3012c564db816726119b5289f6",
+          "head_sha256": "a68629c0d03a62da991a2001e2f31ae7e3d50a7b9ee3bf957517c296068e5163",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2017
+      },
+      {
+        "id": "USA-standardization-006",
+        "statement": "A 2021 model by McKinsey, Harvard and NBER authors projected that the US could save $265 billion a year through administrative simplification without moving to single-payer or making other structural changes.",
+        "valence": "neutral",
+        "source_id": "hfma-2021-sahni",
+        "locator": {
+          "section": "Article summary",
+          "char_start": 147,
+          "char_end": 760,
+          "passage_sha256": "84a983a384b6243937ecefc365c6ee16901a0a83daf90afa14b7b0c7048a8959",
+          "head_sha256": "5c2287100aaf149f4cc817a15ca5479964f6bd394d09f9f33daffe80976bf323",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-007",
+        "statement": "In that model, steps individual organizations could take account for $210 billion a year and industry-wide and government interventions for $105 billion; after removing $50 billion of overlap the total is $265 billion.",
+        "valence": "neutral",
+        "source_id": "hfma-2021-sahni",
+        "locator": {
+          "section": "Article summary",
+          "char_start": 1556,
+          "char_end": 2658,
+          "passage_sha256": "dbad65893dfead2f3f8afcb0db5f77fab303a3c2c8cb31f6aece66a525a86d05",
+          "head_sha256": "b3e0e82ccefe02891cefc495f73a714e8e060cdbb986f32c9ac27aa52965b810",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-008",
+        "statement": "A systematic review of cost analyses of 22 single-payer plans found that 19 predicted net savings in the first year, and that simpler payment administration was the largest source of savings, at a median of 8.8% of costs.",
+        "valence": "neutral",
+        "source_id": "plosmed-2020-cai",
+        "locator": {
+          "section": "Results, overview",
+          "char_start": 4463,
+          "char_end": 5039,
+          "passage_sha256": "18fe058de16c0fbe3171da4909e3aba4be6e4b686dc19393345d823ab10fa33f",
+          "head_sha256": "713391fe0f5704c3573212fe1afbcd25fc5ad2a1ca7872ef30b54a6e13cb9a01",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-009",
+        "statement": "The same review says there is no direct evidence that all of the excess of US billing-related administrative costs over Canada's could be captured, although it judges that data from other countries support expecting a sharp fall.",
+        "valence": "neutral",
+        "source_id": "plosmed-2020-cai",
+        "locator": {
+          "section": "Discussion",
+          "char_start": 32874,
+          "char_end": 33622,
+          "passage_sha256": "be44f13258855a4aa6b59ec5b51b61c821ed7c6c8366819ade0f4731470dfca2",
+          "head_sha256": "947634941686634356b25a8bd568611564b8736a79221dc8d987f38040f58d8f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        }
+      },
+      {
+        "id": "USA-standardization-010",
+        "statement": "A 2026 Milbank Memorial Fund report cites a regression analysis of the 1970s and 1980s finding that mature mandatory state hospital rate-setting programs cut hospital cost growth by about 3 to 4 percentage points a year compared with unregulated states.",
+        "valence": "strength",
+        "source_id": "milbank-2026-ratesetting",
+        "locator": {
+          "section": "Cost containment",
+          "page": 8,
+          "char_start": 17235,
+          "char_end": 17645,
+          "passage_sha256": "f06d9559b95d4fae64cb40f8951067cccc72b398e77a824f1095fb6815ea1da2",
+          "head_sha256": "75b4bf03e4d9c7e77b15d876e30ac3f56f99e8a37937906aee266a4af65561c7",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": "1970s-1980s",
+        "historical": true
+      },
+      {
+        "id": "USA-standardization-011",
+        "statement": "The same report says most of those state systems were repealed in the 1990s for a variety of reasons, while Maryland avoided these problems by giving its commission broad authority, using formulas to set rates, guarding against gaming and funding an expert agency.",
+        "valence": "weakness",
+        "source_id": "milbank-2026-ratesetting",
+        "locator": {
+          "section": "Executive summary",
+          "page": 4,
+          "char_start": 5450,
+          "char_end": 5752,
+          "passage_sha256": "2856bfc65831d3a982c2618a30cee6751c141bade76c14f860ed7819920f0754",
+          "head_sha256": "e141c71343a794b62b1dd855a67735e0b22e8e432f9fdb4c7956fb2cb9bb5b69",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": "1990s",
+        "historical": true
+      },
+      {
+        "id": "USA-standardization-012",
+        "statement": "A descriptive study found that between 2020 and 2025, a period covering the start of the Colorado Option in 2023, benchmark silver Marketplace premiums in Colorado rose by $295.84, more than in comparison states, and the gap to the cheapest silver plan also widened by more.",
+        "valence": "weakness",
+        "source_id": "haschl-2025-colorado",
+        "locator": {
+          "section": "Abstract, Results",
+          "char_start": 1426,
+          "char_end": 2407,
+          "passage_sha256": "41a9dcf86e1170f76d5d8286f51cffb9063c3488674fba5e19c9fbead56a4db8",
+          "head_sha256": "1cfc4233b1523136f6d92f90c600664da9872a6bcd1f3b238ed431a653355192",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": "2020-2025"
+      }
+    ],
+    "FRA": [
+      {
+        "id": "FRA-standardization-001",
+        "statement": "France's health ministry statisticians put health system management costs at EUR 16.9 billion in 2024, 5.1% of current health spending on the international definition; complementary insurers accounted for 52% and social security schemes for 41%.",
+        "valence": "neutral",
+        "source_id": "drees-2025-gestion",
+        "locator": {
+          "section": "Opening summary",
+          "page": 1,
+          "char_start": 649,
+          "char_end": 1072,
+          "passage_sha256": "55aba8248bb36c090e39f99496aa05205215b833594df248acbe0379d7bcd5f9",
+          "head_sha256": "056b8b44463b19cf05016b4426f7f5702a2b069c771c61714ea741bb00c5d2b6",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "FRA-standardization-002",
+        "statement": "In France the basic social security schemes often do the first processing of reimbursement claims, including paper claim forms that cost more to handle than electronic ones, before passing them electronically to complementary insurers.",
+        "valence": "neutral",
+        "source_id": "drees-2025-gestion",
+        "locator": {
+          "section": "Management costs of insurers",
+          "page": 2,
+          "char_start": 4668,
+          "char_end": 5001,
+          "passage_sha256": "ae321ccd8a0eaec6efbb14fb15a01bd61e5a1956a7420fe973245f0858a419aa",
+          "head_sha256": "7d60a7d7bf80acf51922af1dc6a22a82e9242a35c0033a9e43f8625e8ad33e4e",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2024
+      }
+    ],
+    "CHE": [
+      {
+        "id": "CHE-standardization-001",
+        "statement": "The Swiss Federal Office of Public Health reports that health insurers' administrative costs were CHF 1.7 billion in 2024, or CHF 193 per insured person and 4.6% of earned premiums, down from 4.9% of premiums in 2023.",
+        "valence": "strength",
+        "source_id": "bag-2025-accounts",
+        "locator": {
+          "section": "Administrative costs",
+          "char_start": 871,
+          "char_end": 1202,
+          "passage_sha256": "efe6d9abf654b8e7af26724e1bde85019269eb946bc279142cf5d698efad4e22",
+          "head_sha256": "0f4890d4bb3313ae74cb0fc00597fa66a3f4e29ed75ba7bfb3fe1a9b6794b581",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pending",
+          "checked_on": "2026-12-11"
+        },
+        "data_year": 2024
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "caqh-index-2025",
+      "title": "2025 CAQH Index: Executive Report",
+      "publisher": "CAQH",
+      "authors": "CAQH",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://index.caqh.org/hubfs/2025-26_Index_Dashboard/AskTheIndex_KnowledgeBase/2025%20CAQH%20Index%20Report%20Executive%20Report.pdf",
+      "accessed": "2026-12-11",
+      "content_sha256": "363991766d6c75f27f4b964c0d5e01e7e7cad1c0b6b70aa079d5dcfa4229c021",
+      "funding_note": "CAQH is an industry body; its advisory council includes health plans and provider associations. Survey-based estimates."
+    },
+    {
+      "id": "fedreg-2026-attachments",
+      "title": "Administrative Simplification; Adoption of Standards for Health Care Claims Attachments Transactions and Electronic Signatures (final rule, 91 FR, 24 March 2026)",
+      "publisher": "US Federal Register",
+      "authors": "Department of Health and Human Services (CMS)",
+      "tier": 3,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-24/pdf/2026-05676.pdf",
+      "accessed": "2026-12-11",
+      "content_sha256": "414b09797dfa476f2e0431b95bcc587c4bd725e7b23ae2e67fb981acef229fb4"
+    },
+    {
+      "id": "jama-2018-tseng",
+      "title": "Administrative Costs Associated With Physician Billing and Insurance-Related Activities at an Academic Health Care System",
+      "publisher": "JAMA",
+      "authors": "Tseng P, Kaplan RS, Richman BD, Shah MA, Schulman KA",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2018,
+      "url": "https://doi.org/10.1001/jama.2017.19148",
+      "accessed": "2026-12-11",
+      "content_sha256": "e4188173e7583d429a3231f176a8480f3953580114eaf1fca3ee92d379c0060f",
+      "funding_note": "One academic health system; some authors report industry ties.",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5839285"
+    },
+    {
+      "id": "hlthaff-2022-bir",
+      "title": "Billing And Insurance-Related Administrative Costs: A Cross-National Analysis",
+      "publisher": "Health Affairs",
+      "authors": "Richman BD, Kaplan RS, Kohli J, et al.",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2022,
+      "url": "https://doi.org/10.1377/hlthaff.2022.00241",
+      "accessed": "2026-12-11",
+      "content_sha256": "cc662486fe5124605071ce7b85b586c9bd3fde7cabc48212ea2c1e952d316c3b",
+      "funding_note": "Read from the abstract.",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35914203&rettype=abstract&retmode=text"
+    },
+    {
+      "id": "hfma-2021-sahni",
+      "title": "Research highlights ways to save more than $250 billion per year through healthcare administrative simplification (summary of Sahni, Carrus and Cutler, JAMA 2021)",
+      "publisher": "Healthcare Financial Management Association",
+      "authors": "Hut N",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2021,
+      "url": "https://www.hfma.org/finance-and-business-strategy/administrative-simplification/research-highlights-ways-to-save-more-than-250-billion-per-year/",
+      "accessed": "2026-12-11",
+      "content_sha256": "21b7975fa62c14873ea98220260e17f2bb5af62d7689d4bfd7576c4d3d74835c",
+      "funding_note": "HFMA is a healthcare finance trade association; the underlying analysis is by McKinsey & Company consultants with Harvard and NBER economists."
+    },
+    {
+      "id": "plosmed-2020-cai",
+      "title": "Projected costs of single-payer healthcare financing in the United States: A systematic review of economic analyses",
+      "publisher": "PLOS Medicine",
+      "authors": "Cai C, Runte J, Ostrer I, et al.",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2020,
+      "url": "https://doi.org/10.1371/journal.pmed.1003013",
+      "accessed": "2026-12-11",
+      "content_sha256": "3e43fe9d8a4581d0954363076714f15a09370814fad9b46658bbafacafdda509",
+      "funding_note": "Four authors each received a $750 student research grant from Physicians for a National Health Program, which advocates single-payer.",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6961869"
+    },
+    {
+      "id": "milbank-2026-ratesetting",
+      "title": "Hospital Rate Setting in the United States: History, Evidence, and a Stepwise Path for States",
+      "publisher": "Milbank Memorial Fund",
+      "authors": "Milbank Memorial Fund report",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.milbank.org/wp-content/uploads/2026/11/CW-Rate-Settings_11.12_final.pdf",
+      "accessed": "2026-12-11",
+      "content_sha256": "627a642ed3a740cdb77013aee1fc718827d84081fa53d049b8c12404313f91ca",
+      "funding_note": "Foundation report that sets out a path for states to adopt rate setting."
+    },
+    {
+      "id": "haschl-2025-colorado",
+      "title": "Affordability trade-offs following a public option: learning from the Colorado Option",
+      "publisher": "Health Affairs Scholar",
+      "authors": "Shermeyer A",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1093/haschl/qxaf160",
+      "accessed": "2026-12-11",
+      "content_sha256": "13fb05d551fde44435947a2f19a9130858c0563f983a76e87a2acc42553ce9cb",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12392888"
+    },
+    {
+      "id": "drees-2025-gestion",
+      "title": "Les dépenses de santé en 2024, édition 2025, fiche 24: Les dépenses de gestion du système de santé",
+      "publisher": "DREES (French Ministry of Health and Solidarity statistics directorate)",
+      "authors": "DREES",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2024%20-%20Les%20d%C3%A9penses%20de%20gestion%20du%20syst%C3%A8me%20de%20sant%C3%A9.pdf",
+      "accessed": "2026-12-11",
+      "content_sha256": "64dab2ef92b7c3c2cb8dbbf3321c3d86fcadbe5d6f880c70182b6639f6a8ce2b"
+    },
+    {
+      "id": "bag-2025-accounts",
+      "title": "Jahresabschlüsse 2024 der Versicherer liegen vor",
+      "publisher": "Swiss Federal Office of Public Health (FOPH)",
+      "authors": "BAG/FOPH",
+      "tier": 3,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.bag.admin.ch/de/jahresabschluesse-2024-der-versicherer-liegen-vor",
+      "accessed": "2026-12-11",
+      "content_sha256": "67c30c3aeb6fb80dc28917a8b2c1c4af79bcb0662e23a1a8403bd194bc136d16"
+    }
+  ],
+  "changelog": []
+}

@@ -14,7 +14,7 @@ summary: "Replacing private premiums with public money is mainly a question of w
 - **The choice changes who pays and how the economy responds (model).** Doubling income tax rates is the most progressive option and a flat public premium could be modestly regressive; modelled GDP losses are larger for payroll-tax financing than for premium financing [[USA-financing_design-008]].
 - **One recent state model finds most households could pay less.** Oregon's board projects a universal plan costing slightly less than the current system, funded mainly by an employer payroll tax and a household contribution, with most households paying less [[USA-financing_design-009]]. In its example of a self-employed or small-firm worker, a $45,000 earner pays less and a $180,000 earner pays more [[USA-financing_design-010]].
 - **The US already raises health money through several routes**, including taxes, the tax exclusion for job-based coverage and premiums [[USA-financing_design-001]] [[USA-financing_design-003]] [[USA-financing_design-005]].
-- **Peer countries use different mixes.** For example, France combines employer contributions, an income levy and taxes [[FRA-financing_design-001]], while Japan splits mainly between premiums and public funds [[JPN-financing_design-001]].
+- **Peer countries use different mixes.** For example, France charges employers a payroll contribution of 13% (7% reduced) with no earnings ceiling and employees a general social contribution (CSG) of 9.2% on salaries as of 2026 [[FRA-financing_design-001]] [[FRA-financing_design-002]], while Japan splits mainly between premiums and public funds [[JPN-financing_design-001]].
 - No measured evidence on the economic effects of a US-scale switch was found; the economy-wide figures here are models.
 
 ## 2. How the US pays today, and who bears it
@@ -55,13 +55,13 @@ summary: "Replacing private premiums with public money is mainly a question of w
 | Country | How health care is funded | Split shown | Claim |
 |---|---|---|---|
 | Germany | Payroll-based statutory contributions | 14.6% general rate plus an average 3.13% supplementary rate (April 2026), each split half and half | [[DEU-financing_design-001]] |
-| France | Contributions, a broad income levy (CSG) and taxes | 2024: 37% employer payroll, 23% CSG, 31% taxes, 9% other; employee payroll contributions removed in 2018 | [[FRA-financing_design-001]] |
+| France | Employer payroll contribution and a broad income levy (CSG) | As of 2026: employer health contribution 13% (7% reduced) of whole salary, employees pay none of it; CSG 9.2% on salaries | [[FRA-financing_design-001]] [[FRA-financing_design-002]] |
 | Netherlands | Income-related contribution plus flat premiums | By law half from the income-related contribution, half from flat premiums, patient payments and the state contribution for children | [[NLD-financing_design-001]] |
 | Switzerland | Premiums, out-of-pocket and public money | 2024: 40.7% indirect contributions (mainly premiums), 21.3% out of pocket, 31.3% mostly public | [[CHE-financing_design-001]] |
 | Canada | Mainly public | Public share estimated at 71% of total health spending in 2026 | [[CAN-financing_design-001]] |
 | United Kingdom | Mainly government | Government 81.3% of health spending in 2025 | [[GBR-financing_design-001]] |
 | Japan | Premiums and public funds | FY2024: 50.3% premiums (21.9% employers, 28.5% insured), 37.4% public, 12.2% other including patient payments | [[JPN-financing_design-001]] |
-| Taiwan | Premiums shared by group | Private and public enterprise employees pay 30%, employer 60%, government 10%; other groups differ | [[TWN-financing_design-001]] |
+| Taiwan | Premiums shared by group | Private and public enterprise employees pay 30%, group insurance applicant 60%, government 10%; other groups differ | [[TWN-financing_design-001]] |
 
 The rows use different measures (contribution rates, funding shares, or premium split), so they should not be compared number against number.
 
@@ -69,7 +69,7 @@ The rows use different measures (contribution rates, funding shares, or premium 
 
 ## 5. Lessons from financing changes
 
-- **France moved part of the base off wages.** Employee payroll contributions were removed in 2018, and the CSG, levied on several kinds of income, supplied 23% of statutory insurance funding in 2024 [[FRA-financing_design-001]]. The source cited does not measure the effect of this move.
+- **France does not charge employees a payroll share for health insurance.** As of 2026 employees pay no share of the health insurance payroll contribution [[FRA-financing_design-001]], and the CSG charged on salaries is 9.2% [[FRA-financing_design-002]]. The sources cited do not measure economic effects.
 - **Whether a payroll tax lowers pay depends on what workers get for it.** A review of studies found that employer contributions were passed through to wages at 103% on average where they were strongly linked to benefits, but 15% where the link was weak [[ALL-financing_design-001]]. The evidence is from an unrefereed discussion paper, covers social contributions generally rather than health alone, and does not test a US health tax.
 - **State experience.** Vermont published high required rates for its plan [[USA-financing_design-011]]; Oregon's board has since published a new model with lower cost than the status quo [[USA-financing_design-009]]. The two use different designs and years, so they do not show that the cost picture has changed.
 

@@ -4,7 +4,7 @@
   "question": "If the US replaced most private premiums and out-of-pocket costs with public financing, which revenue sources could raise the money, who would pay more and who would pay less than today, and what do peer countries and the evidence show about the economic effects of each choice?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "indicators": [],
   "sections": {
     "cross_country": [
@@ -16,8 +16,8 @@
         "locator": {
           "section": "Full text",
           "page": 7,
-          "char_start": 13068,
-          "char_end": 13724,
+          "char_start": 13075,
+          "char_end": 13731,
           "passage_sha256": "e6cf8e397d357c98c3121a3df58ee29b1d91440c1304d2d1604a86ec693719d2",
           "head_sha256": "e8a3cc49b929f1621b164544065fb7c387f72d727180219a222cc01b81f3302d",
           "head_len": 32
@@ -208,8 +208,8 @@
         "locator": {
           "section": "Full text",
           "page": 5,
-          "char_start": 11681,
-          "char_end": 13072,
+          "char_start": 11635,
+          "char_end": 13026,
           "passage_sha256": "d9ff6351ee01d88e4301c124e11854c9d71ed41bf2cac49b1c7f191622de259d",
           "head_sha256": "c8d17b3158724901b44f184d4037503ce16731c6d636552ec58323e6e3ef9912",
           "head_len": 32
@@ -229,8 +229,8 @@
         "locator": {
           "section": "Full text",
           "page": 44,
-          "char_start": 98047,
-          "char_end": 99141,
+          "char_start": 98001,
+          "char_end": 99095,
           "passage_sha256": "39ccf2b0bc777888fa07aae5ab4bc046136e25c9d0b66be4e292ef74b5dcf56a",
           "head_sha256": "56ed33ffa6eb7e89a07e81278461556797a45b78a3856b7a85a5c1a00a3da23b",
           "head_len": 32
@@ -252,8 +252,8 @@
         "locator": {
           "section": "Full text",
           "page": 5,
-          "char_start": 1890,
-          "char_end": 2384,
+          "char_start": 1891,
+          "char_end": 2385,
           "passage_sha256": "808f7585139420cbbc53fe1fe90602eddf90e428f50aa03cd821dda2c9132891",
           "head_sha256": "d56400e6a4f47d555d6b377fc845d28ae0fdafb6ea47b6e5b1b51556d2402feb",
           "head_len": 32
@@ -263,6 +263,112 @@
           "supports": "pass",
           "checked_on": "2026-12-12",
           "checked_by": "Claude Opus support review"
+        }
+      },
+      {
+        "id": "USA-financing_design-012",
+        "statement": "The analysis projected that a single-payer system financed by a payroll tax or an income tax would leave GDP 1.0% to 10.0% lower by 2030, and that nonhealth consumption would change by between an increase of 3.0% and a decrease of 7.0%, depending on the system's design and the tax used.",
+        "valence": "weakness",
+        "source_id": "cbo-wp-2022-02",
+        "locator": {
+          "section": "Full text",
+          "page": 30,
+          "char_start": 85637,
+          "char_end": 86017,
+          "passage_sha256": "ebaebf88113e4e8dd40e1c0acb85001ec99a39fa3812bb6e1b97563b3caa6db2",
+          "head_sha256": "c6e1fef4b3cdd9ff2f89eb92c2d8cff148fc253173c140aacd5c68825573c3f1",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-12",
+          "checked_by": "claude-opus-5-5 support review"
+        },
+        "data_year": 2030
+      },
+      {
+        "id": "USA-financing_design-013",
+        "statement": "In CBO's assessment, whatever the system's design or the tax used, a fully funded single-payer system would raise lifetime nonhealth consumption for lower-income households and lower it for higher-income households, and most households would work fewer hours.",
+        "valence": "neutral",
+        "source_id": "cbo-wp-2022-02",
+        "locator": {
+          "section": "Full text",
+          "page": 30,
+          "char_start": 86018,
+          "char_end": 86404,
+          "passage_sha256": "56135aa5747677c0ac4d8429bf6a9394ada06ef5278728b6f493840215a6ecea",
+          "head_sha256": "72e84775ffa3443593b290b7346558f719f2fdc6acdf945431adde92cef74a8f",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-12",
+          "checked_by": "claude-opus-5-5 support review"
+        }
+      },
+      {
+        "id": "USA-financing_design-014",
+        "statement": "The analysis notes that raising a given amount of revenue through a consumption tax such as a value-added tax generally has smaller economic effects than raising it through an income tax, because a consumption tax does not directly change the after-tax return on investment.",
+        "valence": "neutral",
+        "source_id": "cbo-wp-2022-02",
+        "locator": {
+          "section": "Full text",
+          "page": 30,
+          "char_start": 86513,
+          "char_end": 86884,
+          "passage_sha256": "b61ed7193024cd267dc8623592d7bcedc05d1d5fcccb8d8c09d1d6677e13e0cd",
+          "head_sha256": "1d6ea63ce92fd5482ace49efe07500d83f0c49a77cc8f256970b806710c6c13b",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-12",
+          "checked_by": "claude-opus-5-5 support review"
+        }
+      },
+      {
+        "id": "USA-financing_design-016",
+        "statement": "Under current law, employer-provided health insurance makes up about 7.0% of households' labor compensation; in CBO's assessment, under a single-payer system employers would pass those savings on to workers as higher taxable wages and salaries.",
+        "valence": "neutral",
+        "source_id": "cbo-wp-2022-02",
+        "locator": {
+          "section": "Full text",
+          "page": 8,
+          "char_start": 14855,
+          "char_end": 15292,
+          "passage_sha256": "db9aeea4947ba2346d41145d512d79b52bd33d626363a72bc1915afbac6256f1",
+          "head_sha256": "ed053f607717b195f67cda656bf09a3130d3b2330bf40de3422a2b028b05c9e5",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-12",
+          "checked_by": "claude-opus-5-5 support review"
+        }
+      },
+      {
+        "id": "USA-financing_design-017",
+        "statement": "According to the testimony, the projected net fall in GDP would be driven mainly by the higher taxes on income from work and from capital.",
+        "valence": "weakness",
+        "source_id": "cbo-testimony-2022-05",
+        "locator": {
+          "section": "Full text",
+          "page": 4,
+          "char_start": 6374,
+          "char_end": 6492,
+          "passage_sha256": "9c609e50085abcedf4896959888bf15aef0d68449071dd9b95b0e7947615a3f9",
+          "head_sha256": "f9486181281d0b7de93f994def6931881153708a90837b754281992ee2fe5256",
+          "head_len": 32
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-12",
+          "checked_by": "claude-opus-5-5 support review"
         }
       }
     ],
@@ -654,12 +760,40 @@
       "url": "https://www.cleiss.fr/docs/regimes/regime_francea2.html",
       "accessed": "2026-11-11",
       "funding_note": "Public body under the French ministries of social affairs and budget; official rate table."
+    },
+    {
+      "id": "cbo-wp-2022-02",
+      "accessed": "2026-12-12",
+      "title": "Economic Effects of Five Illustrative Single-Payer Health Care Systems (Working Paper 2022-02)",
+      "publisher": "Congressional Budget Office",
+      "authors": "Nelson J",
+      "tier": 1,
+      "type": "government",
+      "year": 2022,
+      "url": "https://www.cbo.gov/system/files/2022-02/57637-Single-Payer-Systems.pdf",
+      "funding_note": "cbo.gov refuses automated downloads; text taken from the official CBO PDF downloaded and attached by John on 2026-12-12 (not a mirror)."
+    },
+    {
+      "id": "cbo-testimony-2022-05",
+      "accessed": "2026-12-12",
+      "title": "A Single-Payer Health Care System That Is Based on Medicare's Fee-for-Service Program (testimony before the Senate Budget Committee)",
+      "publisher": "Congressional Budget Office",
+      "authors": "Swagel PL",
+      "tier": 1,
+      "type": "government",
+      "year": 2022,
+      "url": "https://www.cbo.gov/publication/57973",
+      "funding_note": "cbo.gov refuses automated downloads; text taken from the official CBO PDF downloaded and attached by John on 2026-12-12 (not a mirror)."
     }
   ],
   "changelog": [
     {
       "date": "2026-12-11",
       "note": "trackb-06: 20 claims added (11 USA, 8 peer countries, 1 cross-country); report written."
+    },
+    {
+      "date": "2026-12-12",
+      "note": "trackb-06: added 5 CBO claims (working paper 2022-02, testimony May 2022) from official PDFs John attached after cbo.gov refused downloads; 1 claim deleted after failing the Opus review twice."
     }
   ]
 }

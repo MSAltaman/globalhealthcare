@@ -95,3 +95,18 @@ def test_about_lists_sources(browser):
     text = visit(page, "about")
     assert re.search(r"source", text, re.I)
     assert not errors, errors
+
+
+def test_countries_map_opens_profile_window(browser):
+    """The Countries page draws the map; clicking a country opens its profile in a window
+    and leaves the page where it was."""
+    page, errors = open_page(browser, 1280)
+    page.goto(f"{SITE.as_uri()}#countries")
+    page.wait_for_selector("#atlas-map path.leaflet-interactive", timeout=20_000)
+    page.click("a.part[href='#fra']")
+    page.wait_for_selector("dialog#profile-window[open] h2", timeout=10_000)
+    assert "France" in page.inner_text("dialog#profile-window h2")
+    assert page.evaluate("location.hash") == "#countries"
+    page.click("#pw-close")
+    assert not page.evaluate("document.getElementById('profile-window').open")
+    assert not errors, errors

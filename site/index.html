@@ -217,6 +217,37 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--mute
 .sp-row.is-us .sp-stack { outline: 2px solid var(--navy); outline-offset: 1px; }
 .gap-bar { display: inline-block; height: .6rem; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
 @media (max-width: 560px) { .sp-row { grid-template-columns: 1fr 4.5rem; } .sp-row .name { grid-column: 1 / -1; } }
+/* Countries map */
+.map-wrap { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+#atlas-map { height: 520px; background: #dceaf5; }
+.leaflet-container { font-family: var(--body); }
+.leaflet-control-attribution { font-size: 9px !important; }
+.map-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+.map-scale { display: flex; align-items: center; gap: 6px; }
+.map-scale i { display: inline-block; width: 120px; height: 9px; border-radius: 2px; }
+.map-tip.leaflet-tooltip { background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px #07142630; padding: 12px 14px; width: 21rem; white-space: normal; }
+.map-tip .tip-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.map-tip strong { font-size: 15px; color: #183d65; }
+.map-tip .tip-model { font-size: 12px; color: var(--muted); margin: 4px 0 8px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.map-tip dt { white-space: nowrap; }
+.map-tip dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 0; font-size: 12px; }
+.map-tip dt { color: var(--muted); }
+.map-tip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.map-tip .tip-us { color: var(--muted); font-weight: 400; }
+.map-tip .tip-cta { margin-top: 8px; font-size: 11px; color: var(--accent); font-weight: 600; }
+dialog.profile-window { width: min(64rem, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 14px; box-shadow: 0 30px 80px #07142680; }
+dialog.profile-window::backdrop { background: #071426a6; }
+.pw-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--navy); color: #fff; padding: 10px 16px; }
+.pw-bar a { color: #bdd5f3; font-size: 13px; }
+.pw-bar button { font: inherit; font-size: 13px; color: #fff; background: transparent; border: 1px solid #526b89; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.pw-body { padding: 22px 24px 28px; background: var(--bg); }
+.pw-body .country-head { background: radial-gradient(ellipse at 90% 0, #1a4269, transparent 70%), var(--navy); color: #fff; margin: -22px -24px 0; padding: 22px 24px; }
+.pw-body .country-head h2 { color: #fff; }
+.pw-body .country-head .label { color: #88b9f8; }
+.pw-body .country-head .model, .pw-body .country-head .facts { color: #b7cce5; }
+.pw-body .country-head .pill.verified { color: #6fc398; }
+.pw-body .country-head a { color: #bdd5f3; }
+@media (max-width: 700px) { #atlas-map { height: 380px; } }
 /* Drug prices (#drugs) */
 .dp-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .dp-controls select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; max-width: 100%; }
@@ -1115,8 +1146,8 @@ async function renderDrugs() {
 const MIN_SOURCES = 5;
 const limitedNote = n => `Limited evidence: this profile rests on ${n} source${n === 1 ? "" : "s"}, fewer than the ${MIN_SOURCES} the atlas needs to analyse a system properly. Its statements are verified, but treat the picture as incomplete until more sources are added.`;
 
-async function renderCountry(iso3, index) {
-  const view = document.getElementById("view");
+async function renderCountry(iso3, index, target) {
+  const view = target || document.getElementById("view");
   const row = index.find(r => r.iso3 === iso3);
   if (!row) { view.innerHTML = `<p class="empty">No profile for ${esc(iso3)} yet.</p>`; return; }
   const [p, ind, base, scores] = await Promise.all([
@@ -1500,10 +1531,20 @@ async function renderCountries(index) {
       <h2>Countries</h2>
       <div class="model">Every country profile: how the system is organised and paid for, what it covers, what works and what doesn't, each statement linked to its source. The United States is the baseline every country is compared against.</div>
     </div>
+    <section class="map-wrap" id="map-wrap"></section>
     <input class="country-filter" id="country-filter" type="search" placeholder="Find a country or type of system" aria-label="Find a country">
     ${baseline ? `<section class="region"><h3>Baseline</h3><div class="parts">${card(baseline)}</div></section>` : ""}
     ${groups.map(([label, rows]) => `<section class="region"><h3>${esc(label)}</h3><div class="parts">${rows.sort((a, b) => a.name.localeCompare(b.name)).map(card).join("")}</div></section>`).join("")}
   </article>`;
+  drawCountriesMap(index, document.getElementById("map-wrap")).catch(err => {
+    document.getElementById("map-wrap").innerHTML = `<p class="empty" style="padding:1rem">The map could not load (${esc(err.message)}); every country is listed below.</p>`;
+  });
+  // Cards open the same profile window as the map; the full page stays one click away inside it.
+  view.querySelectorAll("a.part[href^='#']").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openProfileWindow(a.getAttribute("href").slice(1).toUpperCase(), index);
+  }));
   const input = document.getElementById("country-filter");
   input.addEventListener("input", () => {
     const q = input.value.trim().toLowerCase();
@@ -1513,6 +1554,121 @@ async function renderCountries(index) {
       sec.hidden = !shown;
     });
   });
+}
+
+// Countries map: Leaflet (as on johnbojanski.com/experience) with Natural Earth outlines, both
+// loaded only when the Countries page opens. Hover shows a summary; click opens the profile in a window.
+const ISO2_TO_3 = { AR: "ARG", AT: "AUT", AU: "AUS", BE: "BEL", BG: "BGR", BR: "BRA", CA: "CAN", CH: "CHE", CL: "CHL", CN: "CHN", CO: "COL", CR: "CRI", CU: "CUB", CY: "CYP", CZ: "CZE", DE: "DEU", DK: "DNK", DO: "DOM", EC: "ECU", EE: "EST", ES: "ESP", FI: "FIN", FR: "FRA", GB: "GBR", GR: "GRC", HR: "HRV", HU: "HUN", IE: "IRL", IL: "ISR", IS: "ISL", IT: "ITA", JP: "JPN", KR: "KOR", LT: "LTU", LU: "LUX", LV: "LVA", MT: "MLT", MX: "MEX", NL: "NLD", NO: "NOR", NZ: "NZL", PA: "PAN", PE: "PER", PL: "POL", PT: "PRT", RO: "ROU", SE: "SWE", SG: "SGP", SI: "SVN", SK: "SVK", TH: "THA", TR: "TUR", TW: "TWN", US: "USA", UY: "URY" };
+const MAP_MEASURES = [
+  { id: "score", label: "Atlas score", get: c => c.score?.overall, fmt: v => v.toFixed(1), better: "high" },
+  { id: "spend", label: "Health spending per person", get: c => c.by["SH.XPD.CHEX.PP.CD"]?.value, fmt: v => "$" + Math.round(v).toLocaleString("en-US"), better: null },
+  { id: "life", label: "Life expectancy", get: c => c.by["SP.DYN.LE00.IN"]?.value, fmt: v => v.toFixed(1) + " yrs", better: "high" },
+  { id: "oop", label: "Paid out of pocket", get: c => c.by["SH.XPD.OOPC.CH.ZS"]?.value, fmt: v => v.toFixed(1) + "%", better: "low" },
+];
+const mapState = { measure: "score" };
+function loadScript(src) {
+  return new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src)); document.head.appendChild(s); });
+}
+function loadCss(href) { if (!document.querySelector(`link[href="${href}"]`)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); } }
+const mapRamp = t => { // light blue to navy, the site's palette
+  const a = [220, 234, 248], b = [14, 47, 102];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
+};
+
+async function drawCountriesMap(index, el) {
+  loadCss("vendor/leaflet/leaflet.css");
+  if (!window.L) await loadScript("vendor/leaflet/leaflet.js");
+  if (!window.ATLAS_WORLD) await loadScript("assets/world.js");
+  const scores = await getJSON("data/scores.json").catch(() => ({ rows: [] }));
+  const ranked = scores.rows.filter(r => r.rank != null).length;
+  const data = {};
+  for (const r of index) {
+    const ind = await getJSON(`data/indicators/${r.iso3}.json`).catch(() => null);
+    data[r.iso3] = { row: r, score: scores.rows.find(s => s.iso3 === r.iso3), by: Object.fromEntries((ind?.indicators || []).map(i => [i.id, i])) };
+  }
+  const us = data[BASELINE];
+  el.innerHTML = `<div id="atlas-map" role="region" aria-label="Map of atlas countries; use the list below to reach every country by keyboard"></div>
+    <div class="map-bar"><label class="label" for="map-measure">Colour by</label>
+      <select id="map-measure" class="country-filter" style="max-width:16rem;padding:.35rem .5rem">${MAP_MEASURES.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join("")}</select>
+      <span class="map-scale" id="map-scale"></span>
+      <span>Hover a country for a summary; click to open its profile. Grey: not in the atlas.</span></div>`;
+  const map = L.map("atlas-map", { minZoom: 1, maxZoom: 6, zoomSnap: .25, scrollWheelZoom: false, worldCopyJump: false, maxBounds: [[-80, -190], [85, 190]], maxBoundsViscosity: 1 });
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('Country boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+  const iso = f => ISO2_TO_3[f.properties.iso2];
+  const inAtlas = f => iso(f) && data[iso(f)];
+  const tip = c => {
+    const r = c.row, m = c.by;
+    const line = (label, id, fmt) => {
+      const v = m[id]?.value; if (v == null) return "";
+      const u = us?.by[id]?.value;
+      return `<dt>${label}</dt><dd>${fmt(v)}${r.iso3 !== BASELINE && u != null ? ` <span class="tip-us">US ${fmt(u)}</span>` : ""}</dd>`;
+    };
+    return `<div class="tip-h"><strong>${esc(r.name)}</strong>${c.score?.rank ? `<span class="caption">#${c.score.rank} of ${ranked}</span>` : ""}</div>
+      <div class="tip-model">${esc(r.model || "")}</div>
+      <dl>${c.score?.overall != null ? `<dt>Atlas score</dt><dd>${c.score.overall.toFixed(1)}${r.iso3 !== BASELINE && us?.score?.overall != null ? ` <span class="tip-us">US ${us.score.overall.toFixed(1)}</span>` : ""}</dd>` : ""}
+        ${line("Spending per person", "SH.XPD.CHEX.PP.CD", v => "$" + Math.round(v).toLocaleString("en-US"))}
+        ${line("Life expectancy", "SP.DYN.LE00.IN", v => v.toFixed(1))}
+        ${line("Paid out of pocket", "SH.XPD.OOPC.CH.ZS", v => v.toFixed(0) + "%")}
+        <dt>Verified statements</dt><dd>${(r.verified || 0).toLocaleString("en-US")}</dd></dl>
+      ${r.sources < MIN_SOURCES ? `<div class="caption">Limited evidence</div>` : ""}<div class="tip-cta">Click to open the profile →</div>`;
+  };
+  let range = [0, 1];
+  const measure = () => MAP_MEASURES.find(m => m.id === mapState.measure);
+  const colourFor = f => {
+    if (!inAtlas(f)) return "#e6ebf1";
+    const v = measure().get(data[iso(f)]);
+    if (v == null) return "#c9d3df";
+    let t = (v - range[0]) / (range[1] - range[0] || 1);
+    if (measure().better === "low") t = 1 - t;
+    return mapRamp(Math.max(0, Math.min(1, t)));
+  };
+  const style = f => ({ weight: iso(f) === BASELINE ? 2.5 : .7, color: iso(f) === BASELINE ? "#a6402d" : "#ffffff", fillColor: colourFor(f), fillOpacity: 1 });
+  const layer = L.geoJSON(window.ATLAS_WORLD, {
+    style,
+    onEachFeature: (f, l) => {
+      if (!inAtlas(f)) { l.bindTooltip(esc(f.properties.name), { sticky: true }); return; }
+      l.bindTooltip(() => tip(data[iso(f)]), { sticky: true, className: "map-tip", direction: "auto", offset: [14, 0] });
+      l.on("mouseover", () => l.setStyle({ weight: 2.5, color: "#2f80ed" }));
+      l.on("mouseout", () => layer.resetStyle(l));
+      l.on("click", () => openProfileWindow(iso(f), index));
+    },
+  }).addTo(map);
+  map.fitBounds([[-50, -165], [75, 180]]);
+  const recolour = () => {
+    const vals = Object.values(data).map(measure().get).filter(v => v != null);
+    range = [Math.min(...vals), Math.max(...vals)];
+    layer.setStyle(style);
+    const lo = measure().fmt(range[0]), hi = measure().fmt(range[1]);
+    const [left, right] = measure().better === "low" ? [hi, lo] : [lo, hi];
+    document.getElementById("map-scale").innerHTML = `<span>${left}</span><i style="background:linear-gradient(90deg, ${mapRamp(0)}, ${mapRamp(1)})"></i><span>${right}</span>${measure().better ? `<span class="caption">(darker is ${measure().better === "low" ? "lower" : "higher"})</span>` : ""}<span class="caption">· US outlined in red</span>`;
+  };
+  const sel = document.getElementById("map-measure");
+  sel.value = mapState.measure;
+  sel.addEventListener("change", () => { mapState.measure = sel.value; recolour(); });
+  recolour();
+  setTimeout(() => map.invalidateSize(), 0);
+}
+
+function openProfileWindow(iso3, index) {
+  let dlg = document.getElementById("profile-window");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "profile-window";
+    dlg.className = "profile-window";
+    dlg.setAttribute("aria-label", "Country profile");
+    dlg.innerHTML = `<div class="pw-bar"><a id="pw-link" href="#">Open as its own page ↗</a><button type="button" id="pw-close">Close ✕</button></div><div class="pw-body" id="pw-body"></div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector("#pw-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  }
+  const body = dlg.querySelector("#pw-body");
+  body.innerHTML = '<p class="empty">Loading…</p>';
+  dlg.querySelector("#pw-link").href = "#" + iso3.toLowerCase();
+  dlg.querySelector("#pw-link").onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  renderCountry(iso3, index, body).catch(err => { body.innerHTML = `<p class="empty">Could not load ${esc(iso3)}: ${esc(err.message)}</p>`; });
 }
 
 const PAGES = {

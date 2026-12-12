@@ -224,3 +224,16 @@ def test_spending_breakdown_rest_and_residual():
     assert seg["other"]["pct"] == 20  # HP8 plus the 15 points not reported in any category
     assert round(sum(s["pct"] for s in out["segments"]), 6) == 100
     assert seg["hosp"]["usd_per_person"] == 400 and seg["other"]["usd_per_person"] == 600
+
+
+def test_uhc_years_rest_on_verified_claims():
+    """Each adoption year on the Cost growth page comes from a verified profile claim that states it."""
+    cfg = json.loads((ROOT / "config" / "uhc_years.json").read_text(encoding="utf-8"))
+    for iso3, e in cfg["countries"].items():
+        doc = (ROOT / "data" / "topics" / f"{e['topic']}.json") if e.get("topic") else (ROOT / "data" / "countries" / f"{iso3}.json")
+        profile = json.loads(doc.read_text(encoding="utf-8"))
+        claims = {c["id"]: c for cs in profile["sections"].values() for c in cs}
+        c = claims.get(e["claim"])
+        assert c, f"{iso3}: claim {e['claim']} not found"
+        assert c["verification"]["passage_found"] == "pass" and c["verification"]["supports"] == "pass", f"{iso3}: {e['claim']} not verified"
+        assert str(e["year"]) in c["statement"], f"{iso3}: {e['year']} not in {e['claim']}"

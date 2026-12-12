@@ -217,6 +217,24 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; color: var(--mute
 .sp-row.is-us .sp-stack { outline: 2px solid var(--navy); outline-offset: 1px; }
 .gap-bar { display: inline-block; height: .6rem; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
 @media (max-width: 560px) { .sp-row { grid-template-columns: 1fr 4.5rem; } .sp-row .name { grid-column: 1 / -1; } }
+/* Cost growth (#growth) */
+.gr-chart { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 12px 6px; }
+.gr-chart svg { display: block; width: 100%; height: auto; }
+.gr-chart text { font: 12px var(--body); fill: var(--muted); }
+.gr-chart .lbl { font-weight: 600; }
+.gr-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 10px; }
+.gr-stats div { border-left: 2px solid #b8d3f4; padding-left: 12px; }
+.gr-stats b { display: block; font-size: 1.35rem; color: #183d65; font-variant-numeric: tabular-nums; }
+.gr-stats span { font-size: 12px; color: var(--muted); }
+.gr-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.gr-key span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.gr-key span.dash::before { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.gr-bars { display: grid; gap: 8px; }
+.gr-bar { display: grid; grid-template-columns: 12rem 1fr 7.5rem; gap: .6rem; align-items: center; font-size: .92rem; }
+.gr-bar .track { display: grid; gap: 3px; }
+.gr-bar .track i { display: block; height: .55rem; border-radius: 2px; }
+.gr-bar .mono { text-align: right; font-size: .82rem; line-height: 1.3; }
+@media (max-width: 600px) { .gr-bar { grid-template-columns: 1fr 6.5rem; } .gr-bar .name { grid-column: 1 / -1; } }
 /* Drug prices (#drugs) */
 .dp-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .dp-controls select { font: 600 1rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .6rem; max-width: 100%; }
@@ -962,6 +980,181 @@ async function renderSpending(index) {
   draw();
 }
 
+// Cost growth (#growth): health spending per person against consumer prices and GDP per person,
+// from data/indicators/<ISO3>.json (cost_growth) and the adoption years in config/uhc_years.json.
+const GR_COLORS = { health: "#1f4e8c", cpi: "#c7772c", gdp: "#2f8f86", us: "#a6402d" };
+const grState = { iso3: null, from: "uhc" };
+
+function grSeries(ind) {
+  const s = ind?.cost_growth?.series;
+  if (!s) return null;
+  const m = new Map();
+  s.year.forEach((y, i) => m.set(y, { h: s.health_pc_lcu[i], basis: s.health_pc_basis[i], real: s.health_pc_ppp_real[i], share: s.health_pct_gdp[i], c: s.cpi[i], g: s.gdp_pc_lcu[i] }));
+  return m;
+}
+function grWindow(m, from, to) {
+  const ok = y => { const r = m.get(y); return r && r.h != null && r.c != null && r.g != null; };
+  const ys = [...m.keys()].filter(ok).sort((a, b) => a - b);
+  const y0 = ys.find(y => y >= from);
+  const y1 = to != null ? [...ys].reverse().find(y => y <= to) : ys[ys.length - 1];
+  return y0 != null && y1 != null && y1 > y0 ? { y0, y1, ys: ys.filter(y => y >= y0 && y <= y1) } : null;
+}
+const grRate = (a, b, n) => (a > 0 && b > 0 && n > 0) ? (Math.pow(b / a, 1 / n) - 1) * 100 : null;
+function grStats(m, w) {
+  const a = m.get(w.y0), b = m.get(w.y1), n = w.y1 - w.y0;
+  const h = grRate(a.h, b.h, n), c = grRate(a.c, b.c, n), g = grRate(a.g, b.g, n);
+  const real = (a.h && b.h && a.c && b.c) ? grRate(a.h / a.c, b.h / b.c, n) : null;
+  return { n, h, c, g, real, excess: h != null && g != null ? (1 + h / 100) / (1 + g / 100) * 100 - 100 : null, share0: a.share, share1: b.share, mult: b.h / a.h, cmult: b.c / a.c };
+}
+const pct = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+
+async function renderGrowth(index) {
+  const view = document.getElementById("view");
+  const [scores, uhc] = await Promise.all([getJSON("data/scores.json"), getJSON("data/uhc_years.json").catch(() => ({ countries: {} }))]);
+  const profiles = new Set(index.map(r => r.iso3));
+  const countries = [];
+  for (const r of scores.rows) {
+    const ind = await getJSON(`data/indicators/${r.iso3}.json`).catch(() => null);
+    const m = grSeries(ind);
+    if (m) countries.push({ iso3: r.iso3, name: r.name, m, ind, uhc: uhc.countries[r.iso3] || null });
+  }
+  const us = countries.find(c => c.iso3 === BASELINE);
+  // The claim behind an adoption year: in the country profile, or in a topic study (uhc-history).
+  const claimText = async c => {
+    if (!c.uhc) return { text: "", href: "" };
+    const p = await getJSON(c.uhc.topic ? `data/topics/${c.uhc.topic}.json` : `data/countries/${c.iso3}.json`).catch(() => null);
+    const cl = p && Object.values(p.sections).flat().find(x => x.id === c.uhc.claim);
+    const src = cl && p.sources?.find(s => s.id === cl.source_id);
+    return { text: cl ? cl.statement : "", href: c.uhc.topic ? (src?.url || "") : `#${c.iso3.toLowerCase()}` };
+  };
+  if (!grState.iso3) grState.iso3 = (countries.find(c => c.iso3 === "CHE") || countries.find(c => c.uhc) || countries[0])?.iso3;
+
+  // Since adoption: growth above inflation, country against the US over the same years.
+  const since = countries.filter(c => c.uhc && c.iso3 !== BASELINE).map(c => {
+    const w = grWindow(c.m, c.uhc.year);
+    if (!w || w.y1 - w.y0 < 5 || !us) return null;
+    const uw = grWindow(us.m, w.y0, w.y1);
+    if (!uw || uw.y0 !== w.y0 || uw.y1 !== w.y1) return null;
+    return { c, w, s: grStats(c.m, w), u: grStats(us.m, uw) };
+  }).filter(Boolean).sort((a, b) => a.c.uhc.year - b.c.uhc.year);
+  const maxR = Math.max(...since.flatMap(x => [x.s.real, x.u.real]).filter(v => v != null).map(Math.abs), 1);
+  const link = c => profiles.has(c.iso3) ? `<a href="#${c.iso3.toLowerCase()}">${esc(c.name)}</a>` : esc(c.name);
+
+  // Last ten years, every country.
+  const last = countries.map(c => {
+    const latest = grWindow(c.m, 0);
+    if (!latest) return null;
+    const w = grWindow(c.m, latest.y1 - 10, latest.y1);
+    return w && w.y1 - w.y0 >= 5 ? { c, w, s: grStats(c.m, w) } : null;
+  }).filter(Boolean).sort((a, b) => (b.s.real ?? -99) - (a.s.real ?? -99));
+
+  view.innerHTML = `<article style="display:grid;gap:2.25rem">
+    <div class="country-head">
+      <span class="label">Cost growth · official statistics</span>
+      <h2>How fast health costs have grown</h2>
+      <div class="model">Health spending per person has risen in every country, as it has in the US. This page compares that rise with general inflation and with the growth of the whole economy, for each country, from the year it moved to universal coverage and over the last ten years. Spending that grows faster than prices is buying more or costlier care; spending that grows faster than the economy takes a larger share of national income.</div>
+    </div>
+
+    <section style="display:grid;gap:.8rem">
+      <h3 style="font-size:1.45rem">Since each country's move to universal coverage</h3>
+      <p style="margin:0;max-width:46rem">Growth of health spending per person above inflation, per year, from the adoption year (or the first year with data) to the latest year, against the US over exactly the same years. The US has no universal coverage, so it shows what happened without the change.</p>
+      <div class="gr-key"><span style="--c:${GR_COLORS.health}">Country</span><span style="--c:${GR_COLORS.us}">United States, same years</span></div>
+      <div class="gr-bars">${since.map(x => `<div class="gr-bar"><span class="name">${link(x.c)} <span class="caption">${x.w.y0}–${x.w.y1}${x.w.y0 !== x.c.uhc.year ? ` (adopted ${x.c.uhc.year})` : ""}</span></span>
+        <span class="track" role="img" aria-label="${esc(x.c.name)} ${pct(x.s.real)} a year above inflation; US ${pct(x.u.real)}">
+          <i style="width:${(Math.max(0, x.s.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.health}"></i>
+          <i style="width:${(Math.max(0, x.u.real) / maxR * 100).toFixed(1)}%;background:${GR_COLORS.us}"></i></span>
+        <span class="mono">${pct(x.s.real)} / yr<br>US ${pct(x.u.real)} / yr</span></div>`).join("") || '<p class="empty">No country has both an adoption year and a long enough series yet.</p>'}</div>
+      <p class="caption" style="margin:0">Adoption years come from verified statements in each country's profile; countries without one are left out until research adds it. Growth above inflation is health spending per person in national currency divided by the consumer price index. Atlas arithmetic from the statistics below.</p>
+    </section>
+
+    <section style="display:grid;gap:.8rem">
+      <h3 style="font-size:1.45rem">One country at a time</h3>
+      <div class="sp-controls">
+        <label class="label" for="gr-country">Country</label>
+        <select id="gr-country" class="country-filter" style="max-width:18rem">${countries.slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.iso3}">${esc(c.name)}${c.uhc ? ` (${c.uhc.year})` : ""}</option>`).join("")}</select>
+        <div class="dp-seg" role="group" aria-label="From">
+          <button type="button" data-f="uhc">Since universal coverage</button>
+          <button type="button" data-f="2000">Since 2000</button>
+          <button type="button" data-f="10">Last 10 years</button>
+        </div>
+      </div>
+      <p id="gr-note" style="margin:0;max-width:48rem"></p>
+      <div class="gr-key"><span style="--c:${GR_COLORS.health}">Health spending per person</span><span style="--c:${GR_COLORS.cpi}">Consumer prices (inflation)</span><span style="--c:${GR_COLORS.gdp}">GDP per person</span><span class="dash" style="--c:${GR_COLORS.us}">US health spending per person</span></div>
+      <div class="gr-chart" id="gr-chart"></div>
+      <div class="gr-stats" id="gr-stats"></div>
+    </section>
+
+    <section style="display:grid;gap:.6rem">
+      <h3 style="font-size:1.45rem">The last ten years, every country</h3>
+      <p style="margin:0;max-width:46rem">Average yearly growth over each country's latest ten years of data, sorted by growth above inflation. "Faster than the economy" is how much faster health spending per person grew than GDP per person each year; a positive figure means health took a growing share of national income.</p>
+      <div class="rank-table"><table style="min-width:44rem">
+        <thead><tr><th style="text-align:left">Country</th><th>Years</th><th>Health spending per person</th><th>Inflation</th><th>GDP per person</th><th>Health above inflation</th><th>Faster than the economy</th><th>Share of GDP</th></tr></thead>
+        <tbody>${last.map(x => `<tr class="${x.c.iso3 === BASELINE ? "is-us" : ""}"><td style="text-align:left">${link(x.c)}</td><td class="mono">${x.w.y0}–${x.w.y1}</td><td class="mono">${pct(x.s.h)}</td><td class="mono">${pct(x.s.c)}</td><td class="mono">${pct(x.s.g)}</td><td class="mono"><b>${pct(x.s.real)}</b></td><td class="mono">${pct(x.s.excess)}</td><td class="mono">${x.s.share0 != null && x.s.share1 != null ? `${x.s.share0.toFixed(1)}% → ${x.s.share1.toFixed(1)}%` : "–"}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="caption" style="margin:0">${esc(countries[0]?.ind.cost_growth.note || "")} Source: ${esc(countries[0]?.ind.cost_growth.source || "")} Growth rates are atlas arithmetic. Where inflation is very high (for example Argentina) nominal figures are large; compare the column above inflation.</p>
+    </section></article>`;
+
+  const sel = document.getElementById("gr-country");
+  sel.value = grState.iso3;
+  sel.addEventListener("change", () => { grState.iso3 = sel.value; drawOne(); });
+  view.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { grState.from = b.dataset.f; drawOne(); }));
+
+  async function drawOne() {
+    view.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === grState.from)));
+    const c = countries.find(x => x.iso3 === grState.iso3);
+    const latest = grWindow(c.m, 0);
+    const from = grState.from === "uhc" ? (c.uhc ? c.uhc.year : 0) : grState.from === "2000" ? 2000 : (latest ? latest.y1 - 10 : 0);
+    const w = grWindow(c.m, from);
+    const note = document.getElementById("gr-note");
+    const chart = document.getElementById("gr-chart");
+    const stats = document.getElementById("gr-stats");
+    if (!w) { chart.innerHTML = '<p class="empty">Not enough data for this period.</p>'; stats.innerHTML = ""; note.textContent = ""; return; }
+    const ct = await claimText(c);
+    note.innerHTML = grState.from === "uhc"
+      ? (c.uhc ? `<b>${c.uhc.year}:</b> ${esc(c.uhc.label)}.${w.y0 !== c.uhc.year ? ` The series starts in ${w.y0}.` : ""} <span class="caption">${esc(ct.text)}${/^(#|https:\/\/)/.test(ct.href) ? ` <a href="${esc(ct.href)}"${ct.href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>Source</a>.` : ""}</span>`
+        : `No verified adoption year for ${esc(c.name)} yet; shown from the first year with data, ${w.y0}.`)
+      : `${w.y0} to ${w.y1}.`;
+    const idx = (k, m, ys) => ys.map(y => ({ y, v: m.get(y)[k] / m.get(w.y0)[k] * 100 }));
+    const lines = [
+      { key: "h", color: GR_COLORS.health, label: "Health", pts: idx("h", c.m, w.ys) },
+      { key: "c", color: GR_COLORS.cpi, label: "Prices", pts: idx("c", c.m, w.ys) },
+      { key: "g", color: GR_COLORS.gdp, label: "GDP", pts: idx("g", c.m, w.ys) },
+    ];
+    if (us && c.iso3 !== BASELINE) {
+      const uw = grWindow(us.m, w.y0, w.y1);
+      if (uw && uw.y0 === w.y0) lines.push({ key: "us", color: GR_COLORS.us, label: "US health", dash: true, pts: idx("h", us.m, uw.ys) });
+    }
+    const W = Math.max(320, chart.clientWidth - 24), H = 300, pad = { l: 44, r: 78, t: 10, b: 26 };
+    const xs = w.ys, vmax = Math.max(...lines.flatMap(l => l.pts.map(p => p.v))), vmin = Math.min(100, ...lines.flatMap(l => l.pts.map(p => p.v)));
+    const X = y => pad.l + (y - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - pad.l - pad.r);
+    const Y = v => pad.t + (1 - (v - vmin) / (vmax - vmin || 1)) * (H - pad.t - pad.b);
+    const step = (vmax - vmin) > 1500 ? 500 : (vmax - vmin) > 600 ? 200 : (vmax - vmin) > 250 ? 100 : (vmax - vmin) > 100 ? 50 : 20;
+    let grid = "";
+    for (let v = Math.ceil(vmin / step) * step; v <= vmax; v += step) grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6edf5"/><text x="${pad.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    const span = xs[xs.length - 1] - xs[0], ystep = span > 30 ? 10 : span > 12 ? 5 : 2;
+    let xt = "";
+    for (let y = Math.ceil(xs[0] / ystep) * ystep; y <= xs[xs.length - 1]; y += ystep) xt += `<text x="${X(y)}" y="${H - 6}" text-anchor="middle">${y}</text>`;
+    const ends = lines.map(l => ({ l, y: Y(l.pts[l.pts.length - 1].v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.name)}, ${w.y0} = 100: ${lines.map(l => `${l.label} ${Math.round(l.pts[l.pts.length - 1].v)}`).join(", ")}">
+      ${grid}<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="#b7c4d4"/>${xt}
+      ${lines.map(l => `<polyline fill="none" stroke="${l.color}" stroke-width="2.5" ${l.dash ? 'stroke-dasharray="6 4"' : ""} points="${l.pts.map(p => `${X(p.y).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ")}"><title>${esc(l.label)}</title></polyline>
+        ${l.pts.map(p => `<circle cx="${X(p.y).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5" fill="transparent"><title>${esc(l.label)} ${p.y}: ${Math.round(p.v)} (${w.y0} = 100)</title></circle>`).join("")}`).join("")}
+      ${ends.map(e => `<text class="lbl" x="${W - pad.r + 6}" y="${e.y + 4}" style="fill:${e.l.color}">${esc(e.l.label)} ${Math.round(e.l.pts[e.l.pts.length - 1].v)}</text>`).join("")}
+      <text x="${pad.l}" y="${pad.t + 2}" dy="10">${w.y0} = 100</text></svg>`;
+    const s = grStats(c.m, w);
+    const realLine = c.m.get(w.y0).real != null && c.m.get(w.y1).real != null ? `<div><b>${"$" + Math.round(c.m.get(w.y0).real).toLocaleString("en-US")} → $${Math.round(c.m.get(w.y1).real).toLocaleString("en-US")}</b><span>Real spending per person, 2020 PPP dollars (OECD)</span></div>` : "";
+    stats.innerHTML = `
+      <div><b>${s.mult.toFixed(1)}×</b><span>Health spending per person, ${w.y0}–${w.y1} (national currency)</span></div>
+      <div><b>${s.cmult.toFixed(1)}×</b><span>Consumer prices over the same years</span></div>
+      <div><b>${pct(s.real)} / yr</b><span>Health spending growth above inflation</span></div>
+      <div><b>${pct(s.excess)} / yr</b><span>Faster than GDP per person</span></div>
+      <div><b>${s.share0 != null ? s.share0.toFixed(1) + "%" : "–"} → ${s.share1 != null ? s.share1.toFixed(1) + "%" : "–"}</b><span>Health spending, share of GDP</span></div>
+      ${realLine}`;
+  }
+  drawOne();
+}
+
 // Drug prices (#drugs): data/drug_prices/latest.json, built by scripts/fetch_drug_prices.py.
 const DP_COUNTRIES = [["USA", "United States"], ["CAN", "Canada (BC)"], ["JPN", "Japan"], ["FRA", "France"], ["AUS", "Australia"], ["GBR", "UK (England)"], ["CHE", "Switzerland"], ["NLD", "Netherlands (max.)"]];
 const DP_MEASURES = [
@@ -1381,6 +1574,7 @@ const STORY = [
   { id: "RESEARCH", hash: "research", label: "How the US could get there", menu: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
   { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
   { id: "SPENDING", hash: "spending", label: "Where the money goes", group: "Evidence", blurb: "Hospitals, doctors, pharmacies, nursing homes and administration: what each receives, and where the extra US dollars go." },
+  { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
   { id: "ACCESS", hash: "access", label: "Access", group: "Evidence", blurb: "Waiting times, unmet need and care skipped because of cost." },
   { id: "WORKFORCE", hash: "workforce", label: "Doctors and nurses", group: "Evidence", blurb: "How many there are, how they are paid and where they trained." },
   { id: "DRUGS", hash: "drugs", label: "Drug prices", group: "Evidence", blurb: "What the same specialty medicine costs in each country, from official price lists." },
@@ -1522,6 +1716,7 @@ const PAGES = {
   RESEARCH: (index, h) => renderResearch(index, h.slice(9)),
   FINANCING: index => renderFinancing(index),
   SPENDING: index => renderSpending(index),
+  GROWTH: index => renderGrowth(index),
   ACCESS: index => renderTopic("ACCESS", index),
   WORKFORCE: index => renderTopic("WORKFORCE", index),
   DRUGS: () => renderDrugs(),

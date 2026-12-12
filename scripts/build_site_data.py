@@ -118,10 +118,15 @@ def main() -> None:
 
     # Same data as one script file, so the site also works when index.html is
     # opened straight from disk (browsers block fetch() on file:// pages).
+    # Adoption years for the Cost growth page, each tied to a verified profile claim.
+    uhc = ROOT / "config" / "uhc_years.json"
+    uhc_years = json.loads(uhc.read_text(encoding="utf-8")) if uhc.exists() else {"countries": {}}
+    (OUT / "uhc_years.json").write_text(json.dumps(uhc_years, ensure_ascii=False) + "\n", encoding="utf-8")
+
     scores = DATA / "scores.json"
     if scores.exists():
         shutil.copy(scores, OUT / "scores.json")
-    bundle = {"data/index.json": index, "data/research.json": research}
+    bundle = {"data/index.json": index, "data/research.json": research, "data/uhc_years.json": uhc_years}
     if scores.exists():
         bundle["data/scores.json"] = json.loads(scores.read_text(encoding="utf-8"))
     for f in sorted(OUT.glob("*/*.json")):

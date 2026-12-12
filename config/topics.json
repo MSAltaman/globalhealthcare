@@ -183,6 +183,28 @@
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
+    },
+    "uhc-history": {
+      "title": "When each country moved to universal coverage",
+      "question": "In what year did each country establish universal (or compulsory, population-wide) health coverage, by which law or reform, and were there earlier or later milestones that completed it?",
+      "blueprint_part": 1,
+      "indicators": [],
+      "find": [
+        "The year universal or compulsory population-wide coverage was established, and the law or reform that did it (name and year).",
+        "Where coverage was reached in stages, the year it became universal and, in a second claim, the main earlier or later milestone.",
+        "Where a country has not reached universal coverage, a claim saying so if a source states it.",
+        "Claims here are neutral facts: use valence neutral; the strength/weakness balance rule does not apply to this topic.",
+        "One or two claims per country; prefer a claim that states the year in the same sentence as the event."
+      ],
+      "preferred_sources": [
+        "European Observatory Health Systems in Transition reviews and Health System Summaries",
+        "WHO and Asia Pacific Observatory country reviews; PAHO country reports",
+        "Commonwealth Fund International Health Care System Profiles",
+        "Peer-reviewed histories of universal coverage (e.g. Lancet, Health Policy, Health Systems & Reform)",
+        "National health ministry or insurance fund history pages"
+      ],
+      "max_claims_per_country": 2,
+      "max_cross_country_claims": 4
     }
   },
   "queue": [
@@ -199,6 +221,59 @@
       "status": "done",
       "note": "Runs 1-3 done 2026-12-11. Run 3 added 16 claims and the full report. Gaps remain (physician margins, CVS/Cigna/Elevance segments, FTC PBM reports, peer overhead caps); see report section 11.",
       "branch": "claude/topic-trackb-05"
+    },
+    {
+      "id": "uhc-history-1",
+      "topic": "uhc-history",
+      "countries": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "GBR",
+        "GRC",
+        "HRV",
+        "HUN",
+        "ISL",
+        "LTU",
+        "LUX",
+        "LVA",
+        "MLT",
+        "NLD",
+        "POL",
+        "PRT",
+        "ROU",
+        "SVK",
+        "SWE",
+        "TUR"
+      ],
+      "status": "open",
+      "note": "Adoption years for the Cost growth page (config/uhc_years.json), Europe. Queued 2026-12-11."
+    },
+    {
+      "id": "uhc-history-2",
+      "topic": "uhc-history",
+      "countries": [
+        "ARG",
+        "CAN",
+        "CHL",
+        "CHN",
+        "CRI",
+        "CUB",
+        "KOR",
+        "MEX",
+        "NZL",
+        "PAN",
+        "PER",
+        "SGP",
+        "TWN",
+        "URY"
+      ],
+      "status": "open",
+      "note": "Adoption years for the Cost growth page (config/uhc_years.json), Americas, Asia-Pacific and others. Queued 2026-12-11."
     },
     {
       "id": "trackb-03b",

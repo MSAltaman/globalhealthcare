@@ -3,14 +3,14 @@
   "title": "Financing design: which taxes, and who pays more",
   "question": "If the US replaced most private premiums and out-of-pocket costs with public financing, which revenue sources could raise the money, who would pay more and who would pay less than today, and what do peer countries and the evidence show about the economic effects of each choice?",
   "blueprint_part": 8,
-  "status": "draft",
+  "status": "verified",
   "updated": "2026-12-11",
   "indicators": [],
   "sections": {
     "cross_country": [
       {
         "id": "ALL-financing_design-001",
-        "statement": "A 2019 discussion paper reviewing payroll tax studies found that employer social security contributions were on average passed through to wages at 103% where contributions were clearly linked to benefits, but at only 15% where that link was weak.",
+        "statement": "A review of payroll tax studies found that employer social security contributions were on average passed through to wages at 103% where contributions were strongly linked to benefits, but at only 15% where that link was weak.",
         "valence": "neutral",
         "source_id": "bozio-iza-12502",
         "locator": {
@@ -24,8 +24,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -47,13 +48,14 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
         "id": "USA-financing_design-002",
-        "statement": "Private businesses financed 18% of US health spending in 2024 ($967.4 billion), and state and local governments 16% ($859.7 billion); of spending on employer-sponsored private insurance, employers paid 72% and households 28%.",
+        "statement": "Private businesses financed 18% of US health spending in 2024 ($967.4 billion), and state and local governments 16% ($859.7 billion); of spending on employer-sponsored private insurance, private employers paid 72% and households 28%.",
         "valence": "neutral",
         "data_year": 2024,
         "source_id": "cms-nhe-highlights",
@@ -68,29 +70,30 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
+          "supports": "pass",
           "checked_on": "2026-12-11"
         }
       },
       {
         "id": "USA-financing_design-003",
-        "statement": "Treasury estimates that excluding employer contributions for health insurance premiums and medical care from income tax costs $295.7 billion in fiscal year 2026 ($279.2 billion in 2025), rising to $474.0 billion in 2035.",
+        "statement": "A December 2025 table from the US Treasury's Office of Tax Analysis gives $279.2 billion for 2025, $295.7 billion for 2026 and $3.8 trillion for 2026-2035 for the exclusion of employer contributions for medical insurance premiums and medical care.",
         "valence": "neutral",
         "data_year": 2026,
         "source_id": "treasury-te-fy2027",
         "locator": {
           "section": "Full text",
-          "page": 25,
-          "char_start": 150155,
-          "char_end": 150604,
-          "passage_sha256": "a27ca1ac65f418ff35e15307168787b3b4accb145b71a784b83e04b79cb74fd7",
-          "head_sha256": "d7b1beb8e361ed8641195168e238e7bcf09ae7357b8013a98a7507165499d88a",
+          "page": 32,
+          "char_start": 197888,
+          "char_end": 198146,
+          "passage_sha256": "10b55637db172610c37eea328e642c733ce79206dc98d984a0ed8d6f02e7fa93",
+          "head_sha256": "070a24e5fcc4a5eec01f4602180b7e9b74afbbad10b171f1388d4fd6fc435ef6",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
@@ -108,8 +111,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
@@ -128,8 +132,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
@@ -148,33 +153,35 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
         "id": "USA-financing_design-007",
-        "statement": "The Committee for a Responsible Federal Budget estimated in 2020 that Medicare for All would likely raise federal costs by $25 trillion to $35 trillion over ten years, and that raising $30 trillion would take a combination of measures equivalent to, for example, a 32% payroll tax, a 25% income surtax, a 42% value-added tax or a $7,500 per person mandatory public premium.",
+        "statement": "In an update to its 2019 analysis, the Committee for a Responsible Federal Budget estimated that Medicare for All would likely raise federal costs by $25 trillion to $35 trillion over ten years, and that raising $30 trillion would likely take a combination of approaches equivalent to, for example, a 32% payroll tax, a 25% income surtax, a 42% value-added tax or a $7,500 per person mandatory public premium.",
         "valence": "neutral",
         "data_year": 2020,
         "source_id": "crfb-m4a-2020",
         "locator": {
           "section": "Full text",
-          "char_start": 915,
+          "char_start": 753,
           "char_end": 1491,
-          "passage_sha256": "d77ce89f7ef6167e8ee2cc0d8ae78571504f6fe04ef9c7c3a927361941bd6031",
-          "head_sha256": "5cf4f0a73cb329209a13259a0f18b3a89880d2aae3bba88f1f92a47245979a01",
+          "passage_sha256": "6a04846877404c5d2474b8718b52d783101fa621be2265715bca1b99c2b96f84",
+          "head_sha256": "a8e6fd139c900443becff99358e6dc2b115ec091f33b56b7787fff0407080bc1",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
         "id": "USA-financing_design-008",
-        "statement": "CRFB reports a Penn Wharton Budget Model finding that Medicare for All would lower GDP in 2030 by 7.3% if financed by a payroll tax, 5.9% if deficit financed and 2.3% if financed by premiums; CRFB judges doubling income tax rates the most progressive option and says a mandatory public premium could be modestly regressive relative to the added spending.",
+        "statement": "A Penn Wharton Budget Model analysis found that Medicare for All would lower GDP in 2030 by 7.3% if financed by a payroll tax, 5.9% if deficit financed and 2.3% if financed by premiums. Among the financing options, doubling income tax rates would be the most progressive, and a mandatory public premium could be modestly regressive relative to the added spending.",
         "valence": "neutral",
         "data_year": 2020,
         "source_id": "crfb-m4a-2020",
@@ -188,13 +195,14 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
         "id": "USA-financing_design-009",
-        "statement": "Oregon's Universal Health Plan Governance Board projected in 2026 that a universal plan could cover all residents in 2032 for about $77.7 billion a year, against $78.3 billion under the current system, with new financing mainly from an employer payroll tax and a household contribution; under its five revenue models most households were expected to pay less than now.",
+        "statement": "The Oregon board's conservative actuarial estimates for 2032 put the cost of a universal health plan covering all residents at about $77.7 billion a year, against $78.3 billion projected for the current system; the main new financing would be an employer payroll tax and a household contribution, and across five revenue models most households are expected to pay less than now.",
         "valence": "neutral",
         "source_id": "oregon-uhpgb-2026",
         "locator": {
@@ -208,8 +216,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
@@ -228,13 +237,14 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       },
       {
         "id": "USA-financing_design-011",
-        "statement": "In January 2015 Vermont officials reported that paying for Green Mountain Care, the state's planned public health plan, would have required an 11.5% payroll tax on all Vermont businesses plus an income-based public premium of up to 9.5% of income.",
+        "statement": "A presentation dated January 2015 said that paying for Vermont's Green Mountain Care would have required an 11.5% payroll tax on all Vermont businesses plus an income-based public premium of up to 9.5% of income.",
         "valence": "neutral",
         "data_year": 2015,
         "historical": true,
@@ -250,8 +260,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -272,8 +283,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -294,8 +306,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -315,15 +328,16 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
     "CHE": [
       {
         "id": "CHE-financing_design-001",
-        "statement": "Private households are the main financers of Swiss health care: in 2024 they paid 21.3% of health costs out of pocket and 40.7% indirectly, mainly through health insurance premiums; most of the remaining 31.3% was covered by the public sector, chiefly the cantons (Federal Statistical Office).",
+        "statement": "Private households are the main financers of Swiss health care: in 2024 they paid 21.3% of health costs out of pocket and 40.7% indirectly, mainly through health insurance premiums; most of the remaining 31.3% was covered by the public sector, notably the cantons.",
         "valence": "neutral",
         "data_year": 2024,
         "source_id": "bfs-costs-2024",
@@ -337,15 +351,16 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
     "CAN": [
       {
         "id": "CAN-financing_design-001",
-        "statement": "CIHI estimated that the public sector would account for 71% of Canada's total health spending in 2026; private funding consists mainly of spending by households and private insurance firms.",
+        "statement": "Canada's public sector was estimated to account for 71% of total health spending in 2026; private funding consists mainly of spending by households and private insurance firms.",
         "valence": "neutral",
         "data_year": 2026,
         "source_id": "cihi-nhex-2026-snap",
@@ -359,15 +374,16 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
     "GBR": [
       {
         "id": "GBR-financing_design-001",
-        "statement": "In the UK Health Accounts, government financing (NHS, local authorities and other public bodies) paid for 81.3% of UK health spending in 2025, about £280 billion, up from 73.1% in 1997 and 78.9% in 2019.",
+        "statement": "Government expenditure (the NHS, local authorities and other public bodies) paid for 81.3% of UK health spending in 2025, about £280 billion, up from 73.1% in 1997 and 78.9% in 2019.",
         "valence": "neutral",
         "data_year": 2025,
         "source_id": "ons-ukha-2025",
@@ -381,8 +397,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -397,15 +414,16 @@
           "section": "Full text",
           "page": 2,
           "char_start": 3020,
-          "char_end": 3238,
-          "passage_sha256": "7143bee1c8f02a41c27a53fc7c3aeb8688152b7b1ae97880562b5f02ebd914c5",
+          "char_end": 3287,
+          "passage_sha256": "b20939f2f4fd5c8327cdfbc6a09ec4a200ccd1b35a7d30589d34173a9fd06e08",
           "head_sha256": "081221bbce02da333f11b407e01f416703585ad04150abd69898f7d0fa466de6",
           "head_len": 32
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ],
@@ -426,8 +444,9 @@
         },
         "verification": {
           "passage_found": "pass",
-          "supports": "pending",
-          "checked_on": "2026-12-11"
+          "supports": "pass",
+          "checked_on": "2026-12-11",
+          "checked_by": "Claude Opus support review"
         }
       }
     ]
@@ -620,5 +639,10 @@
       "accessed": "2026-12-11"
     }
   ],
-  "changelog": []
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "note": "trackb-06: 20 claims added (11 USA, 8 peer countries, 1 cross-country); report written."
+    }
+  ]
 }

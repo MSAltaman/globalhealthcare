@@ -1,0 +1,14 @@
+# Pinned versions for every environment that runs the research scripts:
+# the GitHub workflow (site.yml), the Google Cloud runner (agent/requirements.txt
+# must pin the same versions; a test checks this) and the Claude scheduled task.
+# pypdf and beautifulsoup4 decide the extracted source text that every claim's
+# anchor fingerprints, so a different version can break anchors. Change these
+# only together with a re-verification sweep (scripts/verify_claims.py).
+pypdf==6.17.0
+beautifulsoup4==4.15.0
+requests==2.34.2
+jsonschema==4.26.0
+pytest==9.1.1
+markdown==3.11
+sqlglot==30.40.0
+duckdb==2.0.1

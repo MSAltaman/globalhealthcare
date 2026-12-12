@@ -10,6 +10,7 @@ passage is still there and unchanged. Cached source text lives in .cache/
 
 CLI:
   python scripts/sourcetext.py fetch <source_id> <url>
+  python scripts/sourcetext.py cache <source_id> <local file>   (an official copy John attached)
   python scripts/sourcetext.py locate <source_id> < passage.txt
       -> prints {"char_start": .., "char_end": .., "passage_sha256": ".."}
 """
@@ -79,15 +80,54 @@ def cache_path(source_id: str) -> Path:
     return CACHE / f"{source_id}.txt"
 
 
+def extractor_id(content: bytes, content_type: str, url: str) -> str:
+    """Name and version of the library that turns this document into text.
+
+    Claims record it when anchored (locator.extracted_with), so a passage that
+    stops matching can be told apart from a source that really changed: a
+    different pypdf or beautifulsoup4 version extracts slightly different text.
+    """
+    from importlib.metadata import version
+
+    ct = (content_type or "").lower()
+    if "pdf" in ct or url.lower().endswith(".pdf") or content[:5] == b"%PDF-":
+        return f"pypdf {version('pypdf')}"
+    return f"beautifulsoup4 {version('beautifulsoup4')}"
+
+
+def _write_cache(source_id: str, text: str, extractor: str) -> None:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cache_path(source_id).write_text(text, encoding="utf-8")
+    (CACHE / f"{source_id}.meta.json").write_text(json.dumps({"extracted_with": extractor}), encoding="utf-8")
+
+
+def extracted_with(source_id: str) -> str | None:
+    """The extractor recorded when this source's cached text was made, if known."""
+    p = CACHE / f"{source_id}.meta.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("extracted_with")
+    except (OSError, ValueError):
+        return None
+
+
+def cache_file(source_id: str, path: str) -> str:
+    """Cache a source from a local file (an official copy attached by John when
+    the site refuses automated downloads). Returns normalized text."""
+    content = Path(path).read_bytes()
+    text = normalize(extract_text(content, "", path))
+    _write_cache(source_id, text, extractor_id(content, "", path))
+    return text
+
+
 def fetch(source_id: str, url: str, timeout: int = 60) -> str:
     """Download a source, normalize it, cache it. Returns normalized text."""
     import requests
 
     resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
-    text = normalize(extract_text(resp.content, resp.headers.get("content-type", ""), url))
-    CACHE.mkdir(parents=True, exist_ok=True)
-    cache_path(source_id).write_text(text, encoding="utf-8")
+    ct = resp.headers.get("content-type", "")
+    text = normalize(extract_text(resp.content, ct, url))
+    _write_cache(source_id, text, extractor_id(resp.content, ct, url))
     return text
 
 
@@ -164,6 +204,11 @@ def _main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[0] == "fetch":
         text = fetch(argv[1], argv[2])
         print(json.dumps({"source_id": argv[1], "chars": len(text), "content_sha256": sha256(text)}))
+        return 0
+    if len(argv) == 3 and argv[0] == "cache":
+        text = cache_file(argv[1], argv[2])
+        print(json.dumps({"source_id": argv[1], "chars": len(text), "content_sha256": sha256(text),
+                          "extracted_with": extracted_with(argv[1])}))
         return 0
     if len(argv) == 2 and argv[0] == "locate":
         text = load(argv[1])

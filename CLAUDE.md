@@ -122,6 +122,16 @@ countries in its prompt (default 3).
      site itself is refusing automated access and allowlisting will not help:
      in the pull request, list the source's title and URL so John can
      download it in a browser and attach it to the Healthcare Project.
+     Once attached, cache the official file with
+     `python scripts/sourcetext.py cache <source_id> <file>` and keep `url`
+     as the official address.
+   - **Exception, under review (John, 2026-12-12):** ecoi.net copies of
+     European Observatory HiT reviews are accepted for now. Say so in the
+     source's `funding_note`; prefer the official file whenever it downloads.
+   - Install packages with `pip install -r requirements.txt`. Its pinned
+     pypdf and beautifulsoup4 versions decide the extracted text that every
+     anchor fingerprints; a different version can break anchors.
+     `anchor.py` records the version in `locator.extracted_with`.
 6. **Save progress as you go.** Work on branch `claude/research-<iso3>`.
    Commit and push after the sources are downloaded and again after every
    section's claims are anchored (`git push -u origin claude/research-<iso3>`).

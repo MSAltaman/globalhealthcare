@@ -126,7 +126,10 @@ def main() -> None:
     scores = DATA / "scores.json"
     if scores.exists():
         shutil.copy(scores, OUT / "scores.json")
-    bundle = {"data/index.json": index, "data/research.json": research, "data/uhc_years.json": uhc_years}
+    plan_path = ROOT / "config" / "research_plan.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {"track_b": []}
+    (OUT / "research_plan.json").write_text(json.dumps(plan, ensure_ascii=False) + "\n", encoding="utf-8")
+    bundle = {"data/index.json": index, "data/research.json": research, "data/uhc_years.json": uhc_years, "data/research_plan.json": plan}
     if scores.exists():
         bundle["data/scores.json"] = json.loads(scores.read_text(encoding="utf-8"))
     for f in sorted(OUT.glob("*/*.json")):

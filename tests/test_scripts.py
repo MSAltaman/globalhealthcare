@@ -237,3 +237,19 @@ def test_uhc_years_rest_on_verified_claims():
         assert c, f"{iso3}: claim {e['claim']} not found"
         assert c["verification"]["passage_found"] == "pass" and c["verification"]["supports"] == "pass", f"{iso3}: {e['claim']} not verified"
         assert str(e["year"]) in c["statement"], f"{iso3}: {e['year']} not in {e['claim']}"
+
+
+def test_research_highlights_rest_on_verified_claims():
+    """Each headline figure on the US options page names a verified claim that contains it."""
+    plan = json.loads((ROOT / "config" / "research_plan.json").read_text(encoding="utf-8"))
+    for step in plan["track_b"]:
+        for h in step.get("highlights", []):
+            if "claim" not in h:
+                continue
+            doc = json.loads((ROOT / "data" / "topics" / f"{h['topic']}.json").read_text(encoding="utf-8"))
+            c = {c["id"]: c for cs in doc["sections"].values() for c in cs}.get(h["claim"])
+            assert c, f"{h['claim']} not found"
+            assert c["verification"]["passage_found"] == "pass" and c["verification"]["supports"] == "pass", h["claim"]
+            parts = h.get("arithmetic") or [h["value"].lstrip("~$").rstrip("B")]  # atlas arithmetic: each input must be in the claim
+            for part in parts:
+                assert part in c["statement"], f"{part} not in {h['claim']}"

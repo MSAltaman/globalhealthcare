@@ -205,9 +205,53 @@
       ],
       "max_claims_per_country": 2,
       "max_cross_country_claims": 4
+    },
+    "standardization": {
+      "kind": "investigation",
+      "title": "What standard prices and standard billing actually save",
+      "question": "How much have standard prices (one fee schedule or rate for all payers) and standard billing and claims processing actually reduced health spending or administrative cost, in the US and in peer countries, and how far do the models that project such savings agree with what has been measured?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-01b-standardization.md",
+      "report": "docs/research/trackb-01b-standardization.md",
+      "label": "Track B, investigation 1b",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-03-price-level.md",
+        "docs/research/trackb-05-money-flows.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: measured savings from standard electronic transactions, billing and insurance-related cost studies, simplification models, all-payer and capped prices, peer countries with one set of rules across many payers, measured against modelled"
+      ],
+      "preferred_sources": [
+        "CMS, GAO, CBO, MedPAC, HHS, state agencies (Maryland HSCRC, Washington HCA, Colorado Division of Insurance)",
+        "Peer-reviewed studies of billing and insurance-related costs and administrative simplification",
+        "CAQH Index (industry-funded, noted), KFF, Commonwealth Fund, RAND, Urban Institute, Brookings, AEI (stance noted)",
+        "European Observatory, Asia Pacific Observatory, OECD and national ministries for Japan, Germany, France and Switzerland"
+      ],
+      "max_claims_per_country": 3,
+      "max_claims_by_section": {
+        "USA": 12
+      },
+      "max_cross_country_claims": 4,
+      "max_claims_per_run": 18
     }
   },
   "queue": [
+    {
+      "id": "trackb-01b",
+      "topic": "standardization",
+      "countries": [
+        "USA",
+        "JPN",
+        "DEU",
+        "FRA",
+        "CHE"
+      ],
+      "status": "open",
+      "note": "Short investigation, one run. Checks Track B 01's modelled administrative savings against measured results."
+    },
     {
       "id": "trackb-05",
       "topic": "money-flows",

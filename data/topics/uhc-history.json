@@ -4,7 +4,7 @@
   "question": "In what year did each country establish universal (or compulsory, population-wide) health coverage, by which law or reform, and were there earlier or later milestones that completed it?",
   "blueprint_part": 1,
   "status": "verified",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "indicators": [],
   "sections": {
     "cross_country": [],
@@ -1038,6 +1038,248 @@
         "historical": true,
         "data_year": 2009
       }
+    ],
+    "ARG": [
+      {
+        "id": "ARG-uhc_history-001",
+        "statement": "A 2026 Gaceta Sanitaria article by Torres says Argentina's first health minister, Ramón Carrillo, intended in the 1940s to bring the beneficiaries and resources of the obras sociales (social health insurers) into one public system, and that a later Sistema Nacional Integrado de Salud, set up about 20 years afterwards, aimed to give the whole population equal access but did not manage to integrate the union-run obras sociales.",
+        "valence": "neutral",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Discussion, reform attempts",
+          "page": 3,
+          "char_start": 15597,
+          "char_end": 16199,
+          "passage_sha256": "aa4ebb095e6f6fb02de689f4292c2414e796f60b18d70bef2f4f92b64640b0a3",
+          "head_sha256": "7f0a0c0372a0a5cc76a7418139829273d635a089b096b34545fb3a4e789eeaa4",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 1940,
+        "historical": true
+      },
+      {
+        "id": "ARG-uhc_history-002",
+        "statement": "Torres (2026) describes the national health insurance project of Aldo Neri, health minister under Raúl Alfonsín after the return to democracy, as another failed integrating reform, defeated by strong union opposition.",
+        "valence": "neutral",
+        "source_id": "gaceta-torres-2026",
+        "locator": {
+          "section": "Discussion, reform attempts",
+          "page": 3,
+          "char_start": 16200,
+          "char_end": 16480,
+          "passage_sha256": "a30a473c5105eb49056735b856407454c47fdce6d05057affaff1223ee7aa72e",
+          "head_sha256": "88272f0b11d47c0d19eaaa117166d888a8e3a954a2f45ac6db14f2cfbb14d549",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 1983,
+        "historical": true
+      }
+    ],
+    "CHL": [
+      {
+        "id": "CHL-uhc_history-001",
+        "statement": "A 2025 study in the Revista Panamericana de Salud Pública says the literature agrees on three main institutional milestones in Chile's health system: the Compulsory Workers' Insurance Fund (1924), the National Health Service (1952) and the 1979 reform of the National System of Health Services, with the 1968 curative medicine law and the 2005 universal access with explicit guarantees reform (AUGE, later GES) as two further major reforms.",
+        "valence": "neutral",
+        "source_id": "matus-2025",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 7380,
+          "char_end": 7913,
+          "passage_sha256": "ac3641ca658c03d648b063989f4cc17d0c68ce52bc8aa37b4bc3453597907c4a",
+          "head_sha256": "3441acdd606e88c69173cc1f2b78bf5851c6fe8917d6ac7ed9ba1334ae299968",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2005,
+        "historical": true
+      },
+      {
+        "id": "CHL-uhc_history-002",
+        "statement": "A 2023 Revista Panamericana de Salud Pública article says insurance coverage in Chile is almost universal and includes people who cannot contribute or pay for care; at the end of 2021 the public insurer FONASA covered 79.2% of the population.",
+        "valence": "neutral",
+        "source_id": "gattini-2023",
+        "locator": {
+          "section": "Chile health system description",
+          "char_start": 12556,
+          "char_end": 12835,
+          "passage_sha256": "145f6f1825db3776f67f3e1180e9afe31b8914c4ee121c7df63cf61b02094db9",
+          "head_sha256": "4c42f377b5183138a8f6694f108b35d1b9458a12f4f9dba81cb2a616cecf9629",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2021
+      }
+    ],
+    "CRI": [
+      {
+        "id": "CRI-uhc_history-001",
+        "statement": "Costa Rica created its social insurance fund, the Caja Costarricense de Seguro Social (CCSS), in 1941 and wrote it into the Constitution in 1943; in that period it covered only sickness and maternity risks and was limited to manual and intellectual workers on low salaries in urban areas.",
+        "valence": "neutral",
+        "source_id": "binasss-177",
+        "locator": {
+          "section": "Antecedentes",
+          "page": 1,
+          "char_start": 3329,
+          "char_end": 4062,
+          "passage_sha256": "d8094ed8d8ee8c6a9395e945ae1678e798b34b893da427fa17c63e71f1cd6f1c",
+          "head_sha256": "4ff7f7729fdcc2ded85afc50c172ebf3869d7a66c3c9f78c4b860f8e4eb926e7",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 1943,
+        "historical": true
+      },
+      {
+        "id": "CRI-uhc_history-002",
+        "statement": "An article by a CCSS adviser says that the salary ceiling on compulsory CCSS contributions was tripled between 1960 and 1975 and was eventually removed altogether, one of the steps in widening contributory coverage of Costa Rica's health insurance.",
+        "valence": "neutral",
+        "source_id": "binasss-177",
+        "locator": {
+          "section": "Antecedentes",
+          "page": 2,
+          "char_start": 4590,
+          "char_end": 4957,
+          "passage_sha256": "b9ea65e41a96e74f1b83107c3ad738034a06b7943a18179d3ee37a04c6a8ff5e",
+          "head_sha256": "4d84b767240bb5aa224892cfcb665b89a182df9f77a0f1bacbaddf96787276fb",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 1975,
+        "historical": true
+      }
+    ],
+    "CUB": [
+      {
+        "id": "CUB-uhc_history-001",
+        "statement": "Article 72 of Cuba's 2019 Constitution states that public health is a right of all people and that the State must guarantee access to free, quality medical attention, protection and recovery services, through a healthcare system accessible to the population at all levels.",
+        "valence": "neutral",
+        "source_id": "cuba-const-2019",
+        "locator": {
+          "section": "Article 72",
+          "page": 18,
+          "char_start": 54931,
+          "char_end": 55246,
+          "passage_sha256": "509926478d8002d2c39dd4492c7540bb5ec2ae7bd11079a6b5122d1035211d3a",
+          "head_sha256": "2414a13bce6e8c88d8368766825b1f929b4c650c03c9c9e5d51b243913a853ce",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "CUB-uhc_history-002",
+        "statement": "PAHO's Health in the Americas+ profile of Cuba (2025) says that since the family medicine programme was introduced Cuba has achieved universal health coverage, including in remote and hard-to-reach areas.",
+        "valence": "neutral",
+        "source_id": "paho-hia-cub",
+        "locator": {
+          "section": "Prospects; national strategy on inequalities",
+          "char_start": 9047,
+          "char_end": 9207,
+          "passage_sha256": "31ef59af5ec767474a268712b8324c0e8cfdac726fedd62cd58e02f011435780",
+          "head_sha256": "6421f1f805eddb1aeb5d8ed31516b829007d46e975af4c0c45e2cbe514a4fa6b",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2025
+      }
+    ],
+    "PAN": [
+      {
+        "id": "PAN-uhc_history-001",
+        "statement": "A 2022 PAHO analysis of health financing in Panama (data to 2021) says that under Law 51 of 2005 only the population covered by social security can use the services the Social Security Fund (CSS) provides, and that since 1990 the Ministry of Health (MINSA) and the CSS have signed agreements letting insured people use MINSA facilities and uninsured people use CSS facilities in the interior regions.",
+        "valence": "neutral",
+        "source_id": "pan-paho-fin",
+        "locator": {
+          "section": "Section on service provision",
+          "page": 42,
+          "char_start": 77577,
+          "char_end": 78148,
+          "passage_sha256": "7d79cda3b0e2391af91cb51468fb386f8812663e96f58971e4c6c9e705df153c",
+          "head_sha256": "23ccea5e9fa93530df9fad6101d8d86ef2cce1f33697888a7de3713dbb60e17f",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "PAN-uhc_history-002",
+        "statement": "PAHO's Health in the Americas+ profile of Panama says Executive Decree No. 290 of 9 July 2019 provided for coordination of integral health services between the Ministry of Health and the Social Security Fund (CSS).",
+        "valence": "neutral",
+        "source_id": "pan-paho-hia",
+        "locator": {
+          "section": "Prospects, measures to achieve universal health coverage",
+          "char_start": 11128,
+          "char_end": 11276,
+          "passage_sha256": "87fce3a0d60c9a65842ef3f1f65df21abfbb8d0f05d898ae68b6668828dbe6aa",
+          "head_sha256": "3eeebf5dba16745dac2ea5b90f2ed5277ebb8f577b1c2dee0b7a3443a76c374f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-14",
+          "checked_by": "claude-opus support review (passage vs. statement)"
+        },
+        "data_year": 2019,
+        "historical": true
+      }
     ]
   },
   "sources": [
@@ -1393,6 +1635,105 @@
       "url": "https://doi.org/10.1186/s12939-020-01308-y",
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7724714",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "gaceta-torres-2026",
+      "title": "Sistema de salud argentino: fragmentación, inequidad persistente y desafíos políticos (Argentine health system: fragmentation, persistent inequities, and political challenges)",
+      "publisher": "Gaceta Sanitaria 40 (2026) 102624",
+      "authors": "Torres R",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.gaceta.2026.102624",
+      "doi": "10.1016/j.gaceta.2026.102624",
+      "text_url": "https://gacetasanitaria.org/es-download-pdf-S0213911126000610",
+      "license": "CC BY-NC-ND",
+      "funding_note": "Single-author special-issue article by a former national Superintendent of Health Services; it argues a position and is critical of the current government's health policy. Reports no funding and no conflicts of interest.",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "gattini-2023",
+      "title": "Pertinencia y factibilidad de reforma para crear un sistema universal de salud en Chile (Relevance and feasibility of reforms to create a universal health system in Chile)",
+      "publisher": "Revista Panamericana de Salud Pública (PAHO)",
+      "authors": "Gattini C, Morales JP",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.26633/RPSP.2023.123",
+      "doi": "10.26633/RPSP.2023.123",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10464642",
+      "license": "CC BY-NC-ND 3.0 IGO",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "matus-2025",
+      "title": "Sistema de salud y utilización hospitalaria en Chile, 1952-2020: tendencias, reformas y puntos de inflexión",
+      "publisher": "Revista Panamericana de Salud Pública (PAHO)",
+      "authors": "Matus-López M",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.26633/RPSP.2025.84",
+      "doi": "10.26633/RPSP.2025.84",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12315926",
+      "license": "CC BY-NC-ND 3.0 IGO",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "binasss-177",
+      "title": "Financiamiento y cobertura del Seguro de Salud en Costa Rica: desafíos de un modelo exitoso",
+      "publisher": "Gestión en Salud y Seguridad Social (Caja Costarricense de Seguro Social)",
+      "authors": "Arce Ramírez CA",
+      "tier": 3,
+      "type": "government",
+      "year": 2022,
+      "url": "https://doi.org/10.62999/gestion.v1i1.177",
+      "doi": "10.62999/gestion.v1i1.177",
+      "text_url": "https://www.binasss.sa.cr/ojssalud/index.php/gestion/article/download/177/318/1382",
+      "accessed": "2026-12-14",
+      "funding_note": "Written by an adviser in the CCSS financial management division and published in the CCSS's own journal; submitted in 2019, published 2022. Treated as tier 3 (institutional) rather than independent peer review."
+    },
+    {
+      "id": "paho-hia-cub",
+      "title": "Health in the Americas+: Cuba country profile",
+      "publisher": "Pan American Health Organization / WHO",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://hia.paho.org/en/node/124",
+      "accessed": "2026-12-14",
+      "funding_note": "Indicators are interagency values and can differ from the latest national data, as the profile itself says."
+    },
+    {
+      "id": "cuba-const-2019",
+      "title": "Constitution of the Republic of Cuba (2019), English translation",
+      "publisher": "Constitute Project (text of the Cuban constitution)",
+      "tier": 3,
+      "type": "government",
+      "year": 2019,
+      "url": "https://www.constituteproject.org/constitution/Cuba_2019.pdf",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "pan-paho-fin",
+      "title": "Análisis de la Situación del Financiamiento de Salud en Panamá 2021",
+      "publisher": "Ministerio de Salud de Panamá, Dirección de Planificación de Salud, with PAHO/WHO and Gorgas Memorial Institute",
+      "tier": 3,
+      "type": "government",
+      "year": 2022,
+      "url": "https://paho.org/sites/default/files/2022-01/Analisis_Situacion_Financiamiento_Salud_Panama.pdf",
+      "accessed": "2026-12-14",
+      "funding_note": "Ministry self-assessment (data to 2021); it predates the March 2025 CSS reform (Law 462)."
+    },
+    {
+      "id": "pan-paho-hia",
+      "title": "Health in the Americas+: Panama country profile",
+      "publisher": "Pan American Health Organization",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2024,
+      "url": "https://hia.paho.org/en/node/141",
+      "accessed": "2026-12-14"
     }
   ],
   "changelog": [
@@ -1415,6 +1756,10 @@
     {
       "date": "2026-12-12",
       "note": "uhc-history-2: 8 new sources, 10 claims for CAN, NZL, MEX, URY, SGP, TWN, KOR, CHN, PER. Opus review: 1 of 10 failed first time (SGP, scope), rewritten and passed."
+    },
+    {
+      "date": "2026-12-14",
+      "note": "uhc-history-2 run 2: 7 sources reused from profiles, 10 claims for ARG, CHL, CRI, CUB, PAN. Opus review: 0 of 10 failed."
     }
   ]
 }

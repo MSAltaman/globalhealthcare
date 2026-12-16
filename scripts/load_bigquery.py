@@ -125,6 +125,25 @@ SCHEMAS: dict[str, list[dict]] = {
         f("table_name", "STRING", "REQUIRED"), f("row_count", "INT64"),
         f("git_commit", "STRING"), f("loaded_at", "TIMESTAMP"), f("method_version", "STRING"),
     ],
+    "topic_claims": [
+        f("claim_id", "STRING", "REQUIRED"), f("topic_id", "STRING", "REQUIRED"),
+        f("section", "STRING", "REQUIRED"), f("position", "INT64"),
+        f("statement", "STRING"), f("valence", "STRING"),
+        f("data_year", "STRING"), f("historical", "BOOL"), f("source_id", "STRING"),
+        f("locator_page", "STRING"), f("locator_section", "STRING"),
+        f("locator_table", "STRING"), f("locator_figure", "STRING"),
+        f("passage_found", "STRING"), f("supports", "STRING"),
+        f("checked_on", "DATE"), f("checked_by", "STRING"), f("verification_note", "STRING"),
+        RAW,
+    ],
+    "topic_sources": [
+        f("source_id", "STRING", "REQUIRED"), f("topic_id", "STRING", "REQUIRED"),
+        f("title", "STRING"), f("publisher", "STRING"), f("authors", "STRING"),
+        f("year", "INT64"), f("tier", "INT64"), f("type", "STRING"),
+        f("url", "STRING"), f("text_url", "STRING"), f("doi", "STRING"),
+        f("license", "STRING"), f("funding_note", "STRING"), f("accessed", "DATE"),
+        f("claim_count", "INT64"), RAW,
+    ],
 }
 
 
@@ -293,6 +312,38 @@ def build_tables(root: Path = ROOT, git_commit: str | None = None, now: dt.datet
                 "iso3": r["iso3"], "domain": dom_id, "label": domains.get(dom_id, {}).get("label"),
                 "score": as_float(r["domains"][dom_id]), "position": pos,
                 "domain_weight": as_float(domains.get(dom_id, {}).get("weight")),
+            })
+
+    topic_files = {p.stem: read_json(p) for p in sorted((root / "data" / "topics").glob("*.json"))}
+    for topic_id, tdoc in topic_files.items():
+        tcites: dict[str, int] = {}
+        for section, lst in tdoc.get("sections", {}).items():
+            if not isinstance(lst, list):
+                continue
+            for i, c in enumerate(lst, 1):
+                loc, ver = c.get("locator") or {}, c.get("verification") or {}
+                tcites[c.get("source_id")] = tcites.get(c.get("source_id"), 0) + 1
+                tables["topic_claims"].append({
+                    "claim_id": c.get("id"), "topic_id": topic_id, "section": section, "position": i,
+                    "statement": c.get("statement"), "valence": c.get("valence"),
+                    "data_year": as_str(c.get("data_year")), "historical": bool(c.get("historical", False)),
+                    "source_id": c.get("source_id"),
+                    "locator_page": as_str(loc.get("page")), "locator_section": as_str(loc.get("section")),
+                    "locator_table": as_str(loc.get("table")), "locator_figure": as_str(loc.get("figure")),
+                    "passage_found": ver.get("passage_found"), "supports": ver.get("supports"),
+                    "checked_on": as_date(ver.get("checked_on")), "checked_by": ver.get("checked_by"),
+                    "verification_note": ver.get("note"),
+                    "raw": c,
+                })
+        for s in tdoc.get("sources", []):
+            tables["topic_sources"].append({
+                "source_id": s.get("id"), "topic_id": topic_id, "title": s.get("title"),
+                "publisher": s.get("publisher"), "authors": as_str(s.get("authors")),
+                "year": as_int(s.get("year")), "tier": as_int(s.get("tier")),
+                "type": s.get("type"), "url": s.get("url"), "text_url": s.get("text_url"),
+                "doi": s.get("doi"), "license": s.get("license"), "funding_note": s.get("funding_note"),
+                "accessed": as_date(s.get("accessed")), "claim_count": tcites.get(s.get("id"), 0),
+                "raw": s,
             })
 
     loaded_at = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")

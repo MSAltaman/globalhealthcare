@@ -98,7 +98,7 @@ All figures in this section are **atlas arithmetic** unless cited as a source's 
 - The **high figure belongs to single-payer**. It matches the median of single-payer analyses [[USA-standardization-008]], not of many payers sharing one rulebook.
 - The **low figure is not mainly about common rules**. Most of the $265 billion sits in steps organizations could take themselves [[USA-standardization-007]], which common billing rules would not by themselves bring about.
 - A cautious figure for a **many-payer reform** would count the $55-105 billion that the model assigns to industry-wide and government action [[USA-standardization-007]]. That action is broader than billing rules, so even this is generous to standardization.
-- With that figure in place of $0.27 trillion, Track B 01's low-end savings would fall from about $0.5 trillion to about $0.27-0.32 trillion (its $0.12 trillion for hospital prices and $0.09 trillion for drugs are unchanged). That is at or near the bottom of its $0.27-0.8 trillion range for extra use of free care, so the low case no longer leaves a margin.
+- With that figure in place of $0.27 trillion, Track B 01's low-end savings would fall from about $0.5 trillion to about $0.27-0.32 trillion (its $0.12 trillion for hospital prices and $0.09 trillion for drugs are unchanged). That is at or near the bottom of its $0.27-0.8 trillion range for extra use under pre-paid care, so the low case no longer leaves a margin.
 - The **single-payer case is not tested** by this run's measured evidence either way.
 
 ---
@@ -125,4 +125,4 @@ All figures in this section are **atlas arithmetic** unless cited as a source's 
 - Germany's and Switzerland's common price and claims rules were not anchored.
 - Not covered: Washington's public option, site-neutral payment estimates, and new CBO single-payer work after 2022.
 
-**The next most consequential question.** Which specific common rules (one claim format and edit set, one prior-authorization policy, one fee schedule, one clearinghouse) account for the measured billing-cost differences between countries and between sites, and what would each save in a US with many payers? Until that is measured, the administration line is the least certain large number in the zero cost-sharing case.
+**The next most consequential question.** Which specific common rules (one claim format and edit set, one prior-authorization policy, one fee schedule, one clearinghouse) account for the measured billing-cost differences between countries and between sites, and what would each save in a US with many payers? Until that is measured, the administration line is the least certain large number in the pre-paid, no-deductible case.

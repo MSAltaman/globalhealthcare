@@ -1,32 +1,28 @@
 """One research run, as a Cloud Run job execution.
 
-1. Signs git and the GitHub CLI in with the fine-grained token (GITHUB_TOKEN,
-   from Secret Manager) and clones the repository.
-2. Runs Claude Code headless with agent/prompt.md: Sonnet drafts, and the
-   CLAUDE.md procedure sends the support review to an Opus subagent.
-3. Logs progress and a final usage summary to Cloud Logging as structured
-   JSON (one line each), and keeps the full transcript in the cache bucket
-   for 7 days.
+Supports:
+  - MODEL_PROVIDER="vertex_gemini" (default): 3-stage async Vertex AI Gemini
+    runner (agent/gemini_runner.py) using local FTS5 indexing & cold isolation wall.
+  - MODEL_PROVIDER="vertex" or "anthropic": legacy headless Claude Code CLI mode.
 
 Settings, all from the job's environment:
   GITHUB_TOKEN          required; never logged
-  MODEL_PROVIDER        "vertex" (default; Claude on Vertex AI as the job's
-                        service account) or "anthropic" (ANTHROPIC_API_KEY,
-                        from Secret Manager)
+  MODEL_PROVIDER        "vertex_gemini" (default), "vertex", or "anthropic"
   ATLAS_REPO            default MSAltaman/globalhealthcare
-  MAX_BUDGET_USD        per-run spending cap passed to Claude Code (default 8)
-  MONTHLY_CAP_USD       month-to-date cap across all runs (default 40). A run
+  MAX_BUDGET_USD        per-run spending cap (default 4)
+  MONTHLY_CAP_USD       month-to-date cap across all runs (default 15). A run
                         starts only if month-to-date spend plus its own cap
                         fits under this. Spend is kept in the ledger below.
-  RUN_TIMEOUT_SECONDS   stop Claude this long after start (default 2700), so
+  RUN_TIMEOUT_SECONDS   stop run this long after start (default 2700), so
                         the usage summary is still logged before the job's own
                         timeout kills the container
   PREFERRED_COUNTRIES   optional ISO3 list, e.g. "MEX ARG"
-  SOURCE_CACHE_BUCKET   bucket for transcripts and the spending ledger
-                        (ledger/<YYYY-MM>.json). Required unless DRY_RUN=1, so
-                        a run can never start without the monthly check.
-  DRY_RUN=1             clone and print the command, but don't call Claude
+  SOURCE_CACHE_BUCKET   bucket for source cache, FTS5 indexes, transcripts and
+                        the spending ledger (ledger/<YYYY-MM>.json). Required
+                        unless DRY_RUN=1.
+  DRY_RUN=1             clone and print configuration, without calling any model
 """
+import asyncio
 import datetime
 import json
 import os
@@ -137,34 +133,8 @@ def month_to_date(ledger):
     return round(sum(r.get("cost_usd", 0) for r in ledger["runs"]), 2)
 
 
-def main():
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not token:
-        log("ERROR", "GITHUB_TOKEN is empty: add a version to the github-token secret")
-        return 2
-    env = {**os.environ, "GITHUB_TOKEN": token, "GH_TOKEN": token}
-    provider = os.environ.get("MODEL_PROVIDER", "vertex")
-    if provider == "anthropic":
-        if not env.get("ANTHROPIC_API_KEY", "").strip():
-            log("ERROR", "MODEL_PROVIDER is anthropic but ANTHROPIC_API_KEY is empty: add a version to the anthropic-api-key secret")
-            return 2
-        env["ANTHROPIC_API_KEY"] = env["ANTHROPIC_API_KEY"].strip()
-        for name in ("CLAUDE_CODE_USE_VERTEX", "CLOUD_ML_REGION", "ANTHROPIC_VERTEX_PROJECT_ID"):
-            env.pop(name, None)
-    else:
-        env.pop("ANTHROPIC_API_KEY", None)
-
-    sh("gh", "auth", "setup-git", env=env)
-    sh("git", "config", "--global", "user.name", "Claude")
-    sh("git", "config", "--global", "user.email", "noreply@anthropic.com")
-    if not WORK.exists():
-        sh("git", "clone", "--quiet", f"https://github.com/{REPO}.git", str(WORK), env=env)
-    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=WORK, capture_output=True, text=True).stdout.strip()
-
-    budget = os.environ.get("MAX_BUDGET_USD", "8")
-    monthly_cap = float(os.environ.get("MONTHLY_CAP_USD", "40"))
-    timeout = int(os.environ.get("RUN_TIMEOUT_SECONDS", "2700"))
-    dry_run = os.environ.get("DRY_RUN") == "1"
+def run_claude_legacy(env, work, budget, timeout, spent, monthly_cap, provider):
+    """Legacy headless Claude Code runner retained for optional fallback."""
     cmd = [
         "claude", "-p", build_prompt(),
         "--model", os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
@@ -173,29 +143,11 @@ def main():
         "--max-budget-usd", budget,
         "--no-session-persistence",
     ]
-    spent = 0.0
-    if not dry_run:
-        if not os.environ.get("SOURCE_CACHE_BUCKET"):
-            log("ERROR", "SOURCE_CACHE_BUCKET is not set, so the monthly cap can't be checked; not running")
-            return 2
-        spent = month_to_date(read_ledger()[0])
-        if spent + float(budget) > monthly_cap:
-            log("ERROR", "monthly cap reached: not starting a research run", month=month_key(),
-                month_to_date_usd=spent, run_cap_usd=float(budget), monthly_cap_usd=monthly_cap)
-            return 0
-    log("INFO", "research run starting", repo=REPO, main_head=head, budget_usd=float(budget),
-        month_to_date_usd=spent, monthly_cap_usd=monthly_cap, provider=provider,
-        vertex_region=env.get("CLOUD_ML_REGION") if provider == "vertex" else None,
-        model=cmd[cmd.index("--model") + 1], review_model=os.environ.get("ANTHROPIC_DEFAULT_OPUS_MODEL"))
-    if dry_run:
-        log("INFO", "dry run: not calling Claude", command=cmd[:1] + ["-p", "<prompt>"] + cmd[3:])
-        return 0
-
     transcript = Path("/tmp") / f"{EXECUTION}.jsonl"
     started = time.time()
     env["RUN_DEADLINE_UTC"] = datetime.datetime.fromtimestamp(started + timeout, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     per_message, result, stopped = {}, None, {"why": None}
-    proc = subprocess.Popen(cmd, cwd=WORK, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    proc = subprocess.Popen(cmd, cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
 
     def stop():
         stopped["why"] = f"time limit ({timeout}s)"
@@ -231,7 +183,6 @@ def main():
 
     minutes = round((time.time() - started) / 60, 1)
     saved = upload(transcript, transcript.name)
-    # With no result event the cost is unknown, so the ledger books the whole cap.
     cost = result.get("total_cost_usd") if result and result.get("total_cost_usd") is not None else float(budget)
     record_spend({"execution": EXECUTION, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                   "cost_usd": round(float(cost), 4), "estimated": not result})
@@ -246,6 +197,79 @@ def main():
     log("ERROR", "research run stopped before Claude finished", reason=stopped["why"] or f"claude exited {proc.returncode}",
         minutes=minutes, model_usage=summarise_usage(per_message), booked_usd=float(budget), transcript=saved)
     return 1
+
+
+def main():
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        log("ERROR", "GITHUB_TOKEN is empty: add a version to the github-token secret")
+        return 2
+    env = {**os.environ, "GITHUB_TOKEN": token, "GH_TOKEN": token}
+    provider = os.environ.get("MODEL_PROVIDER", "vertex_gemini")
+    if provider == "anthropic":
+        if not env.get("ANTHROPIC_API_KEY", "").strip():
+            log("ERROR", "MODEL_PROVIDER is anthropic but ANTHROPIC_API_KEY is empty: add a version to the anthropic-api-key secret")
+            return 2
+        env["ANTHROPIC_API_KEY"] = env["ANTHROPIC_API_KEY"].strip()
+        for name in ("CLAUDE_CODE_USE_VERTEX", "CLOUD_ML_REGION", "ANTHROPIC_VERTEX_PROJECT_ID"):
+            env.pop(name, None)
+    else:
+        env.pop("ANTHROPIC_API_KEY", None)
+
+    dry_run = os.environ.get("DRY_RUN") == "1"
+    if not dry_run:
+        sh("gh", "auth", "setup-git", env=env)
+        sh("git", "config", "--global", "user.name", "Atlas Runner")
+        sh("git", "config", "--global", "user.email", "noreply@johnbojanski.com")
+        if not WORK.exists():
+            sh("git", "clone", "--quiet", f"https://github.com/{REPO}.git", str(WORK), env=env)
+        head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=WORK, capture_output=True, text=True).stdout.strip()
+    else:
+        head = "dry-run"
+
+    budget = os.environ.get("MAX_BUDGET_USD", "4")
+    monthly_cap = float(os.environ.get("MONTHLY_CAP_USD", "15"))
+    timeout = int(os.environ.get("RUN_TIMEOUT_SECONDS", "2700"))
+    spent = 0.0
+    if not dry_run:
+        if not os.environ.get("SOURCE_CACHE_BUCKET"):
+            log("ERROR", "SOURCE_CACHE_BUCKET is not set, so the monthly cap can't be checked; not running")
+            return 2
+        spent = month_to_date(read_ledger()[0])
+        if spent + float(budget) > monthly_cap:
+            log("ERROR", "monthly cap reached: not starting a research run", month=month_key(),
+                month_to_date_usd=spent, run_cap_usd=float(budget), monthly_cap_usd=monthly_cap)
+            return 0
+
+    log("INFO", "research run starting", repo=REPO, main_head=head, budget_usd=float(budget),
+        month_to_date_usd=spent, monthly_cap_usd=monthly_cap, provider=provider,
+        vertex_region=env.get("CLOUD_ML_REGION") if provider.startswith("vertex") else None)
+    if dry_run:
+        log("INFO", "dry run: skipping model execution", provider=provider,
+            triage_model=os.environ.get("GEMINI_TRIAGE_MODEL", "gemini-3.1-flash-lite"),
+            draft_model=os.environ.get("GEMINI_DRAFT_MODEL", "gemini-3.8-flash"),
+            review_model=os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro"))
+        return 0
+
+    if provider == "vertex_gemini":
+        import gemini_runner
+
+        started = time.time()
+        preferred = re.findall(r"\b[A-Z]{3}\b", os.environ.get("PREFERRED_COUNTRIES", "").upper())
+        res = asyncio.run(gemini_runner.run_pipeline(
+            work=WORK, log_fn=log, preferred_countries=preferred,
+            budget_usd=float(budget), monthly_cap=monthly_cap, mtd_spent=spent,
+            deadline_ts=started + timeout - 300,
+        ))
+        cost = float(res.get("cost_usd", 0.0))
+        record_spend({"execution": EXECUTION, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                      "cost_usd": round(cost, 4), "estimated": True, "provider": "vertex_gemini"})
+        log("INFO", "research run finished", minutes=round((time.time() - started) / 60, 1),
+            cost_usd_estimate=cost, month_to_date_usd=round(spent + cost, 2),
+            model_usage=res.get("model_usage"), final_note=res.get("note"))
+        return 0
+
+    return run_claude_legacy(env, WORK, budget, timeout, spent, monthly_cap, provider)
 
 
 if __name__ == "__main__":

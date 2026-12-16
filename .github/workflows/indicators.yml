@@ -1,0 +1,52 @@
+# Weekly $0 official-statistics refresh (World Bank, WHO, OECD, Eurostat).
+# Runs purely in Python without calling any LLM; opens a pull request only when
+# indicators or composite scores actually changed.
+name: Refresh official indicators
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pull official indicators and recompute scores
+        run: |
+          python scripts/fetch_indicators.py --stats-only
+          python scripts/score.py
+      - name: Validate repository invariants
+        run: |
+          python scripts/validate.py
+          python scripts/verify_claims.py --check
+          python -m pytest -q tests --ignore=tests/browser
+      - name: Open PR if statistics changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/indicators data/scores.json)" ]; then
+            echo "No indicator changes this week."
+            exit 0
+          fi
+          branch="atlas/indicators-$(date -u +%Y%m%d)"
+          git config user.name "Atlas Stats Bot"
+          git config user.email "noreply@johnbojanski.com"
+          git checkout -B "$branch"
+          git add data/indicators data/scores.json
+          git commit -m "data: weekly official indicator refresh ($(date -u +%Y-%m-%d))"
+          git push -u origin "$branch" --force-with-lease
+          if ! gh pr list --head "$branch" --state open --json url --jq '.[0].url' | grep -q http; then
+            gh pr create --base main --head "$branch" \
+              --title "data: weekly official indicator refresh ($(date -u +%Y-%m-%d))" \
+              --body "Automated $0 Python refresh of World Bank, WHO, OECD, and Eurostat indicators + composite scores."
+          fi

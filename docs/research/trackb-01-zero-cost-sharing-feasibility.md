@@ -1,14 +1,14 @@
 ---
-title: Can zero point-of-care cost fit within today's US spending?
+title: Can pre-paid care with no visit bills fit within today's US spending?
 label: Track B, investigation 1
 date: 2026-11-27
 track: Track B: implementing the best options in the US
-summary: Probably yes, but only if free care comes with lower prices, one set of billing rules and all-payer drug negotiation. Free care on its own would not fit.
+summary: Probably yes, if pre-paid coverage (funded upfront through taxes, employer contributions, and public pools with no copays or deductibles at the visit) comes with lower prices, one set of billing rules and all-payer drug negotiation. Removing point-of-care bills on its own would not fit.
 ---
 
 *This is the first of several Track B investigations, one feasibility question, not the finished plan. The policy plan comes after the remaining investigations.*
 
-**Question.** Can the US cover every resident with no cost at the point of care (no deductibles, copays or coinsurance) while staying within today's total national health spending, without cutting clinician pay?
+**Question.** Can the US cover every resident through pre-paid coverage (funded upfront through taxes and pooled contributions, with no deductibles, copays or coinsurance at the visit) while staying within today's total national health spending, without cutting clinician pay?
 
 **How to read this.** Every figure links to the source it was checked in. **Measured** means observed in real data or an experiment. **Model** means a projection by the named analyst. **Atlas arithmetic** means a back-of-envelope calculation done here from the cited figures; it is shown so it can be checked, and it is not a finding of any source. Advocacy and industry sources are labelled.
 
@@ -16,7 +16,7 @@ summary: Probably yes, but only if free care comes with lower prices, one set of
 
 ## 1. Short answer
 
-**Probably yes, but only if free care comes with lower prices and simpler billing. Free care on its own would not fit.** The two parts are:
+**Probably yes, but only if pre-paid care comes with lower prices and simpler billing. Removing point-of-care bills on its own would not fit.** The two parts are:
 
 - **The cost.** Ending cost-sharing moves roughly **$0.43-0.56 trillion a year** of out-of-pocket spending from patients onto pooled funding. That is a shift, not new spending. It also adds new spending from extra use of care, which the atlas puts at about **$0.27-0.8 trillion a year** (atlas arithmetic on measured and modelled ranges; section 4).
 - **The savings.** Savings that have actually been achieved somewhere, or that nonpartisan or peer-reviewed models support, come to roughly **$0.5-0.9 trillion a year**. They come from three places: administration, commercial hospital prices and brand-name drug prices (atlas arithmetic; section 5).
@@ -89,9 +89,9 @@ All five conditions must hold. If any one fails, total spending rises above toda
 
 | Evidence | Change in price | Effect on spending | Type |
 |---|---|---|---|
-| RAND Health Insurance Experiment (1970s-80s) | Free care vs 95% coinsurance | Spending **39% lower ($845)** under 95% coinsurance than under free care. Pairwise price elasticities mostly between **−0.1 and −0.5**. The authors warn that the famous single figure of −0.2 is a model-based summary, not a direct experimental result | [Aron-Dine, Einav & Finkelstein, *JEP* 2013](https://doi.org/10.1257/jep.27.1.197) (peer-reviewed) |
+| RAND Health Insurance Experiment (1970s-80s) | Pre-paid care (no coinsurance) vs 95% coinsurance | Spending **39% lower ($845)** under 95% coinsurance than under pre-paid care. Pairwise price elasticities mostly between **−0.1 and −0.5**. The authors warn that the famous single figure of −0.2 is a model-based summary, not a direct experimental result | [Aron-Dine, Einav & Finkelstein, *JEP* 2013](https://doi.org/10.1257/jep.27.1.197) (peer-reviewed) |
 | Oregon Health Insurance Experiment (2008 lottery) | Uninsured low-income adults gaining Medicaid, with almost no cost-sharing | **About 25% more spending ($778 a year)**, along with more preventive care, less medical debt and better self-reported health | [Finkelstein et al., *QJE* 2012](https://doi.org/10.1093/qje/qjs020) (peer-reviewed, randomized) |
-| A large US employer moving all staff from free care to a high-deductible plan | The reverse change: free care to a deductible | Spending **fell about 12-14%**, entirely through less use of care, including potentially valuable preventive care, with no price shopping | [Brot-Goldberg et al., NBER w21632 (QJE 2017)](https://ideas.repec.org/p/nbr/nberwo/21632.html) |
+| A large US employer moving all staff from pre-paid care to a high-deductible plan | The reverse change: pre-paid care to a deductible | Spending **fell about 12-14%**, entirely through less use of care, including potentially valuable preventive care, with no price shopping | [Brot-Goldberg et al., NBER w21632 (QJE 2017)](https://ideas.repec.org/p/nbr/nberwo/21632.html) |
 
 **Models.**
 
@@ -147,8 +147,8 @@ All five conditions must hold. If any one fails, total spending rises above toda
 
 **Fundamental: these exist under any payment system.**
 
-- **Workforce and capacity.** CBO expects demand to outrun supply, with "delays and forgone care". The US already has fewer physicians, nurses and beds per person than the median OECD country (Anderson et al. 2019). Free care adds demand that money alone cannot meet in the short run.
-- **Extra use.** People use more care when it is free. The size of the effect is uncertain, but its direction is not (RAND, Oregon, Brot-Goldberg).
+- **Workforce and capacity.** CBO expects demand to outrun supply, with "delays and forgone care". The US already has fewer physicians, nurses and beds per person than the median OECD country (Anderson et al. 2019). Pre-paid care adds demand at the visit that money alone cannot meet in the short run.
+- **Extra use.** People use more care when there is no bill at the visit, even though the care is paid for upfront through taxes or pooled contributions. The size of the effect is uncertain, but its direction is not (RAND, Oregon, Brot-Goldberg).
 - **Cost of financing.** Replacing private premiums with taxes carries economic costs (CBO GDP projections) that depend on which taxes are used.
 - **Long-term supply.** Lower payments could reduce entry into health professions and the number of new drugs (CBO).
 
@@ -163,7 +163,7 @@ All five conditions must hold. If any one fails, total spending rises above toda
 
 ## 8. What this changes about the proposed system
 
-1. **Zero cost-sharing cannot be a stand-alone reform.** It needs all-payer price regulation and one administrative standard in the same package. Otherwise spending rises by the extra-use amount.
+1. **Removing point-of-care cost-sharing cannot be a stand-alone reform.** It needs all-payer price regulation and one administrative standard in the same package. Otherwise spending rises by the extra-use amount.
 2. **Set the price level above Medicare.** A level somewhere between Medicare and today's commercial level (illustratively 120-200% of Medicare for hospitals) is needed to keep providers viable. Maryland's all-payer system is the US-tested way to do this, and it has run since 2014.
 3. **Put drug negotiation on an all-payer basis.** The Medicare results (22-44% on the drugs chosen) are the measured starting point.
 4. **Fund capacity before or alongside removing charges.** This means primary care, nurses and residency places. One option: remove cost-sharing first for primary care, prevention and chronic-disease medicines, where use is most valuable, then widen it as capacity grows. That is a trade-off to decide, not an evidence finding.

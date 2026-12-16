@@ -31,24 +31,24 @@ variable "schedule_paused" {
 }
 
 variable "max_budget_usd" {
-  description = "Spending cap per run, enforced by Claude Code (its own estimate at list prices)."
+  description = "Spending cap per run."
   type        = number
-  default     = 8
+  default     = 4
 }
 
 variable "monthly_cap_usd" {
   description = "Month-to-date cap across all runs. A run starts only if month-to-date spend plus max_budget_usd fits under it."
   type        = number
-  default     = 40
+  default     = 15
 }
 
 variable "model_provider" {
-  description = "Where Claude runs: \"vertex\" (billed by Google, needs Vertex AI quota) or \"anthropic\" (billed by Anthropic, API key in the anthropic-api-key secret)."
+  description = "Research model runner: \"vertex_gemini\" (default; Vertex AI Gemini in GCP), \"vertex\" (Claude on Vertex), or \"anthropic\"."
   type        = string
-  default     = "vertex"
+  default     = "vertex_gemini"
   validation {
-    condition     = contains(["vertex", "anthropic"], var.model_provider)
-    error_message = "model_provider must be \"vertex\" or \"anthropic\"."
+    condition     = contains(["vertex_gemini", "vertex", "anthropic"], var.model_provider)
+    error_message = "model_provider must be \"vertex_gemini\", \"vertex\", or \"anthropic\"."
   }
 }
 
@@ -122,12 +122,22 @@ resource "google_storage_bucket" "source_cache" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
 
-  # Run transcripts and cached sources are kept a week, then deleted. The
-  # spending ledger (ledger/) is kept: the monthly cap depends on it.
+  # Run transcripts are kept 7 days; source cache and manual PDF drops are kept
+  # 90 days for FTS5 reuse across runs. The spending ledger (ledger/) is kept.
   lifecycle_rule {
     condition {
       age            = 7
-      matches_prefix = ["runs/", "cache/"]
+      matches_prefix = ["runs/"]
+    }
+    action {
+      type = "Delete"
+    }
+  }
+
+  lifecycle_rule {
+    condition {
+      age            = 90
+      matches_prefix = ["cache/", "manual/"]
     }
     action {
       type = "Delete"

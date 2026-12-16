@@ -4,7 +4,7 @@
     {
       "n": 1,
       "slug": "trackb-01-zero-cost-sharing-feasibility",
-      "short": "Free care at the point of use",
+      "short": "Pre-paid care (no visit bills)",
       "highlights": [
         {
           "value": "Yes, if…",
@@ -366,24 +366,209 @@
     },
     {
       "n": 6,
+      "slug": "trackb-06-financing",
       "short": "Financing design: which taxes, and who pays more",
-      "status": "Next",
-      "slug": "trackb-06-financing"
+      "highlights": [
+        {
+          "value": "32%",
+          "label": "payroll tax alone (or 25% income surtax / 42% VAT) estimated to raise $30T over 10 years",
+          "claim": "USA-financing_design-007",
+          "topic": "financing-design"
+        },
+        {
+          "value": "$77.7B",
+          "label": "Oregon universal plan 2032 estimate vs $78.3B status quo, cutting bills for most households",
+          "claim": "USA-financing_design-009",
+          "topic": "financing-design"
+        }
+      ],
+      "chart": {
+        "title": "Who financed US health spending in 2024, by sponsor",
+        "unit": "%",
+        "note": "Share of 2024 US health spending by sponsor (CMS NHE). Named sponsors do not sum to 100% (remainder is other private revenues).",
+        "rows": [
+          {
+            "label": "Federal government",
+            "value": 31,
+            "claim": "USA-financing_design-001",
+            "topic": "financing-design",
+            "highlight": true
+          },
+          {
+            "label": "Households",
+            "value": 28,
+            "claim": "USA-financing_design-001",
+            "topic": "financing-design"
+          },
+          {
+            "label": "Private businesses",
+            "value": 18,
+            "claim": "USA-financing_design-002",
+            "topic": "financing-design"
+          },
+          {
+            "label": "State & local governments",
+            "value": 16,
+            "claim": "USA-financing_design-002",
+            "topic": "financing-design"
+          }
+        ],
+        "legend": "Darker bar: federal government."
+      }
     },
     {
       "n": 7,
+      "slug": "trackb-07-workforce",
       "short": "Workforce and capacity to absorb extra care",
-      "status": "Queued"
+      "highlights": [
+        {
+          "value": "35%",
+          "label": "higher outpatient visit probability in the Oregon Medicaid lottery",
+          "claim": "USA-workforce_capacity-003",
+          "topic": "workforce-capacity"
+        },
+        {
+          "value": "9,541",
+          "label": "qualified graduates left unmatched out of 47,208 applicants in March 2025",
+          "claim": "USA-workforce_capacity-005",
+          "topic": "workforce-capacity"
+        }
+      ],
+      "chart": {
+        "title": "Coverage demand gains and capacity bottlenecks",
+        "unit": "%",
+        "note": "Measured Oregon lottery utilization gains (percentage increase in probability) alongside ambient AI documentation reductions and March 2025 unmatched residency share (see report for baselines).",
+        "rows": [
+          {
+            "label": "Outpatient visit probability gain (Oregon lottery)",
+            "value": 35,
+            "claim": "USA-workforce_capacity-003",
+            "topic": "workforce-capacity",
+            "highlight": true
+          },
+          {
+            "label": "Hospital admission probability gain (Oregon lottery)",
+            "value": 30,
+            "claim": "USA-workforce_capacity-003",
+            "topic": "workforce-capacity"
+          },
+          {
+            "label": "Prescription drug use gain (Oregon lottery)",
+            "value": 15,
+            "claim": "USA-workforce_capacity-003",
+            "topic": "workforce-capacity"
+          },
+          {
+            "label": "Documentation time reduction (ambient AI review)",
+            "value": 30,
+            "display": "10% to 30%",
+            "check": "10%",
+            "claim": "USA-workforce_capacity-008",
+            "topic": "workforce-capacity"
+          },
+          {
+            "label": "Residency applicants unmatched (March 2025)",
+            "value": 20.2,
+            "display": "9,541 of 47,208",
+            "check": "9,541",
+            "claim": "USA-workforce_capacity-005",
+            "topic": "workforce-capacity",
+            "muted": true
+          }
+        ],
+        "legend": "Darker bar: outpatient utilization gain. Gray: residency bottleneck."
+      }
     },
     {
       "n": 8,
+      "slug": "trackb-08-benefit-scope",
       "short": "Benefit scope: dental and long-term care",
-      "status": "Queued"
+      "highlights": [
+        {
+          "value": "$189.2B",
+          "label": "US dental spending in 2024 (80% paid out of pocket or privately)",
+          "claim": "USA-benefit_scope-001",
+          "topic": "benefit-scope"
+        },
+        {
+          "value": "7.3%",
+          "label": "of Medicare Advantage plans offering comprehensive dental coverage (2023)",
+          "claim": "USA-benefit_scope-006",
+          "topic": "benefit-scope"
+        }
+      ],
+      "chart": {
+        "title": "US spending across dental and long-term care services, 2024",
+        "unit": "$B",
+        "note": "2024 National Health Expenditures by care category (CMS).",
+        "rows": [
+          {
+            "label": "Nursing care facilities & CCRCs (4% share)",
+            "value": 219.9,
+            "claim": "USA-benefit_scope-002",
+            "topic": "benefit-scope",
+            "highlight": true
+          },
+          {
+            "label": "Dental services (4% share; 80% OOP + private)",
+            "value": 189.2,
+            "claim": "USA-benefit_scope-001",
+            "topic": "benefit-scope",
+            "highlight": true
+          },
+          {
+            "label": "Freestanding home health care (3% share)",
+            "value": 169.4,
+            "claim": "USA-benefit_scope-003",
+            "topic": "benefit-scope"
+          }
+        ],
+        "legend": "Darker bars: nursing facilities and dental services."
+      }
     },
     {
       "n": 9,
+      "slug": "trackb-09-transition-path",
       "short": "The legal and political path, and the order of the transition",
-      "status": "Queued"
+      "highlights": [
+        {
+          "value": "67%",
+          "label": "of employer-insured workers covered by self-funded employers constrained under ERISA",
+          "claim": "USA-transition_path-003",
+          "topic": "transition-path"
+        },
+        {
+          "value": "$77.7B",
+          "label": "Oregon universal estimate conditional on renegotiating provider fee rates down",
+          "claim": "USA-transition_path-006",
+          "topic": "transition-path"
+        }
+      ],
+      "chart": {
+        "title": "Oregon transition savings conditional on lower provider rates",
+        "unit": "$B",
+        "note": "Milliman 2032 adjustments moving Oregon universal plan projections to $77.7B (bars show midpoints of cited $4–5B and $3–3.5B ranges; realizing collectability savings requires renegotiating lower fee rates).",
+        "rows": [
+          {
+            "label": "Eligibility & billing cost reduction",
+            "value": 4.5,
+            "display": "$4–5B",
+            "check": "$4–5 billion",
+            "claim": "USA-transition_path-006",
+            "topic": "transition-path",
+            "highlight": true
+          },
+          {
+            "label": "100% bill collectability adjustment",
+            "value": 3.25,
+            "display": "$3–3.5B",
+            "check": "$3–3.5 billion",
+            "claim": "USA-transition_path-006",
+            "topic": "transition-path"
+          }
+        ],
+        "legend": "Darker bar: eligibility and billing savings."
+      }
     }
   ]
 }

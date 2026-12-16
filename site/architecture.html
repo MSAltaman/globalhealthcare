@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence Pipeline &amp; Cloud Architecture · Global Healthcare Atlas</title>
+  <meta name="description" content="Interactive walkthrough of how Global Healthcare Atlas turns primary health-system sources into verified, dual-checked public evidence in the cloud." />
+  <style>
+    :root {
+      --bg: #f8fbff;
+      --bg-lower: #f0f6fb;
+      --surface: #ffffff;
+      --ink: #102c4d;
+      --ink-strong: #14385c;
+      --muted: #56667e;
+      --muted-light: #6d8199;
+      --rule: #d5e4f1;
+      --cobalt: #1265db;
+      --blue: #006cdb;
+      --cyan: #087fa4;
+      --amber: #ae750a;
+      --amber-ink: #98600c;
+      --amber-bg: #fff4de;
+      --amber-rule: #d2a84a;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Top site nav */
+    .workflow-site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px max(24px, calc((100% - 1240px) / 2));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 13px;
+    }
+    .workflow-site-nav .brand {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .workflow-site-nav .brand .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cobalt);
+    }
+    .workflow-site-nav .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    .workflow-site-nav .links a { color: var(--muted); font-weight: 500; }
+    .workflow-site-nav .links a:hover,
+    .workflow-site-nav .links a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+    .workflow-site-nav .links a[aria-current="page"] {
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Intro header */
+    .intro {
+      padding: 36px 0 20px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin: 0 0 10px;
+    }
+    .eyebrow .sep { color: #99b2cf; margin: 0 6px; }
+    .intro h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.3vw, 48px);
+      line-height: 1.13;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .lede {
+      margin: 0 0 18px;
+      font-size: clamp(16px, 1.45vw, 21px);
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .lede strong { color: var(--ink-strong); font-weight: 650; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-strip .left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-chip svg { width: 15px; height: 15px; color: var(--cobalt); flex-shrink: 0; }
+    .not-live {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+
+    /* Landscape Scene */
+    .scene-wrap {
+      margin: 8px 0 18px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: linear-gradient(180deg, #e7f2fc 0%, #f6faff 100%);
+      overflow-x: auto;
+      box-shadow: 0 10px 30px rgba(16, 44, 77, 0.06);
+    }
+    .scene {
+      position: relative;
+      min-width: 960px;
+      width: 100%;
+    }
+    .scene svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @keyframes packetPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes dashStream {
+      to { stroke-dashoffset: -36; }
+    }
+    .stream-flow {
+      stroke-dasharray: 8 10;
+      animation: dashStream 1.4s linear infinite;
+    }
+    .paused .stream-flow { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .stream-flow { animation: none; }
+    }
+    .pedestal-group {
+      cursor: pointer;
+      transition: opacity 200ms ease, filter 200ms ease;
+    }
+    .pedestal-group:hover { filter: brightness(1.03); }
+    .pedestal-group.dimmed { opacity: 0.35; }
+    .pedestal-ring {
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    .pedestal-group:hover .pedestal-ring,
+    .pedestal-group.active .pedestal-ring {
+      opacity: 1;
+    }
+    .stream-path { transition: opacity 220ms ease; }
+    .stream-path.dimmed { opacity: 0.18; }
+
+    /* Journey / Playback Bar */
+    .journey {
+      padding-bottom: 36px;
+      display: grid;
+      gap: 16px;
+    }
+    .track-bar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 108, 219, 0.28);
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .play-btn:hover { transform: scale(1.04); background: var(--cobalt); }
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(95px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .chapter {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-top: 2px solid var(--rule);
+      padding: 10px 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font: inherit;
+      color: var(--muted);
+      transition: color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+    .chapter .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+    .chapter strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chapter span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .chapter.done { border-top-color: var(--cyan); }
+    .chapter.done .ico, .chapter.done strong { color: var(--cyan); }
+    .chapter.active { border-top-color: var(--blue); border-top-width: 3px; }
+    .chapter.active .ico, .chapter.active strong { color: var(--blue); }
+    .chapter.gate.active { border-top-color: var(--amber); }
+    .chapter.gate.active .ico, .chapter.gate.active strong { color: var(--amber); }
+    .chapter:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Narration / Component Detail Card */
+    .narration {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 14px 24px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(16, 44, 77, 0.04);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .narration.gate {
+      background: var(--amber-bg);
+      border-color: var(--amber-rule);
+    }
+    .narration .kicker {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+    .narration.gate .kicker { color: var(--amber-ink); }
+    .narration h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .narration p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 72ch;
+      line-height: 1.55;
+    }
+    .narration.gate p { color: #5b4114; }
+    .narration .meta-tag {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+    .narration .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 13px var(--sans);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .btn:hover { border-color: var(--cobalt); }
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn.gate-btn {
+      background: var(--surface);
+      border-color: var(--amber-rule);
+      color: var(--amber-ink);
+    }
+    .btn.gate-btn:hover { background: #fff9ec; }
+    .btn.icon-btn {
+      padding: 9px 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scenario switcher strip */
+    .scenario-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .scenario-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .scenario-picker label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .scenario-picker select {
+      font: 500 13px var(--sans);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .disclaimer {
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    /* Lower Architecture / Behind the Flow Band */
+    .architecture {
+      background: var(--bg-lower);
+      border-top: 1px solid var(--rule);
+      padding: 44px 0 48px;
+    }
+    .arch-head {
+      margin-bottom: 20px;
+    }
+    .arch-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .arch-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+      font-size: 14px;
+    }
+    .mech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .mech-pill {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font: 600 13px var(--sans);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .mech-pill:hover, .mech-pill.active {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background: #f5f9ff;
+    }
+
+    .accordions {
+      display: grid;
+      gap: 12px;
+    }
+    details.spec {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    details.spec summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.spec summary::-webkit-details-marker { display: none; }
+    details.spec summary .hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-light);
+    }
+    .spec-grid {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .spec-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+    .spec-card h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+    }
+    .spec-card p, .spec-card ul {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .spec-card ul { padding-left: 16px; display: grid; gap: 4px; }
+    .spec-card code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 28px 0 36px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px 28px;
+    }
+    .footer-grid strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .narration { grid-template-columns: 1fr; }
+      .track-bar { grid-template-columns: 1fr; }
+      .play-btn { width: 46px; height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Site Bar -->
+  <nav class="workflow-site-nav" aria-label="Site navigation">
+    <a class="brand" href="index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Global Healthcare Atlas</span>
+    </a>
+    <div class="links">
+      <a href="index.html">Atlas Home</a>
+      <a href="index.html#research">US Options (Track B)</a>
+      <a href="index.html#about">Sources &amp; Method</a>
+      <a href="architecture.html" aria-current="page">Architecture Walkthrough</a>
+      <a href="https://johnbojanski.com/documentation/reporting-workflow/" target="_blank" rel="noopener">johnbojanski.com ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Header / Intro -->
+      <header class="intro">
+        <p class="eyebrow">GLOBAL HEALTHCARE ATLAS <span class="sep">/</span> ARCHITECTURE WALKTHROUGH <span class="sep">/</span> TARGET GCP PIPELINE</p>
+        <h1>From primary sources to verified US policy evidence.</h1>
+        <p class="lede">Deterministic indexing, parallel Vertex workers, one cold review wall. <strong>You make the final call.</strong></p>
+        <div class="meta-strip">
+          <div class="left">
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Weekly $0 indicator checks · scheduled or on-demand Cloud Run
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
+              $15/mo hard GCS cap · ~$5–$10/mo maintenance
+            </span>
+          </div>
+          <span class="not-live">ILLUSTRATED WORKFLOW · NOT LIVE</span>
+        </div>
+      </header>
+
+      <!-- Interactive Isometric Landscape -->
+      <section class="scene-wrap" aria-label="Interactive evidence pipeline landscape">
+        <div class="scene" id="scene">
+          <svg viewBox="0 0 1320 500" role="img" aria-label="Evidence pipeline flowing from sources and indexing through parallel drafting, cold review, staging, human review, and production">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e3f0fc" />
+                <stop offset="65%" stop-color="#f5f9ff" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <linearGradient id="streamBlue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1265db" />
+                <stop offset="55%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#0891b2" />
+              </linearGradient>
+              <linearGradient id="streamGate" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0891b2" />
+                <stop offset="45%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+              <radialGradient id="pedGlowBlue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="pedGlowAmber" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#102c4d" flood-opacity="0.12" />
+              </filter>
+            </defs>
+
+            <!-- Background Sky & Alpine Ridges -->
+            <rect width="1320" height="500" fill="url(#skyGrad)" />
+            <!-- Soft clouds -->
+            <ellipse cx="220" cy="68" rx="95" ry="22" fill="#ffffff" opacity="0.7" />
+            <ellipse cx="640" cy="52" rx="130" ry="24" fill="#ffffff" opacity="0.65" />
+            <ellipse cx="1060" cy="72" rx="110" ry="20" fill="#ffffff" opacity="0.75" />
+            <!-- Distant mountains -->
+            <path d="M0 240 L150 110 L290 210 L470 95 L650 220 L820 115 L990 215 L1170 120 L1320 205 L1320 500 L0 500 Z" fill="#dcebf9" />
+            <path d="M0 275 L210 170 L390 255 L580 155 L770 255 L970 175 L1140 245 L1320 185 L1320 500 L0 500 Z" fill="#eaf3fc" />
+            <!-- Snowy terrain rolling foreground -->
+            <path d="M0 320 Q 260 280 540 315 T 1060 290 T 1320 310 L1320 500 L0 500 Z" fill="#f7fbff" />
+            <path d="M0 390 Q 340 355 680 395 T 1320 375 L1320 500 L0 500 Z" fill="#ffffff" opacity="0.85" />
+
+            <!-- Stylized Minimal Pine Silhouettes -->
+            <g fill="#bfd6ec" opacity="0.75">
+              <polygon points="75,230 87,192 99,230" />
+              <polygon points="96,238 106,208 116,238" />
+              <polygon points="525,180 536,145 547,180" />
+              <polygon points="745,205 755,172 765,205" />
+              <polygon points="1145,195 1157,158 1169,195" />
+              <polygon points="1172,202 1182,174 1192,202" />
+            </g>
+
+            <!-- Glowing River Channels -->
+            <!-- Sources -> 3 Parallel Streams -->
+            <g class="stream-path" data-stages="0 1">
+              <path d="M 145 275 C 245 275, 270 125, 385 125" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
+              <path d="M 145 275 C 245 275, 270 125, 385 125" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
+            </g>
+            <g class="stream-path" data-stages="0 1">
+              <path d="M 145 275 C 250 275, 275 268, 385 268" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
+              <path d="M 145 275 C 250 275, 275 268, 385 268" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
+            </g>
+            <g class="stream-path" data-stages="0 2">
+              <path d="M 145 275 C 245 275, 270 405, 385 405" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
+              <path d="M 145 275 C 245 275, 270 405, 385 405" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
+            </g>
+
+            <!-- 3 Streams -> Cold Isolation Wall -->
+            <g class="stream-path" data-stages="1 2 3">
+              <path d="M 385 125 C 500 125, 515 268, 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
+              <path d="M 385 125 C 500 125, 515 268, 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
+              <path d="M 385 268 L 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
+              <path d="M 385 268 L 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
+              <path d="M 385 405 C 500 405, 515 268, 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
+              <path d="M 385 405 C 500 405, 515 268, 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
+            </g>
+
+            <!-- Cold Wall -> BigQuery/Staging & PR/Veer Check -->
+            <g class="stream-path" data-stages="3 4">
+              <path d="M 630 268 C 725 268, 745 155, 835 155" fill="none" stroke="#bae6fd" stroke-width="16" stroke-linecap="round" opacity="0.65" />
+              <path d="M 630 268 C 725 268, 745 155, 835 155" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
+              <path d="M 630 268 C 725 268, 745 368, 835 368" fill="none" stroke="#bae6fd" stroke-width="16" stroke-linecap="round" opacity="0.65" />
+              <path d="M 630 268 C 725 268, 745 368, 835 368" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
+            </g>
+
+            <!-- Staging & PR -> Human Review (Blue to Amber Transition!) -->
+            <g class="stream-path" data-stages="4 5">
+              <path d="M 835 155 C 930 155, 930 298, 1030 298" fill="none" stroke="#fde68a" stroke-width="16" stroke-linecap="round" opacity="0.6" />
+              <path d="M 835 155 C 930 155, 930 298, 1030 298" fill="none" stroke="url(#streamGate)" stroke-width="6.5" class="stream-flow" />
+              <path d="M 835 368 C 925 368, 945 298, 1030 298" fill="none" stroke="#fde68a" stroke-width="18" stroke-linecap="round" opacity="0.7" />
+              <path d="M 835 368 C 925 368, 945 298, 1030 298" fill="none" stroke="url(#streamGate)" stroke-width="7" class="stream-flow" />
+            </g>
+
+            <!-- Human Review -> Live Production -->
+            <g class="stream-path" data-stages="5 6">
+              <path d="M 1030 298 C 1105 298, 1130 250, 1205 250" fill="none" stroke="#fde68a" stroke-width="18" stroke-linecap="round" opacity="0.75" />
+              <path d="M 1030 298 C 1105 298, 1130 250, 1205 250" fill="none" stroke="url(#streamGate)" stroke-width="7" class="stream-flow" />
+            </g>
+
+            <!-- ==================== 9 ISOMETRIC PEDESTAL NODES ==================== -->
+            <!-- 1. Sources & FTS5 Index -->
+            <g class="pedestal-group" data-node="sources" data-stages="0" tabindex="0" role="button" aria-label="Sources and FTS5 Index">
+              <circle cx="145" cy="275" r="64" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="145" cy="275" r="56" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="145" cy="283" rx="52" ry="26" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="145" cy="275" rx="52" ry="26" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <ellipse cx="145" cy="275" rx="38" ry="18" fill="#1265db" />
+              <rect x="129" y="246" width="32" height="28" rx="4" fill="#247de3" stroke="#ffffff" stroke-width="1.5" />
+              <path d="M135 256 h20 M135 262 h14" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              <text x="145" y="330" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Sources &amp; FTS5 Index</text>
+              <text x="145" y="348" text-anchor="middle" font-size="12" fill="#56667e">APIs + 0-token chunk lookup</text>
+            </g>
+
+            <!-- 2. Harvester & 403 Browser -->
+            <g class="pedestal-group" data-node="harvest" data-stages="0 1" tabindex="0" role="button" aria-label="Harvester and 403 Fallback">
+              <circle cx="385" cy="125" r="54" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="385" cy="125" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="385" cy="132" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="385" cy="125" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <circle cx="385" cy="112" r="19" fill="#0891b2" stroke="#ffffff" stroke-width="2" />
+              <path d="M377 112 h16 M385 104 v16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              <text x="385" y="175" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Harvest &amp; 403 Browser</text>
+              <text x="385" y="192" text-anchor="middle" font-size="12" fill="#56667e">Flash-Lite + Playwright</text>
+            </g>
+
+            <!-- 3. Parallel Flash Drafting -->
+            <g class="pedestal-group" data-node="draft" data-stages="1" tabindex="0" role="button" aria-label="Parallel Vertex Flash Drafting">
+              <circle cx="385" cy="268" r="54" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="385" cy="268" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="385" cy="275" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="385" cy="268" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <circle cx="385" cy="255" r="19" fill="#1265db" stroke="#ffffff" stroke-width="2" />
+              <path d="M378 255 l5 5 l10 -10" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="385" y="318" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Async Vertex Flash</text>
+              <text x="385" y="335" text-anchor="middle" font-size="12" fill="#56667e">Paraphrase + anchor.py</text>
+            </g>
+
+            <!-- 4. Deterministic Code Gates -->
+            <g class="pedestal-group" data-node="gates" data-stages="2" tabindex="0" role="button" aria-label="Deterministic Code and Schema Gates">
+              <circle cx="385" cy="405" r="54" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="385" cy="405" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="385" cy="412" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="385" cy="405" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <circle cx="385" cy="392" r="19" fill="#087fa4" stroke="#ffffff" stroke-width="2" />
+              <path d="M385 381 l9 4 v6 c0 5-4 8-9 10-5-2-9-5-9-10v-6l9-4z" fill="none" stroke="#ffffff" stroke-width="2" />
+              <text x="385" y="455" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Code &amp; Schema Gates</text>
+              <text x="385" y="472" text-anchor="middle" font-size="12" fill="#56667e">SHA-256 + &lt;12w + 10-yr check</text>
+            </g>
+
+            <!-- 5. Cold Isolation Wall -->
+            <g class="pedestal-group" data-node="coldwall" data-stages="3" tabindex="0" role="button" aria-label="Cold Isolation Wall">
+              <circle cx="630" cy="268" r="60" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="630" cy="268" r="52" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="630" cy="276" rx="48" ry="23" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="630" cy="268" rx="48" ry="23" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5" />
+              <rect x="612" y="236" width="36" height="30" rx="5" fill="#1265db" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M622 251 l5 5 l11 -11" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="630" y="322" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Cold Isolation Wall</text>
+              <text x="630" y="340" text-anchor="middle" font-size="12" fill="#56667e">Pro / Opus · passage only</text>
+            </g>
+
+            <!-- 6. BigQuery & Firebase Staging -->
+            <g class="pedestal-group" data-node="staging" data-stages="4" tabindex="0" role="button" aria-label="BigQuery and Firebase Staging">
+              <circle cx="835" cy="155" r="54" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="835" cy="155" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="835" cy="162" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="835" cy="155" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <rect x="815" y="126" width="40" height="27" rx="4" fill="#247de3" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M821 146 v-8 M830 146 v-12 M839 146 v-6 M848 146 v-10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+              <text x="835" y="205" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">BigQuery &amp; Staging</text>
+              <text x="835" y="222" text-anchor="middle" font-size="12" fill="#56667e">atlas_ci + pr-N preview</text>
+            </g>
+
+            <!-- 7. PR Digest & Veer Check -->
+            <g class="pedestal-group" data-node="alerts" data-stages="4 5" tabindex="0" role="button" aria-label="PR Veer Check Digest and GCS Ledger">
+              <circle cx="835" cy="368" r="54" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="835" cy="368" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="835" cy="375" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="835" cy="368" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <rect x="817" y="341" width="36" height="25" rx="4" fill="#087fa4" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M819 344 l16 11 l16 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+              <text x="835" y="418" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">PR Digest &amp; Ledger</text>
+              <text x="835" y="435" text-anchor="middle" font-size="12" fill="#56667e">"Veer Check" + $15 cap</text>
+            </g>
+
+            <!-- 8. Human Review (WARM AMBER GATE) -->
+            <g class="pedestal-group" data-node="review" data-stages="5" tabindex="0" role="button" aria-label="Human Review and Brief Steering">
+              <circle cx="1030" cy="298" r="62" fill="url(#pedGlowAmber)" />
+              <circle class="pedestal-ring" cx="1030" cy="298" r="53" fill="none" stroke="#ae750a" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="1030" cy="306" rx="48" ry="23" fill="#f6dfb0" filter="url(#softShadow)" />
+              <ellipse cx="1030" cy="298" rx="48" ry="23" fill="#fffaf0" stroke="#d2a84a" stroke-width="2.5" />
+              <circle cx="1030" cy="278" r="20" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+              <circle cx="1030" cy="273" r="5" fill="#ffffff" />
+              <path d="M1021 288 c2 -5 16 -5 18 0" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+              <text x="1030" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#98600c">Human Review</text>
+              <text x="1030" y="370" text-anchor="middle" font-size="12" fill="#98600c">Browser / phone approval</text>
+            </g>
+
+            <!-- 9. Live Production -->
+            <g class="pedestal-group" data-node="prod" data-stages="6" tabindex="0" role="button" aria-label="Live Production Site">
+              <circle cx="1205" cy="250" r="56" fill="url(#pedGlowBlue)" />
+              <circle class="pedestal-ring" cx="1205" cy="250" r="49" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
+              <ellipse cx="1205" cy="258" rx="45" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
+              <ellipse cx="1205" cy="250" rx="45" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
+              <rect x="1186" y="216" width="38" height="32" rx="4" fill="#1265db" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M1193 240 v-9 M1202 240 v-15 M1211 240 v-11 M1218 240 v-18" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+              <text x="1205" y="302" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Live Atlas Prod</text>
+              <text x="1205" y="320" text-anchor="middle" font-size="12" fill="#56667e">healthcare.johnbojanski.com</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Walkthrough Playback & Narration -->
+      <section class="journey" aria-label="Walkthrough playback">
+        <div class="track-bar">
+          <button id="play-btn" class="play-btn" type="button" aria-label="Play walkthrough">
+            <svg id="play-ico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="chapters" id="chapters"></div>
+        </div>
+
+        <div class="narration" id="narration">
+          <div class="kicker" id="nar-kicker">READY TO EXPLORE</div>
+          <div>
+            <h2 id="nar-title">Follow the evidence. See every handoff.</h2>
+            <p id="nar-body">Start the walkthrough to trace how primary reports and official statistics move through indexing, parallel Vertex drafting, cold verification, and staging—stopping cleanly at your human approval gate.</p>
+            <div class="meta-tag" id="nar-meta">Click any pedestal above or choose a scenario below.</div>
+          </div>
+          <div class="actions" id="nar-actions">
+            <button id="next-btn" class="btn primary" type="button">Next step →</button>
+            <button id="reset-btn" class="btn icon-btn" type="button" title="Reset walkthrough" aria-label="Reset walkthrough">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="scenario-row">
+          <div class="scenario-picker">
+            <label for="scenario-select">Explore another path:</label>
+            <select id="scenario-select">
+              <option value="routine">Track B investigation (with Veer Check pause)</option>
+              <option value="blocked403">403-blocked PDF &amp; manual GCS drop</option>
+              <option value="weeklyStats">Weekly $0 stats refresh (no LLM calls)</option>
+              <option value="nothingDue">Nothing new or due (quiet exit)</option>
+              <option value="budgetCap">Monthly cap reached ($15/mo admission stop)</option>
+            </select>
+          </div>
+          <span class="disclaimer">Playback does not run agents, send alerts, or approve production.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lower Band: Behind the Flow -->
+    <section class="architecture" aria-label="Technical architecture details">
+      <div class="container">
+        <div class="arch-head">
+          <p class="eyebrow">BEHIND THE FLOW</p>
+          <h2>Every handoff has a purpose.</h2>
+          <p>Select a mechanism below to inspect it in the detail card above, or expand the reference tables for exact files, data invariants, and model caps.</p>
+        </div>
+
+        <div class="mech-row" id="mech-row">
+          <button class="mech-pill" data-mech="preflight" type="button">Pre-flight &amp; FTS5 index</button>
+          <button class="mech-pill" data-mech="workers" type="button">Async Vertex workers</button>
+          <button class="mech-pill" data-mech="coldwall" type="button">Cold isolation wall</button>
+          <button class="mech-pill" data-mech="ledger" type="button">GCS ledger &amp; Veer Check</button>
+          <button class="mech-pill" data-mech="delivery" type="button">BigQuery &amp; Firebase WIF</button>
+        </div>
+
+        <div class="accordions">
+          <details class="spec">
+            <summary>
+              <span>Tools &amp; data-point invariants across the solution</span>
+              <span class="hint">Click to expand stack</span>
+            </summary>
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h3>Collect &amp; Index ($0 AI)</h3>
+                <p><code>fetch_indicators.py</code> pulls World Bank, WHO, OECD, and Eurostat series directly. <code>sourcetext.py</code> caches normalized text and queries a local SQLite FTS5 / DuckDB index—returning only ~1.5 KB matching paragraphs instead of feeding whole PDFs to models.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Draft &amp; Fingerprint</h3>
+                <p><code>Gemini Flash</code> runs asynchronously per country or Track B slice, paraphrasing statements in its own words. <code>anchor.py</code> stamps exact <code>char_start</code>, <code>char_end</code>, page number, SHA-256 hash, and pinned <code>pypdf</code>/<code>bs4</code> extractor versions.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Verify &amp; Gate</h3>
+                <p><code>verify_claims.py</code> verifies passage hashes and rejects <code>12+</code> consecutive copied words. <code>validate.py</code> enforces schemas, 10-year freshness, and <code>[[claim id]]</code> report links. <code>test_scripts.py</code> proves every highlight and chart bar maps to a verified claim or indicator.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Cold Isolation Review</h3>
+                <p>The reviewer (<code>Gemini Pro</code> or benchmarked <code>Opus 5.5</code>) receives <em>only</em> claim ID, statement, and <code>anchor.py --show</code> text in 20-claim batches—zero drafting notes. One rewrite allowed; twice-failed claims are deleted.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Store &amp; Analyze</h3>
+                <p>GitHub remains the sole master copy. On every PR, merge, and prod release, <code>load_bigquery.py</code> rebuilds <code>atlas_ci</code> (24h TTL), <code>atlas_staging</code>, and <code>atlas</code> inside GCP's free tier, alongside 90-day GCS source caches.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Stage, Notify &amp; Deliver</h3>
+                <p>GitHub Actions (keyless WIF) deploys ephemeral <code>pr-N</code> Firebase previews, writes a <strong>Veer Check</strong> PR digest, and waits for human approval in the <code>production</code> environment before updating <code>healthcare.johnbojanski.com</code>.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="spec">
+            <summary>
+              <span>Model boundaries, monthly cost controls &amp; internal docs</span>
+              <span class="hint">Click to expand rules</span>
+            </summary>
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h3>Model Tier Boundaries</h3>
+                <ul>
+                  <li><strong>Python only ($0):</strong> queue selection, branch deduplication, indicator pulls, FTS5 indexing, hash &amp; schema checks.</li>
+                  <li><strong>Flash-Lite ($0.25/$1.50 per 1M):</strong> query planning &amp; source triage.</li>
+                  <li><strong>Flash ($0.75/$3.75 in 2026):</strong> parallel drafting from ~1.5 KB hits.</li>
+                  <li><strong>Pro / Opus ($3–$4 in):</strong> isolated cold review &amp; Track B synthesis only.</li>
+                </ul>
+              </div>
+              <div class="spec-card">
+                <h3>Budget &amp; Autonomy Rules</h3>
+                <ul>
+                  <li>Atomic <code>gs://...-source-cache/ledger/YYYY-MM.json</code> blocks jobs before Vertex calls if <code>mtd + cap &gt; MONTHLY_CAP_USD</code> ($15/mo maintenance).</li>
+                  <li>Track B <code>#7 → #8 → #9</code> never auto-chain without a PR review &amp; brief check.</li>
+                  <li>Playwright Chromium fallback handles JS/403 public PDFs; CAPTCHAs route to <code>manual/</code>.</li>
+                </ul>
+              </div>
+              <div class="spec-card">
+                <h3>Internal Repository Specs</h3>
+                <ul>
+                  <li><code>docs/architecture/system-design.md</code> — 5-layer provenance &amp; 3-stage pipeline.</li>
+                  <li><code>docs/architecture/autonomous-ops.md</code> — Cloud Run ledger, Veer Check digest &amp; BigQuery extension.</li>
+                  <li><code>docs/architecture/site-components.md</code> — Visual system, ES module refactor &amp; Equity Simulator spec.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Target Architecture · December 2026</strong>
+        Mac-free autonomous execution on GitHub Actions and Google Cloud Run (Vertex AI Gemini), preserving GitHub as master copy.
+      </div>
+      <div>
+        <strong>Execution &amp; Budget Caveats</strong>
+        Streams show logical flow, not fixed runtime timing. GCS ledger checks act as hard admission controls before any model spend.
+      </div>
+      <div>
+        <strong>Human validation before production.</strong>
+        Every claim requires dual verification, and every production deployment and Track B brief transition awaits explicit human approval.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CHAPTERS = [
+      { id: "harvest",  label: "Harvest",  sub: "Sources & FTS5",   nodes: ["sources", "harvest"] },
+      { id: "draft",    label: "Draft",    sub: "Async Flash",      nodes: ["draft"] },
+      { id: "gate",     label: "Gate",     sub: "SHA-256 & 10-yr",  nodes: ["gates"] },
+      { id: "verify",   label: "Verify",   sub: "Cold review wall", nodes: ["coldwall"] },
+      { id: "stage",    label: "Stage",    sub: "BQ & PR preview",  nodes: ["staging", "alerts"] },
+      { id: "review",   label: "Review",   sub: "Veer Check gate",  nodes: ["review"], gate: true },
+      { id: "publish",  label: "Publish",  sub: "Controlled prod",  nodes: ["prod"] }
+    ];
+
+    const SCENARIOS = {
+      routine: {
+        disabled: [],
+        steps: [
+          { ch: 0, kicker: "STEP 1 OF 7 · HARVEST & INDEX", title: "Pre-flight pulls stats and indexes sources for $0.", body: "Cloud Run checks the GCS ledger cap, deduplicates branches, updates indicators via fetch_indicators.py, and indexes downloaded PDFs into SQLite FTS5 / DuckDB—returning ~1.5 KB passages.", meta: "Cost so far: $0.00 AI tokens · Stage 0 Python" },
+          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Async Vertex Flash workers draft anchored claims.", body: "Multiple asyncio workers read only the compact FTS5 hits, paraphrase findings in original words, and run anchor.py to record exact character offsets and SHA-256 fingerprints.", meta: "Model: Vertex Gemini Flash · ~$0.18–$0.37/run" },
+          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Deterministic scripts enforce schema, copy, and age rules.", body: "verify_claims.py confirms every passage hash and blocks 12+ copied words; validate.py checks schemas, Tier 1–3 constraints, 10-year freshness, and [[claim id]] references.", meta: "Cost: $0.00 · Automated integrity check" },
+          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Isolated Pro reviewer checks each claim cold.", body: "The reviewer sees only claim ID, statement, and anchor.py --show text in 20-claim batches—never drafting notes. One rewrite is allowed; twice-failed claims are deleted.", meta: "Model: Gemini Pro (or Opus) · ~$0.21–$0.28/run" },
+          { ch: 4, kicker: "STEP 5 OF 7 · STAGE & DIGEST", title: "GitHub opens a PR with Firebase preview and BigQuery CI.", body: "site.yml runs Playwright smoke tests, loads atlas_ci (_prN tables), deploys a 7-day Firebase preview link, and attaches the Veer Check digest at the top of the PR.", meta: "CI: Public GitHub Actions + keyless WIF ($0)" },
+          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Your approval—and Veer Check—is the final gate.", body: "Cloud Run pauses after opening the Track B PR. From any browser or phone, inspect the preview, verify whether findings change the next Track B brief, and approve or edit before advancing.", meta: "Status: awaiting human decision · Mac stays off", isGate: true },
+          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Merge promotes staging, reloads BigQuery, and tags release.", body: "Once approved in GitHub's production environment, BigQuery atlas reloads from main, healthcare.johnbojanski.com updates on Firebase CDN, and the release is tagged.", meta: "Runtime hosting: Static CDN (~$0–$1/mo)" }
+        ]
+      },
+      blocked403: {
+        disabled: [],
+        steps: [
+          { ch: 0, kicker: "STEP 1 OF 7 · 403 FALLBACK", title: "Chromium fallback fetches JS-gated public PDFs.", body: "When sourcetext.py receives a 403 from sites like cbo.gov or commonwealthfund.org, headless Playwright in the Cloud Run container retrieves public non-CAPTCHA PDFs automatically.", meta: "Fallback: Playwright Chromium inside agent/Dockerfile" },
+          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Drafting proceeds on retrieved and manual/ sources.", body: "If a source hits a true CAPTCHA, run.py skips it, logs the exact URL in the PR, and checks gs://<project>-source-cache/manual/ where you can drop the PDF from any browser.", meta: "Zero CAPTCHA bypassing · transparent PR gap log" },
+          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Manual PDFs pass the identical SHA-256 extractor check.", body: "Pinned pypdf and beautifulsoup4 versions ensure a manual PDF uploaded to GCS produces the exact same normalized text offsets as any automated download.", meta: "Pinned via requirements.txt == agent/requirements.txt" },
+          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Cold reviewer checks newly anchored passages.", body: "Every newly unlocked claim from the manual/ drop or Playwright fetch undergoes the same blind passage-vs-statement check before entering the report.", meta: "Same quality bar regardless of fetch path" },
+          { ch: 4, kicker: "STEP 5 OF 7 · STAGE & DIGEST", title: "PR lists resolved sources and any remaining blocked URLs.", body: "Firebase preview builds the updated research page and BigQuery loads atlas_ci so you can review the new citations side-by-side.", meta: "7-day preview URL posted on PR" },
+          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Review restored citations before merging.", body: "Confirm that any newly attached CBO or FTC findings match your intent and approve the PR from any device.", meta: "Human approval gate", isGate: true },
+          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Verified report ships cleanly to production.", body: "Production BigQuery and Firebase Hosting update from the merged commit.", meta: "Published on healthcare.johnbojanski.com" }
+        ]
+      },
+      weeklyStats: {
+        disabled: [1, 3],
+        steps: [
+          { ch: 0, kicker: "STEP 1 OF 5 · $0 STATS CRON", title: "GitHub Actions polls World Bank, WHO, OECD, and Eurostat.", body: "A scheduled workflow runs fetch_indicators.py --stats-only and score.py completely in Python—no Cloud Run container or Vertex AI model is invoked.", meta: "AI token spend: $0.00 · Public GHA runner ($0)" },
+          { ch: 2, kicker: "STEP 2 OF 5 · CODE GATE", title: "validate.py and test_scripts.py verify updated figures.", body: "All schemas, composite scores, and chart indicator references are checked automatically against the refreshed JSON indicator files.", meta: "0 LLM tokens used" },
+          { ch: 4, kicker: "STEP 3 OF 5 · STAGE & PR", title: "Auto-PR opens with updated scores and preview site.", body: "If official statistics changed, GitHub opens a clean PR with BigQuery atlas_ci tables and a Firebase preview URL showing updated maps and rankings.", meta: "Zero manual intervention required" },
+          { ch: 5, kicker: "STEP 4 OF 5 · HUMAN GATE", title: "Quick glance at ranking shifts before merge.", body: "Verify any new year's World Bank/OECD changes on the preview ranking table and click Merge + Approve.", meta: "Human approval gate", isGate: true },
+          { ch: 6, kicker: "STEP 5 OF 5 · PUBLISH", title: "Updated statistics go live across all 55 country pages.", body: "Firebase CDN and BigQuery atlas refresh deterministically from main.", meta: "Total run cost: $0.00" }
+        ]
+      },
+      nothingDue: {
+        disabled: [1, 2, 3, 4, 5, 6],
+        steps: [
+          { ch: 0, kicker: "EARLY EXIT · PRE-FLIGHT", title: "Queue check finds no open items and no stale profiles.", body: "run.py checks config/backfill.json, topics.py next, and 6-month system_as_of dates in pure Python. Nothing needs updating, so it exits cleanly without calling Vertex AI or opening a PR.", meta: "Run duration: ~4 seconds · AI cost: $0.00" }
+        ]
+      },
+      budgetCap: {
+        disabled: [1, 2, 3, 4, 6],
+        steps: [
+          { ch: 0, kicker: "ADMISSION CONTROL · LEDGER CHECK", title: "Pre-flight reads monthly spend from GCS ledger.", body: "Before initializing Vertex AI or cloning full caches, run.py adds month-to-date spend in ledger/YYYY-MM.json plus MAX_BUDGET_USD.", meta: "Atomic check against MONTHLY_CAP_USD ($15/mo)" },
+          { ch: 5, kicker: "BLOCKED BY CAP · HUMAN ALERT", title: "Work held pending—spending cap protected.", body: "Because another run would cross MONTHLY_CAP_USD, run.py logs an ERROR (triggering an email alert to you) and exits cleanly with zero model spend until you raise the cap or the month resets.", meta: "Hard stop · $0.00 spent on blocked run", isGate: true }
+        ]
+      }
+    };
+
+    const NODE_INFO = {
+      sources:  { kicker: "STAGE 0 · SOURCES & INDEX", title: "Sources & Local FTS5 / DuckDB Index", body: "Pulls official APIs (World Bank, WHO, OECD, Eurostat, PubMed, Europe PMC) and indexes cached texts locally so models only ever receive ~1.5 KB matching paragraphs with exact offsets.", meta: "scripts/fetch_indicators.py · scripts/sourcetext.py · $0 AI tokens" },
+      harvest:  { kicker: "STAGE 1 · HARVESTER", title: "Flash-Lite Triage + Playwright 403 Fallback", body: "Ranks candidate studies against the research brief and uses headless Chromium in Cloud Run when public non-CAPTCHA PDFs return 403s; CAPTCHAs route cleanly to manual/.", meta: "Vertex Gemini Flash-Lite ($0.25/$1.50 per 1M) · agent/Dockerfile" },
+      draft:    { kicker: "STAGE 2 · PARALLEL DRAFTERS", title: "Async Vertex Flash Workers", body: "Stateless asyncio workers draft paraphrased statements from retrieved snippets (no 12+ word copying) and anchor SHA-256 passage hashes via anchor.py.", meta: "Vertex Gemini Flash ($0.75/$3.75 in 2026) · scripts/anchor.py" },
+      gates:    { kicker: "STAGE 2B · DETERMINISTIC GATES", title: "Schema, Copy, Freshness & Chart Binding", body: "validate.py, verify_claims.py, and pytest verify every claim hash, 10-year freshness rule, [[claim id]] report link, and Track B chart/highlight value.", meta: "scripts/validate.py · scripts/verify_claims.py · tests/test_scripts.py" },
+      coldwall: { kicker: "STAGE 3 · ISOLATION WALL", title: "Cold Support Review & Report Synthesis", body: "Reviewer sees only claim ID, statement, and anchor.py --show passage—never drafting notes. Failed claims get 1 rewrite max before deletion. Pro synthesizes Track B reports.", meta: "Vertex Gemini Pro (or Opus 5.5) · ~$0.21–$0.28/run" },
+      staging:  { kicker: "STAGE 4 · DATA & PREVIEW", title: "BigQuery Warehouse & Firebase PR Preview", body: "GitHub Actions loads atlas_ci (_prN tables expiring in 24h) via load_bigquery.py and publishes an isolated 7-day Firebase preview link on the PR.", meta: ".github/workflows/site.yml · scripts/load_bigquery.py" },
+      alerts:   { kicker: "STAGE 4B · DIGEST & LEDGER", title: "Veer Check Digest & GCS Budget Ledger", body: "Posts claims added/dropped, blocked URLs, and suggested edits for the next Track B brief right in the PR, backed by GCS ledger caps and Monitoring email alerts.", meta: "gs://<project>-source-cache/ledger/ · infra/terraform/modules/monitoring/" },
+      review:   { kicker: "STAGE 5 · HUMAN GATE", title: "Browser / Phone Approval & Brief Steering", body: "You inspect the preview site and Veer Check digest from any browser. Dependent Track B steps (#7 → #8 → #9) wait here until you approve or refine the next brief.", meta: "GitHub PR merge + 'production' environment approval · Mac stays off", isGate: true },
+      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "Static Firebase Edge CDN (healthcare.johnbojanski.com)", body: "Approved merges rebuild BigQuery atlas and deploy static HTML/JS/JSON assets globally with zero always-on server compute.", meta: "firebase.json · infra/terraform/modules/hosting/ · ~$0–$1/mo" }
+    };
+
+    const MECH_INFO = {
+      preflight: NODE_INFO.sources,
+      workers:   NODE_INFO.draft,
+      coldwall:  NODE_INFO.coldwall,
+      ledger:    NODE_INFO.alerts,
+      delivery:  NODE_INFO.staging
+    };
+
+    const chaptersEl = document.getElementById("chapters");
+    const narEl = document.getElementById("narration");
+    const narKicker = document.getElementById("nar-kicker");
+    const narTitle = document.getElementById("nar-title");
+    const narBody = document.getElementById("nar-body");
+    const narMeta = document.getElementById("nar-meta");
+    const narActions = document.getElementById("nar-actions");
+    const playBtn = document.getElementById("play-btn");
+    const playIco = document.getElementById("play-ico");
+    const sceneEl = document.getElementById("scene");
+    const scenarioSel = document.getElementById("scenario-select");
+
+    let scenarioKey = "routine";
+    let stepIdx = -1;
+    let approved = false;
+    let timer = null;
+    let inspectingComponent = false;
+
+    const ICONS = [
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
+    ];
+
+    function renderChapters() {
+      const sc = SCENARIOS[scenarioKey];
+      const activeStep = stepIdx >= 0 ? sc.steps[stepIdx] : null;
+      const activeCh = activeStep ? activeStep.ch : -1;
+      chaptersEl.innerHTML = CHAPTERS.map((c, i) => {
+        const disabled = sc.disabled.includes(i) || (i === 6 && !approved && activeCh !== 6);
+        const cls = ["chapter"];
+        if (c.gate) cls.push("gate");
+        if (activeCh === i) cls.push("active");
+        else if (activeCh > i && !sc.disabled.includes(i)) cls.push("done");
+        return `<button type="button" class="${cls.join(" ")}" data-ch="${i}" ${disabled ? "disabled" : ""}>
+          <span class="ico">${ICONS[i]}</span>
+          <strong>${c.label}</strong>
+          <span>${c.sub}</span>
+        </button>`;
+      }).join("");
+
+      chaptersEl.querySelectorAll(".chapter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ch = Number(btn.dataset.ch);
+          const idx = sc.steps.findIndex(s => s.ch === ch);
+          if (idx >= 0) { stopAuto(); inspectingComponent = false; stepIdx = idx; updateView(); }
+        });
+      });
+    }
+
+    function highlightScene(stagesList, explicitNodes = null) {
+      document.querySelectorAll(".pedestal-group").forEach(g => {
+        const nodeStages = (g.dataset.stages || "").split(" ").map(Number);
+        const match = explicitNodes
+          ? explicitNodes.includes(g.dataset.node)
+          : stagesList === null || nodeStages.some(s => stagesList.includes(s));
+        g.classList.toggle("dimmed", !match);
+        g.classList.toggle("active", Boolean((stagesList && match) || (explicitNodes && match)));
+      });
+      document.querySelectorAll(".stream-path").forEach(p => {
+        const pStages = (p.dataset.stages || "").split(" ").map(Number);
+        const match = stagesList === null || pStages.some(s => stagesList.includes(s));
+        p.classList.toggle("dimmed", !match);
+      });
+    }
+
+    function renderActionButtons(step) {
+      const sc = SCENARIOS[scenarioKey];
+      const resetHtml = `<button id="reset-btn" class="btn icon-btn" type="button" title="Reset walkthrough" aria-label="Reset walkthrough"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>`;
+      if (inspectingComponent) {
+        narActions.innerHTML = `<button id="back-walk-btn" class="btn primary" type="button">Back to walkthrough</button>${resetHtml}`;
+        document.getElementById("back-walk-btn").addEventListener("click", () => { inspectingComponent = false; updateView(); });
+      } else if (step && step.isGate && stepIdx < sc.steps.length - 1 && !approved) {
+        narActions.innerHTML = `<button id="approve-btn" class="btn gate-btn" type="button">Demonstrate approval →</button>${resetHtml}`;
+        document.getElementById("approve-btn").addEventListener("click", () => {
+          approved = true;
+          stepIdx++;
+          updateView();
+        });
+      } else {
+        const isLast = stepIdx >= sc.steps.length - 1;
+        const nextLabel = stepIdx < 0 ? "Start walkthrough →" : isLast ? "Replay →" : "Next step →";
+        narActions.innerHTML = `<button id="next-btn" class="btn primary" type="button">${nextLabel}</button>${resetHtml}`;
+        document.getElementById("next-btn").addEventListener("click", advance);
+      }
+      document.getElementById("reset-btn").addEventListener("click", reset);
+    }
+
+    function updateView() {
+      renderChapters();
+      document.querySelectorAll(".mech-pill").forEach(p => p.classList.remove("active"));
+      if (inspectingComponent) return;
+
+      const sc = SCENARIOS[scenarioKey];
+      if (stepIdx < 0) {
+        narEl.className = "narration";
+        narKicker.textContent = "READY TO EXPLORE";
+        narTitle.textContent = "Follow the evidence. See every handoff.";
+        narBody.textContent = "Start the walkthrough to trace how primary reports and official statistics move through indexing, parallel Vertex drafting, cold verification, and staging—stopping cleanly at your human approval gate.";
+        narMeta.textContent = "Click any pedestal above or choose a scenario below.";
+        highlightScene(null);
+        renderActionButtons(null);
+        return;
+      }
+
+      const step = sc.steps[stepIdx];
+      narEl.className = step.isGate ? "narration gate" : "narration";
+      narKicker.textContent = step.kicker;
+      narTitle.textContent = step.title;
+      narBody.textContent = step.body;
+      narMeta.textContent = step.meta;
+      highlightScene([step.ch]);
+      renderActionButtons(step);
+    }
+
+    function showDetails(info, nodeIds, mechKey = null) {
+      stopAuto();
+      inspectingComponent = true;
+      document.querySelectorAll(".mech-pill").forEach(p => p.classList.toggle("active", p.dataset.mech === mechKey));
+      narEl.className = info.isGate ? "narration gate" : "narration";
+      narKicker.textContent = info.kicker;
+      narTitle.textContent = info.title;
+      narBody.textContent = info.body;
+      narMeta.textContent = info.meta;
+      highlightScene(null, nodeIds);
+      renderActionButtons(null);
+    }
+
+    function advance() {
+      const sc = SCENARIOS[scenarioKey];
+      inspectingComponent = false;
+      if (stepIdx >= sc.steps.length - 1) {
+        stepIdx = 0;
+        approved = false;
+      } else {
+        const cur = stepIdx >= 0 ? sc.steps[stepIdx] : null;
+        if (cur && cur.isGate && !approved) {
+          stopAuto();
+          return;
+        }
+        stepIdx++;
+      }
+      updateView();
+    }
+
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playIco.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      playBtn.setAttribute("aria-label", "Play walkthrough");
+    }
+
+    function togglePlay() {
+      if (timer) { stopAuto(); return; }
+      inspectingComponent = false;
+      if (stepIdx < 0 || stepIdx >= SCENARIOS[scenarioKey].steps.length - 1) {
+        stepIdx = 0;
+        approved = false;
+        updateView();
+      }
+      playIco.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+      playBtn.setAttribute("aria-label", "Pause walkthrough");
+      timer = setInterval(() => {
+        const sc = SCENARIOS[scenarioKey];
+        const cur = sc.steps[stepIdx];
+        if ((cur && cur.isGate && !approved) || stepIdx >= sc.steps.length - 1) {
+          stopAuto();
+          return;
+        }
+        stepIdx++;
+        updateView();
+      }, 2800);
+    }
+
+    function reset() {
+      stopAuto();
+      inspectingComponent = false;
+      stepIdx = -1;
+      approved = false;
+      updateView();
+    }
+
+    playBtn.addEventListener("click", togglePlay);
+    scenarioSel.addEventListener("change", () => {
+      scenarioKey = scenarioSel.value;
+      reset();
+    });
+
+    document.querySelectorAll(".pedestal-group").forEach(g => {
+      const open = () => showDetails(NODE_INFO[g.dataset.node], [g.dataset.node]);
+      g.addEventListener("click", open);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+
+    document.querySelectorAll(".mech-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.mech;
+        const map = { preflight: ["sources", "harvest"], workers: ["draft", "gates"], coldwall: ["coldwall"], ledger: ["alerts", "review"], delivery: ["staging", "prod"] };
+        showDetails(MECH_INFO[k], map[k], k);
+      });
+    });
+
+    updateView();
+  </script>
+</body>
+</html>

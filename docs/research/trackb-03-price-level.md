@@ -109,7 +109,7 @@ None of the four peer countries pays hospitals by negotiation with many competin
 
 ## 8. What this changes about Tracks B 01 and 02 and the proposed system
 
-- **Track B 01** assumed all-payer price regulation could fund free care at the point of use. This investigation supports a hospital level well below today's 254% of Medicare, and places the viable range at roughly 112-200% of Medicare. It does not support plain Medicare rates for the average hospital [[USA-price_level-001]].
+- **Track B 01** assumed all-payer price regulation could support pre-paid care with no point-of-care bills. This investigation supports a hospital level well below today's 254% of Medicare, and places the viable range at roughly 112-200% of Medicare. It does not support plain Medicare rates for the average hospital [[USA-price_level-001]].
 - **Track B 02** found that related-party pricing and coding rules are prerequisites for any price regulation to hold. Peer countries add a third prerequisite: a rule that updates the price with real costs and funds capital separately (sections 6 and 7).
 - **For the proposed system (atlas reading):** set hospital prices for all payers on one DRG-based list. Start near the upper part of the range, about 175-200% of Medicare, where measured US evidence shows no harm. Move down as costs adjust, with explicit support for rural and safety-net hospitals. Set physician prices separately, near today's commercial-to-Medicare ratio, to meet the clinician-pay target.
 

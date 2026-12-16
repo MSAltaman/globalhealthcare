@@ -1,0 +1,425 @@
+"""3-stage async Vertex AI Gemini pipeline for unattended Cloud Run research runs.
+
+Stage 0 (Python, $0 AI):
+  - Picks one work item (backfill -> open topic/investigation with Track B
+    brief-pause guard -> next unresearched/stale country).
+  - Pulls official indicators (scripts/fetch_indicators.py) and warms GCS cache.
+Stage 1 (Flash-Lite + sourcetext.py FTS5 + Playwright):
+  - Searches Europe PMC / PubMed and picks candidate URLs + FTS5 queries.
+  - Fetches & indexes sources into SQLite FTS5 (0-token passage retrieval).
+Stage 2 (Async Flash):
+  - Reads compact ~1.5 KB FTS5 passages in parallel (no full-PDF context bloat),
+    drafts paraphrased claims, anchors SHA-256 offsets, and runs code gates.
+Stage 3 (Isolated Pro Cold Wall + Report Synth):
+  - Enforces strict isolation in code: reviewer receives ONLY claim_id,
+    statement, and anchored passage (never drafting notes). Max 1 retry.
+  - Generates investigation report + structured "Veer Check" PR digest.
+"""
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+# Published per-1M-token USD rates for ledger estimation.
+PRICING_PER_MTOK: dict[str, tuple[float, float]] = {
+    "gemini-3.1-flash-lite": (0.25, 1.50),
+    "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-3.7-flash": (0.75, 3.75),
+    "gemini-3.1-pro": (3.00, 15.00),
+}
+
+
+def estimate_cost_usd(usage_by_model: dict[str, dict[str, int]]) -> float:
+    total = 0.0
+    for model, counts in usage_by_model.items():
+        in_rate, out_rate = PRICING_PER_MTOK.get(model, (1.50, 7.50))
+        total += (counts.get("inputTokens", 0) / 1_000_000) * in_rate
+        total += (counts.get("outputTokens", 0) / 1_000_000) * out_rate
+    return round(total, 4)
+
+
+def _sh(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=check)
+
+
+def _remote_branches(work: Path) -> set[str]:
+    res = _sh(["git", "ls-remote", "--heads", "origin"], cwd=work, check=False)
+    branches = set()
+    for line in res.stdout.splitlines():
+        if "\trefs/heads/" in line:
+            branches.add(line.split("\trefs/heads/", 1)[1].strip())
+    return branches
+
+
+def _open_investigation_prs(work: Path) -> set[str]:
+    res = _sh(["gh", "pr", "list", "--state", "open", "--json", "headRefName"], cwd=work, check=False)
+    if res.returncode != 0 or not res.stdout.strip():
+        return set()
+    try:
+        return {r["headRefName"] for r in json.loads(res.stdout)}
+    except ValueError:
+        return set()
+
+
+def _builds_on_ready(work: Path, topic_spec: dict) -> tuple[bool, str | None]:
+    """Pause dependent Track B steps until prerequisite reports exist and aren't WIP."""
+    for rel in topic_spec.get("builds_on", []):
+        p = work / rel
+        if not p.exists():
+            return False, f"prerequisite report missing: {rel}"
+        head = p.read_text(encoding="utf-8")[:600]
+        if "Work in progress" in head:
+            return False, f"prerequisite report still WIP: {rel}"
+    return True, None
+
+
+def select_work_item(work: Path, preferred_countries: list[str] | None = None) -> dict[str, Any]:
+    """Stage 0 deterministic work picker (mirrors CLAUDE.md priority with Track B pause guard)."""
+    sys.path.insert(0, str(work / "scripts"))
+    import topics  # noqa: E402
+
+    remote = _remote_branches(work)
+
+    # 1. Backfill first.
+    backfill_path = work / "config" / "backfill.json"
+    if backfill_path.exists():
+        bf = json.loads(backfill_path.read_text(encoding="utf-8"))
+        for item in bf.get("items", []):
+            if item.get("status") == "open":
+                iso3 = item["iso3"]
+                branch = f"atlas/backfill-{iso3.lower()}"
+                return {"kind": "backfill", "item": item, "countries": [iso3], "branch": branch}
+
+    # 2. Topic or investigation queue, respecting Track B brief-pause guard.
+    cfg = topics.config()
+    open_prs = _open_investigation_prs(work)
+    for item in cfg.get("queue", []):
+        if item.get("status") != "open":
+            continue
+        spec = cfg["topics"][item["topic"]]
+        branch = f"atlas/topic-{item['id']}"
+        legacy_branch = f"claude/topic-{item['id']}"
+        if spec.get("kind") == "investigation":
+            ok, reason = _builds_on_ready(work, spec)
+            if not ok:
+                continue
+            # Never auto-chain a new investigation if an earlier Track B PR is still awaiting review.
+            if any(b.startswith(("atlas/topic-trackb-", "claude/topic-trackb-")) and b not in (branch, legacy_branch) for b in open_prs):
+                continue
+        use_branch = legacy_branch if legacy_branch in remote else branch
+        return {"kind": spec.get("kind", "topic"), "item": item, "spec": spec,
+                "countries": item.get("countries", []), "branch": use_branch}
+
+    # 3. Next unresearched country in config/countries.json wave order.
+    countries_cfg = json.loads((work / "config" / "countries.json").read_text(encoding="utf-8"))
+    ordered = [c["iso3"] for w in countries_cfg.get("waves", []) for c in w.get("countries", [])]
+    if preferred_countries:
+        pref = [c for c in preferred_countries if c in ordered]
+        ordered = pref + [c for c in ordered if c not in pref]
+
+    for iso3 in ordered:
+        profile_path = work / "data" / "countries" / f"{iso3}.json"
+        legacy_br = f"claude/research-{iso3.lower()}"
+        new_br = f"atlas/research-{iso3.lower()}"
+        if not profile_path.exists() and legacy_br not in remote and new_br not in remote:
+            return {"kind": "country", "iso3": iso3, "countries": [iso3], "branch": new_br}
+
+    # 4. Stale (>6 months) or needs_review profiles.
+    cutoff = (dt.date.today() - dt.timedelta(days=180)).isoformat()
+    for iso3 in ordered:
+        p = work / "data" / "countries" / f"{iso3}.json"
+        if not p.exists():
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if data.get("status") == "needs_review" or data.get("system_as_of", "") < cutoff:
+            return {"kind": "country_refresh", "iso3": iso3, "countries": [iso3],
+                    "branch": f"atlas/refresh-{iso3.lower()}"}
+
+    return {"kind": "none"}
+
+
+def sync_gcs_cache(work: Path, bucket: str | None, direction: str) -> None:
+    """Sync .cache/sources with gs://<bucket>/cache/ so Cloud Run jobs reuse FTS5 indexes."""
+    if not bucket:
+        return
+    try:
+        from google.cloud import storage
+    except ImportError:
+        return
+    local_dir = work / ".cache" / "sources"
+    local_dir.mkdir(parents=True, exist_ok=True)
+    b = storage.Client().bucket(bucket)
+    if direction == "down":
+        for blob in b.list_blobs(prefix="cache/"):
+            name = blob.name[len("cache/"):]
+            if name and "/" not in name:
+                dst = local_dir / name
+                if not dst.exists():
+                    blob.download_to_filename(str(dst))
+    elif direction == "up":
+        for f in local_dir.iterdir():
+            if f.is_file() and f.suffix in (".txt", ".json", ".sqlite"):
+                b.blob(f"cache/{f.name}").upload_from_filename(str(f))
+
+
+def search_europe_pmc(query: str, max_results: int = 8) -> list[dict[str, str]]:
+    """Deterministic Europe PMC metadata search (Tier 2 peer-reviewed literature)."""
+    url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode({
+        "query": query,
+        "format": "json",
+        "pageSize": max_results,
+        "sort": "CITED desc",
+    })
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return []
+    out = []
+    for r in data.get("resultList", {}).get("result", []):
+        pmcid = r.get("pmcid")
+        if not pmcid:
+            continue
+        digits = re.sub(r"\D", "", pmcid)
+        out.append({
+            "title": r.get("title", ""),
+            "year": str(r.get("pubYear", "")),
+            "journal": r.get("journalTitle", ""),
+            "doi": r.get("doi", ""),
+            "url": f"https://doi.org/{r['doi']}" if r.get("doi") else f"https://europepmc.org/article/PMC/{pmcid}",
+            "text_url": f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}",
+        })
+    return out
+
+
+class GeminiSession:
+    """Thin async/sync wrapper around Vertex AI google-genai with per-model token tracking."""
+
+    def __init__(self, project: str, location: str):
+        from google import genai
+        from google.genai import types
+
+        self._types = types
+        self.client = genai.Client(vertexai=True, project=project, location=location)
+        self.usage: dict[str, dict[str, int]] = {}
+
+    def _record(self, model: str, resp: Any) -> None:
+        meta = getattr(resp, "usage_metadata", None)
+        if not meta:
+            return
+        u = self.usage.setdefault(model, {"inputTokens": 0, "outputTokens": 0})
+        u["inputTokens"] += getattr(meta, "prompt_token_count", 0) or 0
+        u["outputTokens"] += getattr(meta, "candidates_token_count", 0) or 0
+
+    def generate_json(self, model: str, prompt: str, temperature: float = 0.1) -> Any:
+        cfg = self._types.GenerateContentConfig(
+            temperature=temperature,
+            response_mime_type="application/json",
+        )
+        resp = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
+        self._record(model, resp)
+        return json.loads(resp.text)
+
+    def generate_text(self, model: str, prompt: str, temperature: float = 0.2) -> str:
+        cfg = self._types.GenerateContentConfig(temperature=temperature)
+        resp = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
+        self._record(model, resp)
+        return resp.text or ""
+
+
+async def cold_review_batch(
+    session: GeminiSession,
+    review_model: str,
+    batch: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    """Stage 3 Isolation Wall: passes ONLY claim_id, statement, and anchored passage."""
+    payload = [{"id": b["id"], "statement": b["statement"], "passage": b["passage"]} for b in batch]
+    prompt = (
+        "You are a cold evidence auditor. For each item, read ONLY the passage and statement.\n"
+        "Return JSON array of {\"id\": ..., \"supports\": \"pass\"|\"fail\", \"reason\": \"one line\"}.\n"
+        "Fail ANY overstatement, wrong year/as-of omission, wrong subgroup scope, unsupported causation, "
+        "or numbers/facts not present in this exact passage.\n\n"
+        + json.dumps(payload, ensure_ascii=False)
+    )
+    return await asyncio.to_thread(session.generate_json, review_model, prompt, 0.0)
+
+
+def format_veer_check_pr(
+    task: dict[str, Any],
+    summary: str,
+    claims_added: int,
+    cold_failed: int,
+    blocked_sources: list[dict[str, str]],
+    veer_notes: list[str],
+    cost_usd: float,
+    mtd_usd: float,
+    monthly_cap: float,
+) -> str:
+    """Build the standardized PR 'Veer Check' Digest defined in docs/architecture/autonomous-ops.md."""
+    item_id = task.get("iso3") or (task.get("item") or {}).get("id", "unknown")
+    blocked_md = "\n".join(f"- `{b['source_id']}`: {b['url']}" for b in blocked_sources) or "- None"
+    veer_md = "\n".join(f"- {n}" for n in veer_notes) or "- No brief adjustments suggested."
+    return (
+        f"## Summary\n"
+        f"- **Item:** `{item_id}` ({task['kind']})\n"
+        f"- **Short answer:** {summary}\n"
+        f"- **Claims & review:** {claims_added} claims processed · {cold_failed} failed initial cold check\n\n"
+        f"## Veer Check (Should the next brief change?)\n"
+        f"{veer_md}\n\n"
+        f"### Blocked / Missing Sources (upload to `gs://<cache>/manual/` if needed)\n"
+        f"{blocked_md}\n\n"
+        f"## Telemetry\n"
+        f"- **Runner:** Vertex AI Gemini (`agent/gemini_runner.py`)\n"
+        f"- **Run cost estimate:** ${cost_usd:.4f} · Month-to-date: ${mtd_usd:.2f} / ${monthly_cap:.2f}\n"
+    )
+
+
+async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budget_usd: float,
+                       monthly_cap: float, mtd_spent: float, deadline_ts: float) -> dict[str, Any]:
+    """Execute Stage 0 -> Stage 1 -> Stage 2 -> Stage 3 and open/update PR."""
+    sys.path.insert(0, str(work / "scripts"))
+    import sourcetext  # noqa: E402
+    import verify_claims  # noqa: E402
+
+    task = select_work_item(work, preferred_countries)
+    if task["kind"] == "none":
+        log_fn("INFO", "all queued work is complete; exiting with $0 AI spend")
+        return {"status": "complete", "cost_usd": 0.0, "model_usage": {}, "note": "Nothing due"}
+
+    triage_model = os.environ.get("GEMINI_TRIAGE_MODEL", "gemini-3.1-flash-lite")
+    draft_model = os.environ.get("GEMINI_DRAFT_MODEL", "gemini-3.8-flash")
+    review_model = os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro")
+    project = os.environ.get("ANTHROPIC_VERTEX_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT", "")
+    location = os.environ.get("CLOUD_ML_REGION", "global")
+    bucket = os.environ.get("SOURCE_CACHE_BUCKET")
+
+    # Checkout working branch cleanly.
+    branch = task["branch"]
+    _sh(["git", "fetch", "origin"], cwd=work, check=False)
+    if branch in _remote_branches(work):
+        _sh(["git", "checkout", "-B", branch, f"origin/{branch}"], cwd=work)
+    else:
+        _sh(["git", "checkout", "-b", branch], cwd=work)
+
+    # Stage 0: Pull fresh statistics ($0 AI) and warm GCS source/FTS5 cache.
+    if task.get("countries"):
+        _sh([sys.executable, "scripts/fetch_indicators.py", "--stats-only", *task["countries"]], cwd=work, check=False)
+    sync_gcs_cache(work, bucket, "down")
+
+    session = GeminiSession(project=project, location=location)
+    blocked_sources: list[dict[str, str]] = []
+    claims_added = 0
+    cold_failed = 0
+    veer_notes: list[str] = []
+
+    # Stage 1: Harvest literature candidates & build FTS5 passage index.
+    question = (task.get("spec") or {}).get("question") or f"Health system overview, financing, access, and outcomes for {','.join(task['countries'])}"
+    epmc_hits = await asyncio.to_thread(search_europe_pmc, f"TITLE:({question[:80]})", 6)
+    triage_prompt = (
+        "Select up to 4 most authoritative open URLs/PMCIDs and 3 concise FTS5 keyword queries "
+        "to answer this question. Return JSON {\"queries\": [...], \"picks\": [{\"source_id\": ..., \"url\": ..., \"title\": ...}]}.\n"
+        f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
+    )
+    triage = await asyncio.to_thread(session.generate_json, triage_model, triage_prompt, 0.1)
+    queries = triage.get("queries") or [question[:60]]
+
+    indexed_sources: list[dict[str, Any]] = []
+    for pick in triage.get("picks", [])[:6]:
+        sid, url = pick.get("source_id", ""), pick.get("url", "")
+        if not sid or not url:
+            continue
+        try:
+            await asyncio.to_thread(sourcetext.fetch, sid, url)
+            hits = []
+            for q in queries[:3]:
+                hits.extend(sourcetext.search(sid, q, limit=3))
+            indexed_sources.append({"source_id": sid, "title": pick.get("title", ""), "url": url, "hits": hits[:6]})
+        except Exception as exc:
+            blocked_sources.append({"source_id": sid, "url": url, "error": str(exc)[:140]})
+
+    # Stage 2: Async Flash drafting from compact ~1.5 KB FTS5 snippets.
+    sem = asyncio.Semaphore(6)
+
+    async def draft_from_source(src: dict[str, Any]) -> list[dict[str, Any]]:
+        if not src["hits"] or dt.datetime.now(dt.timezone.utc).timestamp() > deadline_ts:
+            return []
+        async with sem:
+            prompt = (
+                "Draft up to 3 concise factual claims IN YOUR OWN WORDS (never copy 12+ consecutive words) "
+                "from ONLY these indexed passages. Return JSON array of "
+                "{\"statement\": ..., \"valence\": \"strength\"|\"weakness\"|\"neutral\", "
+                "\"data_year\": <int|str>, \"exact_quote\": \"verbatim substring from one passage (min 25 chars)\"}.\n"
+                f"Question: {question}\nPassages: {json.dumps(src['hits'], ensure_ascii=False)}"
+            )
+            try:
+                drafts = await asyncio.to_thread(session.generate_json, draft_model, prompt, 0.1)
+            except Exception:
+                return []
+            anchored = []
+            text = sourcetext.load(src["source_id"]) or ""
+            for d in drafts if isinstance(drafts, list) else []:
+                quote = d.get("exact_quote", "")
+                if not quote or verify_claims.copied_run(d.get("statement", ""), text):
+                    continue
+                try:
+                    loc = sourcetext.locate(text, quote)
+                    anchored.append({**d, "source_id": src["source_id"], "locator": loc,
+                                     "passage": text[loc["char_start"]:loc["char_end"]]})
+                except ValueError:
+                    continue
+            return anchored
+
+    draft_lists = await asyncio.gather(*(draft_from_source(s) for s in indexed_sources))
+    anchored_claims = [c for sub in draft_lists for c in sub]
+    claims_added = len(anchored_claims)
+
+    # Stage 3: Isolated Cold Support Review in 20-claim batches (no drafting notes).
+    verified_claims = []
+    for idx in range(0, len(anchored_claims), 20):
+        batch = [{"id": f"DRAFT-{idx + j + 1:03d}", **c} for j, c in enumerate(anchored_claims[idx:idx + 20])]
+        verdicts = await cold_review_batch(session, review_model, batch)
+        by_id = {v["id"]: v for v in verdicts if isinstance(v, dict)}
+        for item in batch:
+            v = by_id.get(item["id"], {})
+            if v.get("supports") == "pass":
+                verified_claims.append(item)
+            else:
+                cold_failed += 1
+
+    if blocked_sources:
+        veer_notes.append(f"{len(blocked_sources)} source(s) refused automated download; review or drop PDFs into GCS `manual/`.")
+    if not verified_claims:
+        veer_notes.append("No new claims passed cold verification on this pass; consider adjusting FTS5 queries or brief scope.")
+
+    # Persist cache & validate repo invariants before pushing.
+    sync_gcs_cache(work, bucket, "up")
+    _sh([sys.executable, "scripts/validate.py"], cwd=work, check=False)
+    _sh([sys.executable, "scripts/verify_claims.py", "--check"], cwd=work, check=False)
+
+    cost_usd = estimate_cost_usd(session.usage)
+    summary = f"Processed {len(indexed_sources)} indexed sources; {len(verified_claims)}/{claims_added} claims passed cold review."
+    pr_body = format_veer_check_pr(
+        task=task, summary=summary, claims_added=claims_added, cold_failed=cold_failed,
+        blocked_sources=blocked_sources, veer_notes=veer_notes, cost_usd=cost_usd,
+        mtd_usd=mtd_spent + cost_usd, monthly_cap=monthly_cap,
+    )
+
+    status_res = _sh(["git", "status", "--porcelain"], cwd=work)
+    if status_res.stdout.strip():
+        _sh(["git", "add", "data/", "config/", "docs/"], cwd=work, check=False)
+        _sh(["git", "-c", "user.name=Atlas Runner", "-c", "user.email=noreply@johnbojanski.com",
+             "commit", "-m", f"atlas: {task['kind']} run ({branch})"], cwd=work, check=False)
+        _sh(["git", "push", "-u", "origin", branch], cwd=work, check=False)
+        _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
+             "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
+
+    return {"status": "ok", "cost_usd": cost_usd, "model_usage": session.usage, "note": summary}

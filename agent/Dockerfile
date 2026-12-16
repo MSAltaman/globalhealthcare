@@ -1,9 +1,10 @@
 # Research agent image: one Cloud Run job execution = one research run.
 #
-# Contents: Python (the research scripts), Node and a pinned Claude Code CLI,
+# Contents: Python (research scripts + async Vertex AI Gemini runner + Playwright
+# fallback for 403 public PDFs), Node + Claude Code CLI (kept for legacy mode),
 # git and the GitHub CLI. No credentials are baked in: Vertex AI access comes
-# from the job's service account, and the GitHub token arrives at run time as
-# an environment variable from Secret Manager.
+# from the job's service account, and the GitHub token arrives at run time from
+# Secret Manager.
 #
 # Build from the repository root:
 #   docker build -f agent/Dockerfile -t research-agent agent/
@@ -31,13 +32,13 @@ RUN apt-get update \
 RUN npm install -g --no-fund --no-audit @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}
 
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir -r /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+ && python -m playwright install --with-deps chromium
 
-# Claude Code refuses to skip permission prompts as root, so the run is a
-# normal user. It owns only its home and the work directory.
+# Non-root runner user owning only its home and /work.
 RUN useradd --create-home --uid 10001 agent \
  && mkdir -p /work && chown agent:agent /work
-COPY --chown=agent:agent prompt.md run.py /opt/agent/
+COPY --chown=agent:agent prompt.md run.py gemini_runner.py /opt/agent/
 COPY --chown=agent:agent settings.json /home/agent/.claude/settings.json
 
 USER agent
@@ -45,10 +46,9 @@ WORKDIR /work
 ENV PYTHONUNBUFFERED=1 \
     DISABLE_AUTOUPDATER=1 \
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
-    CLAUDE_CODE_USE_VERTEX=1 \
     CLOUD_ML_REGION=global \
-    ANTHROPIC_MODEL=claude-sonnet-5-5 \
-    ANTHROPIC_DEFAULT_SONNET_MODEL=claude-sonnet-5-5 \
-    ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5
+    GEMINI_TRIAGE_MODEL=gemini-3.1-flash-lite \
+    GEMINI_DRAFT_MODEL=gemini-3.8-flash \
+    GEMINI_REVIEW_MODEL=gemini-3.1-pro
 
 ENTRYPOINT ["python", "/opt/agent/run.py"]

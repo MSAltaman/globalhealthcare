@@ -305,3 +305,48 @@ def test_cached_source_records_extractor(tmp_path, monkeypatch):
     sourcetext.cache_file("demo", str(f))
     assert sourcetext.load("demo").strip().startswith("Health spending")
     assert sourcetext.extracted_with("demo").startswith("beautifulsoup4 ")
+
+
+def test_sourcetext_fts5_search_and_locate(tmp_path, monkeypatch):
+    import sourcetext
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path)
+    doc = (
+        "[[page 1]] General introduction on health financing across peer countries. "
+        + ("Filler sentence about routine administrative rules. " * 20)
+        + "[[page 2]] Oregon capped commercial hospital payments at 200 percent of Medicare with no harm to hospital margins. "
+        + ("Additional closing notes on methodology and definitions. " * 15)
+    )
+    txt = tmp_path / "report.txt"
+    txt.write_text(doc, encoding="utf-8")
+    sourcetext.cache_file("demo_fts", str(txt))
+    hits = sourcetext.search("demo_fts", "Oregon hospital 200 percent Medicare", limit=3)
+    assert hits, "expected FTS5 hit"
+    top = hits[0]
+    assert top["page"] == 2
+    full = sourcetext.load("demo_fts")
+    assert full[top["char_start"]:top["char_end"]] == top["snippet"]
+    loc = sourcetext.locate(full, "Oregon capped commercial hospital payments at 200 percent of Medicare")
+    assert sourcetext.check(full, loc["char_start"], loc["char_end"], loc["passage_sha256"])
+
+
+def test_gemini_runner_cost_and_veer_digest():
+    sys.path.insert(0, str(ROOT / "agent"))
+    import gemini_runner as gr  # noqa: E402
+    cost = gr.estimate_cost_usd({
+        "gemini-3.1-flash-lite": {"inputTokens": 100_000, "outputTokens": 10_000},
+        "gemini-3.8-flash": {"inputTokens": 200_000, "outputTokens": 40_000},
+        "gemini-3.1-pro": {"inputTokens": 50_000, "outputTokens": 10_000},
+    })
+    assert 0.50 < cost < 0.75
+    body = gr.format_veer_check_pr(
+        task={"kind": "investigation", "item": {"id": "trackb-07"}},
+        summary="Drafted 12 workforce claims.",
+        claims_added=12,
+        cold_failed=1,
+        blocked_sources=[{"source_id": "cbo-2026", "url": "https://www.cbo.gov/example.pdf"}],
+        veer_notes=["Workforce shortages may extend Track B #9 transition timeline."],
+        cost_usd=cost,
+        mtd_usd=2.15,
+        monthly_cap=15.0,
+    )
+    assert "## Veer Check" in body and "cbo-2026" in body and "$15.00" in body

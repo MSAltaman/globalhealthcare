@@ -149,3 +149,15 @@ def test_views_run(tables, tmp_path):
         con.execute(f'SELECT * FROM "{name}"').fetchall()
     n_countries = con.execute('SELECT COUNT(*) FROM "country_comparison"').fetchone()[0]
     assert n_countries == len(tables["countries"])
+
+
+def test_every_topic_claim_and_source_lands_once(tables):
+    tfiles = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "data" / "topics").glob("*.json")}
+    expected_claims = {(tid, c["id"]) for tid, td in tfiles.items()
+                       for lst in td["sections"].values() if isinstance(lst, list) for c in lst}
+    got_claims = [(r["topic_id"], r["claim_id"]) for r in tables["topic_claims"]]
+    assert len(got_claims) == len(set(got_claims))
+    assert set(got_claims) == expected_claims
+    expected_sources = sorted((tid, s["id"]) for tid, td in tfiles.items() for s in td.get("sources", []))
+    got_sources = sorted((r["topic_id"], r["source_id"]) for r in tables["topic_sources"])
+    assert got_sources == expected_sources

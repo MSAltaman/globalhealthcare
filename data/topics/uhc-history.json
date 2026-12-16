@@ -4,7 +4,7 @@
   "question": "In what year did each country establish universal (or compulsory, population-wide) health coverage, by which law or reform, and were there earlier or later milestones that completed it?",
   "blueprint_part": 1,
   "status": "verified",
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "indicators": [],
   "sections": {
     "cross_country": [],
@@ -1038,6 +1038,273 @@
         "historical": true,
         "data_year": 2009
       }
+    ],
+    "MLT": [
+      {
+        "id": "MLT-uhc_history-001",
+        "statement": "Malta's Health Act (Chapter 528, Act XI of 2013, dated 25 October 2013) was introduced to govern healthcare service entitlement and quality, reorganize government health entities, and establish patients' rights.",
+        "valence": "neutral",
+        "source_id": "health-act-mlt",
+        "locator": {
+          "section": "Part I",
+          "page": 2,
+          "char_start": 514,
+          "char_end": 792,
+          "passage_sha256": "9edb528e596b37cbcbff9294740fc062c07a1b1d7ba408ec3190e48d3cfe980f",
+          "head_sha256": "795ec6fb25cc713a149bb529c05c74f25af592726a169cfaf80eae5e9da7932e",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "historical": true,
+        "data_year": 2013
+      },
+      {
+        "id": "MLT-uhc_history-002",
+        "statement": "Malta operates a tax-based health system offering its population near-universal coverage and access to a comprehensive benefit package.",
+        "valence": "neutral",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "section": "Summary",
+          "page": 22,
+          "char_start": 141338,
+          "char_end": 141471,
+          "passage_sha256": "751b06e0a418abbbe2ad5d2981147103b8eb10eb1ab10fae4a9f419115e98719",
+          "head_sha256": "0ada53a2edc7099ab33a279b114f1dc9449a043465eb43a870d600bbbe11c306",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "data_year": 2025
+      }
+    ],
+    "CRI": [
+      {
+        "id": "CRI-uhc_history-001",
+        "statement": "In Costa Rica, the CCSS was founded in 1941 covering urban workers earning up to $52.63 monthly (3.0% coverage), before insurance coverage was declared universal in 1961 with a ten-year grace period (17.7% coverage).",
+        "valence": "neutral",
+        "source_id": "cri-pmc-3766110",
+        "locator": {
+          "table": "Table 1",
+          "char_start": 12409,
+          "char_end": 12945,
+          "passage_sha256": "0e4bebbc7aafc07ccd6ab7784b8e1420f717088a782296cc3437ef18d0f8694f",
+          "head_sha256": "0754f576506e7e2d5447699613ab9e75bb59f538845808dc90dd957b11cc9ecb",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "cold review"
+        },
+        "historical": true,
+        "data_year": 1961
+      },
+      {
+        "id": "CRI-uhc_history-002",
+        "statement": "In 1973 all private hospitals in Costa Rica's national health system table were transferred to the CCSS, and the government pays health insurance for citizens in extreme poverty.",
+        "valence": "neutral",
+        "source_id": "cri-pmc-3766110",
+        "locator": {
+          "table": "Table 1",
+          "char_start": 12409,
+          "char_end": 13337,
+          "passage_sha256": "6d2d6652211e5aeb2e82b07290fba93476ae4d076b9716285b90da688f205204",
+          "head_sha256": "0754f576506e7e2d5447699613ab9e75bb59f538845808dc90dd957b11cc9ecb",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "historical": true,
+        "data_year": 1973
+      }
+    ],
+    "CHL": [
+      {
+        "id": "CHL-uhc_history-001",
+        "statement": "A 1979 reform in Chile created a private insurance system (ISAPREs) to coexist with the public insurance system that had been the only one before the reform.",
+        "valence": "neutral",
+        "source_id": "chl-pmc-3544610",
+        "locator": {
+          "section": "Background",
+          "char_start": 5715,
+          "char_end": 6119,
+          "passage_sha256": "8b2439c085599705a9d3156d16e0a0af084228e55466db3703537e1117f0c22f",
+          "head_sha256": "7cfc73aff20a6e8e9edd2db017036cb35a9a354f99fb8b480f606ca27636faae",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "historical": true,
+        "data_year": 1979
+      },
+      {
+        "id": "CHL-uhc_history-002",
+        "statement": "Established in 2005, Chile's Explicit Health Guarantees (GES) provide explicit guarantees of access, timeliness, financial protection, and quality of care across 87 health conditions as of mid-2025.",
+        "valence": "neutral",
+        "source_id": "chl-pmc-13494291",
+        "locator": {
+          "section": "Introduction",
+          "char_start": 7932,
+          "char_end": 8641,
+          "passage_sha256": "85260a35e7431de7c16546afd73e646bd635607a99e076adde60410b6dbd627c",
+          "head_sha256": "cd9e1b16348564dd60d0c9615dbb28bf7b8a7389c4f59cc6cb4f934a0149d44d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "cold review"
+        },
+        "historical": true,
+        "data_year": 2005
+      }
+    ],
+    "CUB": [
+      {
+        "id": "CUB-uhc_history-001",
+        "statement": "Article 72 establishes public health as a right of all people and makes the State responsible for guaranteeing free medical care and setting up a health system accessible to the population at all levels.",
+        "valence": "neutral",
+        "source_id": "cuba-const-2019",
+        "locator": {
+          "section": "Article 72",
+          "page": 18,
+          "char_start": 54931,
+          "char_end": 55403,
+          "passage_sha256": "e8361bd69dcf02c2d61ed2a4a67bcb7fa1d5ddde83973002bb6ef45b0947645d",
+          "head_sha256": "2414a13bce6e8c88d8368766825b1f929b4c650c03c9c9e5d51b243913a853ce",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "CUB-uhc_history-002",
+        "statement": "Cuba's National Health System provides universal, free primary-care-based health coverage guided by the principle of equity.",
+        "valence": "neutral",
+        "source_id": "cub-pmc-7737847",
+        "locator": {
+          "section": "Abstract",
+          "char_start": 4057,
+          "char_end": 4252,
+          "passage_sha256": "791ef2b3b17a8c55b487c601a95f5d2ac08899abf58576b9d9c49ec065544782",
+          "head_sha256": "b50e34a73a2c2623eac16e9d855d807709d321c50ba08aa3165756032d6c3c06",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "data_year": 2020
+      }
+    ],
+    "ARG": [
+      {
+        "id": "ARG-uhc_history-001",
+        "statement": "Within the Argentinian health system, a catalogue of covered benefits (Plan Medico Obligatorio, PMO) was instituted in 1995 and embodies health care as a constitutional right.",
+        "valence": "neutral",
+        "source_id": "icci-argentina",
+        "locator": {
+          "section": "Health system coverage",
+          "page": 97,
+          "char_start": 225259,
+          "char_end": 225537,
+          "passage_sha256": "1b9e5e7def47474f57913c3ac099d4a3a5bd2f5919746ff8af516d360211f186",
+          "head_sha256": "4839e299f4efe4c6e3b5d23f30f99063ce799389271bc5a375171148f7965d3a",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "historical": true,
+        "data_year": 1995
+      },
+      {
+        "id": "ARG-uhc_history-002",
+        "statement": "Argentina's health care delivery has three sectors: public hospitals and healthcare centers offering free care to anyone who demands it (primarily people without social security or payment capacity), compulsory Obras Sociales for workers and families, and a private sector.",
+        "valence": "neutral",
+        "source_id": "icci-argentina",
+        "locator": {
+          "section": "Health system coverage",
+          "page": 95,
+          "char_start": 218201,
+          "char_end": 218718,
+          "passage_sha256": "c5767947b8856c4065392899caa61ee9b1ff4e47021e4c68bdf162bc1f47aa7a",
+          "head_sha256": "4f17d92f86c5fab0b0766ebb35cb6b1dd0c54ac0d81388bdb759695d2d524698",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "pro cold review"
+        },
+        "data_year": 2020
+      }
+    ],
+    "PAN": [
+      {
+        "id": "PAN-uhc_history-001",
+        "statement": "In Panama, MINSA was established in 1969 as the national health authority, while CSS, established in 1941, provides health services and salary-based social insurance through retirements, pensions, and subsidies.",
+        "valence": "neutral",
+        "source_id": "pan-wb-p175211",
+        "locator": {
+          "section": "Health system structure",
+          "page": 34,
+          "char_start": 49676,
+          "char_end": 50365,
+          "passage_sha256": "ffe314b58964bd2120666274c11d551ca317410a5e0cd927ccf03fdfadf719f3",
+          "head_sha256": "d2bffb4b364af5722deed1e8353a633a2257a17a3bf55f9cde6091c42356542f",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-15",
+          "checked_by": "cold review"
+        },
+        "historical": true,
+        "data_year": 1969
+      }
     ]
   },
   "sources": [
@@ -1393,6 +1660,109 @@
       "url": "https://doi.org/10.1186/s12939-020-01308-y",
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7724714",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "health-act-mlt",
+      "title": "Health Act (Chapter 528 of the Laws of Malta), consolidated text as amended to 2018",
+      "publisher": "Government of Malta (via WHO MiNDbank)",
+      "authors": "Parliament of Malta",
+      "tier": 1,
+      "type": "government",
+      "year": 2018,
+      "url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/law/MLT-AD-28-01-LAW-2018-eng-Health-Act.pdf",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "chp-mlt-2025",
+      "title": "State of Health in the EU: Malta, Country Health Profile 2025",
+      "publisher": "OECD / European Observatory on Health Systems and Policies",
+      "authors": "OECD, European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-malta-final-web.pdf",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "cri-pmc-3766110",
+      "title": "Promoting universal financial protection: a policy analysis of universal health coverage in Costa Rica",
+      "publisher": "Health Research Policy and Systems",
+      "authors": "Ungerer C, et al. (see article)",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3766110/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3766110",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "chl-pmc-3544610",
+      "title": "Health equity in an unequal country: the use of medical services in Chile",
+      "publisher": "International Journal for Equity in Health",
+      "authors": "Vásquez F, Paraje G, Estay M",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3544610/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3544610",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "chl-pmc-13494291",
+      "title": "Contribution analysis of drug coverage policies on access to medicines in Chile",
+      "publisher": "PubMed Central open-access journal (see article)",
+      "authors": "See article",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494291/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13494291",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "cuba-const-2019",
+      "title": "Constitution of the Republic of Cuba (2019), English translation",
+      "publisher": "Constitute Project (official translation)",
+      "authors": "Republic of Cuba",
+      "tier": 3,
+      "type": "government",
+      "year": 2019,
+      "url": "https://www.constituteproject.org/constitution/Cuba_2019.pdf",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "cub-pmc-7737847",
+      "title": "Equity and the Cuban National Health System response to COVID-19",
+      "publisher": "Revista Panamericana de Salud Pública (PAHO)",
+      "authors": "Mas Bermejo P, et al.",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2020,
+      "url": "https://doi.org/10.26633/RPSP.2020.138",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7737847",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "icci-argentina",
+      "title": "Addressing the rising burden of cancer in Argentina: Challenges & opportunities (ICCI-LA)",
+      "publisher": "Harvard T.H. Chan School of Public Health / ICCI-LA",
+      "authors": "Harvard Health Systems Innovation Lab",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2020,
+      "url": "https://hsph.harvard.edu/wp-content/uploads/2024/10/ICCI-Argentina-Report-English.pdf",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "pan-wb-p175211",
+      "title": "Atención Primaria de Salud en Panamá: oportunidades para mejorar la calidad, equidad e integración de los servicios",
+      "publisher": "World Bank / MINSA",
+      "authors": "World Bank Group",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2024,
+      "url": "https://documents1.worldbank.org/curated/en/099032724101523116/pdf/P1752111164eb00ae19aa917d1fd9155a41.pdf",
+      "accessed": "2026-12-15"
     }
   ],
   "changelog": [
@@ -1415,6 +1785,10 @@
     {
       "date": "2026-12-12",
       "note": "uhc-history-2: 8 new sources, 10 claims for CAN, NZL, MEX, URY, SGP, TWN, KOR, CHN, PER. Opus review: 1 of 10 failed first time (SGP, scope), rewritten and passed."
+    },
+    {
+      "date": "2026-12-15",
+      "note": "Closed uhc-history-1 (MLT: 2 claims) and uhc-history-2 (ARG, CHL, CRI, CUB, PAN: 9 claims). 8/11 passed cold review on first try; 3 rewritten/re-anchored (CRI-001, CHL-002, PAN-001) and passed on re-review."
     }
   ]
 }

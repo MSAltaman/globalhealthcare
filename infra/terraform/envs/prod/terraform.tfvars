@@ -7,11 +7,10 @@ enable_research_agent = true
 # Set true to pause again; runs started by hand work either way.
 research_schedule_paused = false
 
-# Where Claude runs. Google denied Vertex AI quota for Claude on this new
-# billing account (2026-11-29), so runs bill through an Anthropic API key in
-# the anthropic-api-key secret. To move back once Google grants quota:
-#   research_model_provider = "vertex"
-research_model_provider = "anthropic"
+# Model runner for the scheduled Cloud Run research job.
+# Switched from "anthropic" to "vertex_gemini" (Flash-Lite triage -> Flash draft -> cold Pro review)
+# to run inside GCP Vertex AI on billing-account quota with no Anthropic API key spend.
+research_model_provider = "vertex_gemini"
 
 # The live site's address. Firebase issues the SSL certificate once the DNS
 # records from the custom_domain_dns_updates output are in place. Those records

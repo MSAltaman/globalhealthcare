@@ -109,7 +109,7 @@ The Netherlands, Switzerland and Germany all run universal insurance through com
 
 ## 7. What this changes about Track B 01 and the proposed system
 
-Track B 01 found that free care at the point of use could fit within today's spending only with all-payer price regulation, one billing standard and drug negotiation for every payer. This investigation tests its assumption that the savings stay in the system.
+Track B 01 found that pre-paid care with no point-of-care bills could fit within today's spending only with all-payer price regulation, one billing standard and drug negotiation for every payer. This investigation tests its assumption that the savings stay in the system.
 
 - **Prerequisites (any reform path):** a rule that related-party payments count at independent-market prices, because internal prices are set by the company [[USA-market_structure-003]] and owned providers are paid more by the parent insurer in some markets [[USA-market_structure-006]]; coding controls that reach the practice as well as the plan [[USA-market_structure-013]] [[USA-market_structure-016]]; and limits on steering to owned pharmacies [[USA-market_structure-019]].
 - **Under any path that pays by risk score** (Medicare Advantage today, or capitated plans in a reformed system), coding controls stay necessary [[USA-market_structure-015]]. Whether one all-payer price removes the related-party price channel was not tested by any source found.

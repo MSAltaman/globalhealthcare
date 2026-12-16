@@ -267,9 +267,137 @@
       },
       "max_cross_country_claims": 4,
       "max_claims_per_run": 20
+    },
+    "workforce-capacity": {
+      "kind": "investigation",
+      "title": "Workforce and capacity to absorb extra care",
+      "question": "If the US moved to universal coverage with little or no cost sharing, does it have enough clinicians, nurses, and primary care capacity to absorb extra demand without lengthening waits or cutting clinician pay—and what capacity, billing-relief, and workforce rules close the gap?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-07-workforce.md",
+      "report": "docs/research/trackb-07-workforce.md",
+      "label": "Track B, investigation 7",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-01b-standardization.md",
+        "docs/research/trackb-03-price-level.md",
+        "docs/research/trackb-06-financing.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: current US supply vs OECD peers, utilization surge from coverage expansion, clinician hours freed by administrative simplification, GME residency caps and capacity bottlenecks, peer-country staffing and pay equity"
+      ],
+      "preferred_sources": [
+        "CBO, Oregon UHPGB / Milliman, HRSA, AAMC, BLS, CMS",
+        "Peer-reviewed studies of the Oregon Health Insurance Experiment, Massachusetts reform, GME residency caps, and EHR/administrative workflow interventions",
+        "European Observatory and OECD Health Statistics for peer comparisons"
+      ],
+      "max_claims_per_country": 4,
+      "max_claims_by_section": {
+        "USA": 16
+      },
+      "max_cross_country_claims": 6,
+      "max_claims_per_run": 25
+    },
+    "benefit-scope": {
+      "kind": "investigation",
+      "title": "Benefit scope: dental, vision, mental health, and long-term care",
+      "question": "What should a universal US benefit package cover—and what do US spending/unmet-need data and peer countries show about including versus separating adult dental care, vision/hearing, behavioral health, and long-term care (LTC)?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-08-benefit-scope.md",
+      "report": "docs/research/trackb-08-benefit-scope.md",
+      "label": "Track B, investigation 8",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-06-financing.md",
+        "docs/research/trackb-07-workforce.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: Medicare/private exclusions (dental, vision, hearing, LTC), unmet dental and LTC need, actuarial cost of expanded benefits, peer models (Germany, Japan, Netherlands, France, Canada, Australia)"
+      ],
+      "preferred_sources": [
+        "CMS NHE, CBO, Oregon UHPGB / Milliman, MACPAC, MedPAC",
+        "Peer-reviewed studies of Medicare Advantage dental benefits, Medicare medically necessary dental eligibility, and Japan municipal LTCI",
+        "European Observatory and Asia Pacific Observatory country reviews"
+      ],
+      "max_claims_per_country": 4,
+      "max_claims_by_section": {
+        "USA": 16
+      },
+      "max_cross_country_claims": 6,
+      "max_claims_per_run": 25
+    },
+    "transition-path": {
+      "kind": "investigation",
+      "title": "The legal and political path, and the order of the transition",
+      "question": "What legal authorities, institutional sequences, and transition protections must align to move the US from today's multi-payer system to universal coverage with regulated all-payer prices and standard billing—and in what order must reforms happen so patients, clinicians, companies, and governments stay protected during the switch?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-09-transition-path.md",
+      "report": "docs/research/trackb-09-transition-path.md",
+      "label": "Track B, investigation 9",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-01-zero-cost-sharing-feasibility.md",
+        "docs/research/trackb-01b-standardization.md",
+        "docs/research/trackb-02-market-structure.md",
+        "docs/research/trackb-03-price-level.md",
+        "docs/research/trackb-04-drug-prices.md",
+        "docs/research/trackb-05-money-flows.md",
+        "docs/research/trackb-06-financing.md",
+        "docs/research/trackb-07-workforce.md",
+        "docs/research/trackb-08-benefit-scope.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: ERISA preemption, ACA Section 1332 / Medicaid 1115 / Medicare statutory waivers, Maryland All-Payer GBR, Oregon UHPGB sequencing, peer transition pathways, and integrated 4-stakeholder equity synthesis"
+      ],
+      "preferred_sources": [
+        "Oregon UHPGB 2026 report, CBO testimony and working papers, CMS, GAO",
+        "Peer-reviewed evaluations of Maryland's All-Payer Global Budget Revenue model and ERISA preemption",
+        "Verified peer-country transition claims in uhc-history and country profiles"
+      ],
+      "max_claims_per_country": 4,
+      "max_claims_by_section": {
+        "USA": 16
+      },
+      "max_cross_country_claims": 6,
+      "max_claims_per_run": 25
     }
   },
   "queue": [
+    {
+      "id": "trackb-07",
+      "topic": "workforce-capacity",
+      "countries": [
+        "USA"
+      ],
+      "status": "done",
+      "note": "Done 2026-12-15: 10 verified claims across 7 sources and docs/research/trackb-07-workforce.md.",
+      "branch": "feat/cloud-cutover-pipeline"
+    },
+    {
+      "id": "trackb-08",
+      "topic": "benefit-scope",
+      "countries": [
+        "USA",
+        "JPN"
+      ],
+      "status": "done",
+      "note": "Done 2026-12-15: 12 verified claims across 6 sources and docs/research/trackb-08-benefit-scope.md.",
+      "branch": "feat/cloud-cutover-pipeline"
+    },
+    {
+      "id": "trackb-09",
+      "topic": "transition-path",
+      "countries": [
+        "USA"
+      ],
+      "status": "done",
+      "note": "Done 2026-12-15: 10 verified claims across 4 sources, docs/research/trackb-09-transition-path.md, and integrated 4-stakeholder equity synthesis.",
+      "branch": "feat/cloud-cutover-pipeline"
+    },
     {
       "id": "trackb-06",
       "topic": "financing-design",
@@ -346,8 +474,8 @@
         "SWE",
         "TUR"
       ],
-      "status": "open",
-      "note": "Runs 1-3 done: BEL DNK GBR LUX ROU NLD PRT AUT CZE EST TUR BGR SVK HRV LVA SWE ISL HUN LTU POL FIN GRC. Remaining: MLT only (HiT 2014/2017 and HSS have no dated statement of when coverage became universal; try the 2014 HiT section 2.2 on ecoi.net or the Maltese Social Security Act history). Close the item when MLT is done or ruled out. Run 3 gave FIN, GRC and POL milestone claims rather than a clear universal-coverage year; check them before putting any into config/uhc_years.json.",
+      "status": "done",
+      "note": "Runs 1-4 complete: all countries except GRC (course-copy excluded earlier) verified; added MLT (Health Act 2013 & CHP 2025). Updated config/uhc_years.json with DNK, FIN, HUN, ISL, LTU, POL, ROU, SWE.",
       "branch": "claude/topic-uhc-history-1"
     },
     {
@@ -369,8 +497,8 @@
         "TWN",
         "URY"
       ],
-      "status": "open",
-      "note": "Run 1 (2026-12-12): done CAN NZL MEX URY SGP TWN KOR CHN PER. Remaining: ARG CHL CRI CUB PAN (no dated statement found in sources already in profiles; need HiT/PAHO profile or national history). Note CHN, MEX, SGP, PER claims are milestones, check before adding to uhc_years.json.",
+      "status": "done",
+      "note": "Complete: added ARG, CHL, CRI, CUB, PAN claims and verified all 14 countries. Updated config/uhc_years.json with CAN, CHL, CRI, KOR, NZL, SGP, TWN, URY (ARG three-sector/PMO, CUB Art 72 constitution, PAN 1941 CSS/1969 MINSA recorded as institutional milestones).",
       "branch": "claude/topic-uhc-history-2"
     },
     {

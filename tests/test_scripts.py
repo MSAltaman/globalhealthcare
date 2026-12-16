@@ -350,3 +350,62 @@ def test_gemini_runner_cost_and_veer_digest():
         monthly_cap=15.0,
     )
     assert "## Veer Check" in body and "cbo-2026" in body and "$15.00" in body
+
+
+def test_gemini_runner_persist_topic_claims(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "agent"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import gemini_runner as gr  # noqa: E402
+    import sourcetext  # noqa: E402
+    import topics  # noqa: E402
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data" / "topics").mkdir(parents=True)
+    cfg = {
+        "topics": {
+            "demo-topic": {
+                "kind": "topic",
+                "title": "Demo topic",
+                "question": "Demo question?",
+                "blueprint_part": 8,
+                "indicators": [],
+                "max_claims_per_country": 4,
+                "max_claims_by_section": {"USA": 10},
+                "max_cross_country_claims": 4,
+            }
+        },
+        "queue": [],
+    }
+    (tmp_path / "config" / "topics.json").write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setattr(topics, "ROOT", tmp_path)
+    monkeypatch.setattr(topics, "CONFIG", tmp_path / "config" / "topics.json")
+    monkeypatch.setattr(topics, "TOPICS", tmp_path / "data" / "topics")
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path / ".cache")
+    (tmp_path / ".cache").mkdir()
+    src_file = tmp_path / "paper.txt"
+    src_file.write_text("Expanding primary care reduced preventable hospitalizations across adult workers by 14 percent in 2024.", encoding="utf-8")
+    sourcetext.cache_file("pmc-999", str(src_file))
+    full = sourcetext.load("pmc-999")
+    loc = sourcetext.locate(full, "Expanding primary care reduced preventable hospitalizations across adult workers by 14 percent in 2024.")
+
+    task = {
+        "kind": "topic",
+        "item": {"id": "demo-1", "topic": "demo-topic"},
+        "spec": cfg["topics"]["demo-topic"],
+        "countries": ["USA"],
+    }
+    indexed = [{"source_id": "pmc-999", "title": "Primary Care Study", "journal": "J Test", "year": "2024", "url": "https://example.org/999"}]
+    verified = [{
+        "section": "USA",
+        "statement": "Preventable adult hospitalizations fell 14% after primary-care expansion in 2024.",
+        "valence": "strength",
+        "data_year": 2024,
+        "source_id": "pmc-999",
+        "locator": loc,
+    }]
+    out_path, added = gr.persist_topic_claims(tmp_path, task, indexed, verified, "gemini-3.1-pro", today="2026-12-16")
+    assert added == ["USA-demo_topic-001"]
+    doc = json.loads(out_path.read_text(encoding="utf-8"))
+    assert doc["status"] == "verified"
+    assert doc["sections"]["USA"][0]["locator"]["passage_sha256"] == loc["passage_sha256"]
+    assert doc["sources"][0]["id"] == "pmc-999"

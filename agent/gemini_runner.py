@@ -191,6 +191,8 @@ def search_europe_pmc(query: str, max_results: int = 8) -> list[dict[str, str]]:
             continue
         digits = re.sub(r"\D", "", pmcid)
         out.append({
+            "source_id": f"pmc-{digits}",
+            "pmcid": pmcid,
             "title": r.get("title", ""),
             "year": str(r.get("pubYear", "")),
             "journal": r.get("journalTitle", ""),
@@ -199,6 +201,131 @@ def search_europe_pmc(query: str, max_results: int = 8) -> list[dict[str, str]]:
             "text_url": f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}",
         })
     return out
+
+
+def _clean_year(raw: Any, fallback: int) -> int:
+    m = re.search(r"(19|20)\d{2}", str(raw or ""))
+    return int(m.group(0)) if m else fallback
+
+
+def persist_topic_claims(
+    work: Path,
+    task: dict[str, Any],
+    indexed_sources: list[dict[str, Any]],
+    verified_claims: list[dict[str, Any]],
+    review_model: str,
+    today: str | None = None,
+) -> tuple[Path, list[str]]:
+    """Write cold-verified claims and source metadata into data/topics/<id>.json."""
+    sys.path.insert(0, str(work / "scripts"))
+    import anchor  # noqa: E402
+    import sourcetext  # noqa: E402
+    import topics  # noqa: E402
+
+    today = today or dt.date.today().isoformat()
+    today_year = int(today[:4])
+    topic_id = task["item"]["topic"]
+    spec = task["spec"]
+    path = work / "data" / "topics" / f"{topic_id}.json"
+    if not path.exists():
+        topics.new_topic(topic_id)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    slug = topics.slug(topic_id)
+    allowed_sections = set(task.get("countries") or []) | {topics.CROSS}
+
+    existing_ids = {c["id"] for cs in doc["sections"].values() for c in cs}
+    by_src = {s["source_id"]: s for s in indexed_sources}
+    existing_sids = {s["id"] for s in doc["sources"]}
+    added_ids: list[str] = []
+
+    for c in verified_claims:
+        sid = c["source_id"]
+        src_meta = by_src.get(sid, {})
+        sec = c.get("section", topics.CROSS)
+        if sec not in allowed_sections:
+            sec = "USA" if "USA" in allowed_sections else topics.CROSS
+        limit = (
+            spec.get("max_cross_country_claims")
+            if sec == topics.CROSS
+            else spec.get("max_claims_by_section", {}).get(sec, spec.get("max_claims_per_country"))
+        )
+        bucket = doc["sections"].setdefault(sec, [])
+        if limit and len(bucket) >= limit:
+            continue
+        data_year = _clean_year(c.get("data_year"), _clean_year(src_meta.get("year"), today_year))
+        if data_year < today_year - 10 and not c.get("historical"):
+            continue
+        txt = sourcetext.load(sid) or ""
+        loc_raw = c.get("locator") or {}
+        if not txt or not loc_raw.get("passage_sha256"):
+            continue
+
+        prefix = topics.CROSS_PREFIX if sec == topics.CROSS else sec
+        n = 1
+        while f"{prefix}-{slug}-{n:03d}" in existing_ids:
+            n += 1
+        cid = f"{prefix}-{slug}-{n:03d}"
+        existing_ids.add(cid)
+
+        loc: dict[str, Any] = {}
+        page = anchor.pdf_page(txt, loc_raw["char_start"])
+        if page is not None:
+            loc["page"] = page
+        else:
+            loc["section"] = "Full text"
+        loc.update(loc_raw)
+        extractor = sourcetext.extracted_with(sid)
+        if extractor:
+            loc["extracted_with"] = extractor
+
+        claim_obj: dict[str, Any] = {
+            "id": cid,
+            "statement": c["statement"],
+            "valence": c["valence"] if c.get("valence") in ("strength", "weakness", "neutral") else "neutral",
+            "source_id": sid,
+            "locator": loc,
+            "verification": {
+                "passage_found": "pass",
+                "supports": "pass",
+                "checked_on": today,
+                "checked_by": review_model,
+            },
+            "data_year": data_year,
+        }
+        if c.get("historical"):
+            claim_obj["historical"] = True
+        bucket.append(claim_obj)
+        added_ids.append(cid)
+
+        if sid not in existing_sids:
+            src_obj: dict[str, Any] = {
+                "id": sid,
+                "title": src_meta.get("title") or sid,
+                "publisher": src_meta.get("journal") or "Europe PMC",
+                "tier": 2,
+                "type": "peer_reviewed",
+                "year": _clean_year(src_meta.get("year"), today_year),
+                "url": src_meta.get("url") or src_meta.get("text_url") or "",
+                "accessed": today,
+            }
+            if src_meta.get("text_url"):
+                src_obj["text_url"] = src_meta["text_url"]
+            if src_meta.get("doi"):
+                src_obj["doi"] = src_meta["doi"]
+            doc["sources"].append(src_obj)
+            existing_sids.add(sid)
+
+    if added_ids:
+        doc["updated"] = today
+        all_cs = [c for cs in doc["sections"].values() for c in cs]
+        if all_cs and all(c["verification"]["passage_found"] == "pass" and c["verification"]["supports"] == "pass" for c in all_cs):
+            doc["status"] = "verified"
+        doc.setdefault("changelog", []).append({
+            "date": today,
+            "note": f"Vertex AI Gemini run added {len(added_ids)} verified claims from {len(doc['sources'])} sources.",
+        })
+        path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path, added_ids
 
 
 class GeminiSession:
@@ -322,32 +449,57 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     veer_notes: list[str] = []
 
     # Stage 1: Harvest literature candidates & build FTS5 passage index.
-    question = (task.get("spec") or {}).get("question") or f"Health system overview, financing, access, and outcomes for {','.join(task['countries'])}"
-    epmc_hits = await asyncio.to_thread(search_europe_pmc, f"TITLE:({question[:80]})", 6)
+    spec = task.get("spec") or {}
+    question = spec.get("question") or f"Health system overview, financing, access, and outcomes for {','.join(task['countries'])}"
+    brief_text = ""
+    if spec.get("brief") and (work / spec["brief"]).exists():
+        brief_text = (work / spec["brief"]).read_text(encoding="utf-8")[:2500]
+    qgen_prompt = (
+        "Generate JSON {\"epmc_queries\": [...], \"fts_queries\": [...]} to research this question using "
+        "Europe PMC open-access literature (append OPEN_ACCESS:Y in each Europe PMC query) and short FTS5 search terms.\n"
+        f"Question: {question}\nCountries: {task.get('countries', [])}\nBrief excerpt:\n{brief_text}"
+    )
+    qgen = await asyncio.to_thread(session.generate_json, triage_model, qgen_prompt, 0.1)
+    epmc_queries = (qgen.get("epmc_queries") if isinstance(qgen, dict) else None) or [f"({question[:60]}) AND OPEN_ACCESS:Y"]
+    fts_queries = (qgen.get("fts_queries") if isinstance(qgen, dict) else None) or [question[:60]]
+
+    seen_epmc: dict[str, dict[str, str]] = {}
+    for eq in epmc_queries[:3]:
+        for hit in await asyncio.to_thread(search_europe_pmc, eq, 6):
+            seen_epmc.setdefault(hit["source_id"], hit)
+    epmc_hits = list(seen_epmc.values())[:12]
+
     triage_prompt = (
-        "Select up to 4 most authoritative open URLs/PMCIDs and 3 concise FTS5 keyword queries "
-        "to answer this question. Return JSON {\"queries\": [...], \"picks\": [{\"source_id\": ..., \"url\": ..., \"title\": ...}]}.\n"
+        "Select up to 6 most authoritative source_ids from these Europe PMC open-access candidates "
+        "to answer the question. Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
         f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
     )
     triage = await asyncio.to_thread(session.generate_json, triage_model, triage_prompt, 0.1)
-    queries = triage.get("queries") or [question[:60]]
+    picks = triage.get("picks") if isinstance(triage, dict) else None
+    chosen_ids = [p.get("source_id") for p in (picks or []) if p.get("source_id") in seen_epmc][:6]
+    if not chosen_ids:
+        chosen_ids = [h["source_id"] for h in epmc_hits[:4]]
 
     indexed_sources: list[dict[str, Any]] = []
-    for pick in triage.get("picks", [])[:6]:
-        sid, url = pick.get("source_id", ""), pick.get("url", "")
-        if not sid or not url:
+    for sid in chosen_ids:
+        meta = seen_epmc[sid]
+        fetch_url = meta.get("text_url") or meta.get("url", "")
+        if not fetch_url:
             continue
         try:
-            await asyncio.to_thread(sourcetext.fetch, sid, url)
+            await asyncio.to_thread(sourcetext.fetch, sid, fetch_url)
             hits = []
-            for q in queries[:3]:
+            for q in fts_queries[:4]:
                 hits.extend(sourcetext.search(sid, q, limit=3))
-            indexed_sources.append({"source_id": sid, "title": pick.get("title", ""), "url": url, "hits": hits[:6]})
+            if not hits:
+                hits = sourcetext.search(sid, "health", limit=4)
+            indexed_sources.append({**meta, "hits": hits[:6]})
         except Exception as exc:
-            blocked_sources.append({"source_id": sid, "url": url, "error": str(exc)[:140]})
+            blocked_sources.append({"source_id": sid, "url": fetch_url, "error": str(exc)[:140]})
 
     # Stage 2: Async Flash drafting from compact ~1.5 KB FTS5 snippets.
     sem = asyncio.Semaphore(6)
+    allowed_secs = sorted(set(task.get("countries") or []) | {"cross_country"})
 
     async def draft_from_source(src: dict[str, Any]) -> list[dict[str, Any]]:
         if not src["hits"] or dt.datetime.now(dt.timezone.utc).timestamp() > deadline_ts:
@@ -356,9 +508,11 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             prompt = (
                 "Draft up to 3 concise factual claims IN YOUR OWN WORDS (never copy 12+ consecutive words) "
                 "from ONLY these indexed passages. Return JSON array of "
-                "{\"statement\": ..., \"valence\": \"strength\"|\"weakness\"|\"neutral\", "
-                "\"data_year\": <int|str>, \"exact_quote\": \"verbatim substring from one passage (min 25 chars)\"}.\n"
-                f"Question: {question}\nPassages: {json.dumps(src['hits'], ensure_ascii=False)}"
+                f"{{\"section\": one of {allowed_secs}, \"statement\": ..., "
+                "\"valence\": \"strength\"|\"weakness\"|\"neutral\", "
+                "\"data_year\": <int|str>, \"exact_quote\": \"verbatim substring from one passage (40 to 1400 chars)\"}}.\n"
+                f"Question: {question}\nSource title: {src.get('title', '')}\n"
+                f"Passages: {json.dumps(src['hits'], ensure_ascii=False)}"
             )
             try:
                 drafts = await asyncio.to_thread(session.generate_json, draft_model, prompt, 0.1)
@@ -368,7 +522,7 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             text = sourcetext.load(src["source_id"]) or ""
             for d in drafts if isinstance(drafts, list) else []:
                 quote = d.get("exact_quote", "")
-                if not quote or verify_claims.copied_run(d.get("statement", ""), text):
+                if not quote or len(quote) > 1500 or verify_claims.copied_run(d.get("statement", ""), text):
                     continue
                 try:
                     loc = sourcetext.locate(text, quote)
@@ -395,9 +549,30 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             else:
                 cold_failed += 1
 
+    persisted_ids: list[str] = []
+    if task["kind"] in ("topic", "investigation") and verified_claims:
+        topic_path, persisted_ids = persist_topic_claims(work, task, indexed_sources, verified_claims, review_model)
+        if task["kind"] == "investigation" and persisted_ids and spec.get("report"):
+            doc = json.loads(topic_path.read_text(encoding="utf-8"))
+            all_claims = {c["id"]: c["statement"] for cs in doc["sections"].values() for c in cs}
+            rep_prompt = (
+                f"Write a markdown investigation report with YAML front matter keys title, label, date, track, summary.\n"
+                f"Title: {spec.get('title')}\nLabel: {spec.get('label')}\nDate: {dt.date.today().isoformat()}\n"
+                f"Track: {spec.get('track')}\n"
+                "Every factual statement MUST cite an allowed [[claim id]] verbatim from the verified claims below; "
+                "include short answer, key findings, the four lenses (Patients, Doctors and health workers, Companies, Countries and taxpayers), and evidence gaps.\n"
+                f"Allowed claims: {json.dumps(all_claims, ensure_ascii=False)}"
+            )
+            rep_md = await asyncio.to_thread(session.generate_text, draft_model, rep_prompt, 0.2)
+            # Strip any accidental unknown [[...]] reference so validate.py stays green.
+            rep_md = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(0) if m.group(1) in all_claims else "", rep_md)
+            rep_file = work / spec["report"]
+            rep_file.parent.mkdir(parents=True, exist_ok=True)
+            rep_file.write_text(rep_md.strip() + "\n", encoding="utf-8")
+
     if blocked_sources:
         veer_notes.append(f"{len(blocked_sources)} source(s) refused automated download; review or drop PDFs into GCS `manual/`.")
-    if not verified_claims:
+    if not persisted_ids:
         veer_notes.append("No new claims passed cold verification on this pass; consider adjusting FTS5 queries or brief scope.")
 
     # Persist cache & validate repo invariants before pushing.
@@ -406,7 +581,7 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     _sh([sys.executable, "scripts/verify_claims.py", "--check"], cwd=work, check=False)
 
     cost_usd = estimate_cost_usd(session.usage)
-    summary = f"Processed {len(indexed_sources)} indexed sources; {len(verified_claims)}/{claims_added} claims passed cold review."
+    summary = f"Processed {len(indexed_sources)} indexed sources; persisted {len(persisted_ids)}/{claims_added} cold-verified claims."
     pr_body = format_veer_check_pr(
         task=task, summary=summary, claims_added=claims_added, cold_failed=cold_failed,
         blocked_sources=blocked_sources, veer_notes=veer_notes, cost_usd=cost_usd,

@@ -364,9 +364,55 @@
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 25
+    },
+    "health-economic-return": {
+      "kind": "investigation",
+      "title": "Economic return of a healthier population",
+      "question": "How does improving population health through universal, pre-paid healthcare affect labor supply, productivity, business competitiveness, hospital capacity and pricing, and GDP—and what do US studies and peer countries establish versus leave unmeasured?",
+      "blueprint_part": 8,
+      "brief": "docs/briefs/trackb-10-health-economic-return.md",
+      "report": "docs/research/trackb-10-health-economic-return.md",
+      "label": "Track B, investigation 10",
+      "track": "Track B: implementing the best options in the US",
+      "builds_on": [
+        "docs/research/trackb-06-financing.md",
+        "docs/research/trackb-07-workforce.md",
+        "docs/research/trackb-08-benefit-scope.md",
+        "docs/research/trackb-09-transition-path.md"
+      ],
+      "indicators": [],
+      "find": [
+        "See the brief: labor supply, absenteeism and job lock; business competitiveness; preventable hospital strain freeing capacity and moderating costs; CBO/OECD productivity offsets vs tax drag; peer evidence in DEU, FIN, JPN, NLD, TWN"
+      ],
+      "preferred_sources": [
+        "Europe PMC open-access peer-reviewed studies on health coverage, labor supply, job lock, absenteeism, and avoidable acute care",
+        "OECD / WHO Economics of Prevention reports and CBO dynamic single-payer analyses",
+        "Peer-country evidence from Germany, Finland, Japan, Netherlands, and Taiwan"
+      ],
+      "max_claims_per_country": 4,
+      "max_claims_by_section": {
+        "USA": 16
+      },
+      "max_cross_country_claims": 6,
+      "max_claims_per_run": 24
     }
   },
   "queue": [
+    {
+      "id": "trackb-10",
+      "topic": "health-economic-return",
+      "countries": [
+        "USA",
+        "DEU",
+        "FIN",
+        "JPN",
+        "NLD",
+        "TWN"
+      ],
+      "status": "open",
+      "note": "First live Vertex AI Gemini test: economic return of population health (labor supply, job lock, capacity, GDP offsets). See docs/briefs/trackb-10-health-economic-return.md.",
+      "branch": "atlas/topic-trackb-10"
+    },
     {
       "id": "trackb-07",
       "topic": "workforce-capacity",

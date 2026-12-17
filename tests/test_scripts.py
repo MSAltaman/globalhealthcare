@@ -409,3 +409,104 @@ def test_gemini_runner_persist_topic_claims(tmp_path, monkeypatch):
     assert doc["status"] == "verified"
     assert doc["sections"]["USA"][0]["locator"]["passage_sha256"] == loc["passage_sha256"]
     assert doc["sources"][0]["id"] == "pmc-999"
+
+
+def test_gemini_runner_epmc_urls_and_fallbacks(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "agent"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import gemini_runner as gr  # noqa: E402
+    import sourcetext  # noqa: E402
+
+    class FakeResp:
+        def __init__(self, payload):
+            self._data = json.dumps(payload).encode("utf-8")
+
+        def read(self):
+            return self._data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    seen_headers = {}
+
+    def fake_urlopen(req, timeout=20):
+        seen_headers.update(dict(req.header_items()))
+        return FakeResp({
+            "resultList": {
+                "result": [
+                    {"pmcid": "PMC1234567", "title": "Economic Return of Health", "pubYear": "2024", "journalTitle": "Lancet", "doi": "10.1000/test"}
+                ]
+            }
+        })
+
+    monkeypatch.setattr(gr.urllib.request, "urlopen", fake_urlopen)
+    logs = []
+    hits = gr.search_europe_pmc("health coverage productivity OPEN_ACCESS:Y", log_fn=lambda s, m, **k: logs.append((s, m, k)))
+    assert "User-agent" in seen_headers
+    assert len(hits) == 1
+    assert hits[0]["text_url"] == "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1234567/fullTextXML"
+    assert "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1234567" in hits[0]["fallback_urls"]
+
+    fb = gr._fallback_epmc_queries({"spec": {"title": "Economic return of health", "find": ["labor supply", "GDP"], "question": "How does health affect GDP?"}})
+    assert fb and all("OPEN_ACCESS:Y" in q for q in fb)
+
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path / ".cache")
+    (tmp_path / ".cache").mkdir()
+    attempts = []
+
+    def fake_fetch(sid, url):
+        attempts.append(url)
+        if "fullTextXML" in url:
+            return "<eFetchResult><ERROR>not available</ERROR></eFetchResult>"
+        txt = "Population health investment increases labor force participation and moderates acute hospital congestion. " * 6
+        (tmp_path / ".cache" / f"{sid}.txt").write_text(txt, encoding="utf-8")
+        return txt
+
+    monkeypatch.setattr(sourcetext, "fetch", fake_fetch)
+    ok, used_url, err = gr._fetch_candidate_source(sourcetext, "pmc-1234567", hits[0], lambda s, m, **k: logs.append((s, m, k)))
+    assert ok and err == ""
+    assert "efetch.fcgi" in used_url
+    assert len(attempts) == 2
+
+    cfg_dir = tmp_path / "config"
+    cfg_dir.mkdir()
+    (cfg_dir / "topics.json").write_text(json.dumps({"queue": [{"id": "trackb-10", "status": "open"}], "topics": {}}), encoding="utf-8")
+    gr.mark_topic_queue_done(tmp_path, "trackb-10", "atlas/topic-trackb-10")
+    updated = json.loads((cfg_dir / "topics.json").read_text(encoding="utf-8"))
+    assert updated["queue"][0]["status"] == "done"
+    assert updated["queue"][0]["branch"] == "atlas/topic-trackb-10"
+
+
+def test_sourcetext_fetch_does_not_double_launch_playwright(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import requests  # noqa: E402
+    import sourcetext  # noqa: E402
+
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path / ".cache")
+    monkeypatch.delenv("SOURCE_CACHE_BUCKET", raising=False)
+
+    class FakeHttpResp:
+        status_code = 429
+        content = b"rate limited"
+        headers = {"content-type": "text/plain"}
+
+        def raise_for_status(self):
+            raise requests.HTTPError("429 Too Many Requests", response=self)
+
+    monkeypatch.setattr(requests, "get", lambda *a, **k: FakeHttpResp())
+    pw_calls = []
+
+    def fake_pw(url, timeout=60):
+        pw_calls.append(url)
+        return None
+
+    monkeypatch.setattr(sourcetext, "_fetch_with_playwright", fake_pw)
+    try:
+        sourcetext.fetch("pmc-test-429", "https://example.org/429")
+        assert False, "expected HTTPError"
+    except requests.HTTPError:
+        pass
+    assert pw_calls == ["https://example.org/429"]

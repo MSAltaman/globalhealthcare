@@ -306,9 +306,11 @@ def fetch(source_id: str, url: str, timeout: int = 60) -> str:
 
     content: bytes | None = None
     ct = ""
+    tried_pw = False
     try:
         resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
         if resp.status_code in (403, 429) or _looks_blocked_html(resp.content, resp.headers.get("content-type", "")):
+            tried_pw = True
             fb = _fetch_with_playwright(url, timeout=timeout)
             if fb is not None:
                 content, ct = fb
@@ -318,6 +320,8 @@ def fetch(source_id: str, url: str, timeout: int = 60) -> str:
             resp.raise_for_status()
             content, ct = resp.content, resp.headers.get("content-type", "")
     except requests.HTTPError:
+        if tried_pw:
+            raise
         fb = _fetch_with_playwright(url, timeout=timeout)
         if fb is None:
             raise

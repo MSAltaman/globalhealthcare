@@ -1019,8 +1019,12 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                           "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
             if pr_res.returncode != 0:
                 pr_res = _sh(["gh", "pr", "edit", branch, "--body", pr_body], cwd=work, check=False)
+            auto_rc = None
+            if persisted_ids and val_res.returncode == 0 and ver_res.returncode == 0:
+                auto_res = _sh(["gh", "pr", "merge", "--auto", "--squash", "--delete-branch", branch], cwd=work, check=False)
+                auto_rc = auto_res.returncode
             log_fn("INFO" if pr_res.returncode == 0 else "WARNING", "git and pr publish",
                    branch=branch, commit_rc=commit_res.returncode, push_rc=push_res.returncode,
-                   pr_rc=pr_res.returncode, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
+                   pr_rc=pr_res.returncode, auto_merge_rc=auto_rc, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
 
     return {"status": "ok", "cost_usd": cost_usd, "model_usage": session.usage, "note": summary}

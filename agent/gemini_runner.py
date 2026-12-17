@@ -645,6 +645,65 @@ async def cold_review_batch(
     return await asyncio.to_thread(session.generate_json, review_model, prompt, 0.0)
 
 
+async def retry_cold_failures(
+    session: GeminiSession,
+    draft_model: str,
+    review_model: str,
+    failed_items: list[tuple[dict[str, Any], str]],
+    verify_claims_mod,
+    sourcetext_mod,
+    sem: asyncio.Semaphore,
+    log_fn,
+) -> list[dict[str, Any]]:
+    """Max 1 retry for cold-failed claims: tighten statement strictly to anchored passage, then re-audit cold."""
+    if not failed_items:
+        return []
+
+    async def _revise(item: dict[str, Any], reason: str) -> dict[str, Any] | None:
+        async with sem:
+            prompt = (
+                "Revise this single factual claim IN YOUR OWN WORDS (never copy 12+ consecutive words) "
+                "so EVERY number, year, country/population scope, and association vs. causal wording is 100% supported "
+                "by ONLY the passage below. Fix the auditor objection.\n"
+                f"Auditor objection: {reason}\n"
+                f"Original statement: {item['statement']}\n"
+                f"Passage: {item['passage']}\n"
+                'Return JSON {"statement": "...", "keep": true|false}.'
+            )
+            try:
+                res = await asyncio.to_thread(session.generate_json, draft_model, prompt, 0.1)
+            except Exception as exc:
+                log_fn("WARNING", "stage 3 retry revision failed", source_id=item.get("source_id"), error=str(exc)[:200])
+                return None
+            if not isinstance(res, dict) or res.get("keep") is False:
+                return None
+            stmt = str(res.get("statement") or "").strip()
+            if not stmt:
+                return None
+            text = sourcetext_mod.load(item["source_id"]) or item["passage"]
+            if verify_claims_mod.copied_run(stmt, text):
+                return None
+            return {**item, "statement": stmt}
+
+    revised_raw = await asyncio.gather(*(_revise(it, rsn) for it, rsn in failed_items))
+    revised = [r for r in revised_raw if r is not None]
+    passed: list[dict[str, Any]] = []
+    for idx in range(0, len(revised), 20):
+        batch = [{"id": f"RETRY-{idx + j + 1:03d}", **c} for j, c in enumerate(revised[idx:idx + 20])]
+        try:
+            verdicts = await cold_review_batch(session, review_model, batch)
+        except Exception as exc:
+            log_fn("WARNING", "stage 3 retry cold review failed", model=review_model, error=str(exc)[:200])
+            continue
+        if isinstance(verdicts, dict):
+            verdicts = next((v for v in verdicts.values() if isinstance(v, list)), [])
+        by_id = {v["id"]: v for v in verdicts if isinstance(v, dict)}
+        for item in batch:
+            if by_id.get(item["id"], {}).get("supports") == "pass":
+                passed.append(item)
+    return passed
+
+
 def format_veer_check_pr(
     task: dict[str, Any],
     summary: str,
@@ -862,8 +921,9 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     claims_added = len(anchored_claims)
     log_fn("INFO", "stage 2 drafting finished", anchored_claims=claims_added)
 
-    # Stage 3: Isolated Cold Support Review in 20-claim batches (no drafting notes).
+    # Stage 3: Isolated Cold Support Review in 20-claim batches (no drafting notes), max 1 retry.
     verified_claims = []
+    retry_queue: list[tuple[dict[str, Any], str]] = []
     for idx in range(0, len(anchored_claims), 20):
         batch = [{"id": f"DRAFT-{idx + j + 1:03d}", **c} for j, c in enumerate(anchored_claims[idx:idx + 20])]
         try:
@@ -881,6 +941,16 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                 verified_claims.append(item)
             else:
                 cold_failed += 1
+                retry_queue.append((item, str(v.get("reason") or "unsupported by passage")))
+
+    recovered_claims: list[dict[str, Any]] = []
+    if retry_queue and dt.datetime.now(dt.timezone.utc).timestamp() <= deadline_ts:
+        log_fn("INFO", "stage 3 retrying failed claims", initial_failed=len(retry_queue),
+               sample_reasons=[r[:120] for _, r in retry_queue[:4]])
+        recovered_claims = await retry_cold_failures(
+            session, draft_model, review_model, retry_queue, verify_claims, sourcetext, sem, log_fn
+        )
+        verified_claims.extend(recovered_claims)
 
     persisted_ids: list[str] = []
     persist_stats: dict[str, int] = {}
@@ -910,7 +980,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             except Exception as exc:
                 log_fn("WARNING", "stage 3 report synthesis failed", model=draft_model, error=str(exc)[:200])
     log_fn("INFO", "stage 3 finished", verified_count=len(verified_claims),
-           cold_failed=cold_failed, persisted_count=len(persisted_ids), persist_drops=persist_stats)
+           recovered_count=len(recovered_claims), cold_failed=cold_failed,
+           persisted_count=len(persisted_ids), persist_drops=persist_stats)
 
     if blocked_sources:
         veer_notes.append(f"{len(blocked_sources)} source(s) refused automated download; review or drop PDFs into GCS `manual/`.")
@@ -938,13 +1009,18 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
         _sh(["git", "add", "data/", "config/", "docs/"], cwd=work, check=False)
         commit_res = _sh(["git", "-c", "user.name=Atlas Runner", "-c", "user.email=noreply@johnbojanski.com",
                           "commit", "-m", f"atlas: {task['kind']} run ({branch})"], cwd=work, check=False)
-        push_res = _sh(["git", "push", "-u", "origin", branch], cwd=work, check=False)
-        pr_res = _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
-                      "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
-        if pr_res.returncode != 0:
-            pr_res = _sh(["gh", "pr", "edit", branch, "--body", pr_body], cwd=work, check=False)
-        log_fn("INFO" if push_res.returncode == 0 else "WARNING", "git and pr publish",
-               branch=branch, commit_rc=commit_res.returncode, push_rc=push_res.returncode,
-               pr_rc=pr_res.returncode, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
+        push_cmd = ["git", "push", "-u", "origin", branch] if branch in open_prs else ["git", "push", "--force-with-lease", "-u", "origin", branch]
+        push_res = _sh(push_cmd, cwd=work, check=False)
+        if push_res.returncode != 0:
+            log_fn("ERROR", "git push failed; skipping pr creation", branch=branch,
+                   commit_rc=commit_res.returncode, push_rc=push_res.returncode, push_err=push_res.stderr[:240])
+        else:
+            pr_res = _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
+                          "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
+            if pr_res.returncode != 0:
+                pr_res = _sh(["gh", "pr", "edit", branch, "--body", pr_body], cwd=work, check=False)
+            log_fn("INFO" if pr_res.returncode == 0 else "WARNING", "git and pr publish",
+                   branch=branch, commit_rc=commit_res.returncode, push_rc=push_res.returncode,
+                   pr_rc=pr_res.returncode, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
 
     return {"status": "ok", "cost_usd": cost_usd, "model_usage": session.usage, "note": summary}

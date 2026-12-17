@@ -629,3 +629,40 @@ def test_gemini_runner_cached_sources_and_dedup_persist(tmp_path, monkeypatch):
     stats2 = {}
     _, added2 = gr.persist_topic_claims(tmp_path, task, cached, verified, "gemini-3.1-pro-preview", today="2026-12-17", stats=stats2)
     assert added2 == [] and stats2["duplicate"] == 1
+
+
+def test_gemini_runner_cold_retry(tmp_path, monkeypatch):
+    import asyncio
+
+    sys.path.insert(0, str(ROOT / "agent"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import gemini_runner as gr  # noqa: E402
+    import sourcetext  # noqa: E402
+    import verify_claims  # noqa: E402
+
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path / ".cache")
+    (tmp_path / ".cache").mkdir()
+    src = tmp_path / "src.txt"
+    passage = "Medicaid expansion in Michigan in 2016 was associated with improved self-reported job performance among enrollees."
+    src.write_text(passage + " Additional trailing context for unique anchoring.", encoding="utf-8")
+    sourcetext.cache_file("pmc-retry", str(src))
+
+    class FakeSession:
+        def __init__(self):
+            self.calls = []
+
+        def generate_json(self, model, prompt, temp):
+            self.calls.append((model, prompt))
+            if model == "flash-draft":
+                return {"statement": "Michigan Medicaid expansion enrollees reported better job performance in 2016.", "keep": True}
+            # Cold audit checks that prompt contains ONLY id/statement/passage, never drafting notes.
+            assert "Auditor objection" not in prompt
+            return [{"id": "RETRY-001", "supports": "pass", "reason": "Exact match"}]
+
+    sess = FakeSession()
+    failed = [({"source_id": "pmc-retry", "statement": "Coverage caused universal GDP gains.", "passage": passage}, "overclaimed causation")]
+    passed = asyncio.run(gr.retry_cold_failures(
+        sess, "flash-draft", "pro-review", failed, verify_claims, sourcetext, asyncio.Semaphore(2), lambda *a, **k: None
+    ))
+    assert len(passed) == 1
+    assert passed[0]["statement"] == "Michigan Medicaid expansion enrollees reported better job performance in 2016."

@@ -24,6 +24,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -113,7 +114,7 @@ def select_work_item(work: Path, preferred_countries: list[str] | None = None) -
             if not ok:
                 continue
             # Never auto-chain a new investigation if an earlier Track B PR is still awaiting review.
-            if any(b.startswith(("atlas/topic-trackb-", "claude/topic-trackb-")) and b not in (branch, legacy_branch) for b in open_prs):
+            if any(b.startswith(("atlas/topic-trackb-", "claude/topic-trackb-")) for b in open_prs):
                 continue
         use_branch = legacy_branch if legacy_branch in remote else branch
         return {"kind": spec.get("kind", "topic"), "item": item, "spec": spec,
@@ -171,7 +172,46 @@ def sync_gcs_cache(work: Path, bucket: str | None, direction: str) -> None:
                 b.blob(f"cache/{f.name}").upload_from_filename(str(f))
 
 
-def search_europe_pmc(query: str, max_results: int = 8) -> list[dict[str, str]]:
+USER_AGENT = "AtlasResearchAgent/1.0 (+https://healthcare.johnbojanski.com)"
+_STOPWORDS = {
+    "about", "affect", "after", "against", "among", "and", "are", "between", "both",
+    "countries", "country", "does", "each", "establish", "from", "have", "health",
+    "healthcare", "how", "into", "leave", "more", "other", "peer", "population",
+    "studies", "system", "that", "their", "them", "these", "this", "through", "universal",
+    "versus", "what", "which", "with", "would",
+}
+
+
+def _fallback_epmc_queries(task: dict[str, Any]) -> list[str]:
+    """Deterministic Open Access Europe PMC fallback queries without fragile syntax."""
+    spec = task.get("spec") or {}
+    raw = " ".join([
+        str(spec.get("title") or ""),
+        " ".join(spec.get("find") or []) if isinstance(spec.get("find"), list) else str(spec.get("find") or ""),
+        str(spec.get("question") or ""),
+    ])
+    words = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", raw) if w.lower() not in _STOPWORDS]
+    uniq = list(dict.fromkeys(words))
+    queries = []
+    if len(uniq) >= 3:
+        queries.append(f"({' OR '.join(uniq[:4])}) AND (health OR healthcare) AND OPEN_ACCESS:Y")
+    queries.extend([
+        '(health insurance OR universal health coverage) AND (labor supply OR productivity OR GDP) AND OPEN_ACCESS:Y',
+        '(preventable hospitalization OR primary care) AND (health expenditure OR hospital capacity) AND OPEN_ACCESS:Y',
+    ])
+    return queries[:3]
+
+
+def _normalize_epmc_query(raw: str) -> str:
+    q = " ".join(str(raw or "").split())
+    if not q:
+        return ""
+    if "OPEN_ACCESS:" not in q.upper():
+        q = f"({q}) AND OPEN_ACCESS:Y"
+    return q
+
+
+def search_europe_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dict[str, Any]]:
     """Deterministic Europe PMC metadata search (Tier 2 peer-reviewed literature)."""
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode({
         "query": query,
@@ -179,26 +219,38 @@ def search_europe_pmc(query: str, max_results: int = 8) -> list[dict[str, str]]:
         "pageSize": max_results,
         "sort": "CITED desc",
     })
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     try:
-        with urllib.request.urlopen(url, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-    except Exception:
+    except Exception as exc:
+        if log_fn:
+            log_fn("WARNING", "europe pmc search failed", query=query[:140], error=str(exc)[:200])
         return []
-    out = []
+    out: list[dict[str, Any]] = []
     for r in data.get("resultList", {}).get("result", []):
         pmcid = r.get("pmcid")
         if not pmcid:
             continue
         digits = re.sub(r"\D", "", pmcid)
+        if not digits:
+            continue
+        pmc_norm = f"PMC{digits}"
+        epmc_xml = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc_norm}/fullTextXML"
+        ncbi_xml = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}"
+        epmc_pdf = f"https://europepmc.org/backend/ptpmcrender.fcgi?accid={pmc_norm}&blobtype=pdf"
+        landing = f"https://europepmc.org/article/PMC/{digits}"
+        doi_url = f"https://doi.org/{r['doi']}" if r.get("doi") else landing
         out.append({
             "source_id": f"pmc-{digits}",
-            "pmcid": pmcid,
+            "pmcid": pmc_norm,
             "title": r.get("title", ""),
             "year": str(r.get("pubYear", "")),
             "journal": r.get("journalTitle", ""),
             "doi": r.get("doi", ""),
-            "url": f"https://doi.org/{r['doi']}" if r.get("doi") else f"https://europepmc.org/article/PMC/{pmcid}",
-            "text_url": f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}",
+            "url": doi_url,
+            "text_url": epmc_xml,
+            "fallback_urls": [ncbi_xml, epmc_pdf, landing],
         })
     return out
 
@@ -328,6 +380,50 @@ def persist_topic_claims(
     return path, added_ids
 
 
+def mark_topic_queue_done(work: Path, item_id: str, branch: str) -> None:
+    """Mark a completed queue item as done in config/topics.json on the PR branch."""
+    cfg_path = work / "config" / "topics.json"
+    if not cfg_path.exists():
+        return
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    changed = False
+    for q in cfg.get("queue", []):
+        if q.get("id") == item_id and q.get("status") != "done":
+            q["status"] = "done"
+            q["branch"] = branch
+            changed = True
+    if changed:
+        cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _fetch_candidate_source(sourcetext_mod, sid: str, meta: dict[str, Any], log_fn) -> tuple[bool, str, str]:
+    """Try ordered source URLs until usable full text (>=400 chars) is cached and indexed."""
+    urls: list[str] = []
+    for u in [meta.get("text_url"), *(meta.get("fallback_urls") or []), meta.get("url")]:
+        if u and u not in urls:
+            urls.append(u)
+    last_err = "no downloadable URL"
+    last_url = urls[0] if urls else ""
+    for url in urls:
+        last_url = url
+        if "eutils.ncbi.nlm.nih.gov" in url:
+            time.sleep(0.4)
+        try:
+            text = sourcetext_mod.fetch(sid, url)
+            low = text[:300].lower()
+            if len(text) < 400 or "efetchresult" in low or "access denied" in low:
+                p = sourcetext_mod.cache_path(sid)
+                if p.exists():
+                    p.unlink()
+                last_err = f"unusable text ({len(text)} chars)"
+                continue
+            return True, url, ""
+        except Exception as exc:
+            last_err = str(exc)[:180]
+            log_fn("WARNING", "source url fetch failed", source_id=sid, url=url, error=last_err)
+    return False, last_url, last_err
+
+
 class GeminiSession:
     """Thin async/sync wrapper around Vertex AI google-genai with per-model token tracking."""
 
@@ -354,7 +450,10 @@ class GeminiSession:
         )
         resp = self.client.models.generate_content(model=model, contents=prompt, config=cfg)
         self._record(model, resp)
-        return json.loads(resp.text)
+        raw = (resp.text or "").strip()
+        if raw.startswith("```"):
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
+        return json.loads(raw)
 
     def generate_text(self, model: str, prompt: str, temperature: float = 0.2) -> str:
         cfg = self._types.GenerateContentConfig(temperature=temperature)
@@ -428,9 +527,11 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     project = os.environ.get("ANTHROPIC_VERTEX_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT", "")
     location = os.environ.get("CLOUD_ML_REGION", "global")
     bucket = os.environ.get("SOURCE_CACHE_BUCKET")
+    branch = task["branch"]
+    log_fn("INFO", "selected work item", kind=task["kind"], branch=branch,
+           countries=task.get("countries", []), mtd_usd=mtd_spent)
 
     # Checkout working branch cleanly.
-    branch = task["branch"]
     _sh(["git", "fetch", "origin"], cwd=work, check=False)
     if branch in _remote_branches(work):
         _sh(["git", "checkout", "-B", branch, f"origin/{branch}"], cwd=work)
@@ -456,46 +557,78 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
         brief_text = (work / spec["brief"]).read_text(encoding="utf-8")[:2500]
     qgen_prompt = (
         "Generate JSON {\"epmc_queries\": [...], \"fts_queries\": [...]} to research this question using "
-        "Europe PMC open-access literature (append OPEN_ACCESS:Y in each Europe PMC query) and short FTS5 search terms.\n"
+        "Europe PMC open-access literature (append OPEN_ACCESS:Y in each Europe PMC query; use 3-5 concise keywords without quotes) and short FTS5 search terms.\n"
         f"Question: {question}\nCountries: {task.get('countries', [])}\nBrief excerpt:\n{brief_text}"
     )
-    qgen = await asyncio.to_thread(session.generate_json, triage_model, qgen_prompt, 0.1)
-    epmc_queries = (qgen.get("epmc_queries") if isinstance(qgen, dict) else None) or [f"({question[:60]}) AND OPEN_ACCESS:Y"]
-    fts_queries = (qgen.get("fts_queries") if isinstance(qgen, dict) else None) or [question[:60]]
+    try:
+        qgen = await asyncio.to_thread(session.generate_json, triage_model, qgen_prompt, 0.1)
+    except Exception as exc:
+        log_fn("WARNING", "stage 1 qgen failed; using fallback queries", model=triage_model, error=str(exc)[:200])
+        qgen = {}
+    raw_epmc = qgen.get("epmc_queries") if isinstance(qgen, dict) else (qgen if isinstance(qgen, list) else [])
+    epmc_queries = [q for q in (_normalize_epmc_query(x) for x in (raw_epmc or [])) if q] or _fallback_epmc_queries(task)
+    raw_fts = qgen.get("fts_queries") if isinstance(qgen, dict) else []
+    fts_queries = [str(x).strip() for x in (raw_fts or []) if str(x).strip()] or [
+        "labor supply productivity GDP",
+        "universal coverage health expenditure",
+        "preventable hospitalization capacity",
+    ]
+    log_fn("INFO", "stage 1 queries generated", epmc_queries=epmc_queries[:3], fts_queries=fts_queries[:4])
 
-    seen_epmc: dict[str, dict[str, str]] = {}
+    seen_epmc: dict[str, dict[str, Any]] = {}
     for eq in epmc_queries[:3]:
-        for hit in await asyncio.to_thread(search_europe_pmc, eq, 6):
+        for hit in await asyncio.to_thread(search_europe_pmc, eq, 6, log_fn):
             seen_epmc.setdefault(hit["source_id"], hit)
+    if not seen_epmc:
+        fb_queries = _fallback_epmc_queries(task)
+        log_fn("WARNING", "primary epmc queries returned 0 hits; trying fallback queries",
+               primary_queries=epmc_queries[:3], fallback_queries=fb_queries)
+        for eq in fb_queries:
+            for hit in await asyncio.to_thread(search_europe_pmc, eq, 6, log_fn):
+                seen_epmc.setdefault(hit["source_id"], hit)
     epmc_hits = list(seen_epmc.values())[:12]
 
-    triage_prompt = (
-        "Select up to 6 most authoritative source_ids from these Europe PMC open-access candidates "
-        "to answer the question. Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
-        f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
-    )
-    triage = await asyncio.to_thread(session.generate_json, triage_model, triage_prompt, 0.1)
-    picks = triage.get("picks") if isinstance(triage, dict) else None
-    chosen_ids = [p.get("source_id") for p in (picks or []) if p.get("source_id") in seen_epmc][:6]
+    chosen_ids: list[str] = []
+    if epmc_hits:
+        triage_prompt = (
+            "Select up to 6 most authoritative source_ids from these Europe PMC open-access candidates "
+            "to answer the question. Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
+            f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
+        )
+        try:
+            triage = await asyncio.to_thread(session.generate_json, triage_model, triage_prompt, 0.1)
+        except Exception as exc:
+            log_fn("WARNING", "stage 1 triage failed; using top hits", model=triage_model, error=str(exc)[:200])
+            triage = {}
+        picks = triage.get("picks") if isinstance(triage, dict) else None
+        chosen_ids = [p.get("source_id") for p in (picks or []) if p.get("source_id") in seen_epmc][:6]
     if not chosen_ids:
-        chosen_ids = [h["source_id"] for h in epmc_hits[:4]]
+        chosen_ids = [h["source_id"] for h in epmc_hits[:6]]
+    candidate_ids = chosen_ids + [h["source_id"] for h in epmc_hits if h["source_id"] not in chosen_ids]
+    log_fn("INFO", "europe pmc triage complete", hit_count=len(epmc_hits), chosen_ids=chosen_ids)
 
     indexed_sources: list[dict[str, Any]] = []
-    for sid in chosen_ids:
+    for sid in candidate_ids[:10]:
+        if len(indexed_sources) >= 6:
+            break
         meta = seen_epmc[sid]
-        fetch_url = meta.get("text_url") or meta.get("url", "")
-        if not fetch_url:
+        ok, used_url, err = await asyncio.to_thread(_fetch_candidate_source, sourcetext, sid, meta, log_fn)
+        if not ok:
+            blocked_sources.append({"source_id": sid, "url": used_url, "error": err[:140]})
             continue
-        try:
-            await asyncio.to_thread(sourcetext.fetch, sid, fetch_url)
-            hits = []
-            for q in fts_queries[:4]:
-                hits.extend(sourcetext.search(sid, q, limit=3))
-            if not hits:
-                hits = sourcetext.search(sid, "health", limit=4)
-            indexed_sources.append({**meta, "hits": hits[:6]})
-        except Exception as exc:
-            blocked_sources.append({"source_id": sid, "url": fetch_url, "error": str(exc)[:140]})
+        seen_offsets: set[tuple[int, int]] = set()
+        hits: list[dict[str, Any]] = []
+        for q in fts_queries[:4]:
+            for h in sourcetext.search(sid, q, limit=3):
+                key = (h["char_start"], h["char_end"])
+                if key not in seen_offsets:
+                    seen_offsets.add(key)
+                    hits.append(h)
+        if not hits:
+            hits = sourcetext.search(sid, "", limit=4)
+        indexed_sources.append({**meta, "hits": hits[:6]})
+    log_fn("INFO", "stage 1 indexing finished", indexed_count=len(indexed_sources),
+           blocked_count=len(blocked_sources), indexed_ids=[s["source_id"] for s in indexed_sources])
 
     # Stage 2: Async Flash drafting from compact ~1.5 KB FTS5 snippets.
     sem = asyncio.Semaphore(6)
@@ -516,7 +649,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             )
             try:
                 drafts = await asyncio.to_thread(session.generate_json, draft_model, prompt, 0.1)
-            except Exception:
+            except Exception as exc:
+                log_fn("WARNING", "stage 2 draft failed", source_id=src["source_id"], model=draft_model, error=str(exc)[:200])
                 return []
             anchored = []
             text = sourcetext.load(src["source_id"]) or ""
@@ -535,12 +669,18 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     draft_lists = await asyncio.gather(*(draft_from_source(s) for s in indexed_sources))
     anchored_claims = [c for sub in draft_lists for c in sub]
     claims_added = len(anchored_claims)
+    log_fn("INFO", "stage 2 drafting finished", anchored_claims=claims_added)
 
     # Stage 3: Isolated Cold Support Review in 20-claim batches (no drafting notes).
     verified_claims = []
     for idx in range(0, len(anchored_claims), 20):
         batch = [{"id": f"DRAFT-{idx + j + 1:03d}", **c} for j, c in enumerate(anchored_claims[idx:idx + 20])]
-        verdicts = await cold_review_batch(session, review_model, batch)
+        try:
+            verdicts = await cold_review_batch(session, review_model, batch)
+        except Exception as exc:
+            log_fn("WARNING", "stage 3 cold review failed", model=review_model, error=str(exc)[:200])
+            cold_failed += len(batch)
+            continue
         by_id = {v["id"]: v for v in verdicts if isinstance(v, dict)}
         for item in batch:
             v = by_id.get(item["id"], {})
@@ -552,6 +692,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     persisted_ids: list[str] = []
     if task["kind"] in ("topic", "investigation") and verified_claims:
         topic_path, persisted_ids = persist_topic_claims(work, task, indexed_sources, verified_claims, review_model)
+        if persisted_ids and task.get("item", {}).get("id"):
+            mark_topic_queue_done(work, task["item"]["id"], branch)
         if task["kind"] == "investigation" and persisted_ids and spec.get("report"):
             doc = json.loads(topic_path.read_text(encoding="utf-8"))
             all_claims = {c["id"]: c["statement"] for cs in doc["sections"].values() for c in cs}
@@ -563,12 +705,16 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                 "include short answer, key findings, the four lenses (Patients, Doctors and health workers, Companies, Countries and taxpayers), and evidence gaps.\n"
                 f"Allowed claims: {json.dumps(all_claims, ensure_ascii=False)}"
             )
-            rep_md = await asyncio.to_thread(session.generate_text, draft_model, rep_prompt, 0.2)
-            # Strip any accidental unknown [[...]] reference so validate.py stays green.
-            rep_md = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(0) if m.group(1) in all_claims else "", rep_md)
-            rep_file = work / spec["report"]
-            rep_file.parent.mkdir(parents=True, exist_ok=True)
-            rep_file.write_text(rep_md.strip() + "\n", encoding="utf-8")
+            try:
+                rep_md = await asyncio.to_thread(session.generate_text, draft_model, rep_prompt, 0.2)
+                rep_md = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(0) if m.group(1) in all_claims else "", rep_md)
+                rep_file = work / spec["report"]
+                rep_file.parent.mkdir(parents=True, exist_ok=True)
+                rep_file.write_text(rep_md.strip() + "\n", encoding="utf-8")
+            except Exception as exc:
+                log_fn("WARNING", "stage 3 report synthesis failed", model=draft_model, error=str(exc)[:200])
+    log_fn("INFO", "stage 3 finished", verified_count=len(verified_claims),
+           cold_failed=cold_failed, persisted_count=len(persisted_ids))
 
     if blocked_sources:
         veer_notes.append(f"{len(blocked_sources)} source(s) refused automated download; review or drop PDFs into GCS `manual/`.")
@@ -577,8 +723,11 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
 
     # Persist cache & validate repo invariants before pushing.
     sync_gcs_cache(work, bucket, "up")
-    _sh([sys.executable, "scripts/validate.py"], cwd=work, check=False)
-    _sh([sys.executable, "scripts/verify_claims.py", "--check"], cwd=work, check=False)
+    val_res = _sh([sys.executable, "scripts/validate.py"], cwd=work, check=False)
+    ver_res = _sh([sys.executable, "scripts/verify_claims.py", "--check"], cwd=work, check=False)
+    if val_res.returncode != 0 or ver_res.returncode != 0:
+        log_fn("WARNING", "post-run validation issue", validate_rc=val_res.returncode,
+               verify_rc=ver_res.returncode, validate_err=val_res.stderr[:200], verify_err=ver_res.stderr[:200])
 
     cost_usd = estimate_cost_usd(session.usage)
     summary = f"Processed {len(indexed_sources)} indexed sources; persisted {len(persisted_ids)}/{claims_added} cold-verified claims."
@@ -591,10 +740,15 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     status_res = _sh(["git", "status", "--porcelain"], cwd=work)
     if status_res.stdout.strip():
         _sh(["git", "add", "data/", "config/", "docs/"], cwd=work, check=False)
-        _sh(["git", "-c", "user.name=Atlas Runner", "-c", "user.email=noreply@johnbojanski.com",
-             "commit", "-m", f"atlas: {task['kind']} run ({branch})"], cwd=work, check=False)
-        _sh(["git", "push", "-u", "origin", branch], cwd=work, check=False)
-        _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
-             "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
+        commit_res = _sh(["git", "-c", "user.name=Atlas Runner", "-c", "user.email=noreply@johnbojanski.com",
+                          "commit", "-m", f"atlas: {task['kind']} run ({branch})"], cwd=work, check=False)
+        push_res = _sh(["git", "push", "-u", "origin", branch], cwd=work, check=False)
+        pr_res = _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
+                      "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
+        if pr_res.returncode != 0:
+            pr_res = _sh(["gh", "pr", "edit", branch, "--body", pr_body], cwd=work, check=False)
+        log_fn("INFO" if push_res.returncode == 0 else "WARNING", "git and pr publish",
+               branch=branch, commit_rc=commit_res.returncode, push_rc=push_res.returncode,
+               pr_rc=pr_res.returncode, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
 
     return {"status": "ok", "cost_usd": cost_usd, "model_usage": session.usage, "note": summary}

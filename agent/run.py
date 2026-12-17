@@ -248,7 +248,7 @@ def main():
         log("INFO", "dry run: skipping model execution", provider=provider,
             triage_model=os.environ.get("GEMINI_TRIAGE_MODEL", "gemini-3.1-flash-lite"),
             draft_model=os.environ.get("GEMINI_DRAFT_MODEL", "gemini-3.8-flash"),
-            review_model=os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro"))
+            review_model=os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro-preview"))
         return 0
 
     if provider == "vertex_gemini":

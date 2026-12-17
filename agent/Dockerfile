@@ -49,6 +49,6 @@ ENV PYTHONUNBUFFERED=1 \
     CLOUD_ML_REGION=global \
     GEMINI_TRIAGE_MODEL=gemini-3.1-flash-lite \
     GEMINI_DRAFT_MODEL=gemini-3.8-flash \
-    GEMINI_REVIEW_MODEL=gemini-3.1-pro
+    GEMINI_REVIEW_MODEL=gemini-3.1-pro-preview
 
 ENTRYPOINT ["python", "/opt/agent/run.py"]

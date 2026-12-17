@@ -50,7 +50,7 @@ jobs:
       - name: Build the site
         run: python scripts/build_site_data.py
       - name: Browser smoke test
-        timeout-minutes: 10 # normally about 2; a hang once blocked a PR for 15+ minutes
+        timeout-minutes: 20 # apt-get + playwright Chromium deps can take ~10m on fresh Ubuntu 26.04 runners
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium

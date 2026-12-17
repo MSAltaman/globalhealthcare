@@ -556,3 +556,76 @@ def test_gemini_runner_ncbi_pmc_fallback(monkeypatch):
     assert hits[0]["text_url"] == "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13873115"
     assert hits[0]["fallback_urls"][0] == "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873115/"
     assert "OPEN_ACCESS" not in urls_seen[0] and "open+access" in urls_seen[0]
+
+
+def test_gemini_runner_cached_sources_and_dedup_persist(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "agent"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import gemini_runner as gr  # noqa: E402
+    import sourcetext  # noqa: E402
+    import topics  # noqa: E402
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data" / "topics").mkdir(parents=True)
+    (tmp_path / "data" / "countries").mkdir(parents=True)
+    cfg = {
+        "topics": {
+            "demo-topic": {
+                "kind": "topic",
+                "title": "Demo",
+                "question": "Demo?",
+                "blueprint_part": 8,
+                "indicators": [],
+                "max_claims_per_country": 4,
+                "max_claims_by_section": {"USA": 10},
+                "max_cross_country_claims": 4,
+            }
+        },
+        "queue": [],
+    }
+    (tmp_path / "config" / "topics.json").write_text(json.dumps(cfg), encoding="utf-8")
+    (tmp_path / "data" / "topics" / "prior.json").write_text(json.dumps({
+        "sources": [{
+            "id": "cbo-demo-2022",
+            "title": "CBO Single-Payer Testimony",
+            "publisher": "Congressional Budget Office",
+            "tier": 1,
+            "type": "government",
+            "year": 2022,
+            "url": "https://example.gov/cbo",
+        }]
+    }), encoding="utf-8")
+    monkeypatch.setattr(topics, "ROOT", tmp_path)
+    monkeypatch.setattr(topics, "CONFIG", tmp_path / "config" / "topics.json")
+    monkeypatch.setattr(topics, "TOPICS", tmp_path / "data" / "topics")
+    monkeypatch.setattr(sourcetext, "CACHE", tmp_path / ".cache")
+    (tmp_path / ".cache").mkdir()
+
+    # Create >= 2 distinct chunks while keeping the target quote unique.
+    p = tmp_path / "cbo.txt"
+    chunk1 = "Universal coverage eliminates job lock across working-age adults while expanding outpatient labor supply. " + ("Background macroeconomic context on health financing. " * 20)
+    chunk2 = "Preventable hospitalizations drop when primary care access removes financial barriers to chronic management. " + ("Additional statistical methodology notes. " * 20)
+    p.write_text(chunk1 + chunk2, encoding="utf-8")
+    sourcetext.cache_file("cbo-demo-2022", str(p))
+
+    known = gr._load_known_sources(tmp_path)
+    cached = gr._cached_relevant_sources(
+        tmp_path, sourcetext, ["job lock labor supply", "preventable hospitalizations"], known, set(), max_sources=2
+    )
+    assert len(cached) == 1
+    assert cached[0]["source_id"] == "cbo-demo-2022" and cached[0]["tier"] == 1
+
+    full = sourcetext.load("cbo-demo-2022")
+    loc = sourcetext.locate(full, "Universal coverage eliminates job lock across working-age adults while expanding outpatient labor supply.")
+    task = {"kind": "topic", "item": {"id": "d1", "topic": "demo-topic"}, "spec": cfg["topics"]["demo-topic"], "countries": ["USA"]}
+    verified = [{"section": "USA", "statement": "CBO testimony discusses job lock and labor supply.", "valence": "neutral", "data_year": 2022, "source_id": "cbo-demo-2022", "locator": loc}]
+    stats = {}
+    _, added1 = gr.persist_topic_claims(tmp_path, task, cached, verified, "gemini-3.1-pro-preview", today="2026-12-17", stats=stats)
+    assert added1 == ["USA-demo_topic-001"]
+    doc = json.loads((tmp_path / "data" / "topics" / "demo-topic.json").read_text(encoding="utf-8"))
+    assert doc["sources"][0]["tier"] == 1 and doc["sources"][0]["type"] == "government"
+
+    # Re-persisting the same anchored passage must be skipped as duplicate.
+    stats2 = {}
+    _, added2 = gr.persist_topic_claims(tmp_path, task, cached, verified, "gemini-3.1-pro-preview", today="2026-12-17", stats=stats2)
+    assert added2 == [] and stats2["duplicate"] == 1

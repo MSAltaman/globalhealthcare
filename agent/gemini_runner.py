@@ -36,6 +36,7 @@ PRICING_PER_MTOK: dict[str, tuple[float, float]] = {
     "gemini-3.8-flash": (0.75, 3.75),
     "gemini-3.7-flash": (0.75, 3.75),
     "gemini-3.1-pro": (3.00, 15.00),
+    "gemini-3.1-pro-preview": (3.00, 15.00),
 }
 
 
@@ -605,7 +606,7 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
 
     triage_model = os.environ.get("GEMINI_TRIAGE_MODEL", "gemini-3.1-flash-lite")
     draft_model = os.environ.get("GEMINI_DRAFT_MODEL", "gemini-3.8-flash")
-    review_model = os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro")
+    review_model = os.environ.get("GEMINI_REVIEW_MODEL", "gemini-3.1-pro-preview")
     project = os.environ.get("ANTHROPIC_VERTEX_PROJECT_ID") or os.environ.get("GOOGLE_CLOUD_PROJECT", "")
     location = os.environ.get("CLOUD_ML_REGION", "global")
     bucket = os.environ.get("SOURCE_CACHE_BUCKET")
@@ -742,6 +743,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             except Exception as exc:
                 log_fn("WARNING", "stage 2 draft failed", source_id=src["source_id"], model=draft_model, error=str(exc)[:200])
                 return []
+            if isinstance(drafts, dict):
+                drafts = next((v for v in drafts.values() if isinstance(v, list)), [])
             anchored = []
             text = sourcetext.load(src["source_id"]) or ""
             for d in drafts if isinstance(drafts, list) else []:
@@ -771,6 +774,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             log_fn("WARNING", "stage 3 cold review failed", model=review_model, error=str(exc)[:200])
             cold_failed += len(batch)
             continue
+        if isinstance(verdicts, dict):
+            verdicts = next((v for v in verdicts.values() if isinstance(v, list)), [])
         by_id = {v["id"]: v for v in verdicts if isinstance(v, dict)}
         for item in batch:
             v = by_id.get(item["id"], {})

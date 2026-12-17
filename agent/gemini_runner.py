@@ -264,7 +264,9 @@ def search_ncbi_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dict[
     clean = re.sub(r"\s+", " ", clean).strip(" ()")
     if not clean:
         clean = "universal health coverage productivity"
-    term = f'({clean}) AND "open access"[Filter]'
+    today_yr = dt.date.today().year
+    min_yr = today_yr - 10
+    term = f'({clean}) AND "open access"[Filter] AND {min_yr}:{today_yr}[dp]'
 
     def _get_json(endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
         url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/{endpoint}?" + urllib.parse.urlencode(params)
@@ -291,7 +293,7 @@ def search_ncbi_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dict[
                     "retmode": "json",
                     "sort": "relevance",
                     "retmax": max_results,
-                    "term": f'({kw}) AND "open access"[Filter]',
+                    "term": f'({kw}) AND "open access"[Filter] AND {min_yr}:{today_yr}[dp]',
                 })
                 idlist = [re.sub(r"\D", "", str(x)) for x in search_data.get("esearchresult", {}).get("idlist", [])]
                 idlist = [x for x in idlist if x]
@@ -343,6 +345,70 @@ def _clean_year(raw: Any, fallback: int) -> int:
     return int(m.group(0)) if m else fallback
 
 
+def _load_known_sources(work: Path) -> dict[str, dict[str, Any]]:
+    """Collect known authoritative source metadata from existing data/topics and data/countries files."""
+    known: dict[str, dict[str, Any]] = {}
+    for folder in (work / "data" / "topics", work / "data" / "countries"):
+        if not folder.exists():
+            continue
+        for f in sorted(folder.glob("*.json")):
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for s in doc.get("sources", []):
+                if isinstance(s, dict) and s.get("id") and s["id"] not in known:
+                    known[s["id"]] = s
+    return known
+
+
+def _cached_relevant_sources(
+    work: Path,
+    sourcetext_mod,
+    fts_queries: list[str],
+    known_sources: dict[str, dict[str, Any]],
+    exclude_ids: set[str],
+    max_sources: int = 4,
+) -> list[dict[str, Any]]:
+    """Find up to max_sources pre-cached Tier 1/recent sources in .cache/sources matching FTS queries."""
+    min_year = dt.date.today().year - 10
+    scored: list[tuple[int, int, str, dict[str, Any], list[dict[str, Any]]]] = []
+    cache_dir = getattr(sourcetext_mod, "CACHE", work / ".cache" / "sources")
+    if not cache_dir.exists():
+        return []
+    for txt_file in sorted(cache_dir.glob("*.txt")):
+        sid = txt_file.stem
+        if sid in exclude_ids or sid not in known_sources:
+            continue
+        meta = known_sources[sid]
+        yr = _clean_year(meta.get("year"), 0)
+        if yr and yr < min_year:
+            continue
+        seen_offsets: set[tuple[int, int]] = set()
+        hits: list[dict[str, Any]] = []
+        for q in fts_queries[:4]:
+            try:
+                for h in sourcetext_mod.search(sid, q, limit=2):
+                    key = (h["char_start"], h["char_end"])
+                    if key not in seen_offsets:
+                        seen_offsets.add(key)
+                        hits.append(h)
+            except Exception:
+                continue
+        if len(hits) >= 2:
+            tier = int(meta.get("tier") or 2)
+            scored.append((tier, -len(hits), sid, meta, hits[:8]))
+    scored.sort(key=lambda row: (row[0], row[1], row[2]))
+    out: list[dict[str, Any]] = []
+    for _, _, sid, meta, hits in scored[:max_sources]:
+        out.append({
+            **meta,
+            "source_id": sid,
+            "hits": hits,
+        })
+    return out
+
+
 def persist_topic_claims(
     work: Path,
     task: dict[str, Any],
@@ -350,6 +416,7 @@ def persist_topic_claims(
     verified_claims: list[dict[str, Any]],
     review_model: str,
     today: str | None = None,
+    stats: dict[str, int] | None = None,
 ) -> tuple[Path, list[str]]:
     """Write cold-verified claims and source metadata into data/topics/<id>.json."""
     sys.path.insert(0, str(work / "scripts"))
@@ -369,6 +436,10 @@ def persist_topic_claims(
     allowed_sections = set(task.get("countries") or []) | {topics.CROSS}
 
     existing_ids = {c["id"] for cs in doc["sections"].values() for c in cs}
+    existing_anchors = {
+        (c.get("source_id"), (c.get("locator") or {}).get("passage_sha256"))
+        for cs in doc["sections"].values() for c in cs
+    }
     by_src = {s["source_id"]: s for s in indexed_sources}
     existing_sids = {s["id"] for s in doc["sources"]}
     added_ids: list[str] = []
@@ -386,14 +457,26 @@ def persist_topic_claims(
         )
         bucket = doc["sections"].setdefault(sec, [])
         if limit and len(bucket) >= limit:
+            if stats is not None:
+                stats["section_limit"] = stats.get("section_limit", 0) + 1
             continue
         data_year = _clean_year(c.get("data_year"), _clean_year(src_meta.get("year"), today_year))
         if data_year < today_year - 10 and not c.get("historical"):
+            if stats is not None:
+                stats["old_year"] = stats.get("old_year", 0) + 1
             continue
         txt = sourcetext.load(sid) or ""
         loc_raw = c.get("locator") or {}
         if not txt or not loc_raw.get("passage_sha256"):
+            if stats is not None:
+                stats["invalid_locator"] = stats.get("invalid_locator", 0) + 1
             continue
+        anchor_key = (sid, loc_raw.get("passage_sha256"))
+        if anchor_key in existing_anchors:
+            if stats is not None:
+                stats["duplicate"] = stats.get("duplicate", 0) + 1
+            continue
+        existing_anchors.add(anchor_key)
 
         prefix = topics.CROSS_PREFIX if sec == topics.CROSS else sec
         n = 1
@@ -436,9 +519,9 @@ def persist_topic_claims(
             src_obj: dict[str, Any] = {
                 "id": sid,
                 "title": src_meta.get("title") or sid,
-                "publisher": src_meta.get("journal") or "Europe PMC",
-                "tier": 2,
-                "type": "peer_reviewed",
+                "publisher": src_meta.get("publisher") or src_meta.get("journal") or "Europe PMC",
+                "tier": int(src_meta.get("tier") or 2),
+                "type": src_meta.get("type") or "peer_reviewed",
                 "year": _clean_year(src_meta.get("year"), today_year),
                 "url": src_meta.get("url") or src_meta.get("text_url") or "",
                 "accessed": today,
@@ -614,12 +697,13 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     log_fn("INFO", "selected work item", kind=task["kind"], branch=branch,
            countries=task.get("countries", []), mtd_usd=mtd_spent)
 
-    # Checkout working branch cleanly.
+    # Checkout working branch cleanly (only resume remote branch if its PR is still open).
     _sh(["git", "fetch", "origin"], cwd=work, check=False)
-    if branch in _remote_branches(work):
+    open_prs = _open_investigation_prs(work)
+    if branch in open_prs and branch in _remote_branches(work):
         _sh(["git", "checkout", "-B", branch, f"origin/{branch}"], cwd=work)
     else:
-        _sh(["git", "checkout", "-b", branch], cwd=work)
+        _sh(["git", "checkout", "-B", branch], cwd=work)
 
     # Stage 0: Pull fresh statistics ($0 AI) and warm GCS source/FTS5 cache.
     if task.get("countries"):
@@ -682,8 +766,10 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     chosen_ids: list[str] = []
     if epmc_hits:
         triage_prompt = (
-            "Select up to 6 most authoritative source_ids from these Europe PMC open-access candidates "
-            "to answer the question. Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
+            "Select up to 8 most authoritative source_ids covering the target countries "
+            f"{task.get('countries', [])} or OECD/cross-country evidence with recent (2016+) empirical/modeled findings "
+            "for the question; avoid off-topic single-country rural studies outside the target list. "
+            "Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
             f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
         )
         try:
@@ -692,15 +778,20 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             log_fn("WARNING", "stage 1 triage failed; using top hits", model=triage_model, error=str(exc)[:200])
             triage = {}
         picks = triage.get("picks") if isinstance(triage, dict) else None
-        chosen_ids = [p.get("source_id") for p in (picks or []) if p.get("source_id") in seen_epmc][:6]
+        chosen_ids = [p.get("source_id") for p in (picks or []) if p.get("source_id") in seen_epmc][:8]
     if not chosen_ids:
-        chosen_ids = [h["source_id"] for h in epmc_hits[:6]]
+        chosen_ids = [h["source_id"] for h in epmc_hits[:8]]
     candidate_ids = chosen_ids + [h["source_id"] for h in epmc_hits if h["source_id"] not in chosen_ids]
     log_fn("INFO", "europe pmc triage complete", hit_count=len(epmc_hits), chosen_ids=chosen_ids)
 
     indexed_sources: list[dict[str, Any]] = []
-    for sid in candidate_ids[:10]:
-        if len(indexed_sources) >= 6:
+    known_sources = _load_known_sources(work)
+    cached_hits = await asyncio.to_thread(
+        _cached_relevant_sources, work, sourcetext, fts_queries, known_sources, set(), 4
+    )
+    indexed_sources.extend(cached_hits)
+    for sid in candidate_ids[:14]:
+        if len(indexed_sources) >= 8 + len(cached_hits):
             break
         meta = seen_epmc[sid]
         ok, used_url, err = await asyncio.to_thread(_fetch_candidate_source, sourcetext, sid, meta, log_fn)
@@ -717,21 +808,28 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                     hits.append(h)
         if not hits:
             hits = sourcetext.search(sid, "", limit=4)
-        indexed_sources.append({**meta, "hits": hits[:6]})
+        indexed_sources.append({**meta, "hits": hits[:8]})
     log_fn("INFO", "stage 1 indexing finished", indexed_count=len(indexed_sources),
-           blocked_count=len(blocked_sources), indexed_ids=[s["source_id"] for s in indexed_sources])
+           cached_count=len(cached_hits), blocked_count=len(blocked_sources),
+           indexed_ids=[s["source_id"] for s in indexed_sources])
 
     # Stage 2: Async Flash drafting from compact ~1.5 KB FTS5 snippets.
     sem = asyncio.Semaphore(6)
     allowed_secs = sorted(set(task.get("countries") or []) | {"cross_country"})
+    min_fresh_year = dt.date.today().year - 10
 
     async def draft_from_source(src: dict[str, Any]) -> list[dict[str, Any]]:
         if not src["hits"] or dt.datetime.now(dt.timezone.utc).timestamp() > deadline_ts:
             return []
         async with sem:
             prompt = (
-                "Draft up to 3 concise factual claims IN YOUR OWN WORDS (never copy 12+ consecutive words) "
-                "from ONLY these indexed passages. Return JSON array of "
+                "Draft up to 4 concise factual claims IN YOUR OWN WORDS (never copy 12+ consecutive words) "
+                "from ONLY these indexed passages. Requirements for every claim:\n"
+                f"1. Prioritize THIS study/report's own measured or modeled results with data_year >= {min_fresh_year} "
+                "(skip pre-" + str(min_fresh_year) + " baseline stats unless essential history).\n"
+                "2. State exact country/population scope, year, subgroup, and whether measured or modeled; "
+                "never overclaim causation or cite numbers absent from exact_quote.\n"
+                "Return JSON array of "
                 f"{{\"section\": one of {allowed_secs}, \"statement\": ..., "
                 "\"valence\": \"strength\"|\"weakness\"|\"neutral\", "
                 "\"data_year\": <int|str>, \"exact_quote\": \"verbatim substring from one passage (40 to 1400 chars)\"}}.\n"
@@ -785,8 +883,11 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                 cold_failed += 1
 
     persisted_ids: list[str] = []
+    persist_stats: dict[str, int] = {}
     if task["kind"] in ("topic", "investigation") and verified_claims:
-        topic_path, persisted_ids = persist_topic_claims(work, task, indexed_sources, verified_claims, review_model)
+        topic_path, persisted_ids = persist_topic_claims(
+            work, task, indexed_sources, verified_claims, review_model, stats=persist_stats
+        )
         if persisted_ids and task.get("item", {}).get("id"):
             mark_topic_queue_done(work, task["item"]["id"], branch)
         if task["kind"] == "investigation" and persisted_ids and spec.get("report"):
@@ -809,7 +910,7 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
             except Exception as exc:
                 log_fn("WARNING", "stage 3 report synthesis failed", model=draft_model, error=str(exc)[:200])
     log_fn("INFO", "stage 3 finished", verified_count=len(verified_claims),
-           cold_failed=cold_failed, persisted_count=len(persisted_ids))
+           cold_failed=cold_failed, persisted_count=len(persisted_ids), persist_drops=persist_stats)
 
     if blocked_sources:
         veer_notes.append(f"{len(blocked_sources)} source(s) refused automated download; review or drop PDFs into GCS `manual/`.")

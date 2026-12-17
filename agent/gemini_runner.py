@@ -238,9 +238,10 @@ def search_europe_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dic
         pmc_norm = f"PMC{digits}"
         epmc_xml = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc_norm}/fullTextXML"
         ncbi_xml = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}"
+        ncbi_html = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc_norm}/"
         epmc_pdf = f"https://europepmc.org/backend/ptpmcrender.fcgi?accid={pmc_norm}&blobtype=pdf"
         landing = f"https://europepmc.org/article/PMC/{digits}"
-        doi_url = f"https://doi.org/{r['doi']}" if r.get("doi") else landing
+        doi_url = f"https://doi.org/{r['doi']}" if r.get("doi") else ncbi_html
         out.append({
             "source_id": f"pmc-{digits}",
             "pmcid": pmc_norm,
@@ -250,7 +251,88 @@ def search_europe_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dic
             "doi": r.get("doi", ""),
             "url": doi_url,
             "text_url": epmc_xml,
-            "fallback_urls": [ncbi_xml, epmc_pdf, landing],
+            "fallback_urls": [ncbi_xml, ncbi_html, epmc_pdf, landing],
+        })
+    return out
+
+
+def search_ncbi_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dict[str, Any]]:
+    """Fallback Open Access search via NIH/NLM NCBI E-utilities PMC (esearch + esummary)."""
+    clean = re.sub(r"\bAND\s+OPEN_ACCESS:[YN]\b", "", str(query or ""), flags=re.IGNORECASE)
+    clean = re.sub(r"\bOPEN_ACCESS:[YN]\b", "", clean, flags=re.IGNORECASE)
+    clean = re.sub(r"\s+", " ", clean).strip(" ()")
+    if not clean:
+        clean = "universal health coverage productivity"
+    term = f'({clean}) AND "open access"[Filter]'
+
+    def _get_json(endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
+        url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/{endpoint}?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    try:
+        search_data = _get_json("esearch.fcgi", {
+            "db": "pmc",
+            "retmode": "json",
+            "sort": "relevance",
+            "retmax": max_results,
+            "term": term,
+        })
+        idlist = [re.sub(r"\D", "", str(x)) for x in search_data.get("esearchresult", {}).get("idlist", [])]
+        idlist = [x for x in idlist if x]
+        if not idlist:
+            kw = " ".join(re.findall(r"[A-Za-z0-9]{3,}", clean)[:6])
+            if kw and kw != clean:
+                time.sleep(0.4)
+                search_data = _get_json("esearch.fcgi", {
+                    "db": "pmc",
+                    "retmode": "json",
+                    "sort": "relevance",
+                    "retmax": max_results,
+                    "term": f'({kw}) AND "open access"[Filter]',
+                })
+                idlist = [re.sub(r"\D", "", str(x)) for x in search_data.get("esearchresult", {}).get("idlist", [])]
+                idlist = [x for x in idlist if x]
+        if not idlist:
+            return []
+        time.sleep(0.4)
+        sum_data = _get_json("esummary.fcgi", {
+            "db": "pmc",
+            "retmode": "json",
+            "id": ",".join(idlist[:max_results]),
+        })
+    except Exception as exc:
+        if log_fn:
+            log_fn("WARNING", "ncbi pmc search failed", query=query[:140], error=str(exc)[:200])
+        return []
+
+    result_map = sum_data.get("result", {})
+    out: list[dict[str, Any]] = []
+    for digits in idlist[:max_results]:
+        doc = result_map.get(digits)
+        if not isinstance(doc, dict):
+            continue
+        pmc_norm = f"PMC{digits}"
+        doi = ""
+        for aid in doc.get("articleids", []):
+            if isinstance(aid, dict) and aid.get("idtype") == "doi":
+                doi = str(aid.get("value") or "")
+                break
+        ncbi_xml = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}"
+        ncbi_html = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc_norm}/"
+        epmc_xml = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc_norm}/fullTextXML"
+        doi_url = f"https://doi.org/{doi}" if doi else ncbi_html
+        out.append({
+            "source_id": f"pmc-{digits}",
+            "pmcid": pmc_norm,
+            "title": str(doc.get("title") or ""),
+            "year": str(doc.get("pubdate") or "")[:4],
+            "journal": str(doc.get("fulljournalname") or doc.get("source") or "PMC"),
+            "doi": doi,
+            "url": doi_url,
+            "text_url": ncbi_xml,
+            "fallback_urls": [ncbi_html, epmc_xml, doi_url],
         })
     return out
 
@@ -585,6 +667,14 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                primary_queries=epmc_queries[:3], fallback_queries=fb_queries)
         for eq in fb_queries:
             for hit in await asyncio.to_thread(search_europe_pmc, eq, 6, log_fn):
+                seen_epmc.setdefault(hit["source_id"], hit)
+    if not seen_epmc:
+        ncbi_queries = list(dict.fromkeys([*epmc_queries[:2], *_fallback_epmc_queries(task)]))[:3]
+        log_fn("WARNING", "europe pmc yielded 0 hits; falling back to NCBI PMC E-utilities",
+               ncbi_queries=ncbi_queries)
+        for nq in ncbi_queries:
+            await asyncio.sleep(0.4)
+            for hit in await asyncio.to_thread(search_ncbi_pmc, nq, 6, log_fn):
                 seen_epmc.setdefault(hit["source_id"], hit)
     epmc_hits = list(seen_epmc.values())[:12]
 

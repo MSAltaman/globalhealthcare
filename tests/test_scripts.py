@@ -510,3 +510,49 @@ def test_sourcetext_fetch_does_not_double_launch_playwright(tmp_path, monkeypatc
     except requests.HTTPError:
         pass
     assert pw_calls == ["https://example.org/429"]
+
+
+def test_gemini_runner_ncbi_pmc_fallback(monkeypatch):
+    sys.path.insert(0, str(ROOT / "agent"))
+    import gemini_runner as gr  # noqa: E402
+
+    class FakeResp:
+        def __init__(self, payload):
+            self._data = json.dumps(payload).encode("utf-8")
+
+        def read(self):
+            return self._data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    urls_seen = []
+
+    def fake_urlopen(req, timeout=20):
+        urls_seen.append(req.full_url)
+        if "esearch.fcgi" in req.full_url:
+            return FakeResp({"esearchresult": {"idlist": ["13873115"]}})
+        return FakeResp({
+            "result": {
+                "uids": ["13873115"],
+                "13873115": {
+                    "uid": "13873115",
+                    "pubdate": "2026",
+                    "fulljournalname": "Health Policy Test",
+                    "title": "Population Health Economic Return",
+                    "articleids": [{"idtype": "doi", "value": "10.1000/test-oa"}],
+                },
+            }
+        })
+
+    monkeypatch.setattr(gr.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(gr.time, "sleep", lambda *_: None)
+    hits = gr.search_ncbi_pmc("(universal health coverage) AND OPEN_ACCESS:Y", max_results=4)
+    assert len(hits) == 1
+    assert hits[0]["source_id"] == "pmc-13873115"
+    assert hits[0]["text_url"] == "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13873115"
+    assert hits[0]["fallback_urls"][0] == "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873115/"
+    assert "OPEN_ACCESS" not in urls_seen[0] and "open+access" in urls_seen[0]

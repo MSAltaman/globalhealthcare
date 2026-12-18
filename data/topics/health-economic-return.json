@@ -4,10 +4,143 @@
   "question": "How does improving population health through universal, pre-paid healthcare affect labor supply, productivity, business competitiveness, hospital capacity and pricing, and GDP—and what do US studies and peer countries establish versus leave unmeasured?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "indicators": [],
   "sections": {
-    "cross_country": [],
+    "cross_country": [
+      {
+        "id": "ALL-health_economic_return-001",
+        "statement": "Direct out-of-pocket expenditures represented 31% of health spending in Malta in 2023—nearly double the EU average of 16%—with elevated shares for both outpatient and inpatient services.",
+        "valence": "weakness",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 16,
+          "char_start": 103264,
+          "char_end": 103480,
+          "passage_sha256": "70f5f0feb8a0afa45bf83676c76d32f3c20c06d82dfd442b24ba6f8631f6928d",
+          "head_sha256": "c40f3e719f9c72104ae572f502a7fb51f32a368be7bab11bab2aa009802eb7c5",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-health_economic_return-002",
+        "statement": "In terms of physical healthcare infrastructure, Costa Rica maintained 1.1 hospital beds per 1,000 residents and 7 advanced diagnostic scanners per million individuals, well under the respective OECD averages of 4.2 beds and 51 units.",
+        "valence": "weakness",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 5,
+          "char_start": 6684,
+          "char_end": 6883,
+          "passage_sha256": "4beead23d5e1f56e7be18596d7d0aa71a47707082e249de5c3e8bbdfe5338314",
+          "head_sha256": "d0619b2df534bfa0a5951b4d9c1b3887919237013c23d3a3eafcb85efc2b084e",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-health_economic_return-003",
+        "statement": "In Costa Rica, 93% of the population possessed coverage for a core basket of health services, and 70% of residents reported satisfaction with the availability of quality care, exceeding the OECD-wide average of 64%.",
+        "valence": "strength",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 3,
+          "char_start": 4196,
+          "char_end": 4380,
+          "passage_sha256": "4172ecff70d5b8e46e7c84abb3a7438929c2ee0433aeef8c24f589d4ad8e3673",
+          "head_sha256": "8b7217ee883cd8bbea15645abed321751764c15ee2a7e4acc24b19c21ac1371a",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-health_economic_return-004",
+        "statement": "Expenditure on healthcare made up 8.8% of Malta's gross domestic product, trailing slightly behind the EU average of 10.0%.",
+        "valence": "neutral",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 9,
+          "char_start": 49941,
+          "char_end": 50050,
+          "passage_sha256": "43996b1466af223ba2cb86af98b5ce443a3e329b070053a1644ba9db07bb3358",
+          "head_sha256": "8e7a6561f73cb6b0cc0015806aec54bcb6c28545b6d66078a1997871d14fe7c0",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-health_economic_return-005",
+        "statement": "In 2024, unmet primary care needs were reported by 3% of adults, while 8% cited unmet mental healthcare needs, representing an increase since 2021.",
+        "valence": "weakness",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 87402,
+          "char_end": 87599,
+          "passage_sha256": "11cfb7e331016748751bde525a426e7c21430bf65b359660a3952429e7aa5269",
+          "head_sha256": "c795dd5855e3958a2379cae2887d1d20a9c5bddf3d5bdd21f95458b8d5705dbc",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "ALL-health_economic_return-006",
+        "statement": "As of 2025, just 3% of the population possessed a pink card, while two thirds lacked either a pink or yellow card and paid the full price for outpatient prescriptions.",
+        "valence": "weakness",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 20,
+          "char_start": 129004,
+          "char_end": 129258,
+          "passage_sha256": "76be595a067210c096236fcb61f4c907b81c73d2cbfae1569a3789a7e1a6e857",
+          "head_sha256": "3be19ac81e04338fc8e30252251ffb18ac78dabfb0f779af0640f57b70f2589f",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      }
+    ],
     "USA": [
       {
         "id": "USA-health_economic_return-001",
@@ -30,6 +163,228 @@
           "checked_by": "gemini-3.1-pro-preview"
         },
         "data_year": 2016
+      },
+      {
+        "id": "USA-health_economic_return-002",
+        "statement": "In the United States in 2024, total healthcare spending reached $5.3 trillion, representing 18.0 percent of the overall economy after growing 7.2 percent and outpacing general economic expansion.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 56,
+          "char_end": 520,
+          "passage_sha256": "c22afa23daff374d179c45709b2fe73c5629035c71df4a1e4d93f8627de2c18e",
+          "head_sha256": "49c77d2eb3fd0700ed0acd22b0f998bbf18205b9168e1afe0532c0e5b01ba8bf",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-003",
+        "statement": "A prior study highlighted in the report found that decreasing retiree health insurance coverage in the United States induced employees without independent health coverage to prolong their working careers until reaching Medicare eligibility.",
+        "valence": "neutral",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 77291,
+          "char_end": 77525,
+          "passage_sha256": "98013e1a9be9e9b78549b7cdbc71593140a1ed08088c7f991aeced5005efe61b",
+          "head_sha256": "9f9357f5220f29c18d1d9f91c12fa8ac5d15dc3ac01db102de2d35ed948c42b1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2018
+      },
+      {
+        "id": "USA-health_economic_return-004",
+        "statement": "Under Massachusetts legislation enacted in 2017, all health insurers, excluding self-insured employers, were mandated to reimburse a full year's provision of short-acting reversible contraceptives dispensed simultaneously.",
+        "valence": "neutral",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 312076,
+          "char_end": 312241,
+          "passage_sha256": "d6b9a101536be696ab221a7dfece583bda2418c6474e7d619c544fe2bc26d787",
+          "head_sha256": "fc6ea94053babad95adef2b00050908da21b27376debbf1bf54713475a446082",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2017
+      },
+      {
+        "id": "USA-health_economic_return-005",
+        "statement": "In 2024, spending on hospital care services rose 8.9 percent to $1.6 trillion, fueled by a rebound in non-price factors including service use and intensity.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1809,
+          "char_end": 2177,
+          "passage_sha256": "ec14171d2738fc4e42940afa2d64c1cc33d855eaff171f08fae54ec8187e3bd0",
+          "head_sha256": "33482bbf176a067267f171b910cc924a0369bf3353acec8b70f86fe633027de0",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-006",
+        "statement": "Private business health care spending reached $967.4 billion, marking an increase of 5.6 percent, while spending by private companies on employer-sponsored private health insurance rose 6.3 percent in 2024.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 4,
+          "char_start": 11394,
+          "char_end": 11871,
+          "passage_sha256": "8abbadb9c3877f2c07660ffc8d4ffba820352dd0a390ad8711be9d81d38cff73",
+          "head_sha256": "757bba7d3c69203b614626a4be8c80c8ed279fefc944157c4b8b57585a9e73a8",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-007",
+        "statement": "In 2024, as states restarted eligibility redeterminations, Medicaid enrollment fell to 84.3 million beneficiaries, while the insured portion of the population across all insurance types was 91.8 percent.",
+        "valence": "weakness",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1366,
+          "char_end": 1725,
+          "passage_sha256": "d75129e87f36f93a02db973e39c454232670b9c30acc2819ab4ea7a4d4eaac08",
+          "head_sha256": "087c647a938af8dd84045b697fce4025067cd8e9b465047471489e3e1818e4c5",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-008",
+        "statement": "Projections indicate that educational expansion increases the United States labor force by approximately 3 million people by 2060 compared to a scenario of constant education across age and sex groups, with the largest impact occurring in the 55 to 64 age group.",
+        "valence": "strength",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 54803,
+          "char_end": 55111,
+          "passage_sha256": "cad7e8352c7a842fc5e74735d3ee24d00508e2b9540fb59303c37b6245608c88",
+          "head_sha256": "9b88d073242287670a13772aeb80a9b09f2fbab8427da1489fceaf71861a21fb",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2060
+      },
+      {
+        "id": "USA-health_economic_return-009",
+        "statement": "Across 10 brainwriting premortem sessions, 116 healthcare providers involved in a national transitions of care program expressed satisfaction with their group's productivity, while the technique revealed 217 unique barriers to program implementation.",
+        "valence": "neutral",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 368820,
+          "char_end": 369209,
+          "passage_sha256": "7908c9c3f2700f5372b81ad7ac70f325a22c03115de14fdd07dd66b8112c8728",
+          "head_sha256": "2a8a4ed062b7a8b0568e845e21c07062cfa585e33c71f59a04eca0344cc64cc2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-010",
+        "statement": "A more supportive clinic-level climate for implementing MI increased the likelihood that providers submitted at least one dialogue to receive expert human feedback (OR = 2.6, 95% CI 1.5–5.4).",
+        "valence": "strength",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 20336,
+          "char_end": 20508,
+          "passage_sha256": "5135b4f425ce4322d299afe6d5b23260a0f40dc6ed90988eb557e4a120cace7d",
+          "head_sha256": "50bab2303689d94722074df24268f84285a5571c6e9a1df9f3fb793caa131638",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-health_economic_return-001",
+        "statement": "If age-specific labor force participation rates remain unchanged over time, Germany's workforce is projected to decline by almost 5.5 million people.",
+        "valence": "weakness",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 54366,
+          "char_end": 54515,
+          "passage_sha256": "d3d9b3b51a945ce7109537266a28dad02c2435411bb5da0d10aae8369671874e",
+          "head_sha256": "9b6989b0f7c60f8b76de0ba98fa4ecaddfbc8bcd49636592f2906fe188765ec4",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2060
       }
     ]
   },
@@ -45,12 +400,70 @@
       "accessed": "2026-12-17",
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13223149",
       "doi": "10.3389/fpubh.2026.1833983"
+    },
+    {
+      "id": "chp-mlt-2025",
+      "title": "State of Health in the EU: Malta, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-malta-final-web.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "cms-nhe-highlights",
+      "title": "National Health Expenditures 2024 Highlights",
+      "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.cms.gov/files/document/highlights.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "oecd-hag-2025-cri",
+      "title": "Health at a Glance 2025: Costa Rica (country note)",
+      "publisher": "OECD",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/health-at-a-glance-2025-country-notes_2f94481e/costa-rica_0f083a23/3fb42541-en.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "pmc-10132801",
+      "title": "The Impact of Health and Education on Labor Force Participation in Aging Societies: Projections for the United States and Germany from Dynamic Microsimulations.",
+      "publisher": "Popul Res Policy Rev",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/s11113-023-09781-3",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10132801/fullTextXML",
+      "doi": "10.1007/s11113-023-09781-3"
+    },
+    {
+      "id": "pmc-12180168",
+      "title": "Proceedings of the 17<sup>th</sup> Annual Conference on the Science of Dissemination and Implementation in Health.",
+      "publisher": "Implement Sci",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1186/s13012-025-01433-8",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12180168/fullTextXML",
+      "doi": "10.1186/s13012-025-01433-8"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-17",
       "note": "Vertex AI Gemini run added 1 verified claims from 1 sources."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Vertex AI Gemini run added 16 verified claims from 6 sources."
     }
   ]
 }

@@ -4,10 +4,143 @@
   "question": "How does improving population health through universal, pre-paid healthcare affect labor supply, productivity, business competitiveness, hospital capacity and pricing, and GDP—and what do US studies and peer countries establish versus leave unmeasured?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "indicators": [],
   "sections": {
-    "cross_country": [],
+    "cross_country": [
+      {
+        "id": "ALL-health_economic_return-001",
+        "statement": "Based on 2024 EU-SILC survey findings, just 0.5% of persons indicating medical care needs could not obtain care due to expenses, travel distance, or waiting periods, which was the second-lowest percentage across the European Union.",
+        "valence": "strength",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 85751,
+          "char_end": 86058,
+          "passage_sha256": "cf93cb50495737b4fca996039d386f135fcfb8d99850f9f059c40c43cd0a5b7a",
+          "head_sha256": "98296961eb30af132bea84750276862f62415bc412867a1ca62980acdbca89f0",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "ALL-health_economic_return-002",
+        "statement": "Just 1% of individuals at risk of poverty who reported requiring healthcare experienced unmet medical needs because of expenses, travel distance, or wait times, falling well underneath the European Union norm of 6%.",
+        "valence": "strength",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 14,
+          "char_start": 86059,
+          "char_end": 86288,
+          "passage_sha256": "32257c40d9cdafd95d6570dc40522b672948a664147543038582794178147149",
+          "head_sha256": "c6637aebcbe87ce1bb710bfb31d3c0c06c50527ca77e9457634cb8a41fccbe9a",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "ALL-health_economic_return-003",
+        "statement": "Across 29 studies examining healthcare-cost outcomes, findings were mostly favorable in 21 studies and remained so in higher-quality evaluations, while return on investment was consistently favorable across all 20 studies assessed.",
+        "valence": "strength",
+        "source_id": "pmc-13628848",
+        "locator": {
+          "section": "Full text",
+          "char_start": 3318,
+          "char_end": 3681,
+          "passage_sha256": "bea1c81106de1e0a0d24aff404c8a0a2208b821ed898917a3536d9699cc69d9a",
+          "head_sha256": "d3031c8eb9bcd5fecbb8704ddb5ee9ed556fe67c31d3947059189d2b6b327bcd",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "ALL-health_economic_return-004",
+        "statement": "When analysis was restricted to moderate- and high-quality studies, the findings held: healthcare costs remained predominantly favorable (17 favorable, 4 showing no effect, and 2 unfavorable), while return on investment remained favorable across all 13.",
+        "valence": "strength",
+        "source_id": "pmc-13628848",
+        "locator": {
+          "section": "Full text",
+          "char_start": 45254,
+          "char_end": 45550,
+          "passage_sha256": "cae7d9ceb64c6ccd4fe3e638c54a5606118f1caaf1297dc9a183883ccd274aa2",
+          "head_sha256": "50f14e514a22d0fe047c8a2c2a61dd45c9eba8a7cb8a7f6e3841ca9c44820546",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "ALL-health_economic_return-005",
+        "statement": "Outcomes were primarily gathered from administrative records across 44 studies, while 7 studies modeled outcomes, and validated productivity tools were utilized in just 5 studies.",
+        "valence": "weakness",
+        "source_id": "pmc-13628848",
+        "locator": {
+          "section": "Full text",
+          "char_start": 38684,
+          "char_end": 38913,
+          "passage_sha256": "9a244fd3a0872716630518d25e3da9d1a3fae674ad3eeed4fec99abdd96c8194",
+          "head_sha256": "165bd69a75744863ce2741f58fb8101669798a0d9a768e34e6945755c60bcd8e",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2019
+      },
+      {
+        "id": "ALL-health_economic_return-006",
+        "statement": "Subgroup analysis based on intervention category confirmed that favorable results were concentrated in programs with structured follow-up, whereas groups categorized by screening type and productivity-measurement approach were too sparse to allow meaningful comparison.",
+        "valence": "neutral",
+        "source_id": "pmc-13628848",
+        "locator": {
+          "section": "Full text",
+          "char_start": 45551,
+          "char_end": 45788,
+          "passage_sha256": "f48f6249abdd2d075594de01e288d80b7e2e6ef74597ebaf943778f0e2366d6e",
+          "head_sha256": "166513f34acf07af41875409c4c81a4c9e061a0a3531c9908a197e15121e42b1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2019
+      }
+    ],
     "USA": [
       {
         "id": "USA-health_economic_return-001",
@@ -30,6 +163,382 @@
           "checked_by": "gemini-3.1-pro-preview"
         },
         "data_year": 2016
+      },
+      {
+        "id": "USA-health_economic_return-002",
+        "statement": "Assuming age-specific participation rates remain constant over time, demographic changes are projected to grow the United States labor force by approximately 24 million individuals by 2060.",
+        "valence": "strength",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 54222,
+          "char_end": 54515,
+          "passage_sha256": "06d89e4ec6439e337c4853f0d9966ba4085d5747474326d912404205f8731fde",
+          "head_sha256": "570d9ca8013fadfeec8780512251e6f99835dc3ff77de1d801bafb10cd22f06c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-003",
+        "statement": "Improvements in people's health outcomes would result in increases in both longevity and labor productivity.",
+        "valence": "strength",
+        "source_id": "cbo-testimony-nlm",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8728,
+          "char_end": 8895,
+          "passage_sha256": "bcd25fac98c5bceb6a28a9a00c959a73c8e26417c3c6963b21d7124dfe5295a9",
+          "head_sha256": "3eb37e925ad94f4fdf0a00cd08cbbaae48451d329094fd4c93fd52c41c4883a8",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-004",
+        "statement": "A decrease in healthcare administrative costs would free up productive resources for other sectors, which would ultimately boost productivity across the entire economy.",
+        "valence": "strength",
+        "source_id": "cbo-testimony-nlm",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8305,
+          "char_end": 8490,
+          "passage_sha256": "4735622462bdfa31d69001c093e542b71227cf9416b7e8df737788d46ad8d94e",
+          "head_sha256": "80f3adbd881bf804d3b2f5d439d11bdfc31c16a1463a7abd2cbdf0e147707c7a",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-005",
+        "statement": "If long-term services and supports are incorporated into the system, some unpaid caregivers would be able to work additional hours at their primary job.",
+        "valence": "strength",
+        "source_id": "cbo-testimony-nlm",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8898,
+          "char_end": 9193,
+          "passage_sha256": "eff78235c2498906052c2c58c28e7e945ed5bd4ee308c5df443c5d0ebd92b3d5",
+          "head_sha256": "d76d551e799b126740a9985940553968872b35231e2cb88bfeb9b86205a490c1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-006",
+        "statement": "Lower payment rates would partly result in reduced wages at first for workers within health care and along the supply chain, though over the long run this impact on pay would decline as adjustments occur in labor markets.",
+        "valence": "weakness",
+        "source_id": "cbo-testimony-nlm",
+        "locator": {
+          "section": "Full text",
+          "char_start": 8590,
+          "char_end": 8807,
+          "passage_sha256": "26fd0619edf34a58de97781ecf8b53c20dc9ceecb097df6e7cc91345307f7425",
+          "head_sha256": "552b6bf6bfd2119d6ba0b35c34d4494938b9acb04142383a208b3c05e2ac81d9",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-007",
+        "statement": "In 2024, expenditures for hospital care services rose by 8.9 percent to $1.6 trillion, with the significant expansion stemming from recovering non-price elements including service utilization and intensity.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1809,
+          "char_end": 2177,
+          "passage_sha256": "ec14171d2738fc4e42940afa2d64c1cc33d855eaff171f08fae54ec8187e3bd0",
+          "head_sha256": "33482bbf176a067267f171b910cc924a0369bf3353acec8b70f86fe633027de0",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-008",
+        "statement": "As states resumed redetermining eligibility, the number of Medicaid beneficiaries fell from 92.2 million in 2023 to 84.3 million in 2024, while the overall insured share of the population across all coverage types was 91.8 percent that same year.",
+        "valence": "weakness",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1366,
+          "char_end": 1725,
+          "passage_sha256": "d75129e87f36f93a02db973e39c454232670b9c30acc2819ab4ea7a4d4eaac08",
+          "head_sha256": "087c647a938af8dd84045b697fce4025067cd8e9b465047471489e3e1818e4c5",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-009",
+        "statement": "Accounting for 39 percent of total state and local government expenditures, the state share of Medicaid payments rose by 19.2 percent in 2024 as temporary enhanced federal matching assistance was phased out.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 4,
+          "char_start": 12056,
+          "char_end": 12493,
+          "passage_sha256": "fee31e32be3b6d57a3deb37300f5c216d928fe10d9231677127261d0338a6143",
+          "head_sha256": "a30181e14c56cbcc1b5d13cbfae433f9c82d6e0441de4449df1c89479e6cac59",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-health_economic_return-010",
+        "statement": "Projections indicate that educational expansion will expand the United States workforce by approximately 3 million individuals by 2060, with the most substantial growth expected among people aged 55 to 64.",
+        "valence": "strength",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 54803,
+          "char_end": 55111,
+          "passage_sha256": "cad7e8352c7a842fc5e74735d3ee24d00508e2b9540fb59303c37b6245608c88",
+          "head_sha256": "9b88d073242287670a13772aeb80a9b09f2fbab8427da1489fceaf71861a21fb",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "USA-health_economic_return-011",
+        "statement": "Findings demonstrated significant direct effects on intentions to use MI from proactive personality (B = .705, p < .05), earlier MI use (B = .544, p < .05), and burnout (B = -.612, p < .05).",
+        "valence": "weakness",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 129775,
+          "char_end": 130023,
+          "passage_sha256": "3eca2fba80fdffbcab790388071d644636bab715b0e5ab36fd32aa8c29e7aa4c",
+          "head_sha256": "430b5ad1a8e5196db15cf21828997f565219e4e01ad9813acf816bf63fe90f41",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-012",
+        "statement": "Having a more supportive clinic-level implementation climate for MI elevated the odds of providers turning in at least one dialogue to receive expert human feedback (OR = 2.6, 95% CI = 1.5–5.4).",
+        "valence": "strength",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 20336,
+          "char_end": 20508,
+          "passage_sha256": "5135b4f425ce4322d299afe6d5b23260a0f40dc6ed90988eb557e4a120cace7d",
+          "head_sha256": "50bab2303689d94722074df24268f84285a5571c6e9a1df9f3fb793caa131638",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-013",
+        "statement": "For each clinic, A&F was found to generate $32,266 in setup expenditures along with $4,231 in yearly recurring expenses.",
+        "valence": "neutral",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 354744,
+          "char_end": 354846,
+          "passage_sha256": "63f0b6daccc9d747532396fa3635ebb64185e67b56a74a6697924115d8282b17",
+          "head_sha256": "d4ab3c0659574037601dd266bc7d61792d322550e44b6bc997ebfb8959793b9c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-014",
+        "statement": "Across 10 brainwriting premortem sessions, 116 healthcare providers from a national transitions of care program identified 217 unique barriers to implementation while expressing satisfaction with their group's productivity.",
+        "valence": "neutral",
+        "source_id": "pmc-12180168",
+        "locator": {
+          "section": "Full text",
+          "char_start": 368820,
+          "char_end": 369249,
+          "passage_sha256": "e5805e5dc965240500cc1e3673b54aa2ba46405bd4bdc3af90266858f53a5092",
+          "head_sha256": "2a8a4ed062b7a8b0568e845e21c07062cfa585e33c71f59a04eca0344cc64cc2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-015",
+        "statement": "Based on a cross-sectional Veterans Affairs All Employee Survey conducted in the United States, internal psychological behaviors like bullying and harassment were identified in connection with decreased productivity and poor job satisfaction.",
+        "valence": "weakness",
+        "source_id": "pmc-13216234",
+        "locator": {
+          "section": "Full text",
+          "char_start": 52209,
+          "char_end": 52480,
+          "passage_sha256": "873ac04ff2e114dd0ee5885142250c1b94a09d89dcd46cccba9f69e8a529b573",
+          "head_sha256": "f1784d31ade12dbc9bce2714042709f865cef1de99e3f8d26f713459e5c1bb7f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2021
+      },
+      {
+        "id": "USA-health_economic_return-016",
+        "statement": "A cross-sectional study conducted in the USA using a survey based on the AAMC MSQ evaluated psychological factors including sexist remarks and gender-based exclusion, reporting organizational barriers to recruitment, retention, and advancement.",
+        "valence": "weakness",
+        "source_id": "pmc-13216234",
+        "locator": {
+          "section": "Full text",
+          "char_start": 51769,
+          "char_end": 52208,
+          "passage_sha256": "868902e513bb1989010773bb3debb92355211e8d392b15ffd34adb09d21b7d98",
+          "head_sha256": "cd52f45fab00b91d417fa7249476d30dcd92a7b4eea5068b0c4cc2eac221964f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2021
+      }
+    ],
+    "DEU": [
+      {
+        "id": "DEU-health_economic_return-001",
+        "statement": "Driven by demographic change, Germany's labor force is projected to decline by almost 5.5 million people by 2060, with an especially substantial negative impact occurring in the 50 to 59 age bracket.",
+        "valence": "weakness",
+        "source_id": "pmc-10132801",
+        "locator": {
+          "section": "Full text",
+          "char_start": 54060,
+          "char_end": 54515,
+          "passage_sha256": "ed33d728a5081e8ab40274057ab52d69aec54bb7baaa53b558b9ff5e17f0ecc7",
+          "head_sha256": "3235936658e639964a6f37a796ff18b3f505b86f8e284d0a42c2520ac4fff92d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2020
+      },
+      {
+        "id": "DEU-health_economic_return-002",
+        "statement": "A cross-sectional study conducted in Germany evaluated external psychological and physical violence alongside organizational outcomes that included absenteeism, turnover, and workforce shortages.",
+        "valence": "weakness",
+        "source_id": "pmc-13216234",
+        "locator": {
+          "section": "Full text",
+          "char_start": 45463,
+          "char_end": 45814,
+          "passage_sha256": "d9833047a6a32183f180ab5451d945f03a53235e5906edddf0aaa27855a15353",
+          "head_sha256": "33b088c8e0f2af0871abd69741fe73fdd6e77fa97e86206d5daa8466b9178430",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2021
       }
     ]
   },
@@ -45,12 +554,94 @@
       "accessed": "2026-12-17",
       "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13223149",
       "doi": "10.3389/fpubh.2026.1833983"
+    },
+    {
+      "id": "pmc-10132801",
+      "title": "The Impact of Health and Education on Labor Force Participation in Aging Societies: Projections for the United States and Germany from Dynamic Microsimulations.",
+      "publisher": "Popul Res Policy Rev",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/s11113-023-09781-3",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10132801/fullTextXML",
+      "doi": "10.1007/s11113-023-09781-3"
+    },
+    {
+      "id": "chp-mlt-2025",
+      "title": "State of Health in the EU: Malta, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-malta-final-web.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "cbo-testimony-nlm",
+      "title": "A Single-Payer Health Care System That Is Based on Medicare's Fee-for-Service Program (Senate Budget Committee Testimony)",
+      "publisher": "Congressional Budget Office (NLM Archive)",
+      "tier": 1,
+      "type": "government",
+      "year": 2022,
+      "url": "https://www.cbo.gov/publication/57973",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "cms-nhe-highlights",
+      "title": "National Health Expenditures 2024 Highlights",
+      "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.cms.gov/files/document/highlights.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "pmc-13628848",
+      "title": "Economic and productivity outcomes of workplace health programmes incorporating blood-based laboratory screening: a systematic review.",
+      "publisher": "BMC Health Serv Res",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1186/s12913-026-15428-8",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13628848/fullTextXML",
+      "doi": "10.1186/s12913-026-15428-8"
+    },
+    {
+      "id": "pmc-12180168",
+      "title": "Proceedings of the 17<sup>th</sup> Annual Conference on the Science of Dissemination and Implementation in Health.",
+      "publisher": "Implement Sci",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "url": "https://doi.org/10.1186/s13012-025-01433-8",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12180168/fullTextXML",
+      "doi": "10.1186/s13012-025-01433-8"
+    },
+    {
+      "id": "pmc-13216234",
+      "title": "The rising tide of workplace violence in the healthcare sector: a global scoping review of burden, determinants, and prevention strategies (2021-2025).",
+      "publisher": "Front Public Health",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.3389/fpubh.2026.1851734",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13216234/fullTextXML",
+      "doi": "10.3389/fpubh.2026.1851734"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-17",
       "note": "Vertex AI Gemini run added 1 verified claims from 1 sources."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Vertex AI Gemini run added 23 verified claims from 8 sources."
     }
   ]
 }

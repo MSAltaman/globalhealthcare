@@ -64,10 +64,15 @@ def latest_value(payload: list) -> dict | None:
     return {"value": row["value"], "year": int(row["date"])}
 
 
-def gho_latest(payload: dict) -> dict | None:
-    """Most recent whole-population value from a WHO GHO OData response."""
+def gho_latest(payload: dict, dim2: str | None = None, max_year: int | None = None) -> dict | None:
+    """Most recent whole-population value up to max_year from a WHO GHO OData response."""
+    cutoff = dt.date.today().year if max_year is None else max_year
+    allowed_dim2 = {dim2} if dim2 else {None, "", "AGEGROUP_YEARS18-PLUS", "YEARS18-PLUS"}
     rows = [r for r in payload.get("value", [])
-            if r.get("NumericValue") is not None and r.get("Dim1") in GHO_TOTAL_DIMS]
+            if r.get("NumericValue") is not None
+            and r.get("Dim1") in GHO_TOTAL_DIMS
+            and r.get("Dim2") in allowed_dim2
+            and int(r["TimeDim"]) <= cutoff]
     if not rows:
         return None
     row = max(rows, key=lambda r: int(r["TimeDim"]))
@@ -403,6 +408,42 @@ def eurostat_records(iso3: str, start: int, session) -> list[dict]:
     return recs
 
 
+def who_records(iso3: str, session) -> list[dict]:
+    """Fetch all configured WHO Global Health Observatory indicators for one country."""
+    records = []
+    for ind in CONFIG.get("who_gho", []):
+        url = f"{GHO}/{ind['id']}?$filter=SpatialDim eq '{iso3}'"
+        try:
+            latest = gho_latest(get_json(url, session), dim2=ind.get("dim2"))
+        except Exception as e:
+            print(f"  {iso3} {ind['id']}: {e}; recorded as missing")
+            latest = None
+        records.append({
+            "id": ind["id"],
+            "label": ind["label"],
+            "unit": ind["unit"],
+            "group": ind["group"],
+            "value": latest["value"] if latest else None,
+            "year": latest["year"] if latest else None,
+            "original_source": "World Health Organization, Global Health Observatory",
+            "api_url": url,
+        })
+    return records
+
+
+def refresh_who(path: Path, session) -> None:
+    """Replace a saved country file's WHO GHO entries with the current config, keeping everything else."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    who_ids = {i["id"] for i in CONFIG.get("who_gho", [])}
+    kept = [i for i in data["indicators"] if i["id"] not in who_ids]
+    new = who_records(data["iso3"], session)
+    derived_ids = {d["id"] for d in CONFIG.get("derived", [])}
+    head = [i for i in kept if i["id"] not in derived_ids]
+    tail = [i for i in kept if i["id"] in derived_ids]
+    data["indicators"] = head + new + tail
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
 def refresh_oecd(path: Path, session) -> None:
     """Replace a saved country file's OECD and Eurostat entries with the current config, keeping everything else."""
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -452,23 +493,7 @@ def fetch_country(iso3: str, session, meta_cache: dict) -> dict:
             "original_source": meta_cache[ind["id"]],
             "api_url": url,
         })
-    for ind in CONFIG.get("who_gho", []):
-        url = f"{GHO}/{ind['id']}?$filter=SpatialDim eq '{iso3}'"
-        try:
-            latest = gho_latest(get_json(url, session))
-        except Exception as e:
-            print(f"  {iso3} {ind['id']}: {e}; recorded as missing")
-            latest = None
-        out["indicators"].append({
-            "id": ind["id"],
-            "label": ind["label"],
-            "unit": ind["unit"],
-            "group": ind["group"],
-            "value": latest["value"] if latest else None,
-            "year": latest["year"] if latest else None,
-            "original_source": "World Health Organization, Global Health Observatory",
-            "api_url": url,
-        })
+    out["indicators"] += who_records(iso3, session)
     out["indicators"] += oecd_records(iso3, start, session)
     out["indicators"] += eurostat_records(iso3, start, session)
     byid = {i["id"]: i for i in out["indicators"]}
@@ -519,6 +544,11 @@ def main(argv: list[str]) -> int:
         for path in sorted(OUT.glob("*.json")):
             refresh_oecd(path, session)
             print(f"{path.stem}: OECD and Eurostat entries refreshed")
+        return 0
+    if argv[:1] == ["--who-only"]:
+        for path in sorted(OUT.glob("*.json")):
+            refresh_who(path, session)
+            print(f"{path.stem}: WHO GHO entries refreshed")
         return 0
     codes = [c.upper() for c in argv] or all_countries()
     OUT.mkdir(parents=True, exist_ok=True)

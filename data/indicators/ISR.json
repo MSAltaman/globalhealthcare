@@ -114,46 +114,6 @@
       "api_url": "https://api.worldbank.org/v2/country/ISR/indicator/SH.MED.BEDS.ZS?format=json&date=2014:2026&per_page=100"
     },
     {
-      "id": "UHC_INDEX_REPORTED",
-      "label": "UHC service coverage index",
-      "unit": "index 0-100",
-      "group": "coverage",
-      "value": 85.0,
-      "year": 2023,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim eq 'ISR'"
-    },
-    {
-      "id": "FINPROTECTION_CATA_TOT_10_POP",
-      "label": "Households spending over 10% of budget on health",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 12.81,
-      "year": 2018,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_10_POP?$filter=SpatialDim eq 'ISR'"
-    },
-    {
-      "id": "FINPROTECTION_CATA_TOT_25_POP",
-      "label": "Households spending over 25% of budget on health",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 2.61,
-      "year": 2018,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_25_POP?$filter=SpatialDim eq 'ISR'"
-    },
-    {
-      "id": "FINPROTECTION_IMP_NPRELPL_POP",
-      "label": "People pushed into poverty by health costs (relative poverty line)",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 1.91,
-      "year": 2018,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_IMP_NPRELPL_POP?$filter=SpatialDim eq 'ISR'"
-    },
-    {
       "id": "OECD_COVERAGE",
       "label": "Population covered for core services (public or primary private insurance)",
       "unit": "% of population",
@@ -284,6 +244,36 @@
       "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_WAITING,1.2/all"
     },
     {
+      "id": "OECD_PREVENTABLE_MORT",
+      "label": "Preventable mortality (deaths public health and prevention should avert), age-standardised",
+      "unit": "deaths per 100,000",
+      "group": "public_health",
+      "value": 69.0,
+      "year": 2023,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_AM,1.1/all"
+    },
+    {
+      "id": "OECD_SKIP_CONSULT_Q1",
+      "label": "Adults in the lowest income quintile who skipped a doctor's consultation because of cost (OECD survey)",
+      "unit": "% of adults",
+      "group": "equity",
+      "value": null,
+      "year": null,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HCQO@DF_PE,2.1/all"
+    },
+    {
+      "id": "OECD_SKIP_CONSULT_Q5",
+      "label": "Adults in the highest income quintile who skipped a doctor's consultation because of cost (OECD survey)",
+      "unit": "% of adults",
+      "group": "equity",
+      "value": null,
+      "year": null,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HCQO@DF_PE,2.1/all"
+    },
+    {
       "id": "ESTAT_UNMET_ANY",
       "label": "Adults with unmet need for a medical examination because of cost, distance or a waiting list (EU-SILC)",
       "unit": "% of adults",
@@ -312,6 +302,96 @@
       "year": null,
       "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
       "api_url": null
+    },
+    {
+      "id": "ESTAT_UNMET_ANY_Q1",
+      "label": "Adults in the lowest income quintile with unmet medical need for cost, distance, or wait (EU-SILC)",
+      "unit": "% of adults",
+      "group": "equity",
+      "value": null,
+      "year": null,
+      "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "api_url": null
+    },
+    {
+      "id": "ESTAT_UNMET_ANY_Q5",
+      "label": "Adults in the highest income quintile with unmet medical need for cost, distance, or wait (EU-SILC)",
+      "unit": "% of adults",
+      "group": "equity",
+      "value": null,
+      "year": null,
+      "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "api_url": null
+    },
+    {
+      "id": "UHC_INDEX_REPORTED",
+      "label": "UHC service coverage index",
+      "unit": "index 0-100",
+      "group": "coverage",
+      "value": 85.0,
+      "year": 2023,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "FINPROTECTION_CATA_TOT_10_POP",
+      "label": "Households spending over 10% of budget on health",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 12.81,
+      "year": 2018,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_10_POP?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "FINPROTECTION_CATA_TOT_25_POP",
+      "label": "Households spending over 25% of budget on health",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 2.61,
+      "year": 2018,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_25_POP?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "FINPROTECTION_IMP_NPRELPL_POP",
+      "label": "People pushed into poverty by health costs (relative poverty line)",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 1.91,
+      "year": 2018,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_IMP_NPRELPL_POP?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "NCD_BMI_30A",
+      "label": "Adult obesity prevalence (BMI 30+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health",
+      "value": 22.225927,
+      "year": 2024,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "M_Est_smk_curr_std",
+      "label": "Current tobacco smoking prevalence (age 15+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health",
+      "value": 20.9,
+      "year": 2025,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDim eq 'ISR'"
+    },
+    {
+      "id": "WHOSIS_000002",
+      "label": "Healthy life expectancy at birth (HALE)",
+      "unit": "years",
+      "group": "public_health",
+      "value": 71.0,
+      "year": 2023,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/WHOSIS_000002?$filter=SpatialDim eq 'ISR'"
     },
     {
       "id": "GOV_HEALTH_PC",

@@ -2297,10 +2297,12 @@ async function initChat() {
   if (!openBtn || !drawer) return;
 
   let cfg = { enabled: false, endpoint: "" };
-  try {
-    const r = await fetch("data/chat-config.json", { cache: "no-store" });
-    if (r.ok) cfg = await r.json();
-  } catch (_) {}
+  if (location.protocol !== "file:") {
+    try {
+      const r = await fetch("data/chat-config.json", { cache: "no-store" });
+      if (r.ok) cfg = await r.json();
+    } catch (_) {}
+  }
   const devOverride = location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("atlas_chat_url") : "";
   const baseUrl = (devOverride || (cfg.enabled ? cfg.endpoint : "") || "").replace(/\/+$/, "");
   if (!baseUrl) return;

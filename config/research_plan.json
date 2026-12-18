@@ -572,8 +572,55 @@
     },
     {
       "n": 10,
+      "slug": "trackb-10-health-economic-return",
       "short": "Economic return of a healthier population",
-      "status": "Next"
+      "highlights": [
+        {
+          "value": "$967.4B",
+          "label": "private business health care spending in 2024 (+5.6%), led by employer-sponsored coverage (+6.3%)",
+          "claim": "USA-health_economic_return-006",
+          "topic": "health-economic-return"
+        },
+        {
+          "value": "15 mo",
+          "label": "ACA Medicaid expansion evaluations showed no short-term employment shift, while eroding retiree coverage delays retirement",
+          "claim": "USA-health_economic_return-001",
+          "topic": "health-economic-return"
+        }
+      ],
+      "chart": {
+        "title": "2024 US health spending growth by category (CMS NHE)",
+        "unit": "%",
+        "note": "Annual nominal spending growth in 2024 from CMS National Health Expenditure highlights; total reached $5.3T (18.0% of GDP) and private business outlays reached $967.4B.",
+        "rows": [
+          {
+            "label": "Hospital care services ($1.6T)",
+            "value": 8.9,
+            "claim": "USA-health_economic_return-005",
+            "topic": "health-economic-return",
+            "highlight": true
+          },
+          {
+            "label": "Total US health spending ($5.3T, 18.0% of GDP)",
+            "value": 7.2,
+            "claim": "USA-health_economic_return-002",
+            "topic": "health-economic-return"
+          },
+          {
+            "label": "Corporate spending on employer-sponsored insurance",
+            "value": 6.3,
+            "claim": "USA-health_economic_return-006",
+            "topic": "health-economic-return"
+          },
+          {
+            "label": "Total private business health spending ($967.4B)",
+            "value": 5.6,
+            "claim": "USA-health_economic_return-006",
+            "topic": "health-economic-return"
+          }
+        ],
+        "legend": "Darker bar: hospital care spending growth, driven largely by service use and intensity."
+      }
     }
   ]
 }

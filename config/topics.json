@@ -395,9 +395,87 @@
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 24
+    },
+    "public-health-diet": {
+      "title": "Public health, disease and diet",
+      "question": "What drives preventable illness and mortality across countries, and which food, tobacco, screening, and public health rules have measured effect?",
+      "blueprint_part": 10,
+      "indicators": [
+        "NCD_BMI_30A",
+        "M_Est_smk_curr_std",
+        "WHOSIS_000002",
+        "OECD_PREVENTABLE_MORT"
+      ],
+      "find": [
+        "Preventable mortality and major behavioural risk drivers (obesity, tobacco, alcohol, diet-related chronic disease) relative to peers",
+        "National food environment and dietary rules with measured outcomes: front-of-pack warning labels, sugar or ultra-processed food taxes, school meal standards, sodium or trans-fat limits, marketing restrictions",
+        "Preventive screening, vaccination, and community prevention programmes (such as metabolic screening or workplace prevention incentives) and whether they reduce hospitalisations",
+        "Tobacco and alcohol taxation, plain packaging, or minimum pricing reforms in the last decade and measured prevalence or mortality shifts"
+      ],
+      "preferred_sources": [
+        "WHO Global Health Observatory, WHO Europe / PAHO NCD country profiles, and World Cancer Research Fund NOURISHING database",
+        "OECD Health at a Glance (risk factors and preventable mortality) and OECD public health reviews",
+        "Peer-reviewed evaluations of front-of-pack food labelling, sugar taxes, and national prevention programmes (Europe PMC, PubMed)",
+        "National health ministry, CDC, NICE, and public health agency reports"
+      ],
+      "max_claims_per_country": 6,
+      "max_cross_country_claims": 10,
+      "kind": "topic"
+    },
+    "health-equity": {
+      "title": "Equity in access and outcomes",
+      "question": "Do health care access, financial protection, and outcomes depend on income, region, or race and ethnicity, and which policies measurably narrow those gaps?",
+      "blueprint_part": 11,
+      "indicators": [
+        "OECD_SKIP_CONSULT_Q1",
+        "OECD_SKIP_CONSULT_Q5",
+        "ESTAT_UNMET_ANY_Q1",
+        "ESTAT_UNMET_ANY_Q5"
+      ],
+      "find": [
+        "Income gradients in unmet medical need, skipped consultations or medicines, and out-of-pocket hardship (lowest vs highest quintile)",
+        "Geographic and rural-urban disparities in provider density, facility closures, travel times, and avoidable mortality",
+        "Racial, ethnic, and Indigenous equity gaps in insurance coverage, maternal and infant mortality, amenable mortality, and wait times",
+        "Explicit equity allocation formulas, targeted deprivation weighting (such as capitation adjustments, Core20PLUS5, indigenous health authorities), and their measured effect"
+      ],
+      "preferred_sources": [
+        "OECD Health at a Glance and Health Care Quality and Outcomes (HCQO patient experience by income quintile)",
+        "Eurostat EU-SILC unmet medical need by income quintile (hlth_silc_08)",
+        "Commonwealth Fund International Health Policy Survey and Mirror, Mirror (equity domain)",
+        "National health equity audits and agencies (KFF, AHRQ National Healthcare Quality and Disparities Report, NHS Race and Health Observatory, Te Whatu Ora, CIHI)",
+        "Peer-reviewed studies of socioeconomic, regional, and racial disparities and equity-weighted funding (Europe PMC, PubMed)"
+      ],
+      "max_claims_per_country": 6,
+      "max_cross_country_claims": 10,
+      "kind": "topic"
     }
   },
   "queue": [
+    {
+      "id": "public-health-diet-1",
+      "topic": "public-health-diet",
+      "countries": [
+        "USA",
+        "JPN",
+        "FIN",
+        "GBR",
+        "CHL",
+        "MEX"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "health-equity-1",
+      "topic": "health-equity",
+      "countries": [
+        "USA",
+        "GBR",
+        "CAN",
+        "NZL",
+        "SWE"
+      ],
+      "status": "open"
+    },
     {
       "id": "trackb-10",
       "topic": "health-economic-return",

@@ -488,7 +488,7 @@ const SECTIONS = [
   ["what_works", "What works"], ["problems", "What doesn't"], ["reforms", "Recent reforms"],
   ["us_lessons", "Evidence for the US"]
 ];
-const GROUPS = { context: "Context", costs: "Spending", coverage: "Coverage", hardship: "Financial hardship from health costs", outcomes: "Outcomes", access: "Capacity", timeliness: "Waiting times and unmet need", primary: "Primary care", workforce: "Doctors and nurses" };
+const GROUPS = { context: "Context", costs: "Spending", coverage: "Coverage", hardship: "Financial hardship from health costs", outcomes: "Outcomes", access: "Capacity", timeliness: "Waiting times and unmet need", primary: "Primary care", workforce: "Doctors and nurses", public_health: "Public health and prevention", equity: "Equity by income" };
 const BASELINE = "USA";
 const cache = {};
 
@@ -802,6 +802,42 @@ const TOPICS = {
       { title: "Hospital admissions that primary care should prevent", text: "Admissions for diabetes complications among people aged 15 and over. Good, accessible primary care keeps diabetes under control, so lower is better.",
         cols: [["OECD_DIABETES_ADM", "Diabetes admissions per 100,000"]],
         caption: "Age- and sex-standardised so countries with older populations are not penalised. Source: OECD Health Statistics, health care quality indicators (primary care)." },
+    ],
+  },
+  PREVENTION: {
+    kicker: "Blueprint part 10 · Public health, disease and diet",
+    title: "Public health, disease and diet",
+    intro: "What makes people sick before they ever reach a clinic — obesity, tobacco, preventable mortality, and the years lived in good health — side by side across countries, alongside the national food, tax, and prevention rules each country uses.",
+    study: "public-health-diet",
+    sections: [
+      {
+        title: "Preventable deaths and healthy life",
+        text: "Preventable mortality counts deaths under age 75 that public health, diet rules, vaccination, and primary prevention should avert. Healthy life expectancy (HALE) estimates years a newborn can expect to live in full health.",
+        cols: [["OECD_PREVENTABLE_MORT", "Preventable deaths per 100,000"], ["WHOSIS_000002", "Healthy life expectancy (years)"]],
+        caption: "Sources: OECD Health Statistics (avoidable mortality, age-standardised) and WHO Global Health Observatory." },
+      {
+        title: "Obesity and tobacco smoking",
+        text: "Age-standardised adult obesity prevalence (BMI 30+) and current adult tobacco smoking prevalence track two of the largest modifiable drivers of chronic disease and long-run health spending.",
+        cols: [["NCD_BMI_30A", "Adult obesity (%)"], ["M_Est_smk_curr_std", "Adult smoking (%)"]],
+        caption: "Age-standardised estimates for adults. Source: WHO Global Health Observatory." },
+    ],
+  },
+  EQUITY: {
+    kicker: "Blueprint part 11 · Equity",
+    title: "Equity in access and outcomes",
+    intro: "Whether healthcare results depend on household income, geography, or race and ethnicity — comparing cost barriers and unmet medical need between the lowest- and highest-income fifths alongside each country's equity findings.",
+    study: "health-equity",
+    sections: [
+      {
+        title: "Cost barriers by income quintile (OECD)",
+        text: "Across OECD patient experience surveys, the gap between the lowest-income fifth (Q1) and highest-income fifth (Q5) shows how sharply ability to pay still rations doctor visits.",
+        cols: [["OECD_SKIP_CONSULT_Q1", "Lowest income skipped cost (%)"], ["OECD_SKIP_CONSULT_Q5", "Highest income skipped cost (%)"]],
+        caption: "Adults skipping a doctor's consultation due to cost by household income quintile. Source: OECD Health Care Quality and Outcomes (HCQO)." },
+      {
+        title: "Unmet medical need by income quintile (EU-SILC)",
+        text: "In European Union income and living conditions surveys, adults in the lowest income fifth report whether cost, distance, or waiting lists left them with an unmet need for medical care compared with the highest fifth.",
+        cols: [["ESTAT_UNMET_ANY_Q1", "Lowest income unmet need (%)"], ["ESTAT_UNMET_ANY_Q5", "Highest income unmet need (%)"]],
+        caption: "Self-reported unmet need for medical examination due to cost, distance, or waiting list (adults 16+). Source: Eurostat EU-SILC (hlth_silc_08)." },
     ],
   },
 };
@@ -1852,6 +1888,8 @@ const STORY = [
   { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
   { id: "ACCESS", hash: "access", label: "Access", group: "Evidence", blurb: "Waiting times, unmet need and care skipped because of cost." },
   { id: "WORKFORCE", hash: "workforce", label: "Doctors and nurses", group: "Evidence", blurb: "How many there are, how they are paid and where they trained." },
+  { id: "PREVENTION", hash: "prevention", label: "Public health & diet", group: "Evidence", blurb: "Preventable mortality, healthy life expectancy, obesity, smoking and food rules." },
+  { id: "EQUITY", hash: "equity", label: "Equity", group: "Evidence", blurb: "Income-quintile gaps in skipped care and unmet need, plus geographic and racial disparities." },
   { id: "DRUGS", hash: "drugs", label: "Drug prices", group: "Evidence", blurb: "What the same specialty medicine costs in each country, from official price lists." },
   { id: "OUTCOMES", hash: "outcomes", label: "Outcomes", group: "Evidence", blurb: "How health outcomes are scored, measure by measure, for every country." },
   { id: "COUNTRIES", hash: "countries", label: "Countries", blurb: "Every country profile: what the system provides, what it costs, what works and what doesn't." },
@@ -1871,8 +1909,8 @@ const PARTS = [
   { name: "Quality and safety", q: "Does care work?", measured: "Treatable mortality, life expectancy, infant and maternal mortality; cancer survival to come.", status: "scored", link: "outcomes" },
   { name: "Prices and efficiency", q: "What does care cost, and what does the money buy?", measured: "Where the money goes by provider and type of care; drug and hospital prices; administrative costs; market structure.", status: "shown", link: "spending" },
   { name: "Workforce", q: "Are there enough doctors and nurses, working sustainably?", measured: "Staff per person, pay against national wages, training abroad. Shown, never ranked.", status: "shown", link: "workforce" },
-  { name: "Public health, disease and diet", q: "What makes people sick, and what does the country do about it?", measured: "Burden of disease, risk factors, diet and food rules.", status: "planned" },
-  { name: "Equity", q: "Do results depend on income, region or ethnicity?", measured: "Gaps between groups in access and outcomes, once comparable data exist.", status: "planned" },
+  { name: "Public health, disease and diet", q: "What makes people sick, and what does the country do about it?", measured: "Preventable mortality, healthy life expectancy, adult obesity and smoking prevalence, and food or prevention policies.", status: "shown", link: "prevention" },
+  { name: "Equity", q: "Do results depend on income, region or ethnicity?", measured: "Income-quintile gaps in skipped care and unmet need, plus geographic and racial or Indigenous equity findings.", status: "shown", link: "equity" },
   { name: "Choice and private care", q: "Can people buy faster or extra care without weakening the public system?", measured: "The role of private insurance, waiting-list effects, dual practice.", status: "profiles", link: "countries" },
   { name: "Governance and data", q: "Who decides, how openly, and are results measured?", measured: "Public reporting, independent bodies, ownership and competition rules.", status: "profiles", link: "research" },
 ];
@@ -2130,6 +2168,8 @@ const PAGES = {
   GROWTH: index => renderGrowth(index),
   ACCESS: index => renderTopic("ACCESS", index),
   WORKFORCE: index => renderTopic("WORKFORCE", index),
+  PREVENTION: index => renderTopic("PREVENTION", index),
+  EQUITY: index => renderTopic("EQUITY", index),
   DRUGS: () => renderDrugs(),
   OUTCOMES: (index, h) => renderOutcomes(index, h.slice(9)),
   COUNTRIES: index => renderCountries(index),

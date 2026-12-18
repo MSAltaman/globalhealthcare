@@ -93,6 +93,25 @@
       "label": "People pushed into poverty by health costs (relative poverty line)",
       "unit": "% of population",
       "group": "hardship"
+    },
+    {
+      "id": "NCD_BMI_30A",
+      "label": "Adult obesity prevalence (BMI 30+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health",
+      "dim2": "AGEGROUP_YEARS18-PLUS"
+    },
+    {
+      "id": "M_Est_smk_curr_std",
+      "label": "Current tobacco smoking prevalence (age 15+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health"
+    },
+    {
+      "id": "WHOSIS_000002",
+      "label": "Healthy life expectancy at birth (HALE)",
+      "unit": "years",
+      "group": "public_health"
     }
   ],
   "oecd": [
@@ -261,6 +280,45 @@
         "Medical procedure": "Cataract surgery",
         "Waiting time": "Waiting times from specialist assessment to treatment"
       }
+    },
+    {
+      "id": "OECD_PREVENTABLE_MORT",
+      "label": "Preventable mortality (deaths public health and prevention should avert), age-standardised",
+      "unit": "deaths per 100,000",
+      "group": "public_health",
+      "dataflow": "OECD.ELS.HD,DSD_HEALTH_STAT@DF_AM,1.1",
+      "filters": {
+        "Measure": "Preventable mortality",
+        "Unit of measure": "Deaths per 100 000 inhabitants",
+        "Sex": "Total",
+        "Calculation methodology": "Standardised rate"
+      }
+    },
+    {
+      "id": "OECD_SKIP_CONSULT_Q1",
+      "label": "Adults in the lowest income quintile who skipped a doctor's consultation because of cost (OECD survey)",
+      "unit": "% of adults",
+      "group": "equity",
+      "dataflow": "OECD.ELS.HD,DSD_HCQO@DF_PE,2.1",
+      "filters": {
+        "Measure": "Consultation skipped due to costs",
+        "Statistical operation": "Weighted value",
+        "Sex": "Total",
+        "Income group": "First quintile"
+      }
+    },
+    {
+      "id": "OECD_SKIP_CONSULT_Q5",
+      "label": "Adults in the highest income quintile who skipped a doctor's consultation because of cost (OECD survey)",
+      "unit": "% of adults",
+      "group": "equity",
+      "dataflow": "OECD.ELS.HD,DSD_HCQO@DF_PE,2.1",
+      "filters": {
+        "Measure": "Consultation skipped due to costs",
+        "Statistical operation": "Weighted value",
+        "Sex": "Total",
+        "Income group": "Fifth quintile"
+      }
     }
   ],
   "oecd_financing": {
@@ -417,6 +475,36 @@
         "unit": "PC",
         "quant_inc": "TOTAL",
         "reason": "WLIST",
+        "age": "Y_GE16",
+        "sex": "T"
+      }
+    },
+    {
+      "id": "ESTAT_UNMET_ANY_Q1",
+      "label": "Adults in the lowest income quintile with unmet medical need for cost, distance, or wait (EU-SILC)",
+      "unit": "% of adults",
+      "group": "equity",
+      "dataset": "hlth_silc_08",
+      "source_label": "EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "filters": {
+        "unit": "PC",
+        "quant_inc": "QU1",
+        "reason": "TXP_TFAR_WLIST",
+        "age": "Y_GE16",
+        "sex": "T"
+      }
+    },
+    {
+      "id": "ESTAT_UNMET_ANY_Q5",
+      "label": "Adults in the highest income quintile with unmet medical need for cost, distance, or wait (EU-SILC)",
+      "unit": "% of adults",
+      "group": "equity",
+      "dataset": "hlth_silc_08",
+      "source_label": "EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
+      "filters": {
+        "unit": "PC",
+        "quant_inc": "QU5",
+        "reason": "TXP_TFAR_WLIST",
         "age": "Y_GE16",
         "sex": "T"
       }

@@ -88,6 +88,16 @@ def test_gho_latest_uses_whole_population_rows():
     assert fetch_indicators.gho_latest(payload) == {"value": 4.0, "year": 2019}
 
 
+def test_gho_latest_skips_future_projections_and_filters_dim2():
+    payload = {"value": [
+        {"TimeDim": 2030, "NumericValue": 14.0, "Dim1": "SEX_BTSX", "Dim2": "AGEGROUP_YEARS18-PLUS"},
+        {"TimeDim": 2024, "NumericValue": 41.0, "Dim1": "SEX_BTSX", "Dim2": "AGEGROUP_YEARS18-PLUS"},
+        {"TimeDim": 2024, "NumericValue": 21.0, "Dim1": "SEX_BTSX", "Dim2": "AGEGROUP_YEARS05-19"},
+    ]}
+    assert fetch_indicators.gho_latest(payload, dim2="AGEGROUP_YEARS18-PLUS", max_year=2026) == {"value": 41.0, "year": 2024}
+    assert fetch_indicators.gho_latest(payload, max_year=2026) == {"value": 41.0, "year": 2024}
+
+
 def test_oecd_latest_applies_filters_and_takes_newest():
     rows = [
         {"REF_AREA": "USA", "TIME_PERIOD": "2022", "OBS_VALUE": "90.1", "Sex": "Total"},

@@ -57,6 +57,12 @@ def test_build_index_and_safe_fts_search(tmp_path):
     assert len(res["docs"]) > 0
     assert len(res["indicators"]) > 0
 
+    # US-focused cost question should prioritize USA / ALL claims rather than unrelated countries
+    us_res = build_index.search_atlas(db_path, "How much does US healthcare cost per person?", limit=5)
+    assert us_res["target_countries"] == ["USA"]
+    assert len(us_res["docs"]) > 0
+    assert all(d["iso3"] in {"USA", "ALL"} for d in us_res["docs"])
+
 
 def test_deterministic_guard_blocks_projects_injections_and_oversized():
     ok, code, _ = guardrails.check_deterministic_guard("   ")

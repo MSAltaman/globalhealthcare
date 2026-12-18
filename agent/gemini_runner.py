@@ -196,10 +196,13 @@ def _fallback_epmc_queries(task: dict[str, Any]) -> list[str]:
     queries = []
     if len(uniq) >= 3:
         queries.append(f"({' OR '.join(uniq[:4])}) AND (health OR healthcare) AND OPEN_ACCESS:Y")
-    queries.extend([
-        '(health insurance OR universal health coverage) AND (labor supply OR productivity OR GDP) AND OPEN_ACCESS:Y',
-        '(preventable hospitalization OR primary care) AND (health expenditure OR hospital capacity) AND OPEN_ACCESS:Y',
-    ])
+    queries = [
+        '("job lock" OR "labor supply" OR absenteeism OR productivity) AND ("United States" OR Medicaid OR ACA OR OECD) AND OPEN_ACCESS:Y',
+        '("universal health coverage" OR "health insurance") AND ("economic growth" OR GDP OR "employment") AND (OECD OR Germany OR Finland OR Japan OR Netherlands) AND OPEN_ACCESS:Y',
+        '("preventable hospitalization" OR "primary care") AND ("hospital capacity" OR "health expenditure") AND ("United States" OR OECD) AND OPEN_ACCESS:Y',
+    ]
+    if len(uniq) >= 3:
+        queries.insert(0, f"({' OR '.join(uniq[:4])}) AND (\"United States\" OR OECD OR Germany OR Japan OR Netherlands) AND OPEN_ACCESS:Y")
     return queries[:3]
 
 
@@ -213,12 +216,14 @@ def _normalize_epmc_query(raw: str) -> str:
 
 
 def search_europe_pmc(query: str, max_results: int = 8, log_fn=None) -> list[dict[str, Any]]:
-    """Deterministic Europe PMC metadata search (Tier 2 peer-reviewed literature)."""
+    """Deterministic Europe PMC metadata search (Tier 2 peer-reviewed literature, relevance-sorted)."""
+    today_yr = dt.date.today().year
+    min_yr = today_yr - 10
+    scoped_q = query if "PUB_YEAR" in query.upper() else f"({query}) AND PUB_YEAR:[{min_yr} TO {today_yr}]"
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode({
-        "query": query,
+        "query": scoped_q,
         "format": "json",
         "pageSize": max_results,
-        "sort": "CITED desc",
     })
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     try:
@@ -756,12 +761,16 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     log_fn("INFO", "selected work item", kind=task["kind"], branch=branch,
            countries=task.get("countries", []), mtd_usd=mtd_spent)
 
-    # Checkout working branch cleanly (only resume remote branch if its PR is still open).
+    # Checkout working branch cleanly; never reuse a branch whose earlier PR was closed/merged.
     _sh(["git", "fetch", "origin"], cwd=work, check=False)
     open_prs = _open_investigation_prs(work)
-    if branch in open_prs and branch in _remote_branches(work):
+    remote_branches = _remote_branches(work)
+    resumed_open_pr = branch in open_prs
+    if resumed_open_pr and branch in remote_branches:
         _sh(["git", "checkout", "-B", branch, f"origin/{branch}"], cwd=work)
     else:
+        if branch in remote_branches:
+            branch = f"{branch}-{dt.datetime.now(dt.timezone.utc).strftime('%m%d-%H%M')}"
         _sh(["git", "checkout", "-B", branch], cwd=work)
 
     # Stage 0: Pull fresh statistics ($0 AI) and warm GCS source/FTS5 cache.
@@ -783,7 +792,8 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
         brief_text = (work / spec["brief"]).read_text(encoding="utf-8")[:2500]
     qgen_prompt = (
         "Generate JSON {\"epmc_queries\": [...], \"fts_queries\": [...]} to research this question using "
-        "Europe PMC open-access literature (append OPEN_ACCESS:Y in each Europe PMC query; use 3-5 concise keywords without quotes) and short FTS5 search terms.\n"
+        "Europe PMC open-access literature (append OPEN_ACCESS:Y in each Europe PMC query; include geographic scope "
+        f"for {task.get('countries', [])} or OECD/high-income systems; avoid broad medical/COVID queries) and short FTS5 search terms.\n"
         f"Question: {question}\nCountries: {task.get('countries', [])}\nBrief excerpt:\n{brief_text}"
     )
     try:
@@ -825,9 +835,10 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
     chosen_ids: list[str] = []
     if epmc_hits:
         triage_prompt = (
-            "Select up to 8 most authoritative source_ids covering the target countries "
-            f"{task.get('countries', [])} or OECD/cross-country evidence with recent (2016+) empirical/modeled findings "
-            "for the question; avoid off-topic single-country rural studies outside the target list. "
+            "Select up to 8 most authoritative source_ids that directly answer the question for the target countries "
+            f"{task.get('countries', [])} or OECD/high-income peers with 2016+ empirical/modeled data.\n"
+            "STRICTLY EXCLUDE studies focused primarily on countries outside that scope (e.g., Ethiopia, Iran, rural China, Brazil, India) "
+            "or unrelated clinical COVID-19 distress surveys.\n"
             "Return JSON {\"picks\": [{\"source_id\": ...}]}.\n"
             f"Question: {question}\nCandidates: {json.dumps(epmc_hits)}"
         )
@@ -968,6 +979,7 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
                 f"Title: {spec.get('title')}\nLabel: {spec.get('label')}\nDate: {dt.date.today().isoformat()}\n"
                 f"Track: {spec.get('track')}\n"
                 "Every factual statement MUST cite an allowed [[claim id]] verbatim from the verified claims below; "
+                "use 'pre-paid' or 'without point-of-care copays' rather than 'free' or 'at no cost'; "
                 "include short answer, key findings, the four lenses (Patients, Doctors and health workers, Companies, Countries and taxpayers), and evidence gaps.\n"
                 f"Allowed claims: {json.dumps(all_claims, ensure_ascii=False)}"
             )
@@ -1009,21 +1021,22 @@ async def run_pipeline(work: Path, log_fn, preferred_countries: list[str], budge
         _sh(["git", "add", "data/", "config/", "docs/"], cwd=work, check=False)
         commit_res = _sh(["git", "-c", "user.name=Atlas Runner", "-c", "user.email=noreply@johnbojanski.com",
                           "commit", "-m", f"atlas: {task['kind']} run ({branch})"], cwd=work, check=False)
-        push_cmd = ["git", "push", "-u", "origin", branch] if branch in open_prs else ["git", "push", "--force-with-lease", "-u", "origin", branch]
+        push_cmd = ["git", "push", "-u", "origin", branch] if resumed_open_pr else ["git", "push", "--force-with-lease", "-u", "origin", branch]
         push_res = _sh(push_cmd, cwd=work, check=False)
         if push_res.returncode != 0:
             log_fn("ERROR", "git push failed; skipping pr creation", branch=branch,
                    commit_rc=commit_res.returncode, push_rc=push_res.returncode, push_err=push_res.stderr[:240])
         else:
-            pr_res = _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
-                          "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
-            if pr_res.returncode != 0:
+            if resumed_open_pr:
                 pr_res = _sh(["gh", "pr", "edit", branch, "--body", pr_body], cwd=work, check=False)
+            else:
+                pr_res = _sh(["gh", "pr", "create", "--base", "main", "--head", branch,
+                              "--title", f"atlas: {task['kind']} ({branch})", "--body", pr_body], cwd=work, check=False)
             auto_rc = None
-            if persisted_ids and val_res.returncode == 0 and ver_res.returncode == 0:
+            if pr_res.returncode == 0 and persisted_ids and val_res.returncode == 0 and ver_res.returncode == 0:
                 auto_res = _sh(["gh", "pr", "merge", "--auto", "--squash", "--delete-branch", branch], cwd=work, check=False)
                 auto_rc = auto_res.returncode
-            log_fn("INFO" if pr_res.returncode == 0 else "WARNING", "git and pr publish",
+            log_fn("INFO" if push_res.returncode == 0 and pr_res.returncode == 0 else "WARNING", "git and pr publish",
                    branch=branch, commit_rc=commit_res.returncode, push_rc=push_res.returncode,
                    pr_rc=pr_res.returncode, auto_merge_rc=auto_rc, pr_out=(pr_res.stdout or pr_res.stderr)[:200])
 

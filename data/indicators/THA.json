@@ -114,6 +114,76 @@
       "api_url": "https://api.worldbank.org/v2/country/THA/indicator/SH.MED.BEDS.ZS?format=json&date=2014:2026&per_page=100"
     },
     {
+      "id": "UHC_INDEX_REPORTED",
+      "label": "UHC service coverage index",
+      "unit": "index 0-100",
+      "group": "coverage",
+      "value": 82.0,
+      "year": 2023,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "FINPROTECTION_CATA_TOT_10_POP",
+      "label": "Households spending over 10% of budget on health",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 2.05,
+      "year": 2021,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_10_POP?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "FINPROTECTION_CATA_TOT_25_POP",
+      "label": "Households spending over 25% of budget on health",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 0.33,
+      "year": 2021,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_25_POP?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "FINPROTECTION_IMP_NPRELPL_POP",
+      "label": "People pushed into poverty by health costs (relative poverty line)",
+      "unit": "% of population",
+      "group": "hardship",
+      "value": 0.7,
+      "year": 2021,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_IMP_NPRELPL_POP?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "NCD_BMI_30A",
+      "label": "Adult obesity prevalence (BMI 30+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health",
+      "value": 16.356382,
+      "year": 2024,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "M_Est_smk_curr_std",
+      "label": "Current tobacco smoking prevalence (age 15+, age-standardised)",
+      "unit": "% of adults",
+      "group": "public_health",
+      "value": 17.4,
+      "year": 2025,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDim eq 'THA'"
+    },
+    {
+      "id": "WHOSIS_000002",
+      "label": "Healthy life expectancy at birth (HALE)",
+      "unit": "years",
+      "group": "public_health",
+      "value": 67.8,
+      "year": 2023,
+      "original_source": "World Health Organization, Global Health Observatory",
+      "api_url": "https://ghoapi.azureedge.net/api/WHOSIS_000002?$filter=SpatialDim eq 'THA'"
+    },
+    {
       "id": "OECD_COVERAGE",
       "label": "Population covered for core services (public or primary private insurance)",
       "unit": "% of population",
@@ -322,76 +392,6 @@
       "year": null,
       "original_source": "Eurostat, EU statistics on income and living conditions (EU-SILC), hlth_silc_08",
       "api_url": null
-    },
-    {
-      "id": "UHC_INDEX_REPORTED",
-      "label": "UHC service coverage index",
-      "unit": "index 0-100",
-      "group": "coverage",
-      "value": 82.0,
-      "year": 2023,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "FINPROTECTION_CATA_TOT_10_POP",
-      "label": "Households spending over 10% of budget on health",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 2.05,
-      "year": 2021,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_10_POP?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "FINPROTECTION_CATA_TOT_25_POP",
-      "label": "Households spending over 25% of budget on health",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 0.33,
-      "year": 2021,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_CATA_TOT_25_POP?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "FINPROTECTION_IMP_NPRELPL_POP",
-      "label": "People pushed into poverty by health costs (relative poverty line)",
-      "unit": "% of population",
-      "group": "hardship",
-      "value": 0.7,
-      "year": 2021,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/FINPROTECTION_IMP_NPRELPL_POP?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "NCD_BMI_30A",
-      "label": "Adult obesity prevalence (BMI 30+, age-standardised)",
-      "unit": "% of adults",
-      "group": "public_health",
-      "value": 16.356382,
-      "year": 2024,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "M_Est_smk_curr_std",
-      "label": "Current tobacco smoking prevalence (age 15+, age-standardised)",
-      "unit": "% of adults",
-      "group": "public_health",
-      "value": 17.4,
-      "year": 2025,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/M_Est_smk_curr_std?$filter=SpatialDim eq 'THA'"
-    },
-    {
-      "id": "WHOSIS_000002",
-      "label": "Healthy life expectancy at birth (HALE)",
-      "unit": "years",
-      "group": "public_health",
-      "value": 67.8,
-      "year": 2023,
-      "original_source": "World Health Organization, Global Health Observatory",
-      "api_url": "https://ghoapi.azureedge.net/api/WHOSIS_000002?$filter=SpatialDim eq 'THA'"
     },
     {
       "id": "GOV_HEALTH_PC",

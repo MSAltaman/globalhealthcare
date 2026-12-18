@@ -1,0 +1,412 @@
+{
+  "id": "public-health-diet",
+  "title": "Public health, disease and diet",
+  "question": "What drives preventable illness and mortality across countries, and which food, tobacco, screening, and public health rules have measured effect?",
+  "blueprint_part": 10,
+  "status": "verified",
+  "updated": "2026-12-18",
+  "indicators": [
+    "NCD_BMI_30A",
+    "M_Est_smk_curr_std",
+    "WHOSIS_000002",
+    "OECD_PREVENTABLE_MORT"
+  ],
+  "sections": {
+    "cross_country": [
+      {
+        "id": "ALL-public_health_diet-001",
+        "statement": "In Malta, the main causes of premature deaths avoidable through primary prevention and public health in 2022 were ischaemic heart disease (19%), lung cancer (18%), and COVID-19 (10%), with overall preventable mortality remaining well below the EU average of 168 per 100,000.",
+        "valence": "strength",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 11,
+          "char_start": 65420,
+          "char_end": 65816,
+          "passage_sha256": "9bab0483d9278526943baae749e3a04cf37e3c2f81dc24512e1bcc1a839b8148",
+          "head_sha256": "e40efd7e551ce70e18d3fd72c42e6316106d45d4df8e8c71eeb31f21273169fd",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-public_health_diet-002",
+        "statement": "Costa Rica recorded a preventable mortality rate of 147 deaths per 100,000 individuals, marginally exceeding the OECD cross-country average of 145 per 100,000.",
+        "valence": "weakness",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 2,
+          "char_start": 1748,
+          "char_end": 1923,
+          "passage_sha256": "46cabfd2c0677a76e9167e9d73f27f82632f1d86f1b0cc61cef047a147e998b7",
+          "head_sha256": "17ccbcd3a2cbbc27b69a25eb86d5cb4b916d7e46d3a75bc964ca4151d6b467e4",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-public_health_diet-003",
+        "statement": "The daily smoking rate among Costa Rican residents was measured at 6.2%, less than half of the 14.8% average reported across OECD nations.",
+        "valence": "strength",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 2,
+          "char_start": 2134,
+          "char_end": 2224,
+          "passage_sha256": "8e0ceb00de1e0667b27f7082c255409d673da42419fbcb40c0ecd79997a7e3d6",
+          "head_sha256": "d2df6cb9886d8b44990b2e04cdd6b5be9afe5984548e3413f63693ca24701440",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-public_health_diet-004",
+        "statement": "Per capita alcohol intake in Costa Rica stood at 3.4 litres, substantially below the overall OECD average of 8.5 litres.",
+        "valence": "strength",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 2,
+          "char_start": 2227,
+          "char_end": 2330,
+          "passage_sha256": "520eda2afe5b83766d9f3caf1a62e5454900899c5583c1924ed231e20106085b",
+          "head_sha256": "4998f606451cbc1ac51fcb5e353953cba49f09b21a8be498e5159bbe552ec5dc",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      },
+      {
+        "id": "ALL-public_health_diet-005",
+        "statement": "In 2023, the measured prevalence of tobacco consumption among individuals aged 15 and older in Cuba was 15.9%.",
+        "valence": "neutral",
+        "source_id": "paho-hia-cub",
+        "locator": {
+          "section": "Full text",
+          "char_start": 4858,
+          "char_end": 4946,
+          "passage_sha256": "9b34e78d6b47c2e6c1d083ffbf93c8925af9e3649c97d03dd143acde1896dd9e",
+          "head_sha256": "e879669696b613c7b97b7a2ce80ac31f68c71d90489972c866cf4c2dccd99c8c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-public_health_diet-006",
+        "statement": "Among Cuban residents aged 15 and older, the measured prevalence of overweight and obesity reached 55.6% in 2022.",
+        "valence": "weakness",
+        "source_id": "paho-hia-cub",
+        "locator": {
+          "section": "Full text",
+          "char_start": 4858,
+          "char_end": 5029,
+          "passage_sha256": "9c7f491f9ab6b4544a9695a747ac638f42bb3fb7910d5d0329322fd06d6e9145",
+          "head_sha256": "e879669696b613c7b97b7a2ce80ac31f68c71d90489972c866cf4c2dccd99c8c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-public_health_diet-007",
+        "statement": "Across the European Union in 2022, measured mortality records indicated that circulatory system diseases caused 32.7% of all deaths, followed by cancer at 22.3% and respiratory conditions.",
+        "valence": "neutral",
+        "source_id": "pmc-13356113",
+        "locator": {
+          "section": "Full text",
+          "char_start": 7905,
+          "char_end": 8044,
+          "passage_sha256": "a759add5a7ee0ff66d8f8671f1fb32862686f9564a5c9e669536bafa0aa1fc0e",
+          "head_sha256": "62872da860b8ffd438e162ad0904ca1df6ff499c6890fd198e0c424754225cc9",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-public_health_diet-008",
+        "statement": "In 2022, programme data showed participation rates of 44% for breast cancer screening among women aged 51 to 69 and 16% for cervical screening offered to women aged 25 to 45, while 25% of eligible adults aged 50 to 74 utilized the national colorectal cancer programme.",
+        "valence": "neutral",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 13,
+          "char_start": 78203,
+          "char_end": 78585,
+          "passage_sha256": "085e09c4a1ec57749af6536b554027346f7ac887f2bc37be7494988f24d5b487",
+          "head_sha256": "2424a16fc528b792cefb8a0424a08402331943df106cd34d668be9facb136592",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2022
+      },
+      {
+        "id": "ALL-public_health_diet-009",
+        "statement": "In 2023, merely 1% of current spending was directed toward preventive care, remaining noticeably below the EU average of 4%.",
+        "valence": "weakness",
+        "source_id": "chp-mlt-2025",
+        "locator": {
+          "page": 9,
+          "char_start": 51094,
+          "char_end": 51211,
+          "passage_sha256": "6492afa1d878e621167fee32dfcbe8c07ba678fcc174503c5dc533c7dc27a406",
+          "head_sha256": "cd2360999e469519a2029aca1fd4707478a806144cb48eb359a8da4c5563a3f5",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2023
+      },
+      {
+        "id": "ALL-public_health_diet-010",
+        "statement": "In Costa Rica, 51% of the adult population did not get enough physical exercise.",
+        "valence": "weakness",
+        "source_id": "oecd-hag-2025-cri",
+        "locator": {
+          "page": 2,
+          "char_start": 2333,
+          "char_end": 2413,
+          "passage_sha256": "a889e5028a343540f222b5eb6a08194d6d3f1566517c81d7132408233e64df99",
+          "head_sha256": "0fb9258be4cda019f396d27e0fce1636fc41fd9051eddd3c805553ecd45dbf40",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2025
+      }
+    ],
+    "USA": [
+      {
+        "id": "USA-public_health_diet-001",
+        "statement": "In 2024, total measured healthcare expenditure in the United States reached $5.3 trillion, growing by 7.2 percent and accounting for 18.0 percent of the national economy.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 56,
+          "char_end": 520,
+          "passage_sha256": "c22afa23daff374d179c45709b2fe73c5629035c71df4a1e4d93f8627de2c18e",
+          "head_sha256": "49c77d2eb3fd0700ed0acd22b0f998bbf18205b9168e1afe0532c0e5b01ba8bf",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-public_health_diet-002",
+        "statement": "Considering all forms of insurance, the proportion of the population with coverage declined from a peak of 92.5 percent in 2023 to 91.8 percent in 2024, while Medicaid enrollment fell from 92.2 million to 84.3 million beneficiaries.",
+        "valence": "weakness",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1366,
+          "char_end": 1725,
+          "passage_sha256": "d75129e87f36f93a02db973e39c454232670b9c30acc2819ab4ea7a4d4eaac08",
+          "head_sha256": "087c647a938af8dd84045b697fce4025067cd8e9b465047471489e3e1818e4c5",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-public_health_diet-003",
+        "statement": "In 2024, Medicare expenditures climbed 7.8 percent to reach $1.1 trillion, while overall enrollment in the program expanded by 2.2 percent to 66.6 million people.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 3,
+          "char_start": 8241,
+          "char_end": 8725,
+          "passage_sha256": "aef316ea1faf28adb2d1e1973971310a75f0afe5b6cfe84bd1896ceaa778c821",
+          "head_sha256": "0c8f80697ed1ae12e40c1b8db571e3bd8576e8a35a6dca17c72c18662649080c",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      },
+      {
+        "id": "USA-public_health_diet-004",
+        "statement": "In 2024, expenditures on hospital care grew by 8.9 percent to $1.6 trillion, resulting from a rebound in non-price elements like the use and intensity of services.",
+        "valence": "neutral",
+        "source_id": "cms-nhe-highlights",
+        "locator": {
+          "page": 1,
+          "char_start": 1809,
+          "char_end": 2177,
+          "passage_sha256": "ec14171d2738fc4e42940afa2d64c1cc33d855eaff171f08fae54ec8187e3bd0",
+          "head_sha256": "33482bbf176a067267f171b910cc924a0369bf3353acec8b70f86fe633027de0",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2024
+      }
+    ],
+    "FIN": [
+      {
+        "id": "FIN-public_health_diet-001",
+        "statement": "Grouped alongside nations such as Austria, Denmark, and Germany in Cluster 1, Finland belonged to a set of countries marked by comparatively low preventable and treatable death rates, fairly balanced sex ratios, and the most advantageous overall profile for avoidable mortality.",
+        "valence": "strength",
+        "source_id": "pmc-13356113",
+        "locator": {
+          "section": "Full text",
+          "char_start": 22032,
+          "char_end": 22410,
+          "passage_sha256": "a25eee8ad957c9fe277d4f89861ed6552625cd38d1e18e5a201e0b49b61c83d2",
+          "head_sha256": "58daeae2c69b22a52289ffca570da391f2cf2a319153d1f721d05d009f93998e",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-18",
+          "checked_by": "gemini-3.1-pro-preview"
+        },
+        "data_year": 2022
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "chp-mlt-2025",
+      "title": "State of Health in the EU: Malta, Country Health Profile 2025",
+      "publisher": "OECD and European Observatory on Health Systems and Policies",
+      "tier": 1,
+      "type": "system_review",
+      "year": 2025,
+      "url": "https://eurohealthobservatory.who.int/docs/librariesprovider3/country-health-profiles/chp2025pdf/soheu-2025-malta-final-web.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "oecd-hag-2025-cri",
+      "title": "Health at a Glance 2025: Costa Rica (country note)",
+      "publisher": "OECD",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/health-at-a-glance-2025-country-notes_2f94481e/costa-rica_0f083a23/3fb42541-en.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "paho-hia-cub",
+      "title": "Health in the Americas+: Cuba country profile",
+      "publisher": "Pan American Health Organization / WHO",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://hia.paho.org/en/node/124",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "cms-nhe-highlights",
+      "title": "National Health Expenditures 2024 Highlights",
+      "publisher": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+      "tier": 1,
+      "type": "statistics",
+      "year": 2025,
+      "url": "https://www.cms.gov/files/document/highlights.pdf",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "pmc-13356113",
+      "title": "Causes and extent of avoidable mortality across the european union: insights for advancing healthy aging.",
+      "publisher": "Geroscience",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/s11357-025-02045-2",
+      "accessed": "2026-12-18",
+      "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13356113/fullTextXML",
+      "doi": "10.1007/s11357-025-02045-2"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-18",
+      "note": "Vertex AI Gemini run added 15 verified claims from 5 sources."
+    }
+  ]
+}

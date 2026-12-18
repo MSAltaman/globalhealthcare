@@ -1,9 +1,10 @@
 # Production settings. Project id, sign-in pool and alert email come from the pipeline.
 site_id               = "healthcare-atlas"
 enable_research_agent = true
+enable_chatbot        = true
 
-# The research agent's nightly schedule (1:03, 2:03, 3:03 Chicago time).
-# Unpaused 9 Dec 2026 after the first topic run (access-1: $1.45, 6.6 minutes).
+# The research agent's weekly maintenance schedule (Sundays 2:03 AM Chicago time).
+# Switched from 3 runs/night (3 1-3 * * *) once initial country + Track B + Parts 10-11 queues finished.
 # Set true to pause again; runs started by hand work either way.
 research_schedule_paused = false
 

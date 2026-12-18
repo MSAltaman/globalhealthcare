@@ -41,6 +41,7 @@ module "atlas" {
   research_schedule_paused = var.research_schedule_paused
   research_model_provider  = var.research_model_provider
   research_vertex_region   = var.research_vertex_region
+  enable_chatbot           = var.enable_chatbot
 }
 
 output "site_url" {
@@ -53,4 +54,8 @@ output "bigquery_dataset" {
 
 output "deployer_email" {
   value = module.atlas.deployer_email
+}
+
+output "chatbot_url" {
+  value = module.atlas.chatbot_url
 }

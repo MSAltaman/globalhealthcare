@@ -94,6 +94,12 @@ variable "research_schedule_paused" {
   default     = true
 }
 
+variable "enable_chatbot" {
+  description = "Create the public Ask the Atlas chatbot Cloud Run service, ledger bucket, and alerts."
+  type        = bool
+  default     = false
+}
+
 locals {
   labels = { app = "healthcare-atlas", env = var.env, managed-by = "terraform" }
 
@@ -104,12 +110,13 @@ locals {
     "dns.googleapis.com",
     "monitoring.googleapis.com",
     "logging.googleapis.com",
-    ], var.enable_research_agent ? [
+    ], var.enable_research_agent || var.enable_chatbot ? [
     "run.googleapis.com",
-    "cloudscheduler.googleapis.com",
     "artifactregistry.googleapis.com",
-    "secretmanager.googleapis.com",
     "aiplatform.googleapis.com",
+    ] : [], var.enable_research_agent ? [
+    "cloudscheduler.googleapis.com",
+    "secretmanager.googleapis.com",
   ] : [])
 
   # Production deploys only from jobs in the GitHub "production" environment (your approval);
@@ -178,6 +185,18 @@ module "agent" {
   depends_on              = [module.services]
 }
 
+module "chatbot" {
+  source                  = "../chatbot"
+  count                   = var.enable_chatbot ? 1 : 0
+  project_id              = var.project_id
+  region                  = var.region
+  env                     = var.env
+  notification_channel_id = module.monitoring.channel_id
+  deployer_email          = module.identity.deployer_email
+  grant_run_viewer        = !var.enable_research_agent
+  depends_on              = [module.services]
+}
+
 output "site_url" {
   value = module.hosting.default_url
 }
@@ -188,4 +207,8 @@ output "bigquery_dataset" {
 
 output "deployer_email" {
   value = module.identity.deployer_email
+}
+
+output "chatbot_url" {
+  value = var.enable_chatbot ? module.chatbot[0].service_url : ""
 }

@@ -159,6 +159,13 @@ jobs:
         run: |
           pip install google-cloud-bigquery
           python scripts/load_bigquery.py --dataset ${{ vars.GCP_PROJECT_STAGING }}.atlas_staging
+      - uses: google-github-actions/setup-gcloud@v2
+        if: env.CONFIGURED == 'true'
+      - name: Resolve staging chatbot endpoint
+        if: env.CONFIGURED == 'true'
+        run: |
+          url=$(gcloud run services describe atlas-chat --region us-central1 --project "${{ vars.GCP_PROJECT_STAGING }}" --format='value(status.url)' 2>/dev/null || true)
+          python -c "import json, sys; u=sys.argv[1].strip(); open('site/data/chat-config.json', 'w').write(json.dumps({'enabled': bool(u), 'endpoint': u}) + '\n')" "$url"
       - name: Deploy the staging site
         if: env.CONFIGURED == 'true'
         run: npx -y $FIREBASE_TOOLS deploy --project staging --only hosting:atlas --message "${{ github.sha }}"
@@ -210,6 +217,13 @@ jobs:
         run: |
           pip install google-cloud-bigquery
           python scripts/load_bigquery.py --dataset ${{ vars.GCP_PROJECT_PROD }}.atlas
+      - uses: google-github-actions/setup-gcloud@v2
+        if: env.CONFIGURED == 'true'
+      - name: Resolve production chatbot endpoint
+        if: env.CONFIGURED == 'true'
+        run: |
+          url=$(gcloud run services describe atlas-chat --region us-central1 --project "${{ vars.GCP_PROJECT_PROD }}" --format='value(status.url)' 2>/dev/null || true)
+          python -c "import json, sys; u=sys.argv[1].strip(); open('site/data/chat-config.json', 'w').write(json.dumps({'enabled': bool(u), 'endpoint': u}) + '\n')" "$url"
       - name: Deploy the live site
         if: env.CONFIGURED == 'true'
         run: npx -y $FIREBASE_TOOLS deploy --project production --only hosting:atlas --message "${{ github.sha }}"

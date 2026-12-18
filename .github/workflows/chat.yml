@@ -1,0 +1,124 @@
+# Build and deploy the Ask the Atlas advocacy chatbot (chatbot/) to Cloud Run.
+#
+#   Pull request -> build the container (compiling the SQLite FTS5 DB) and run DRY_RUN smoke check.
+#   Merge to main -> deploy to staging automatically, then wait in "production" for John's approval.
+name: Advocacy chatbot service
+
+on:
+  pull_request:
+    paths:
+      - "chatbot/**"
+      - "data/countries/**"
+      - "data/topics/**"
+      - "data/indicators/**"
+      - "data/scores.json"
+      - "docs/research/**"
+      - ".github/workflows/chat.yml"
+  push:
+    branches: [main]
+    paths:
+      - "chatbot/**"
+      - "data/countries/**"
+      - "data/topics/**"
+      - "data/indicators/**"
+      - "data/scores.json"
+      - "docs/research/**"
+      - ".github/workflows/chat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REGION: us-central1
+  SERVICE: atlas-chat
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build chatbot image and run DRY_RUN
+        run: |
+          docker build -f chatbot/Dockerfile -t atlas-chat .
+          docker run --rm -e DRY_RUN=1 atlas-chat
+
+  deploy-staging:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.GCP_WIF_PROVIDER != '' && vars.GCP_PROJECT_STAGING != ''
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: chatbot-staging
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: deployer@${{ vars.GCP_PROJECT_STAGING }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Wait for Terraform to create atlas-chat in staging
+        run: |
+          for i in $(seq 1 30); do
+            if gcloud run services describe "$SERVICE" --region "$REGION" --project "${{ vars.GCP_PROJECT_STAGING }}" --format='value(name)' > /dev/null 2>&1; then
+              echo "Service found."; exit 0
+            fi
+            echo "Service not created yet (try $i of 30); waiting 20s"; sleep 20
+          done
+          echo "::error::atlas-chat Cloud Run service does not exist in staging yet."
+          exit 1
+      - name: Build and push chatbot image to staging
+        id: image
+        run: |
+          image="${REGION}-docker.pkg.dev/${{ vars.GCP_PROJECT_STAGING }}/atlas-chat/atlas-chat"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build -f chatbot/Dockerfile -t "$image:${GITHUB_SHA::7}" -t "$image:latest" .
+          docker push --all-tags "$image"
+          echo "ref=$image:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Deploy staging chatbot revision
+        run: |
+          gcloud run services update "$SERVICE" --region "$REGION" --project "${{ vars.GCP_PROJECT_STAGING }}" --image "${{ steps.image.outputs.ref }}" --quiet
+
+  deploy-prod:
+    needs: deploy-staging
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.GCP_WIF_PROVIDER != '' && vars.GCP_PROJECT_PROD != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: chatbot-prod
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: deployer@${{ vars.GCP_PROJECT_PROD }}.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Wait for Terraform to create atlas-chat in prod
+        run: |
+          for i in $(seq 1 30); do
+            if gcloud run services describe "$SERVICE" --region "$REGION" --project "${{ vars.GCP_PROJECT_PROD }}" --format='value(name)' > /dev/null 2>&1; then
+              echo "Service found."; exit 0
+            fi
+            echo "Service not created yet (try $i of 30); waiting 20s"; sleep 20
+          done
+          echo "::error::atlas-chat Cloud Run service does not exist in production yet."
+          exit 1
+      - name: Build and push chatbot image to production
+        id: image
+        run: |
+          image="${REGION}-docker.pkg.dev/${{ vars.GCP_PROJECT_PROD }}/atlas-chat/atlas-chat"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build -f chatbot/Dockerfile -t "$image:${GITHUB_SHA::7}" -t "$image:latest" .
+          docker push --all-tags "$image"
+          echo "ref=$image:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Deploy production chatbot revision
+        run: |
+          gcloud run services update "$SERVICE" --region "$REGION" --project "${{ vars.GCP_PROJECT_PROD }}" --image "${{ steps.image.outputs.ref }}" --quiet

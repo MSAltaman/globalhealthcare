@@ -27,11 +27,11 @@ TOPIC_HASHES = {
 
 FTS_STOPWORDS = {
     "about", "after", "all", "also", "and", "are", "been", "being", "between",
-    "both", "but", "can", "compare", "compared", "cost", "costs", "could", "country",
-    "countries", "does", "for", "from", "had", "has", "have", "health", "healthcare",
-    "how", "into", "more", "most", "near", "not", "our", "out", "over", "should",
-    "some", "system", "than", "that", "the", "their", "them", "there", "these",
-    "they", "this", "what", "when", "where", "which", "who", "why", "with", "would",
+    "both", "but", "can", "compare", "compared", "could", "does", "for", "from",
+    "had", "has", "have", "how", "into", "more", "most", "much", "near", "not",
+    "our", "out", "over", "should", "some", "system", "than", "that", "the",
+    "their", "them", "there", "these", "they", "this", "what", "when", "where",
+    "which", "who", "why", "with", "would",
 }
 
 
@@ -281,17 +281,19 @@ def detect_countries(conn: sqlite3.Connection, query: str) -> list[str]:
     q_low = query.lower()
     rows = conn.execute("SELECT iso3, name FROM countries").fetchall()
     matched: list[str] = []
+    if re.search(r"\b(us|u\.s\.|u\.s\.a\.|usa|america|united states)\b", q_low):
+        matched.append("USA")
     aliases = {
-        "united states": "USA", "america": "USA", "u.s.": "USA", "us ": "USA",
-        "uk": "GBR", "britain": "GBR", "england": "GBR", "nhs": "GBR",
-        "korea": "KOR", "holland": "NLD",
+        r"\b(uk|u\.k\.|britain|england|nhs)\b": "GBR",
+        r"\bkorea\b": "KOR",
+        r"\bholland\b": "NLD",
     }
-    for alias, iso in aliases.items():
-        if alias in q_low and iso not in matched:
+    for pat, iso in aliases.items():
+        if re.search(pat, q_low) and iso not in matched:
             matched.append(iso)
-    tokens_upper = set(re.findall(r"\b[A-Z]{3}\b", query.upper()))
+    tokens_upper = set(re.findall(r"\b[A-Z]{3}\b", query))
     for iso3, name in rows:
-        if iso3 in tokens_upper or name.lower() in q_low:
+        if iso3 in tokens_upper or re.search(rf"\b{re.escape(name.lower())}\b", q_low):
             if iso3 not in matched:
                 matched.append(iso3)
     if "USA" not in matched:
@@ -311,18 +313,39 @@ def search_atlas(db_path: Path, query: str, limit: int = 8) -> dict[str, Any]:
         fts_expr = _safe_fts_query(query)
         docs: list[dict[str, Any]] = []
         if fts_expr:
-            rows = conn.execute(
-                """
+            scope = list(dict.fromkeys([*target_countries, "ALL"]))
+            scope_ph = ",".join("?" for _ in scope)
+            focused = conn.execute(
+                f"""
                 SELECT doc_id, kind, iso3, title, section, text, link, source_title, source_url, data_year,
                        bm25(docs_fts, 2.0, 1.0) AS rank
                 FROM docs_fts
-                WHERE docs_fts MATCH ?
+                WHERE docs_fts MATCH ? AND iso3 IN ({scope_ph})
                 ORDER BY rank
                 LIMIT ?
                 """,
-                (fts_expr, limit),
+                (fts_expr, *scope, limit),
             ).fetchall()
-            docs = [dict(r) for r in rows]
+            docs = [dict(r) for r in focused]
+            if len(docs) < limit:
+                seen_ids = {d["doc_id"] for d in docs}
+                broad = conn.execute(
+                    """
+                    SELECT doc_id, kind, iso3, title, section, text, link, source_title, source_url, data_year,
+                           bm25(docs_fts, 2.0, 1.0) AS rank
+                    FROM docs_fts
+                    WHERE docs_fts MATCH ?
+                    ORDER BY rank
+                    LIMIT ?
+                    """,
+                    (fts_expr, limit * 2),
+                ).fetchall()
+                for r in broad:
+                    if r["doc_id"] not in seen_ids:
+                        docs.append(dict(r))
+                        seen_ids.add(r["doc_id"])
+                        if len(docs) >= limit:
+                            break
 
         placeholders = ",".join("?" for _ in target_countries)
         key_ids = (

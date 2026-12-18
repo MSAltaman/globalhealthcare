@@ -114,17 +114,12 @@ class AtlasChatEngine:
         self.flags = FlagNotifier(bucket_name=bucket_name, max_alerts_per_day=5)
         self._genai = genai_client
 
-    def _client(self):
-        if self._genai is None:
-            from google import genai
+    def _new_vertex_client(self):
+        from google import genai
 
-            project = os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("GCP_PROJECT_ID") or ""
-            os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "True")
-            if project:
-                os.environ.setdefault("GOOGLE_CLOUD_PROJECT", project)
-            os.environ.setdefault("GOOGLE_CLOUD_LOCATION", os.environ.get("CLOUD_ML_REGION", "global"))
-            self._genai = genai.Client()
-        return self._genai
+        project = os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("GCP_PROJECT_ID") or ""
+        location = os.environ.get("CLOUD_ML_REGION") or os.environ.get("GOOGLE_CLOUD_LOCATION") or "global"
+        return genai.Client(vertexai=True, project=project or None, location=location)
 
     def _call_model(self, model: str, system: str, prompt: str, max_tokens: int) -> tuple[str, int, int]:
         try:
@@ -143,11 +138,20 @@ class AtlasChatEngine:
                 "max_output_tokens": max_tokens,
                 "response_mime_type": "application/json",
             }
-        resp = self._client().models.generate_content(
-            model=model,
-            contents=prompt,
-            config=cfg,
-        )
+        if self._genai is not None:
+            resp = self._genai.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=cfg,
+            )
+        else:
+            # Per-call context manager avoids concurrent threads closing a shared httpx.Client.
+            with self._new_vertex_client() as client:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config=cfg,
+                )
         in_tok, out_tok = _usage_tokens(resp)
         return (getattr(resp, "text", "") or ""), in_tok, out_tok
 

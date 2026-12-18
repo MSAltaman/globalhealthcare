@@ -2,7 +2,7 @@
 # scheduled task. Off by default (enable_research_agent = false), so nothing
 # here exists until you switch it on.
 #
-#   Cloud Scheduler --(3 runs a night)--> Cloud Run job (agent/ image from Artifact Registry)
+#   Cloud Scheduler --(weekly maintenance)--> Cloud Run job (agent/ image from Artifact Registry)
 #                                          |-- Claude on Vertex AI (Sonnet drafts, Opus reviews)
 #                                          |-- GitHub fine-grained token from Secret Manager
 #                                          '-- transcripts in Cloud Storage (auto-deleted)
@@ -19,9 +19,9 @@ variable "region" {
 }
 
 variable "schedule" {
-  description = "Cron schedule for research runs, in time_zone. Default: 1:03, 2:03 and 3:03 each night."
+  description = "Cron schedule for research runs, in time_zone. Weekly maintenance: Sundays at 2:03 AM."
   type        = string
-  default     = "3 1-3 * * *"
+  default     = "3 2 * * 0"
 }
 
 variable "schedule_paused" {

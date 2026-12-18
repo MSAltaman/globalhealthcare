@@ -137,6 +137,12 @@ def main() -> None:
     (OUT / "bundle.js").write_text(
         "window.ATLAS_DATA = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
 
+    import os
+
+    chat_url = os.environ.get("CHAT_API_URL", "").strip().rstrip("/")
+    chat_cfg = {"enabled": bool(chat_url), "endpoint": chat_url}
+    (OUT / "chat-config.json").write_text(json.dumps(chat_cfg) + "\n", encoding="utf-8")
+
     print(f"site/data: {len(index)} profiles, indicators for {len(list((OUT / 'indicators').glob('*.json')))} countries")
 
 

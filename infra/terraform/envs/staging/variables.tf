@@ -51,3 +51,8 @@ variable "enable_research_agent" {
   type    = bool
   default = false
 }
+
+variable "enable_chatbot" {
+  type    = bool
+  default = true
+}

@@ -37,6 +37,7 @@ module "atlas" {
   bigquery_readers      = var.bigquery_readers
   alert_email           = var.alert_email
   enable_research_agent = var.enable_research_agent
+  enable_chatbot        = var.enable_chatbot
 }
 
 output "site_url" {
@@ -49,4 +50,8 @@ output "bigquery_dataset" {
 
 output "deployer_email" {
   value = module.atlas.deployer_email
+}
+
+output "chatbot_url" {
+  value = module.atlas.chatbot_url
 }

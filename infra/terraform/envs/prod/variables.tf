@@ -66,3 +66,8 @@ variable "research_vertex_region" {
   type    = string
   default = "global"
 }
+
+variable "enable_chatbot" {
+  type    = bool
+  default = true
+}

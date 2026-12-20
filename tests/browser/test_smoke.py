@@ -124,3 +124,14 @@ def test_growth_map_opens_cost_window(browser):
     assert "cost growth" in page.inner_text("dialog#profile-window h2")
     assert page.evaluate("location.hash") == "#growth"
     assert not errors, errors
+
+
+def test_standalone_plan_document_renders(browser):
+    """The standalone shareable US Plan page loads cleanly on desktop with 11 peers and no horizontal overflow."""
+    page, errors = open_page(browser, 1280)
+    page.goto((ROOT / "site" / "plan.html").as_uri(), wait_until="domcontentloaded")
+    page.wait_for_selector("#plan-11-tbody tr.is-us", timeout=10_000)
+    assert page.locator("#plan-11-tbody tr").count() == 11
+    assert "Mark Cuban" in page.inner_text("main")
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert not errors, errors

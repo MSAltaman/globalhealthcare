@@ -1146,6 +1146,10 @@ async function renderPlan(index) {
         <div><b>Pre-paid</b><span>$0 visit bills; never labeled "free"</span></div>
         <div><b>4 equity</b><span>citizens · clinicians · firms · govt</span></div>
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:16px">
+        <a class="button primary" href="plan.html">Open Standalone Shareable US Plan (/plan) →</a>
+        <button class="button" type="button" onclick="window.open('plan.html','_blank','noopener')">Print / Save PDF</button>
+      </div>
     </div>
 
     <section style="display:grid;gap:.9rem">
@@ -2402,7 +2406,7 @@ async function start() {
     if (seen.has(key)) return "";
     seen.add(key);
     return `<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`;
-  }).join("") + `<button id="chat-nav-btn" class="nav-chat" type="button" hidden aria-controls="chat-drawer" aria-expanded="false">Ask the Atlas</button><a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`;
+  }).join("") + `<a href="plan.html" data-nav="PLAN-DOC">Shareable US Plan ↗</a><button id="chat-nav-btn" class="nav-chat" type="button" hidden aria-controls="chat-drawer" aria-expanded="false">Ask the Atlas</button><a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`;
   nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
   try {
     const index = await getJSON("data/index.json");

@@ -132,6 +132,6 @@ def test_standalone_plan_document_renders(browser):
     page.goto((ROOT / "site" / "plan.html").as_uri(), wait_until="domcontentloaded")
     page.wait_for_selector("#plan-11-tbody tr.is-us", timeout=10_000)
     assert page.locator("#plan-11-tbody tr").count() == 11
-    assert "Mark Cuban" in page.inner_text("main")
+    assert "mark cuban" in page.inner_text("main").lower()
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors

@@ -135,6 +135,7 @@ def test_standalone_plan_document_renders(browser):
     assert "mark cuban" in page.inner_text("main").lower()
     assert page.locator("#sec-ledger").count() == 1
     assert page.locator("#sec-cuban").count() == 1
-    assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open; })()") is True
+    assert page.locator("#plan-tradeoffs").count() == 1
+    assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open && document.getElementById('plan-tradeoffs').open; })()") is True
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors

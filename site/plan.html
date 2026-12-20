@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Concrete US Healthcare-for-All Plan · Global Healthcare Atlas</title>
+  <meta name="description" content="A unified, pre-paid US healthcare plan built from 55 verified country systems, 11-country wage comparisons, all-payer hospital viability, vertical PBM/insurer separation, and Mark Cuban 10Plan intersections." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #f6f9fd;
+      --surface: #ffffff;
+      --ink: #102c4d;
+      --muted: #51637a;
+      --rule: #d5e2f0;
+      --accent: #1d63c6;
+      --navy: #071426;
+      --chip: #edf3fa;
+      --good: #1f6d46;
+      --warn: #8c5a08;
+      --bad: #a6402d;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--rule); padding: 12px max(24px, calc((100% - 1100px) / 2)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; font-size: 13px; }
+    .brand { font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font: 600 13px var(--sans); cursor: pointer; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #164fa1; text-decoration: none; }
+    .hero { background: radial-gradient(ellipse at 88% 0, #193e66, transparent 70%), var(--navy); color: #fff; padding: 44px max(24px, calc((100% - 1100px) / 2)) 38px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8cbdf9; margin: 0 0 10px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 14px; max-width: 820px; }
+    .hero p.lead { font-size: 17px; color: #c7dbf2; max-width: 780px; margin: 0 0 22px; line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hero-actions .btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.24); color: #fff; }
+    .hero-actions .btn.primary { background: #2977e6; border-color: #5ca2ff; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
+    .metric b { display: block; font: 700 22px var(--mono); color: #fff; }
+    .metric span { font-size: 12.5px; color: #b7cde7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 40px; }
+    section.card-sec { display: grid; gap: 14px; }
+    .sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); letter-spacing: -.02em; margin: 4px 0 6px; color: var(--ink); }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 780px; }
+    .eyebrow.dark { color: var(--accent); margin-bottom: 2px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+    .box h3 { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
+    .box p, .box li { margin: 0; font-size: 14px; color: #2b425d; }
+    .box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+    .pill { display: inline-block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--accent); margin-bottom: 8px; }
+    .pill.cuban { background: #fff4de; color: var(--warn); }
+    .pill.warn { background: #fceae7; color: var(--bad); }
+    .pill.good { background: #e1f4ea; color: var(--good); }
+    .myth-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .myth-stat { flex: 1 1 170px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+    .myth-stat b { display: block; font: 700 20px var(--mono); color: var(--ink); }
+    .myth-stat span { font-size: 12.5px; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 740px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
+    th:first-child, td:first-child, th.left, td.left { text-align: left; }
+    thead th { background: var(--chip); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    tr.is-us td { background: #eef4fc; font-weight: 600; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+    .caption { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .phase { border-left: 3px solid var(--accent); }
+    .ev-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; }
+    .ev-box summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .ev-box ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 13px; color: #2d445f; }
+    footer { background: #06101f; color: #bfd1e8; font-size: 12.5px; padding: 26px max(24px, calc((100% - 1100px) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: #9fc4f2; }
+    @media print {
+      .topbar, .hero-actions, .no-print { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      .hero { background: #071426 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
+      .box, .tbl-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="dot"></span>Global Healthcare Atlas</a>
+    <nav class="nav-links" aria-label="Document navigation">
+      <a href="index.html">Atlas Home</a>
+      <a href="plan.html" aria-current="page">Concrete US Plan</a>
+      <a href="index.html#research">Track B Research</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="https://johnbojanski.com/">johnbojanski.com ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Policy Blueprint · Global Healthcare Atlas</p>
+    <h1>A Concrete, Pre-Paid Healthcare-for-All Plan for the United States</h1>
+    <p class="lead">Nothing in healthcare is "free." Universal systems replace fragmented premiums, medical debt, and administrative bloat with predictable, <strong>pre-paid</strong> pooled funding. Built from 55 verified national systems, 10 US Track B investigations, and explicit intersections with <strong>Mark Cuban's 10Plan and Cost Plus model</strong>.</p>
+    <div class="hero-actions no-print">
+      <button class="btn primary" type="button" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn" id="copy-link" type="button">Copy Share Link</button>
+      <a class="btn" href="index.html#research">Read All 10 Track B Reports →</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>100% Pool</b><span>Every US resident covered continuously (vs. 46M carve-out)</span></div>
+      <div class="metric"><b>120%–140%</b><span>All-payer Medicare hospital viability floor + rural global budgets</span></div>
+      <div class="metric"><b>$0 Visit Bills</b><span>Pre-paid upfront through payroll/taxes for essential medical care</span></div>
+      <div class="metric"><b>4-Way Equity</b><span>Citizens · Clinicians &amp; Hospitals · Employers · Government</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">1 · Baseline Reality &amp; 55-Country Myth Audit</p>
+        <h2>What universal coverage actually requires</h2>
+        <p>US health spending reached <strong>$5.3 trillion</strong> (18.0% of GDP, +7.2% growth in 2024), while private business outlays hit <strong>$967.4B</strong> (+5.6%) and 8.2% of residents remained uninsured. Auditing all <span id="plan-country-count">55</span> verified Atlas countries disproves the four most common assumptions about universal healthcare:</p>
+      </div>
+      <div class="myth-bar" id="myth-model-counts"></div>
+      <div class="grid-2">
+        <div class="box"><span class="pill">Myth 1 · Payer Structure</span><h3>Universal care does NOT require single-payer</h3><p>Only 4 of 55 profiled systems use single-payer government insurance (e.g., Canada). Thirty-six run multi-payer social health insurance (21, such as Germany) or national health services (15, such as UK, Sweden, Italy, Spain), 13 use mixed models (France, Australia), and 2 use regulated private insurers (Netherlands, Switzerland).</p></div>
+        <div class="box"><span class="pill">Myth 2 · Cost Sharing</span><h3>Universal care is pre-paid, rarely zero out-of-pocket</h3><p>Across the 10 major Western peers below, direct out-of-pocket spending ranges from <strong>9.2%</strong> (France) to <strong>22.3%</strong> (Italy) of total health spend—paired with income-based exemptions and hard annual OOP caps that prevent medical bankruptcy.</p></div>
+        <div class="box"><span class="pill">Myth 3 · Private Insurance</span><h3>Almost nobody bans private insurance</h3><p>Private insurers serve as the primary regulated plans in Switzerland and the Netherlands, cover ~96% of French residents for complementary cost-sharing, and offer supplementary or duplicative fast-track options in Australia, the UK, Canada, and Germany.</p></div>
+        <div class="box"><span class="pill">Myth 4 · Hospitals &amp; Doctors</span><h3>Private hospitals and independent doctors thrive</h3><p>Most universal systems pay private nonprofit, for-profit, and public hospitals alike through one all-payer DRG tariff or global budget, while preserving independent physician practices alongside salaried hospital teams.</p></div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">2 · 11-Country Cost &amp; Wage Burden Comparison</p>
+        <h2>US vs. 10 major universal systems (USD PPP &amp; % of average wage)</h2>
+        <p>Live indicators pulled from World Bank / WHO GHED, OECD System of Health Accounts (SHA revenues), and OECD 2025 average annual full-time wages (PPP). Because general-tax incidence varies by household deductions and subsidies, progressive single-earner vs. family-of-4 tax modeling is flagged separately rather than estimated without schedules.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Country &amp; Atlas Model</th>
+              <th>Total / person (PPP)</th>
+              <th>Total / OECD avg wage</th>
+              <th>Gov / compul. / person</th>
+              <th>OOP / person (PPP)</th>
+              <th>OOP / avg wage</th>
+              <th>2025 OECD avg wage</th>
+              <th class="left">OECD SHA financing mix (% GDP)</th>
+            </tr>
+          </thead>
+          <tbody id="plan-11-tbody"><tr><td colspan="8" class="left">Loading verified indicators…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="caption">Note: <em>Total / avg wage</em> and <em>OOP / avg wage</em> divide latest per-person health spend (2023–2024 PPP) by OECD 2025 average full-time wage (PPP). Voluntary supplemental insurance appears in the OECD SHA mix where reported; France and Italy do not report the SHA revenue split in the automated OECD feed and are documented in their country profiles.</p>
+    </section>
+
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">3 · The Concrete US Plan</p>
+        <h2>Six enforceable policy pillars</h2>
+        <p>What the US must change to cover 100% of residents pre-paid while holding total spending near or below today's $5.3T trajectory without underpaying clinicians or rural hospitals.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box"><span class="pill">Pillar 1</span><h3>100% Unified Pre-Paid Core</h3><p>Replace coverage churn (8.2% uninsured, 84.3M Medicaid redetermination swings) with automatic continuous coverage for core medical care and $0 point-of-care visit bills funded upfront, while keeping optional supplementary private insurance.</p></div>
+        <div class="box"><span class="pill">Pillar 2</span><h3>120%–140% All-Payer Hospital Floor</h3><p>Traditional Medicare leaves hospitals at a -12.1% margin while private plans average 254% of Medicare. Set one all-payer schedule anchored at 120%–140% of Medicare (backed by Oregon 200% &amp; 140% reference-pricing evidence) plus global budgets for rural clinics.</p></div>
+        <div class="box"><span class="pill">Pillar 3</span><h3>Break Up Insurer–PBM Self-Dealing</h3><p>Mandate structural separation or strict arm's-length pricing between insurers, PBMs, clinics, and pharmacies (addressing $168.0B Optum affiliate transfers, $7.2B Caremark/Health Services, $7.2B Evernorth, and 14% Medicare Advantage coding inflation).</p></div>
+        <div class="box"><span class="pill">Pillar 4</span><h3>All-Payer Drug Price Negotiation</h3><p>Extend Medicare drug negotiation (saving 22%–44% net on initial Part D cohorts) to every US payer with transparent generic pass-through pricing, cutting net brand-name originator prices down from 308% of OECD peers.</p></div>
+        <div class="box"><span class="pill">Pillar 5</span><h3>Predictable Pre-Paid Financing</h3><p>Consolidate $967.4B in volatile business outlays and the $295.7B employer tax exclusion into a transparent employer + progressive payroll contribution (building on Medicare's 1.45% + 1.45% tax base with full wage pass-through).</p></div>
+        <div class="box"><span class="pill">Pillar 6</span><h3>Workforce Capacity First</h3><p>Because universal coverage lifts outpatient visit probability ~35%, fund GME residency seats first to absorb the 9,541 qualified medical graduates left unmatched in 2025, deploy ambient AI documentation (10%–30% less charting), and phase in dental ($189.2B) &amp; LTC.</p></div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">4 · Mark Cuban Intersections &amp; Upgrades</p>
+        <h2>How our plan aligns with—and builds beyond—the 10Plan &amp; Cost Plus model</h2>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <span class="pill cuban">Direct Intersections with Mark Cuban</span>
+          <h3>Where we completely agree</h3>
+          <ul>
+            <li><strong>Medicare-benchmarked transparent pricing:</strong> Rejects opaque commercial hospital markups (254% of Medicare) in favor of open, standardized Medicare-linked fee schedules.</li>
+            <li><strong>Eliminating PBM spread &amp; affiliate markups:</strong> Adopts Cost Plus transparency and bans rebate games, spread pricing, and insurer-owned middleman self-dealing.</li>
+            <li><strong>Hard income-linked catastrophic cap:</strong> Protects every household from medical bankruptcy regardless of illness severity (matching 10Plan's 10% family-income cap philosophy).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="pill">Why Our Plan Goes Further</span>
+          <h3>Three structural upgrades over the 46M carve-out</h3>
+          <ul>
+            <li><strong>100% resident pool vs. 46M carve-out:</strong> Leaving ERISA employers (67% of employer-insured workers), Medicare, and Medicaid fragmented sacrifices the ~30% of excess US spend lost to multi-payer billing overhead ($1,055/person vs. $193 peer avg).</li>
+            <li><strong>120%–140% floor vs. bare 100% Medicare:</strong> Pure 100% Medicare rates leave rural nonmicropolitan hospitals at fragile margins (~1.5% all-payer; -12.1% Medicare aggregate). Lifting the floor keeps nonprofit/rural facilities open.</li>
+            <li><strong>Upfront pre-paid pooling vs. medical debt deferral:</strong> RAND's 2021 10Plan evaluation noted previously uninsured patients face ~$487/yr new OOP bills under pay-when-sick debt deferral; upfront pre-paid pooling keeps preventive &amp; primary care barrier-free.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">5 · Four-Stakeholder Equity Deal</p>
+        <h2>No group carries an unfunded shock</h2>
+      </div>
+      <div class="grid-2">
+        <div class="box"><span class="pill good">Citizens &amp; Families</span><h3>Continuous coverage, zero surprise debt</h3><p>Coverage stays tied to residency—not job changes or Medicaid redetermination—eliminating $125,340 in cumulative wage erosion from premium growth and ending healthcare job-lock before age 65.</p></div>
+        <div class="box"><span class="pill good">Doctors, Nurses &amp; Hospitals</span><h3>Viable margins &amp; single-channel billing</h3><p>Clinical earnings are protected (physician wages are only 8.6% of US spend) while hospital viability is stabilized at 120%–140% of Medicare + rural global budgets and 25.5% hospital admin bloat is cut via one claims portal.</p></div>
+        <div class="box"><span class="pill good">Businesses &amp; Employers</span><h3>Cap volatile $967.4B health outlays</h3><p>Ends annual commercial benefit shopping and unpredictable 6.3% premium spikes in favor of one predictable payroll share that passes cleanly into worker wages.</p></div>
+        <div class="box"><span class="pill good">Federal &amp; State Government</span><h3>Fiscal ceiling around today's $5.3T</h3><p>Pairs redirected federal tax exclusions ($3.8T over 2026–2035) with all-payer hospital caps, drug negotiation, and Oregon-style state waiver coordination (Section 1115 / 1332 + ERISA reform).</p></div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="sec-head">
+        <p class="eyebrow dark">6 · Transition Roadmap (Years 1–6)</p>
+        <h2>Sequenced implementation</h2>
+      </div>
+      <div class="grid-3">
+        <div class="box phase"><span class="pill">Years 1–2</span><h3>Capacity &amp; Price Guardrails</h3><p>Expand residency training seats to absorb the 9,541 unmatched qualified doctors, ban PBM spread pricing and affiliate self-dealing, expand all-payer drug negotiation, and mandate one national electronic claims portal.</p></div>
+        <div class="box phase"><span class="pill">Years 3–4</span><h3>All-Payer Rates &amp; Waivers</h3><p>Step commercial hospital price caps down toward 120%–140% of Medicare, launch rural hospital global budgets, and enact federal ERISA modernization paired with state Section 1115/1332 waiver alignment.</p></div>
+        <div class="box phase"><span class="pill">Years 5–6</span><h3>Universal Pre-Paid Core</h3><p>Unify public and subsidized pools into automatic resident enrollment (&lt;3% admin target), shift employer health contributions to flat predictable payroll rules, and phase in dental ($189.2B) and long-term care tiers.</p></div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <details class="ev-box" id="plan-evidence">
+        <summary>Verified Track B Evidence &amp; Primary Sources (<span id="ev-count">0</span> checked claims)</summary>
+        <div id="ev-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Global Healthcare Atlas</strong> · Concrete US Plan by John Bojanski</div>
+    <div><a href="index.html">Atlas Home</a> · <a href="index.html#plan">Interactive Atlas Plan View</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a></div>
+  </footer>
+
+  <script src="data/bundle.js" onerror="void 0"></script>
+  <script>
+    const MODEL_LABELS = {
+      social_health_insurance: "Social health insurance",
+      national_health_service: "National health service",
+      mixed: "Mixed public–private",
+      single_payer_insurance: "Single-payer insurance",
+      regulated_private_insurance: "Regulated private insurance",
+    };
+    const PEERS = ["USA", "CHE", "DEU", "NLD", "SWE", "AUS", "CAN", "FRA", "GBR", "ITA", "ESP"];
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    async function getJSON(p) {
+      if (window.ATLAS_DATA && p in window.ATLAS_DATA) return window.ATLAS_DATA[p];
+      const r = await fetch(p);
+      if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+      return r.json();
+    }
+    document.getElementById("copy-link")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const btn = document.getElementById("copy-link");
+        btn.textContent = "Copied Link!";
+        setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1800);
+      } catch (_) {}
+    });
+    (async () => {
+      try {
+        const [index, reports, ...inds] = await Promise.all([
+          getJSON("data/index.json"),
+          getJSON("data/research.json"),
+          ...PEERS.map(iso => getJSON(`data/indicators/${iso}.json`).catch(() => null)),
+        ]);
+        document.getElementById("plan-country-count").textContent = String(index.length);
+        const counts = {};
+        for (const r of index) counts[r.model_type] = (counts[r.model_type] || 0) + 1;
+        document.getElementById("myth-model-counts").innerHTML = Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([k, n]) => `<div class="myth-stat"><b>${n} of ${index.length}</b><span>${esc(MODEL_LABELS[k] || k)}</span></div>`)
+          .join("");
+
+        const byIso = Object.fromEntries(index.map(r => [r.iso3, r]));
+        const indMap = Object.fromEntries(inds.filter(Boolean).map(d => [d.iso3, { d, by: Object.fromEntries(d.indicators.map(i => [i.id, i])) }]));
+        const sha = d => {
+          const f = d?.financing_revenue;
+          if (!f?.segments) return `<span class="sub">Not reported in OECD SHA</span>`;
+          const g = ids => f.segments.filter(s => ids.includes(s.id)).reduce((n, s) => n + s.pct_gdp, 0);
+          const parts = [];
+          const tx = g(["taxes"]), py = g(["payroll_employer", "payroll_worker", "payroll_other"]),
+                mn = g(["mandated_employer", "mandated_individual"]), vl = g(["voluntary"]), op = g(["households", "private_unsplit"]);
+          if (tx >= 0.05) parts.push(`${tx.toFixed(1)}% tax`);
+          if (py >= 0.05) parts.push(`${py.toFixed(1)}% payroll`);
+          if (mn >= 0.05) parts.push(`${mn.toFixed(1)}% mand. priv.`);
+          if (vl >= 0.05) parts.push(`${vl.toFixed(1)}% vol.`);
+          if (op >= 0.05) parts.push(`${op.toFixed(1)}% OOP`);
+          return `${parts.join(" · ")}<span class="sub">${f.total_pct_gdp.toFixed(1)}% GDP (${f.year})</span>`;
+        };
+        document.getElementById("plan-11-tbody").innerHTML = PEERS.map(iso => {
+          const m = byIso[iso] || { name: iso, model_type: "" };
+          const rec = indMap[iso] || {};
+          const by = rec.by || {};
+          const tot = by["SH.XPD.CHEX.PP.CD"], gov = by["GOV_HEALTH_PC"], oopPct = by["SH.XPD.OOPC.CH.ZS"],
+                wage = by["OECD_AVG_WAGE"], totW = by["TOTAL_HEALTH_PCT_AVG_WAGE"], oopW = by["OOP_PCT_AVG_WAGE"];
+          const oopUsd = tot?.value != null && oopPct?.value != null ? Math.round(tot.value * oopPct.value / 100) : null;
+          return `<tr class="${iso === "USA" ? "is-us" : ""}">
+            <td><a href="index.html#${iso.toLowerCase()}">${esc(m.name)}</a><span class="sub">${esc(MODEL_LABELS[m.model_type] || m.model_type)}</span></td>
+            <td class="mono">${tot?.value != null ? "$" + Math.round(tot.value).toLocaleString("en-US") : "—"}<span class="sub">${tot?.year ?? ""}</span></td>
+            <td class="mono">${totW?.value != null ? totW.value.toFixed(1) + "%" : "—"}<span class="sub">${totW?.year ?? ""}</span></td>
+            <td class="mono">${gov?.value != null ? "$" + Math.round(gov.value).toLocaleString("en-US") : "—"}<span class="sub">${gov?.year ?? ""}</span></td>
+            <td class="mono">${oopUsd != null ? "$" + oopUsd.toLocaleString("en-US") : "—"}<span class="sub">${oopPct?.value != null ? oopPct.value.toFixed(1) + "% spend" : ""}</span></td>
+            <td class="mono">${oopW?.value != null ? oopW.value.toFixed(2) + "%" : "—"}<span class="sub">${oopW?.year ?? ""}</span></td>
+            <td class="mono">${wage?.value != null ? "$" + Math.round(wage.value).toLocaleString("en-US") : "—"}<span class="sub">${wage?.year ?? ""}</span></td>
+            <td class="left">${sha(rec.d)}</td>
+          </tr>`;
+        }).join("");
+
+        const planRep = reports.find(r => r.slug === "us-concrete-plan");
+        if (planRep) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = planRep.html;
+          const ol = tmp.querySelector("ol.evidence");
+          if (ol) {
+            document.getElementById("ev-count").textContent = String(ol.children.length);
+            document.getElementById("ev-body").appendChild(ol);
+          }
+        }
+      } catch (err) {
+        document.getElementById("plan-11-tbody").innerHTML = `<tr><td colspan="8" class="left">Could not load bundle data: ${esc(err.message)}</td></tr>`;
+      }
+    })();
+  </script>
+</body>
+</html>

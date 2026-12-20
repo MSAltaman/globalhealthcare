@@ -350,6 +350,7 @@ def search_atlas(db_path: Path, query: str, limit: int = 8) -> dict[str, Any]:
         placeholders = ",".join("?" for _ in target_countries)
         key_ids = (
             "SH.XPD.CHEX.PP.CD", "SH.XPD.OOPC.CH.ZS", "OECD_COVERAGE",
+            "GOV_HEALTH_PC", "OECD_AVG_WAGE", "TOTAL_HEALTH_PCT_AVG_WAGE", "OOP_PCT_AVG_WAGE",
             "OECD_TREATABLE_MORT", "OECD_PREVENTABLE_MORT", "SP.DYN.LE00.IN",
             "NCD_BMI_30A", "M_Est_smk_curr_std", "WHOSIS_000002",
             "ESTAT_UNMET_ANY_Q1", "ESTAT_UNMET_ANY_Q5",

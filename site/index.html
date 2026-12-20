@@ -1040,10 +1040,137 @@ async function renderResearch(index, slug) {
     <section class="ro-tracka">
       <div><p class="eyebrow on-light">Track A</p><h3>The ideal system, part by part</h3>
         <p>The other track asks what the best system looks like without starting from the US. It fills in as each part is scored.</p></div>
-      <a class="button primary" href="#blueprint">See the ideal system →</a>
+      <a class="button primary" href="#plan">See the Concrete US Plan →</a> <a class="button" href="#blueprint">See the ideal system →</a>
     </section>
     ${others.length ? `<section style="display:grid;gap:.8rem"><h3 style="font-size:1.3rem">Other reviews</h3><div class="research-list">${others.map(x => `<a class="research-card" href="#research-${esc(x.slug)}"><span class="label">${esc(x.label)} · ${esc(x.date)}</span><strong>${esc(x.title)}</strong><span>${esc(x.summary)}</span></a>`).join("")}</div></section>` : ""}
   </article>`;
+}
+
+const PLAN_PEERS = ["USA", "CHE", "DEU", "NLD", "SWE", "AUS", "CAN", "FRA", "GBR", "ITA", "ESP"];
+const MODEL_NAMES = {
+  social_health_insurance: "Social health insurance",
+  national_health_service: "National health service",
+  mixed: "Mixed public–private",
+  single_payer_insurance: "Single-payer insurance",
+  regulated_private_insurance: "Regulated private insurance",
+};
+
+function attachReportEnhancements(body) {
+  const evH = [...body.querySelectorAll("h2")].find(h => /^evidence$/i.test(h.textContent.trim()));
+  const evList = body.querySelector("ol.evidence");
+  if (evH && evList) {
+    const det = document.createElement("details");
+    det.className = "ro-evidence";
+    det.innerHTML = `<summary>Evidence: ${evList.children.length} verified claims, each with its source</summary>`;
+    evH.replaceWith(det); det.appendChild(evList);
+  }
+  body.querySelectorAll("table").forEach(tb => { const w = document.createElement("div"); w.className = "ro-table"; tb.replaceWith(w); w.appendChild(tb); });
+  const items = evList ? [...evList.children] : [];
+  let pop = document.getElementById("ro-pop");
+  if (!pop) { pop = document.createElement("div"); pop.id = "ro-pop"; pop.className = "ro-pop"; pop.setAttribute("role", "tooltip"); document.body.appendChild(pop); }
+  const hide = () => { pop.style.display = "none"; };
+  body.querySelectorAll("sup.cite a").forEach(a => {
+    const li = items[parseInt(a.textContent, 10) - 1];
+    if (!li) return;
+    const show = () => {
+      pop.innerHTML = `<span class="ro-pop-n">Evidence ${esc(a.textContent)}</span>${li.innerHTML}`;
+      pop.style.display = "block";
+      const b = a.getBoundingClientRect(), w = Math.min(380, innerWidth - 24);
+      pop.style.width = w + "px";
+      pop.style.left = Math.max(12, Math.min(b.left + scrollX - w / 2, scrollX + innerWidth - w - 12)) + "px";
+      pop.style.top = (b.bottom + scrollY + 8) + "px";
+    };
+    a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
+    a.addEventListener("mouseleave", hide); a.addEventListener("blur", hide);
+  });
+}
+
+async function renderPlan(index) {
+  const view = document.getElementById("view");
+  const [reports, inds] = await Promise.all([
+    getJSON("data/research.json"),
+    Promise.all(PLAN_PEERS.map(iso => getJSON(`data/indicators/${iso}.json`).catch(() => null))),
+  ]);
+  const byIso = Object.fromEntries(index.map(r => [r.iso3, r]));
+  const counts = {};
+  for (const r of index) counts[r.model_type] = (counts[r.model_type] || 0) + 1;
+  const modelCards = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+    `<div class="ro-fig"><b>${n} of ${index.length}</b><span>${esc(MODEL_NAMES[k] || k)}</span></div>`
+  ).join("");
+
+  const indMap = Object.fromEntries(inds.filter(Boolean).map(d => [d.iso3, { d, by: Object.fromEntries(d.indicators.map(i => [i.id, i])) }]));
+  const shaNote = d => {
+    const f = d?.financing_revenue;
+    if (!f?.segments) return `<span style="color:var(--muted)">Not reported in OECD SHA</span>`;
+    const tot = f.total_pct_gdp || 1;
+    const g = ids => f.segments.filter(s => ids.includes(s.id)).reduce((n, s) => n + s.pct_gdp, 0);
+    const taxes = g(["taxes"]), pay = g(["payroll_employer", "payroll_worker", "payroll_other"]),
+          mand = g(["mandated_employer", "mandated_individual"]), vol = g(["voluntary"]), oop = g(["households", "private_unsplit"]);
+    const parts = [];
+    if (taxes >= 0.05) parts.push(`${taxes.toFixed(1)}% tax`);
+    if (pay >= 0.05) parts.push(`${pay.toFixed(1)}% payroll`);
+    if (mand >= 0.05) parts.push(`${mand.toFixed(1)}% mand. priv.`);
+    if (vol >= 0.05) parts.push(`${vol.toFixed(1)}% vol.`);
+    if (oop >= 0.05) parts.push(`${oop.toFixed(1)}% OOP`);
+    return `${parts.join(" · ")} <span class="yr">${tot.toFixed(1)}% GDP (${f.year})</span>`;
+  };
+
+  const rows = PLAN_PEERS.map(iso => {
+    const meta = byIso[iso] || { name: iso, model_type: "" };
+    const rec = indMap[iso];
+    const by = rec?.by || {};
+    const tot = by["SH.XPD.CHEX.PP.CD"], gov = by["GOV_HEALTH_PC"], oopPct = by["SH.XPD.OOPC.CH.ZS"],
+          wage = by["OECD_AVG_WAGE"], totW = by["TOTAL_HEALTH_PCT_AVG_WAGE"], oopW = by["OOP_PCT_AVG_WAGE"];
+    const oopUsd = tot?.value != null && oopPct?.value != null ? Math.round(tot.value * oopPct.value / 100) : null;
+    return `<tr class="${iso === "USA" ? "is-us" : ""}">
+      <td><a href="#${iso.toLowerCase()}">${esc(meta.name)}</a><span class="yr">${esc(MODEL_NAMES[meta.model_type] || meta.model_type)}</span></td>
+      <td class="mono">${tot?.value != null ? "$" + Math.round(tot.value).toLocaleString("en-US") : "—"}<span class="yr">${tot?.year ?? ""}</span></td>
+      <td class="mono">${totW?.value != null ? totW.value.toFixed(1) + "%" : "—"}<span class="yr">${totW?.year ?? ""}</span></td>
+      <td class="mono">${gov?.value != null ? "$" + Math.round(gov.value).toLocaleString("en-US") : "—"}<span class="yr">${gov?.year ?? ""}</span></td>
+      <td class="mono">${oopUsd != null ? "$" + oopUsd.toLocaleString("en-US") : "—"}<span class="yr">${oopPct?.value != null ? oopPct.value.toFixed(1) + "% spend" : ""}</span></td>
+      <td class="mono">${oopW?.value != null ? oopW.value.toFixed(2) + "%" : "—"}<span class="yr">${oopW?.year ?? ""}</span></td>
+      <td class="mono">${wage?.value != null ? "$" + Math.round(wage.value).toLocaleString("en-US") : "—"}<span class="yr">${wage?.year ?? ""}</span></td>
+      <td style="text-align:left;font-size:.8rem">${shaNote(rec?.d)}</td>
+    </tr>`;
+  }).join("");
+
+  const planReport = reports.find(r => r.slug === "us-concrete-plan");
+  view.innerHTML = `<article style="display:grid;gap:2.25rem">
+    <div class="country-head">
+      <span class="label">US Blueprint · Concrete Policy Synthesis</span>
+      <h2>A Concrete US Healthcare-for-All Plan</h2>
+      <div class="model">Pre-paid universal coverage built on all-payer hospital viability (120%–140% of Medicare), vertical insurer/PBM separation, all-payer drug negotiation, upfront clinician capacity, and direct intersections with Mark Cuban's 10Plan and Cost Plus model.</div>
+      <div class="hero-proof" style="margin-top:18px;padding-top:16px">
+        <div><b>100%</b><span>resident pool (vs. 46M carve-out)</span></div>
+        <div><b>120–140%</b><span>Medicare hospital viability floor</span></div>
+        <div><b>Pre-paid</b><span>$0 visit bills; never labeled "free"</span></div>
+        <div><b>4 equity</b><span>citizens · clinicians · firms · govt</span></div>
+      </div>
+    </div>
+
+    <section style="display:grid;gap:.9rem">
+      <div class="section-intro"><p class="eyebrow on-light">Myth check across 55 countries</p><h2>What universal coverage actually requires</h2>
+        <p>Auditing all ${index.length} Atlas country profiles shows single-payer government insurance is only one option (4 of 55). Nearly all universal systems preserve non-government hospitals, private supplementary/primary funds, and bounded out-of-pocket cost-sharing.</p></div>
+      <div class="ro-figs">${modelCards}</div>
+    </section>
+
+    <section style="display:grid;gap:.75rem">
+      <div class="section-intro"><p class="eyebrow on-light">11-country concrete cost &amp; wage comparison</p><h2>US vs. 10 major peer systems (USD PPP &amp; % of average wage)</h2>
+        <p>Every figure comes from World Bank/WHO health spending series, OECD Health Statistics (SHA revenues), and OECD 2025 average annual full-time wages (PPP). Because national general-tax incidence varies by household deductions and subsidies, single-earner vs. family-of-4 effective tax rates require microsimulation and are flagged rather than extrapolated.</p></div>
+      <div class="rank-table"><table>
+        <thead><tr><th>Country &amp; Model</th><th>Total / person</th><th>Total / avg wage</th><th>Gov / compul.</th><th>OOP / person</th><th>OOP / avg wage</th><th>OECD avg wage</th><th style="text-align:left">OECD SHA financing mix (% GDP)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <p class="caption">Note: OOP / avg wage and Total / avg wage divide per-person health spending (2023–2024 PPP) by OECD average full-time wage (2025 PPP) as a standardized income denominator. Voluntary private supplemental spending appears in the SHA mix column when reported.</p>
+    </section>
+
+    ${planReport ? `<section class="research" style="display:grid;gap:1rem">
+      <div class="section-intro"><p class="eyebrow on-light">Concrete US architecture</p><h2>Six pillars, Mark Cuban intersections, and phased rollout</h2></div>
+      <div class="research-body" id="plan-report-body">${planReport.html}</div>
+    </section>` : ""}
+  </article>`;
+  const body = document.getElementById("plan-report-body");
+  if (body) attachReportEnhancements(body);
 }
 
 // One report: a section menu that follows the reading position, the key figures first, citations
@@ -1947,6 +2074,7 @@ const STORY = [
   { id: "BLUEPRINT", hash: "blueprint", label: "The ideal system", blurb: "The thirteen parts of a health system, what the atlas measures for each, and how far the evidence has got." },
   { id: "RANKING", hash: "ranking", label: "Where the US stands", menu: "US today", blurb: "Every country scored from official statistics on coverage, financial protection and health outcomes." },
   { id: "RESEARCH", hash: "research", label: "How the US could get there", menu: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
+  { id: "PLAN", hash: "plan", label: "Concrete US plan", menu: "US plan", blurb: "A unified pre-paid US blueprint, 11-country wage comparison, and Mark Cuban 10Plan intersections." },
   { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
   { id: "SPENDING", hash: "spending", label: "Where the money goes", group: "Evidence", blurb: "Hospitals, doctors, pharmacies, nursing homes and administration: what each receives, and where the extra US dollars go." },
   { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
@@ -2227,6 +2355,7 @@ const PAGES = {
   BLUEPRINT: () => renderBlueprint(),
   RANKING: index => renderRanking(index),
   RESEARCH: (index, h) => renderResearch(index, h.slice(9)),
+  PLAN: index => renderPlan(index),
   FINANCING: index => renderFinancing(index),
   SPENDING: index => renderSpending(index),
   GROWTH: index => renderGrowth(index),

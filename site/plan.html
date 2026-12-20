@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Concrete US Healthcare-for-All Plan · Global Healthcare Atlas</title>
-  <meta name="description" content="A unified, pre-paid US healthcare plan built from 55 verified country systems, 11-country wage comparisons, all-payer hospital viability, vertical PBM/insurer separation, and Mark Cuban 10Plan intersections." />
+  <meta name="description" content="Complete policy blueprint for a unified, pre-paid US healthcare system: fiscal ledger, 11-country wage comparison, 120-140% Medicare hospital viability, PBM/insurer separation, Mark Cuban 10Plan comparison, and 6-year transition plan." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -38,52 +38,67 @@
     .hero { background: radial-gradient(ellipse at 88% 0, #193e66, transparent 70%), var(--navy); color: #fff; padding: 44px max(24px, calc((100% - 1100px) / 2)) 38px; }
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8cbdf9; margin: 0 0 10px; }
     .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 14px; max-width: 820px; }
-    .hero p.lead { font-size: 17px; color: #c7dbf2; max-width: 780px; margin: 0 0 22px; line-height: 1.55; }
+    .hero p.lead { font-size: 17px; color: #c7dbf2; max-width: 820px; margin: 0 0 22px; line-height: 1.55; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .hero-actions .btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.24); color: #fff; }
     .hero-actions .btn.primary { background: #2977e6; border-color: #5ca2ff; }
     .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
     .metric b { display: block; font: 700 22px var(--mono); color: #fff; }
     .metric span { font-size: 12.5px; color: #b7cde7; }
-    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 40px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 42px; }
     section.card-sec { display: grid; gap: 14px; }
     .sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); letter-spacing: -.02em; margin: 4px 0 6px; color: var(--ink); }
-    .sec-head p { margin: 0; color: var(--muted); max-width: 780px; }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 860px; }
     .eyebrow.dark { color: var(--accent); margin-bottom: 2px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
     .box h3 { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
     .box p, .box li { margin: 0; font-size: 14px; color: #2b425d; }
-    .box ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+    .box p + p { margin-top: 8px; }
+    .box ul, .box ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 7px; }
     .pill { display: inline-block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--accent); margin-bottom: 8px; }
     .pill.cuban { background: #fff4de; color: var(--warn); }
-    .pill.warn { background: #fceae7; color: var(--bad); }
     .pill.good { background: #e1f4ea; color: var(--good); }
     .myth-bar { display: flex; flex-wrap: wrap; gap: 10px; }
     .myth-stat { flex: 1 1 170px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
     .myth-stat b { display: block; font: 700 20px var(--mono); color: var(--ink); }
     .myth-stat span { font-size: 12.5px; color: var(--muted); }
     .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 740px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
     th:first-child, td:first-child, th.left, td.left { text-align: left; }
     thead th { background: var(--chip); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
     tr.is-us td { background: #eef4fc; font-weight: 600; }
+    tr.total-row td { background: var(--chip); font-weight: 700; border-top: 2px solid var(--rule); }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
     .caption { font-size: 12.5px; color: var(--muted); margin: 0; }
     .phase { border-left: 3px solid var(--accent); }
-    .ev-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; }
-    .ev-box summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-    .ev-box ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 13px; color: #2d445f; }
+    .toc-bar { display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; font-size: 13px; }
+    .toc-bar a { padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--ink); font-weight: 500; }
+    .toc-bar a:hover { background: #dde9f7; text-decoration: none; }
+    .ev-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 20px; }
+    .ev-box summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 15px; }
+    .ev-box ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; font-size: 13px; color: #2d445f; }
+    .ev-box .ev-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
     footer { background: #06101f; color: #bfd1e8; font-size: 12.5px; padding: 26px max(24px, calc((100% - 1100px) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: #9fc4f2; }
+    @page { margin: 0.55in 0.6in; }
     @media print {
-      .topbar, .hero-actions, .no-print { display: none !important; }
-      body { background: #fff; font-size: 11pt; }
-      .hero { background: #071426 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px 24px; }
-      .box, .tbl-wrap { break-inside: avoid; }
+      .topbar, .hero-actions, .toc-bar, .no-print { display: none !important; }
+      body { background: #fff; font-size: 10pt; line-height: 1.5; color: #111; }
+      .hero { background: #071426 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 24px; }
+      main { padding: 18px 0 24px; gap: 22px; max-width: 100%; }
+      .tbl-wrap { overflow: visible; border: 1px solid #cbd5e1; }
+      table { min-width: 0; font-size: 9pt; }
+      thead { display: table-header-group; }
+      tr, .box { break-inside: avoid; }
+      .grid-2, .grid-3 { gap: 10px; }
+      .box { padding: 12px 14px; border: 1px solid #cbd5e1; }
+      .ev-box { border: 1px solid #cbd5e1; padding: 12px 14px; }
+      footer { background: #fff; color: #333; border-top: 1px solid #cbd5e1; padding: 12px 0; }
+      footer a { color: #1d63c6; }
     }
   </style>
 </head>
@@ -100,43 +115,54 @@
   </header>
 
   <section class="hero">
-    <p class="eyebrow">Policy Blueprint · Global Healthcare Atlas</p>
+    <p class="eyebrow">Policy Whitepaper · Global Healthcare Atlas</p>
     <h1>A Concrete, Pre-Paid Healthcare-for-All Plan for the United States</h1>
-    <p class="lead">Nothing in healthcare is "free." Universal systems replace fragmented premiums, medical debt, and administrative bloat with predictable, <strong>pre-paid</strong> pooled funding. Built from 55 verified national systems, 10 US Track B investigations, and explicit intersections with <strong>Mark Cuban's 10Plan and Cost Plus model</strong>.</p>
+    <p class="lead">Nothing in healthcare is "free." Universal systems replace fragmented premiums, medical debt, and billing bureaucracy with predictable, <strong>pre-paid</strong> pooled funding. This document lays out the exact mechanics, dollar-for-dollar financing ledger, statutory rate bands, four-stakeholder equity protections, Mark Cuban <code>10Plan</code> &amp; Cost Plus intersections, and six-year legislative rollout backed by verified primary evidence.</p>
     <div class="hero-actions no-print">
-      <button class="btn primary" type="button" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn primary" id="print-pdf-btn" type="button">Print / Save Full PDF</button>
       <button class="btn" id="copy-link" type="button">Copy Share Link</button>
-      <a class="btn" href="index.html#research">Read All 10 Track B Reports →</a>
+      <a class="btn" href="index.html#research">Track B Research Archive →</a>
     </div>
     <div class="metrics">
-      <div class="metric"><b>100% Pool</b><span>Every US resident covered continuously (vs. 46M carve-out)</span></div>
+      <div class="metric"><b>100% Pool</b><span>Universal resident coverage replacing the 8.2% uninsured gap &amp; coverage churn</span></div>
       <div class="metric"><b>120%–140%</b><span>All-payer Medicare hospital viability floor + rural global budgets</span></div>
-      <div class="metric"><b>$0 Visit Bills</b><span>Pre-paid upfront through payroll/taxes for essential medical care</span></div>
-      <div class="metric"><b>4-Way Equity</b><span>Citizens · Clinicians &amp; Hospitals · Employers · Government</span></div>
+      <div class="metric"><b>$0 Visit Bills</b><span>Pre-paid upfront through payroll/taxes for essential care (never labeled "free")</span></div>
+      <div class="metric"><b>$5.3T Envelope</b><span>Frees $0.5T–$0.9T/yr from admin, commercial markups &amp; drug prices</span></div>
     </div>
   </section>
 
   <main>
-    <section class="card-sec">
+    <nav class="toc-bar no-print" aria-label="Document sections">
+      <a href="#sec-myths">1. 55-Country Myth Audit</a>
+      <a href="#sec-11countries">2. 11-Country Comparison</a>
+      <a href="#sec-ledger">3. Fiscal &amp; Cost Ledger</a>
+      <a href="#sec-pillars">4. Detailed Six-Pillar Plan</a>
+      <a href="#sec-cuban">5. Mark Cuban 10Plan Comparison</a>
+      <a href="#sec-equity">6. Four-Stakeholder Deal</a>
+      <a href="#sec-rollout">7. Years 1–6 Rollout</a>
+      <a href="#sec-evidence">8. Verified Evidence</a>
+    </nav>
+
+    <section class="card-sec" id="sec-myths">
       <div class="sec-head">
         <p class="eyebrow dark">1 · Baseline Reality &amp; 55-Country Myth Audit</p>
         <h2>What universal coverage actually requires</h2>
-        <p>US health spending reached <strong>$5.3 trillion</strong> (18.0% of GDP, +7.2% growth in 2024), while private business outlays hit <strong>$967.4B</strong> (+5.6%) and 8.2% of residents remained uninsured. Auditing all <span id="plan-country-count">55</span> verified Atlas countries disproves the four most common assumptions about universal healthcare:</p>
+        <p>In 2024, US healthcare spending reached <strong>$5.3 trillion</strong> (18.0% of GDP, +7.2% annual growth), hospital outlays rose 8.9% to <strong>$1.6 trillion</strong>, private business outlays hit <strong>$967.4 billion</strong> (+5.6%), and <strong>8.2%</strong> of the population remained uninsured even with 84.3 million Medicaid enrollees. Auditing all <span id="plan-country-count">55</span> verified Atlas countries isolates what universal systems truly share—and disproves four persistent US myths:</p>
       </div>
       <div class="myth-bar" id="myth-model-counts"></div>
       <div class="grid-2">
-        <div class="box"><span class="pill">Myth 1 · Payer Structure</span><h3>Universal care does NOT require single-payer</h3><p>Only 4 of 55 profiled systems use single-payer government insurance (e.g., Canada). Thirty-six run multi-payer social health insurance (21, such as Germany) or national health services (15, such as UK, Sweden, Italy, Spain), 13 use mixed models (France, Australia), and 2 use regulated private insurers (Netherlands, Switzerland).</p></div>
-        <div class="box"><span class="pill">Myth 2 · Cost Sharing</span><h3>Universal care is pre-paid, rarely zero out-of-pocket</h3><p>Across the 10 major Western peers below, direct out-of-pocket spending ranges from <strong>9.2%</strong> (France) to <strong>22.3%</strong> (Italy) of total health spend—paired with income-based exemptions and hard annual OOP caps that prevent medical bankruptcy.</p></div>
-        <div class="box"><span class="pill">Myth 3 · Private Insurance</span><h3>Almost nobody bans private insurance</h3><p>Private insurers serve as the primary regulated plans in Switzerland and the Netherlands, cover ~96% of French residents for complementary cost-sharing, and offer supplementary or duplicative fast-track options in Australia, the UK, Canada, and Germany.</p></div>
-        <div class="box"><span class="pill">Myth 4 · Hospitals &amp; Doctors</span><h3>Private hospitals and independent doctors thrive</h3><p>Most universal systems pay private nonprofit, for-profit, and public hospitals alike through one all-payer DRG tariff or global budget, while preserving independent physician practices alongside salaried hospital teams.</p></div>
+        <div class="box"><span class="pill">Myth 1 · Payer Structure</span><h3>Universal care does NOT require single-payer</h3><p>Only 4 of 55 profiled systems run single-payer government insurance (such as Canada and Taiwan). The majority use multi-payer social health insurance funds (21 countries, led by Germany and Japan) or national health services (15, led by the UK, Sweden, Italy, and Spain); 13 use mixed public–private structures (France, Australia), and 2 (Switzerland, Netherlands) run regulated private insurers.</p></div>
+        <div class="box"><span class="pill">Myth 2 · Cost Sharing</span><h3>Universal care is pre-paid, rarely zero out-of-pocket</h3><p>Direct out-of-pocket spending ranges from <strong>9.2%</strong> (France) to <strong>22.3%</strong> (Italy) across major universal peers. What stops medical bankruptcy is not zero coinsurance on everything—it is comprehensive core benefit baskets paired with income-scaled exemptions and hard annual OOP ceilings (e.g., 1%–2% of income in Germany; fixed caps in Sweden and the Netherlands).</p></div>
+        <div class="box"><span class="pill">Myth 3 · Private Insurance</span><h3>Almost nobody bans private insurance</h3><p>Regulated private insurers provide the core statutory basket in Switzerland and the Netherlands; cover roughly 96% of residents in France for complementary copays; and sell supplementary or fast-track duplicative coverage in Australia, the UK, Canada, Germany, and Spain.</p></div>
+        <div class="box"><span class="pill">Myth 4 · Hospitals &amp; Doctors</span><h3>Private hospitals and independent doctors operate widely</h3><p>Universal countries do not nationalize every clinic or put all doctors on civil-service payrolls. Germany, France, Switzerland, the Netherlands, and Australia pay public, nonprofit, and for-profit hospitals through shared DRG tariffs or negotiated regional budgets while preserving independent outpatient physicians.</p></div>
       </div>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-11countries">
       <div class="sec-head">
-        <p class="eyebrow dark">2 · 11-Country Cost &amp; Wage Burden Comparison</p>
-        <h2>US vs. 10 major universal systems (USD PPP &amp; % of average wage)</h2>
-        <p>Live indicators pulled from World Bank / WHO GHED, OECD System of Health Accounts (SHA revenues), and OECD 2025 average annual full-time wages (PPP). Because general-tax incidence varies by household deductions and subsidies, progressive single-earner vs. family-of-4 tax modeling is flagged separately rather than estimated without schedules.</p>
+        <p class="eyebrow dark">2 · 11-Country Cost, Wage Burden &amp; Financing Comparison</p>
+        <h2>US vs. 10 major peer systems (USD PPP &amp; % of average wage)</h2>
+        <p>Comparable per-capita figures pulled directly from World Bank / WHO Global Health Expenditure Database, OECD Health Statistics (System of Health Accounts), and OECD 2025 average annual full-time wages (PPP). Because progressive income-tax brackets, household exemptions, and family subsidies differ by household composition, single-earner vs. family-of-4 tax incidence requires national tax microsimulation and is explicitly flagged rather than guessed from macro aggregates.</p>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -155,88 +181,194 @@
           <tbody id="plan-11-tbody"><tr><td colspan="8" class="left">Loading verified indicators…</td></tr></tbody>
         </table>
       </div>
-      <p class="caption">Note: <em>Total / avg wage</em> and <em>OOP / avg wage</em> divide latest per-person health spend (2023–2024 PPP) by OECD 2025 average full-time wage (PPP). Voluntary supplemental insurance appears in the OECD SHA mix where reported; France and Italy do not report the SHA revenue split in the automated OECD feed and are documented in their country profiles.</p>
+      <p class="caption">Methodological note: <em>Total / avg wage</em> and <em>OOP / avg wage</em> divide latest per-person health spending (2023–2024 PPP) by OECD 2025 average full-time wage (PPP) as a standardized denominator. Mandatory statutory spending (tax + payroll + regulated private premiums) sits in the OECD SHA mix alongside voluntary supplemental premiums; France and Italy do not report the automated SHA revenue table in OECD SDMX and are covered qualitatively in their country profiles.</p>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-ledger">
       <div class="sec-head">
-        <p class="eyebrow dark">3 · The Concrete US Plan</p>
-        <h2>Six enforceable policy pillars</h2>
-        <p>What the US must change to cover 100% of residents pre-paid while holding total spending near or below today's $5.3T trajectory without underpaying clinicians or rural hospitals.</p>
+        <p class="eyebrow dark">3 · Dollar-for-Dollar US Cost &amp; Financing Ledger</p>
+        <h2>Can pre-paid coverage with $0 essential visit bills fit inside today's spending?</h2>
+        <p>Track B1, B3, B4, B5, and B6 establish that eliminating visit bills alone without cutting facility prices, brand drug markups, and billing overhead would push total US outlays upward. Pairing pre-paid coverage with supply-side price discipline keeps total spending neutral to net negative inside the current $5.3 trillion footprint:</p>
       </div>
-      <div class="grid-3">
-        <div class="box"><span class="pill">Pillar 1</span><h3>100% Unified Pre-Paid Core</h3><p>Replace coverage churn (8.2% uninsured, 84.3M Medicaid redetermination swings) with automatic continuous coverage for core medical care and $0 point-of-care visit bills funded upfront, while keeping optional supplementary private insurance.</p></div>
-        <div class="box"><span class="pill">Pillar 2</span><h3>120%–140% All-Payer Hospital Floor</h3><p>Traditional Medicare leaves hospitals at a -12.1% margin while private plans average 254% of Medicare. Set one all-payer schedule anchored at 120%–140% of Medicare (backed by Oregon 200% &amp; 140% reference-pricing evidence) plus global budgets for rural clinics.</p></div>
-        <div class="box"><span class="pill">Pillar 3</span><h3>Break Up Insurer–PBM Self-Dealing</h3><p>Mandate structural separation or strict arm's-length pricing between insurers, PBMs, clinics, and pharmacies (addressing $168.0B Optum affiliate transfers, $7.2B Caremark/Health Services, $7.2B Evernorth, and 14% Medicare Advantage coding inflation).</p></div>
-        <div class="box"><span class="pill">Pillar 4</span><h3>All-Payer Drug Price Negotiation</h3><p>Extend Medicare drug negotiation (saving 22%–44% net on initial Part D cohorts) to every US payer with transparent generic pass-through pricing, cutting net brand-name originator prices down from 308% of OECD peers.</p></div>
-        <div class="box"><span class="pill">Pillar 5</span><h3>Predictable Pre-Paid Financing</h3><p>Consolidate $967.4B in volatile business outlays and the $295.7B employer tax exclusion into a transparent employer + progressive payroll contribution (building on Medicare's 1.45% + 1.45% tax base with full wage pass-through).</p></div>
-        <div class="box"><span class="pill">Pillar 6</span><h3>Workforce Capacity First</h3><p>Because universal coverage lifts outpatient visit probability ~35%, fund GME residency seats first to absorb the 9,541 qualified medical graduates left unmatched in 2025, deploy ambient AI documentation (10%–30% less charting), and phase in dental ($189.2B) &amp; LTC.</p></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Ledger Line Item</th>
+              <th class="left">Annual Magnitude (Verified Source Basis)</th>
+              <th class="left">Operational Mechanism in This Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Current US Baseline (2024 CMS NHE)</strong></td>
+              <td class="left"><strong>$5.3T total</strong> (18.0% of GDP): Federal govt 31% ($1.7T), Households 28% ($1.5T), Private business 18% ($967.4B), State/local 16% ($859.7B); plus $295.7B (2026) employer-exclusion tax subsidy.</td>
+              <td class="left">Consolidates fragmented public subsidies and private premiums into a transparent pre-paid revenue pool while protecting total clinical care dollars.</td>
+            </tr>
+            <tr>
+              <td><strong>OOP Cost Shift (Zero Essential Visit Bills)</strong></td>
+              <td class="left"><strong>$0.43T–$0.56T shifted</strong> (not new spending—moves household OOP bills onto pooled financing).</td>
+              <td class="left">Eliminates deductibles, surprise coinsurance, and billing collections for primary, preventive, inpatient, and essential specialist services.</td>
+            </tr>
+            <tr>
+              <td><strong>Demand Lift from Universal Access</strong></td>
+              <td class="left"><strong>+$0.27T–$0.80T utilization lift</strong> (Oregon Medicaid lottery measured +35% outpatient visit, +30% hospital admission, +15% Rx probability).</td>
+              <td class="left">Absorbed safely only by expanding residency capacity upfront (Pillar 6) before dropping point-of-care barriers.</td>
+            </tr>
+            <tr>
+              <td><strong>Savings Lever A: Billing &amp; Admin</strong></td>
+              <td class="left">Insurer (~15%) + provider (~15%) admin drive <strong>~30% of US excess spend</strong> over peers ($1,055/person vs. $193 OECD avg; 25.5% median US hospital admin cost vs. &lt;2%–3.5% in Taiwan/Canada/France/Germany/UK).</td>
+              <td class="left">One unified national fee schedule, standard electronic claims portal, uniform risk adjustment, and ambient AI charting (-10% to -30% documentation time).</td>
+            </tr>
+            <tr>
+              <td><strong>Savings Lever B: Hospital &amp; Drug Prices</strong></td>
+              <td class="left">Commercial payers pay <strong>254% of Medicare</strong> inpatient / <strong>279%</strong> outpatient; US brand drugs average <strong>308%</strong> of OECD peers net of rebates (422% gross).</td>
+              <td class="left">All-payer <strong>120%–140% Medicare floor</strong> (Oregon 200% cap caused no financial harm; 140% reference pricing saved $417M) + all-payer IRA-style negotiation (22%–44% net cuts).</td>
+            </tr>
+            <tr class="total-row">
+              <td><strong>Total Offset &amp; Net Range</strong></td>
+              <td class="left"><strong>$0.50T–$0.90T/yr verified savings potential</strong> → Net impact <strong>-$0.6T savings to +$0.3T</strong> on $5.3T (aligns with CBO 2030 range: -$0.7T to +$0.3T; Oregon Milliman net $77.7B vs. $78.3B status quo).</td>
+              <td class="left">Requires coupling all-payer hospital price bands and drug negotiation directly with pre-paid enrollment—never uncoupled expansion.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-pillars">
       <div class="sec-head">
-        <p class="eyebrow dark">4 · Mark Cuban Intersections &amp; Upgrades</p>
-        <h2>How our plan aligns with—and builds beyond—the 10Plan &amp; Cost Plus model</h2>
+        <p class="eyebrow dark">4 · Detailed Six-Pillar Operational Architecture</p>
+        <h2>Exact statutory rules and market reforms</h2>
+        <p>Every pillar below turns Track B evidence into enforceable operational policy across coverage, provider payment, market structure, financing, and workforce capacity.</p>
       </div>
       <div class="grid-2">
         <div class="box">
-          <span class="pill cuban">Direct Intersections with Mark Cuban</span>
-          <h3>Where we completely agree</h3>
-          <ul>
-            <li><strong>Medicare-benchmarked transparent pricing:</strong> Rejects opaque commercial hospital markups (254% of Medicare) in favor of open, standardized Medicare-linked fee schedules.</li>
-            <li><strong>Eliminating PBM spread &amp; affiliate markups:</strong> Adopts Cost Plus transparency and bans rebate games, spread pricing, and insurer-owned middleman self-dealing.</li>
-            <li><strong>Hard income-linked catastrophic cap:</strong> Protects every household from medical bankruptcy regardless of illness severity (matching 10Plan's 10% family-income cap philosophy).</li>
-          </ul>
+          <span class="pill">Pillar 1 · Universal Pre-Paid Core</span>
+          <h3>Automatic 100% resident pool with supplementary private options</h3>
+          <p><strong>Design:</strong> Every legal US resident is enrolled automatically at birth or residency verification in a standardized core benefit basket covering primary care, preventive screening, inpatient/outpatient hospital care, emergency services, mental health, maternity, and prescription drugs with <strong>$0 visit bills</strong> for essential services.</p>
+          <p><strong>Role of private insurers:</strong> Mirrors European multi-payer practice rather than banning private firms. Private insurers either administer regulated regional plans under identical prices, benefits, and risk adjustment, or offer strictly optional supplementary coverage (dental, private hospital rooms, supplemental amenities) without fragmented claims rules.</p>
         </div>
         <div class="box">
-          <span class="pill">Why Our Plan Goes Further</span>
-          <h3>Three structural upgrades over the 46M carve-out</h3>
-          <ul>
-            <li><strong>100% resident pool vs. 46M carve-out:</strong> Leaving ERISA employers (67% of employer-insured workers), Medicare, and Medicaid fragmented sacrifices the ~30% of excess US spend lost to multi-payer billing overhead ($1,055/person vs. $193 peer avg).</li>
-            <li><strong>120%–140% floor vs. bare 100% Medicare:</strong> Pure 100% Medicare rates leave rural nonmicropolitan hospitals at fragile margins (~1.5% all-payer; -12.1% Medicare aggregate). Lifting the floor keeps nonprofit/rural facilities open.</li>
-            <li><strong>Upfront pre-paid pooling vs. medical debt deferral:</strong> RAND's 2021 10Plan evaluation noted previously uninsured patients face ~$487/yr new OOP bills under pay-when-sick debt deferral; upfront pre-paid pooling keeps preventive &amp; primary care barrier-free.</li>
-          </ul>
+          <span class="pill">Pillar 2 · All-Payer Provider Viability</span>
+          <h3>120%–140% Medicare floor + rural global hospital budgets</h3>
+          <p><strong>Why bare Medicare rates fail:</strong> Traditional Medicare yielded an aggregate <strong>-12.1%</strong> hospital margin in FY2024 (-1% even for MedPAC's relatively efficient cohort). Commercial insurers overcompensate by paying <strong>254%</strong> of Medicare on average, destabilizing rural hospitals (1.5% all-payer margin) and major nonprofit systems (0.3% margin).</p>
+          <p><strong>The fix:</strong> Compress the spread from both ends into an <strong>all-payer rate band at 120%–140% of Medicare</strong>—protecting efficient clinician and hospital finances—while giving rural nonmicropolitan hospitals fixed prospective global budgets (modeled on Maryland HSCRC All-Payer GBR) so low volume never forces emergency room or OB closures.</p>
+        </div>
+        <div class="box">
+          <span class="pill">Pillar 3 · Vertical Separation &amp; Anti-Gaming</span>
+          <h3>Break insurer–PBM–clinic self-dealing &amp; coding inflation</h3>
+          <p><strong>The bottleneck:</strong> In 2025, UnitedHealth's Optum reported <strong>$9.5B</strong> operating earnings ($168.0B from internal affiliated payers vs. $9.4B in UnitedHealthcare insurance), CVS Health Services + Pharmacy earned <strong>$13.2B</strong> against $2.9B in Aetna, and Cigna's Evernorth earned <strong>$7.2B</strong> against $4.2B in Cigna insurance—booked at internal "fair value" transfer prices eliminated on consolidation while Medicare Advantage risk scores inflated <strong>14%</strong> above fee-for-service via coding.</p>
+          <p><strong>The fix:</strong> Prohibit PBM spread pricing and affiliate steering, enforce structural separation (or public-utility audited transfer pricing and single medical-loss-ratio consolidation across affiliates), and replace insurer-driven diagnosis gaming with independent clinical severity auditing.</p>
+        </div>
+        <div class="box">
+          <span class="pill">Pillar 4 · All-Payer Drug Price Ceiling</span>
+          <h3>System-wide negotiation + transparent generic pass-through</h3>
+          <p><strong>The gap:</strong> Although unbranded generics account for 90% of US Rx volume at <strong>67%</strong> of peer prices, US brand-name originator prices average <strong>422%</strong> gross and <strong>308%</strong> net after PBM rebates compared to 33 OECD countries (385%–464% gross vs. UK, Germany, France, Japan). Early Medicare Part D negotiation cut net spending <strong>22%</strong> (2026 cohort) and <strong>44%</strong> ($12B, 2027 cohort).</p>
+          <p><strong>The fix:</strong> Extend Medicare-negotiated maximum fair prices to every US payer (eliminating commercial cost-shifting), tie single-source launch ceilings to international reference benchmarks after FDA approval, and enforce transparent acquisition-cost + flat dispensing-fee pricing for generics.</p>
+        </div>
+        <div class="box">
+          <span class="pill">Pillar 5 · Equitable Pre-Paid Financing</span>
+          <h3>Convert volatile premiums &amp; tax exclusions into transparent payroll/tax shares</h3>
+          <p><strong>Current incidence flaw:</strong> Employer-sponsored premiums are hidden wage deductions that cost US workers an estimated <strong>$125,340</strong> in cumulative lost earnings (1988–2019), while the federal employer-exclusion tax subsidy costs <strong>$295.7B/year</strong> ($3.8T over 2026–2035) disproportionately favoring high earners.</p>
+          <p><strong>The fix:</strong> Replace commercial premiums and the regressive tax exclusion with a dedicated, uncapped progressive payroll contribution split between employers and workers (expanding Medicare's existing 1.45% + 1.45% payroll rail) plus general-revenue progressive top-ups—preserving empirically documented wage pass-through (~103% in peer reviews) while capping corporate healthcare outlays.</p>
+        </div>
+        <div class="box">
+          <span class="pill">Pillar 6 · Supply &amp; Scope Sequencing</span>
+          <h3>Expand clinician seats before lifting visit demand; phase dental &amp; LTC</h3>
+          <p><strong>Preventing waitlists:</strong> In March 2025, 47,208 medical graduates competed for 37,667 first-year residency slots—stranding <strong>9,541 qualified doctors</strong> out of practice despite a coming demand surge (+35% outpatient visits under universal coverage). Congress's 2020 addition of 1,000 slots over 5 years covers roughly one-tenth of one year's unmatched pool.</p>
+          <p><strong>The fix:</strong> Fund immediate federal GME residency expansion prioritized for primary care and rural hospitals (alongside Australia-style rural clinical training), pair single-portal claims with ambient AI documentation (-10% to -30% charting time), and phase in dental ($189.2B, 80% private/OOP today) and long-term care ($219.9B nursing + $169.4B home health) with dedicated financing in Years 5–6.</p>
         </div>
       </div>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-cuban">
       <div class="sec-head">
-        <p class="eyebrow dark">5 · Four-Stakeholder Equity Deal</p>
-        <h2>No group carries an unfunded shock</h2>
+        <p class="eyebrow dark">5 · Mark Cuban Intersections &amp; Policy Upgrades</p>
+        <h2>Direct comparison: Atlas Concrete US Plan vs. Mark Cuban's <code>10Plan</code> &amp; Cost Plus</h2>
+        <p>Mark Cuban's proposals attack the same core US cost pathologies—chargemaster opacity, PBM spread pricing, and household medical bankruptcy. Below is the exact point-by-point comparison based on Track B evidence and the 2021 RAND Corporation microsimulation of the <code>10Plan</code> (Kapinos et al.):</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Design Dimension</th>
+              <th class="left">Mark Cuban <code>10Plan</code> + Cost Plus</th>
+              <th class="left">Atlas Concrete US Plan</th>
+              <th class="left">Verdict (Intersection vs. Upgrade)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Target Population</strong></td>
+              <td class="left"><strong>~46M–48M carve-out:</strong> Uninsured (~28M) + nongroup/ACA buyers (~20M) lacking Medicare, Medicaid, or employer plans.</td>
+              <td class="left"><strong>100% of US residents:</strong> Consolidates uninsured, ACA, Medicaid, Medicare, and ERISA employer pools under one rulebook.</td>
+              <td class="left"><strong>Upgrade:</strong> Leaves ERISA self-funded plans (67% of employer-insured workers) intact under 10Plan, forfeiting ~30% admin savings.</td>
+            </tr>
+            <tr>
+              <td><strong>Hospital &amp; Clinic Pricing</strong></td>
+              <td class="left">Transparent <strong>Medicare fee-for-service rates</strong> (`100%`) replacing secret commercial contracts.</td>
+              <td class="left"><strong>120%–140% Medicare all-payer floor</strong> + prospective global budgets for rural/safety-net hospitals.</td>
+              <td class="left"><strong>Intersection + Guardrail:</strong> Both eliminate 254% commercial markups; Atlas lifts rates from -12.1% Medicare loss to keep rural/nonprofit hospitals viable.</td>
+            </tr>
+            <tr>
+              <td><strong>PBMs &amp; Drug Pricing</strong></td>
+              <td class="left">Transparent acquisition-cost + flat markup pass-through; rejects PBM spread pricing and rebate walls.</td>
+              <td class="left">Structural insurer–PBM separation + Cost Plus generic transparency + all-payer IRA negotiation (22%–44% net cuts).</td>
+              <td class="left"><strong>Complete Alignment:</strong> Directly incorporates Mark Cuban's PBM/vertical separation and transparent cash pricing principles system-wide.</td>
+            </tr>
+            <tr>
+              <td><strong>Household Payment &amp; Cap</strong></td>
+              <td class="left">$0 monthly premiums; $25 visit copay + pay-at-care via 3% federal loan capped at <strong>10% of family income</strong> (forgiven at 15 yrs / age 65).</td>
+              <td class="left"><strong>Pre-paid upfront</strong> via progressive payroll/taxes; $0 essential visit bills; hard statutory protection on uncovered/supplemental care.</td>
+              <td class="left"><strong>Upgrade:</strong> RAND found previously uninsured patients saw ~$487/yr new OOP debt obligations when care shifted to loan deferral; pre-paid avoids deterring primary care.</td>
+            </tr>
+            <tr>
+              <td><strong>Macro Fiscal Evidence</strong></td>
+              <td class="left">RAND 15-yr baseline: -$33B total spend, -$17B federal outlays, -$1,300/yr nongroup OOP (sensitive to default/utilization rates).</td>
+              <td class="left">Track B / CBO range: -$0.7T to +$0.3T net on $5.3T spend by 2030 when pairing pre-paid coverage with all-payer prices &amp; billing simplicity.</td>
+              <td class="left"><strong>Scope Difference:</strong> 10Plan cuts spending within a 46M pool; full system savings require capturing all-payer hospital/drug/admin levers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-sec" id="sec-equity">
+      <div class="sec-head">
+        <p class="eyebrow dark">6 · Four-Stakeholder Equity Deal</p>
+        <h2>How citizens, clinicians, businesses, and government balance together</h2>
       </div>
       <div class="grid-2">
-        <div class="box"><span class="pill good">Citizens &amp; Families</span><h3>Continuous coverage, zero surprise debt</h3><p>Coverage stays tied to residency—not job changes or Medicaid redetermination—eliminating $125,340 in cumulative wage erosion from premium growth and ending healthcare job-lock before age 65.</p></div>
-        <div class="box"><span class="pill good">Doctors, Nurses &amp; Hospitals</span><h3>Viable margins &amp; single-channel billing</h3><p>Clinical earnings are protected (physician wages are only 8.6% of US spend) while hospital viability is stabilized at 120%–140% of Medicare + rural global budgets and 25.5% hospital admin bloat is cut via one claims portal.</p></div>
-        <div class="box"><span class="pill good">Businesses &amp; Employers</span><h3>Cap volatile $967.4B health outlays</h3><p>Ends annual commercial benefit shopping and unpredictable 6.3% premium spikes in favor of one predictable payroll share that passes cleanly into worker wages.</p></div>
-        <div class="box"><span class="pill good">Federal &amp; State Government</span><h3>Fiscal ceiling around today's $5.3T</h3><p>Pairs redirected federal tax exclusions ($3.8T over 2026–2035) with all-payer hospital caps, drug negotiation, and Oregon-style state waiver coordination (Section 1115 / 1332 + ERISA reform).</p></div>
+        <div class="box"><span class="pill good">1 · Citizens &amp; Families</span><h3>Continuous coverage, fair wages, zero medical debt</h3><ul><li>Eliminates Medicaid redetermination loss and COBRA job-lock before age 65 (retiree erosion today delays worker retirement).</li><li>Ends $125,340 cumulative per-worker wage erosion tied to uncontained employer premium inflation.</li><li>Maintains choice of doctor and hospital across an open all-payer network with $0 essential visit bills.</li></ul></div>
+        <div class="box"><span class="pill good">2 · Doctors, Nurses &amp; Hospitals</span><h3>Protect clinical pay &amp; eliminate administrative waste</h3><ul><li>Physician earnings remain shielded (8.6% of total US spend); cuts target facility markups, brand drug rents, and redundant billing middlemen.</li><li>Stabilizes hospital margins at 120%–140% of Medicare + rural global budgets (replacing -12.1% Medicare &amp; 0.3% nonprofit chain margins) and eliminates ~25.5% hospital admin bloat via 100% bill collectability.</li><li>Pairs unified electronic claims with ambient AI documentation reducing charting time by 10%–30%.</li></ul></div>
+        <div class="box"><span class="pill good">3 · Businesses &amp; Employers</span><h3>Cap volatile $967.4B outlays &amp; exit HR benefits brokering</h3><ul><li>Replaces unpredictable +6.3% employer insurance premium renewals and 50-state broker compliance with one predictable payroll contribution.</li><li>Allows empirical wage pass-through while improving workforce retention and labor mobility across small and mid-sized firms.</li></ul></div>
+        <div class="box"><span class="pill good">4 · Federal &amp; State Government</span><h3>Enforceable budget ceiling without unfunded deficits</h3><ul><li>Redirects $295.7B/yr ($3.8T over 10 years) in regressive employer-exclusion tax subsidies straight into pre-paid coverage.</li><li>Enforces system-wide cost growth ceilings anchored to all-payer fee caps, PBM separation, drug negotiation, and Maryland/Oregon waiver architecture.</li></ul></div>
       </div>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-rollout">
       <div class="sec-head">
-        <p class="eyebrow dark">6 · Transition Roadmap (Years 1–6)</p>
-        <h2>Sequenced implementation</h2>
+        <p class="eyebrow dark">7 · Years 1–6 Phased Legislative &amp; Operational Rollout</p>
+        <h2>Why sequence matters—and what passes first</h2>
       </div>
       <div class="grid-3">
-        <div class="box phase"><span class="pill">Years 1–2</span><h3>Capacity &amp; Price Guardrails</h3><p>Expand residency training seats to absorb the 9,541 unmatched qualified doctors, ban PBM spread pricing and affiliate self-dealing, expand all-payer drug negotiation, and mandate one national electronic claims portal.</p></div>
-        <div class="box phase"><span class="pill">Years 3–4</span><h3>All-Payer Rates &amp; Waivers</h3><p>Step commercial hospital price caps down toward 120%–140% of Medicare, launch rural hospital global budgets, and enact federal ERISA modernization paired with state Section 1115/1332 waiver alignment.</p></div>
-        <div class="box phase"><span class="pill">Years 5–6</span><h3>Universal Pre-Paid Core</h3><p>Unify public and subsidized pools into automatic resident enrollment (&lt;3% admin target), shift employer health contributions to flat predictable payroll rules, and phase in dental ($189.2B) and long-term care tiers.</p></div>
+        <div class="box phase"><span class="pill">Phase 1 · Years 1–2</span><h3>Capacity, PBM Rules &amp; Single Claims Rail</h3><ul><li>Eliminate the federal residency cap to match the 9,541 qualified medical graduates locked out in 2025, targeting primary care and rural training hubs.</li><li>Enact federal PBM spread-pricing bans, insurer–clinic–pharmacy transfer-pricing audits, MA coding parity, and all-payer drug negotiation.</li><li>Mandate one national electronic claims &amp; credentialing standard across all public and commercial payers.</li></ul></div>
+        <div class="box phase"><span class="pill">Phase 2 · Years 3–4</span><h3>All-Payer Rate Band &amp; State Waivers</h3><ul><li>Phase hospital commercial price caps from 200% of Medicare (Oregon/Montana precedent) down into the 120%–140% all-payer band while raising sub-cost Medicaid/Medicare base floors.</li><li>Deploy prospective rural global hospital budgets nationwide.</li><li>Modernize ERISA Section 514 preemption alongside streamlined Section 1115/1332 federal–state waivers (solving Oregon SB 1089's 67% ERISA barrier).</li></ul></div>
+        <div class="box phase"><span class="pill">Phase 3 · Years 5–6</span><h3>Universal Pre-Paid Core &amp; Dental / LTC</h3><ul><li>Consolidate federal, state, and employer contributions into automatic resident pre-paid enrollment (&lt;3% administrative target).</li><li>Eliminate essential point-of-care visit bills as residency cohorts graduate into practice, preventing access bottlenecks.</li><li>Phase comprehensive preventive/restorative dental ($189.2B) and capped long-term care benefits ($219.9B + $169.4B) into the statutory tier.</li></ul></div>
       </div>
     </section>
 
-    <section class="card-sec">
+    <section class="card-sec" id="sec-evidence">
       <details class="ev-box" id="plan-evidence">
-        <summary>Verified Track B Evidence &amp; Primary Sources (<span id="ev-count">0</span> checked claims)</summary>
-        <div id="ev-body"></div>
+        <summary>8 · Full Verified Track B Evidence &amp; Primary Sources (<span id="ev-count">0</span> checked claims)</summary>
+        <div id="ev-body"><p class="caption" style="margin-top:8px">Loading verified bibliography…</p></div>
       </details>
     </section>
   </main>
 
   <footer>
-    <div><strong>Global Healthcare Atlas</strong> · Concrete US Plan by John Bojanski</div>
-    <div><a href="index.html">Atlas Home</a> · <a href="index.html#plan">Interactive Atlas Plan View</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a></div>
+    <div><strong>Global Healthcare Atlas</strong> · Concrete US Healthcare-for-All Plan by John Bojanski</div>
+    <div><a href="index.html">Atlas Home</a> · <a href="index.html#plan">Interactive Plan View</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a></div>
   </footer>
 
   <script src="data/bundle.js" onerror="void 0"></script>
@@ -256,6 +388,17 @@
       if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
       return r.json();
     }
+    function openAllDetailsForPrint() {
+      document.querySelectorAll("details").forEach(d => { d.dataset.wasOpen = d.open ? "1" : "0"; d.open = true; });
+    }
+    window.addEventListener("beforeprint", openAllDetailsForPrint);
+    window.addEventListener("afterprint", () => {
+      document.querySelectorAll("details").forEach(d => { if (d.dataset.wasOpen === "0") d.open = false; });
+    });
+    document.getElementById("print-pdf-btn")?.addEventListener("click", () => {
+      openAllDetailsForPrint();
+      window.print();
+    });
     document.getElementById("copy-link")?.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(location.href);
@@ -319,9 +462,11 @@
           const tmp = document.createElement("div");
           tmp.innerHTML = planRep.html;
           const ol = tmp.querySelector("ol.evidence");
+          const evBody = document.getElementById("ev-body");
+          evBody.innerHTML = "";
           if (ol) {
             document.getElementById("ev-count").textContent = String(ol.children.length);
-            document.getElementById("ev-body").appendChild(ol);
+            evBody.appendChild(ol);
           }
         }
       } catch (err) {

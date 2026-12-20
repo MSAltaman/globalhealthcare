@@ -431,16 +431,30 @@ def who_records(iso3: str, session) -> list[dict]:
     return records
 
 
+def derived_records(indicators: list[dict]) -> list[dict]:
+    """Compute configured derived indicators from already-fetched base indicators."""
+    byid = {i["id"]: i for i in indicators}
+    records = []
+    for d in CONFIG.get("derived", []):
+        rec = derived.evaluate(d["formula"], byid)
+        records.append({
+            "id": d["id"], "label": d["label"], "unit": d["unit"], "group": d["group"],
+            "value": round(rec["value"], 2) if rec else None,
+            "year": rec["year"] if rec else None,
+            "original_source": "Computed by the atlas: " + d["formula"],
+            "api_url": None,
+        })
+    return records
+
+
 def refresh_who(path: Path, session) -> None:
     """Replace a saved country file's WHO GHO entries with the current config, keeping everything else."""
     data = json.loads(path.read_text(encoding="utf-8"))
     who_ids = {i["id"] for i in CONFIG.get("who_gho", [])}
-    kept = [i for i in data["indicators"] if i["id"] not in who_ids]
-    new = who_records(data["iso3"], session)
     derived_ids = {d["id"] for d in CONFIG.get("derived", [])}
-    head = [i for i in kept if i["id"] not in derived_ids]
-    tail = [i for i in kept if i["id"] in derived_ids]
-    data["indicators"] = head + new + tail
+    base = [i for i in data["indicators"] if i["id"] not in who_ids and i["id"] not in derived_ids]
+    base += who_records(data["iso3"], session)
+    data["indicators"] = base + derived_records(base)
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
@@ -449,12 +463,10 @@ def refresh_oecd(path: Path, session) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     oecd_ids = {i["id"] for i in CONFIG.get("oecd", []) + CONFIG.get("eurostat", [])}
     start = dt.date.today().year - CONFIG["lookback_years"]
-    kept = [i for i in data["indicators"] if i["id"] not in oecd_ids]
-    new = oecd_records(data["iso3"], start, session) + eurostat_records(data["iso3"], start, session)
     derived_ids = {d["id"] for d in CONFIG.get("derived", [])}
-    head = [i for i in kept if i["id"] not in derived_ids]
-    tail = [i for i in kept if i["id"] in derived_ids]
-    data["indicators"] = head + new + tail
+    base = [i for i in data["indicators"] if i["id"] not in oecd_ids and i["id"] not in derived_ids]
+    base += oecd_records(data["iso3"], start, session) + eurostat_records(data["iso3"], start, session)
+    data["indicators"] = base + derived_records(base)
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
@@ -496,16 +508,7 @@ def fetch_country(iso3: str, session, meta_cache: dict) -> dict:
     out["indicators"] += who_records(iso3, session)
     out["indicators"] += oecd_records(iso3, start, session)
     out["indicators"] += eurostat_records(iso3, start, session)
-    byid = {i["id"]: i for i in out["indicators"]}
-    for d in CONFIG.get("derived", []):
-        rec = derived.evaluate(d["formula"], byid)
-        out["indicators"].append({
-            "id": d["id"], "label": d["label"], "unit": d["unit"], "group": d["group"],
-            "value": round(rec["value"], 2) if rec else None,
-            "year": rec["year"] if rec else None,
-            "original_source": "Computed by the atlas: " + d["formula"],
-            "api_url": None,
-        })
+    out["indicators"] += derived_records(out["indicators"])
     fin = CONFIG.get("oecd_financing")
     if fin:
         mix = financing_mix(oecd_rows(fin["dataflow"], start, session), iso3, fin,

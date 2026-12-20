@@ -344,6 +344,16 @@
       "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HCQO@DF_PE,2.1/all"
     },
     {
+      "id": "OECD_AVG_WAGE",
+      "label": "Average annual full-time wage (OECD, PPP)",
+      "unit": "USD PPP",
+      "group": "context",
+      "value": 32412.152,
+      "year": 2025,
+      "original_source": "OECD Health Statistics",
+      "api_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/all"
+    },
+    {
       "id": "ESTAT_UNMET_ANY",
       "label": "Adults with unmet need for a medical examination because of cost, distance or a waiting list (EU-SILC)",
       "unit": "% of adults",
@@ -411,6 +421,36 @@
       "value": 4.25,
       "year": 2023,
       "original_source": "Computed by the atlas: SH.XPD.CHEX.GD.ZS * SH.XPD.GHED.CH.ZS / 100",
+      "api_url": null
+    },
+    {
+      "id": "OOP_PCT_INCOME",
+      "label": "Out-of-pocket health spending as a share of income per person (PPP)",
+      "unit": "% of GDP per person",
+      "group": "financial_protection",
+      "value": 2.62,
+      "year": 2023,
+      "original_source": "Computed by the atlas: SH.XPD.CHEX.PP.CD * SH.XPD.OOPC.CH.ZS / NY.GDP.PCAP.PP.CD",
+      "api_url": null
+    },
+    {
+      "id": "OOP_PCT_AVG_WAGE",
+      "label": "Out-of-pocket health spending per person as % of average annual wage",
+      "unit": "% of avg wage",
+      "group": "hardship",
+      "value": 3.66,
+      "year": 2023,
+      "original_source": "Computed by the atlas: SH.XPD.CHEX.PP.CD * SH.XPD.OOPC.CH.ZS / OECD_AVG_WAGE",
+      "api_url": null
+    },
+    {
+      "id": "TOTAL_HEALTH_PCT_AVG_WAGE",
+      "label": "Total health spending per person as % of average annual wage",
+      "unit": "% of avg wage",
+      "group": "costs",
+      "value": 10.66,
+      "year": 2023,
+      "original_source": "Computed by the atlas: SH.XPD.CHEX.PP.CD * 100 / OECD_AVG_WAGE",
       "api_url": null
     }
   ],

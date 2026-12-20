@@ -319,6 +319,16 @@
         "Sex": "Total",
         "Income group": "Fifth quintile"
       }
+    },
+    {
+      "id": "OECD_AVG_WAGE",
+      "label": "Average annual full-time wage (OECD, PPP)",
+      "unit": "USD PPP",
+      "group": "context",
+      "dataflow": "OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0",
+      "filters": {
+        "Unit of measure": "US dollars, PPP converted"
+      }
     }
   ],
   "oecd_financing": {
@@ -431,6 +441,20 @@
       "group": "financial_protection",
       "formula": "SH.XPD.CHEX.PP.CD * SH.XPD.OOPC.CH.ZS / NY.GDP.PCAP.PP.CD",
       "note": "Out-of-pocket spending per person (current health spending per person x out-of-pocket share) divided by GDP per person, both in purchasing-power dollars."
+    },
+    {
+      "id": "OOP_PCT_AVG_WAGE",
+      "label": "Out-of-pocket health spending per person as % of average annual wage",
+      "unit": "% of avg wage",
+      "group": "hardship",
+      "formula": "SH.XPD.CHEX.PP.CD * SH.XPD.OOPC.CH.ZS / OECD_AVG_WAGE"
+    },
+    {
+      "id": "TOTAL_HEALTH_PCT_AVG_WAGE",
+      "label": "Total health spending per person as % of average annual wage",
+      "unit": "% of avg wage",
+      "group": "costs",
+      "formula": "SH.XPD.CHEX.PP.CD * 100 / OECD_AVG_WAGE"
     }
   ],
   "eurostat": [

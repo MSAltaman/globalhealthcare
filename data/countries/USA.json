@@ -2,7 +2,7 @@
   "iso3": "USA",
   "name": "United States",
   "wave": 0,
-  "system_as_of": "2026-11-10",
+  "system_as_of": "2026-12-20",
   "status": "verified",
   "model": {
     "type": "mixed",
@@ -1131,6 +1131,28 @@
           "checked_on": "2026-11-11",
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         }
+      },
+      {
+        "id": "USA-cost_sharing-007",
+        "statement": "Federal Marketplace rules cap annual ACA out-of-pocket spending for covered in-network care at $10,600 for individuals and $21,200 for families in 2026, increasing to $12,000 and $24,000 respectively for plan year 2027.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "healthcaregov-moop-2026",
+        "locator": {
+          "section": "Out-of-pocket limit for Marketplace plans",
+          "char_start": 1346,
+          "char_end": 1546,
+          "passage_sha256": "0c1a090d75bd4500b26b8a9c2f54b5ef0fac0a4aadb63d47424b836379c9f26e",
+          "head_sha256": "a4a1f5c5b70ceeb487056655f6c2385acc2d57aefca1793ef45e5712beb8626d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
       }
     ],
     "financial_hardship": [
@@ -1419,6 +1441,50 @@
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         },
         "data_year": "2010-2019"
+      },
+      {
+        "id": "USA-financial_hardship-016",
+        "statement": "In October 2026 KFF polling, 28% of U.S. adults reported skipping or delaying medical care over the past year due to cost, rising to 62% among uninsured adults under age 65 and 40% among young adults under age 30.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-costs",
+        "locator": {
+          "section": "Main takeaways",
+          "char_start": 1343,
+          "char_end": 1730,
+          "passage_sha256": "d1daf7cdf9dc2830b21e8e89f4543849a6bffa29338edf4f7e8c00dfd213cff9",
+          "head_sha256": "57455a38025cdf363af387572ec9c67545fc47d99ba31d18f384a4f7dd37c835",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-financial_hardship-017",
+        "statement": "KFF reported in October 2026 that 22% of U.S. adults had trouble paying or could not pay medical bills over the preceding year—including 14% who cut back on basic necessities—while 43% failed to take prescriptions as directed because of cost.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-costs",
+        "locator": {
+          "section": "Main takeaways",
+          "char_start": 2170,
+          "char_end": 2862,
+          "passage_sha256": "e703ab57904c81a4e47bbd672961b4c634bfd5b16f9e0574934ee2573666f763",
+          "head_sha256": "fd50e0c424bc82ed65ea8e74d90e53fe7fa6c8a86b7faf0317e57b0dc421dda8",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
       }
     ],
     "additional_care": [
@@ -2963,6 +3029,51 @@
           "checked_on": "2026-11-11",
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         }
+      },
+      {
+        "id": "USA-reforms-019",
+        "statement": "Under 2026 federal marketplace eligibility guidelines without enhanced subsidies, households above 400% of poverty—$62,600 for a single adult or $128,600 for a family of four—lose all premium tax credit eligibility completely.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "cbpp-fpl-2026",
+        "locator": {
+          "section": "Expected Premium Contribution & 2025 Poverty Guidelines",
+          "page": 1,
+          "char_start": 85,
+          "char_end": 934,
+          "passage_sha256": "563606e97f06b9507fc953b591fb43ef7ad47a917a120b1e7547f201788141e4",
+          "head_sha256": "37ca3f6bd0cb18975fbd85376e71b70fc430564366f7e470cb071ea8d77505ba",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-reforms-020",
+        "statement": "Following the end-2025 expiration of enhanced ACA tax credits, KFF projected 2026 effectuated Marketplace enrollment would decline from 22.3 million to 16.5–17.5 million, with enrollees at 400%–500% FPL accounting for 27% of dropped sign-ups as average Marketplace deductibles climbed 37% (+$1,027) to a record $3,786.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-aca",
+        "locator": {
+          "section": "Key Findings",
+          "char_start": 1502,
+          "char_end": 2614,
+          "passage_sha256": "43e1d00a82869ff18aac7c68e71c129ea1c05934064b108dc9fa9b8af1e1b9e9",
+          "head_sha256": "487924ebf1a3b0b4672c0445dd2b78d9729bccfbd036e29f5e53d6239f57d3e1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
       }
     ],
     "us_lessons": [
@@ -3629,6 +3740,47 @@
       "url": "https://home.treasury.gov/system/files/131/Tax-Expenditures-FY2027.pdf",
       "accessed": "2026-11-11",
       "funding_note": "Official revenue-loss estimates dated 16 December 2025, relative to a baseline that taxes all compensation; they are not estimates of what repeal would raise."
+    },
+    {
+      "id": "kff-2026-costs",
+      "title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/health-costs/americans-challenges-with-health-care-costs/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "kff-2026-aca",
+      "title": "What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles",
+      "publisher": "KFF",
+      "authors": "Matt McGough, Jared Ortaliza, Justin Lo, Cynthia Cox",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "healthcaregov-moop-2026",
+      "title": "Out-of-pocket maximum/limit (Marketplace Glossary)",
+      "publisher": "U.S. Centers for Medicare & Medicaid Services (HealthCare.gov)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "cbpp-fpl-2026",
+      "title": "Yearly Guidelines & Thresholds (Coverage Year 2026)",
+      "publisher": "Center on Budget and Policy Priorities (Health Reform Beyond the Basics)",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://www.healthreformbeyondthebasics.org/wp-content/uploads/2024/08/REFERENCE_YearlyGuidelines_CY2026-rev.pdf",
+      "accessed": "2026-12-20"
     }
   ],
   "rankings": [

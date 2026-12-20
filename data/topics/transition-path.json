@@ -4,7 +4,7 @@
   "question": "What legal authorities, institutional sequences, and transition protections must align to move the US from today's multi-payer system to universal coverage with regulated all-payer prices and standard billing—and in what order must reforms happen so patients, clinicians, companies, and governments stay protected during the switch?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "indicators": [],
   "sections": {
     "USA": [
@@ -227,6 +227,72 @@
           "checked_by": "cold review"
         },
         "data_year": 2022
+      },
+      {
+        "id": "USA-transition_path-011",
+        "statement": "On December 20, 2026, the U.S. Senate passed H.R. 11321 (the bipartisan Health Care Extenders and Improvement Act) following House approval, extending Community Health Center funding, healthcare workforce provisions, and cost transparency policies through December 31, 2027.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "house-ec-hr11321-2026",
+        "locator": {
+          "section": "Statement on Senate passage of H.R. 11321",
+          "char_start": 389,
+          "char_end": 1703,
+          "passage_sha256": "4d76cf9effbf74263363f94fd2e3f448bfb98e752ec2ee691bb46c8dfa85be6a",
+          "head_sha256": "96c9eb6d9b52b281508542854298eba177e7cfeac4648ed2fb77bbf120dd0c4c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-transition_path-012",
+        "statement": "Measured against the December 12 stopgap law (H.R. 1520), Fiscal Lab estimated H.R. 11321 would add $5.5 billion to 2027–2036 federal deficits (illustrative range -$4.9B to +$21.8B), partly offset by extending the 2% Medicare sequester four months through January 2034 ($12.9 billion savings in Section 226).",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "fiscallab-hr11321-2026",
+        "locator": {
+          "section": "Summary",
+          "char_start": 1985,
+          "char_end": 3426,
+          "passage_sha256": "98049d8cf6b30e34657e608e4d63701cd1ed78a2f209d35c362e7e1d5c3f3b6b",
+          "head_sha256": "378992e951d9ef429def4e3dacdcffeee2b0cd255c61822052f98267c4eed300",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-transition_path-013",
+        "statement": "Section 113 of H.R. 11321 curbs abusive pharmacy spread pricing inside Medicaid managed care, with CBO estimating $2.25 billion in 2027–2036 federal savings while Fiscal Lab projects a $1.91 billion net deficit cost.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "fiscallab-hr11321-2026",
+        "locator": {
+          "section": "Table 6: Fiscal Lab vs. CBO comparison",
+          "char_start": 9458,
+          "char_end": 9710,
+          "passage_sha256": "0ae5f6f7202a82749818db3e05cb7f886bced1acf241625df886f49eadd31bce",
+          "head_sha256": "85ca5f7643586f50eb91d204fb077b54f10d1973bcc10f43bc3b97061a7abd17",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
       }
     ]
   },
@@ -276,6 +342,26 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13547804/",
       "doi": "10.1177/11786329261486708",
       "accessed": "2026-12-15"
+    },
+    {
+      "id": "house-ec-hr11321-2026",
+      "title": "Chairman Guthrie, Ranking Member Pallone Celebrate Senate Passage of Health Package to Promote the Health and Wellbeing of Americans",
+      "publisher": "U.S. House Committee on Energy and Commerce",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://energycommerce.house.gov/news/documentsingle.aspx?DocumentID=21324",
+      "accessed": "2026-12-20"
+    },
+    {
+      "id": "fiscallab-hr11321-2026",
+      "title": "Adds $5.5 Billion: H.R. 11321 Health Care Extenders Score",
+      "publisher": "Fiscal Lab on Capitol Hill",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://fiscallab.org/score/health-care-extenders-and-improvement-act/",
+      "accessed": "2026-12-20"
     }
   ],
   "changelog": [

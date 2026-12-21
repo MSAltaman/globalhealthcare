@@ -4,7 +4,7 @@
   "question": "If the US moved to universal coverage with little or no cost sharing, does it have enough clinicians, nurses, and primary care capacity to absorb extra demand without lengthening waits or cutting clinician pay—and what capacity, billing-relief, and workforce rules close the gap?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "indicators": [
     "physicians_per_1000",
     "nurses_per_1000"
@@ -209,6 +209,28 @@
           "checked_by": "cold review"
         },
         "data_year": 2026
+      },
+      {
+        "id": "USA-workforce_capacity-010",
+        "statement": "H.R. 11321 adds 325 Medicare-funded residency positions under Section 225 ($0.7 billion estimated 2027–2036 central cost), funds Medicare Part B pharmacist services starting in 2029 (Section 217, $1.2 billion), and allocates $4.6 billion for health centers, the National Health Service Corps, and diabetes programs.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "fiscallab-hr11321-2026",
+        "locator": {
+          "section": "Table 5: By provision",
+          "char_start": 6787,
+          "char_end": 7476,
+          "passage_sha256": "f13943fd5da02e9a66e22c70bd7d947b3945b5cfdf1012132fc74103bc4a3cb0",
+          "head_sha256": "7b7c109f9a51012a298e37dcabff0e62db73c45c2ec3b0958b40288e0cfb3073",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-20",
+          "checked_by": "agent"
+        }
       }
     ],
     "cross_country": [
@@ -318,6 +340,16 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13384824/",
       "doi": "10.3389/fonc.2026.1826458",
       "accessed": "2026-12-15"
+    },
+    {
+      "id": "fiscallab-hr11321-2026",
+      "title": "Adds $5.5 Billion: H.R. 11321 Health Care Extenders Score",
+      "publisher": "Fiscal Lab on Capitol Hill",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://fiscallab.org/score/health-care-extenders-and-improvement-act/",
+      "accessed": "2026-12-20"
     }
   ],
   "changelog": [

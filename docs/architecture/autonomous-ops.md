@@ -35,7 +35,7 @@ flowchart LR
   GHA --> MERGE
 ```
 
-- **Hosted Repository Connection:** `MSAltaman/globalhealthcare` is linked under the `MSAltaman` CodeRabbit organization (`auto_review: true`, `auto_incremental_review: true`, `profile: chill`).
+- **Hosted Repository Connection:** `MSAltaman/globalhealthcare` is linked under the `MSAltaman` CodeRabbit organization (`auto_review: true`, `profile: chill`, `enable_free_tier: true`). On the open-source free tier with fewer than `10` GitHub stars, CodeRabbit posts an opt-in **Trigger review** checkbox / `@coderabbitai review` prompt rather than running unprompted on every commit unless upgraded or manually triggered.
 - **Default Security & Static Coverage:** Active defaults enable `gitleaks`, `trufflehog`, `trivy`, `checkov`, `tflint`, `opengrep`, `semgrep`, `osvScanner`, `actionlint`, `zizmor`, `ruff`, `hadolint`, `eslint`, and `ast-grep`. Note that under default settings `fail_commit_status` is `false` (advisory PR feedback) unless hardened via `.coderabbit.yaml` or additional GitHub Actions security jobs.
 - **Antigravity IDE Workflows:** Authenticated via `coderabbit_coderabbit` MCP for PR autofix planning (`autofix`), Deep Scan triage (`coderabbit-secure`), and configuration validation (`coderabbit-config`, which uses the local CodeRabbit CLI when installed).
 

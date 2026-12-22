@@ -155,6 +155,7 @@ def test_architecture_page_and_unified_nav(browser, width):
     body = page.inner_text("main").lower()
     assert "ask the atlas" in body
     assert "shareable us plan" in body
+    assert "coderabbit" in body
     assert "5,647" in body
     page.select_option("#scenario-select", "chatbot")
     page.click("#next-btn")

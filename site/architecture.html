@@ -42,42 +42,23 @@
     }
 
     /* Top site nav */
-    .workflow-site-nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--rule);
-      padding: 12px max(24px, calc((100% - 1240px) / 2));
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      font-size: 13px;
-    }
-    .workflow-site-nav .brand {
-      font-weight: 700;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .workflow-site-nav .brand .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--cobalt);
-    }
-    .workflow-site-nav .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      align-items: center;
-    }
-    .workflow-site-nav .links a { color: var(--muted); font-weight: 500; }
-    .workflow-site-nav .links a:hover,
-    .workflow-site-nav .links a[aria-current="page"] { color: var(--ink); text-decoration: none; }
-    .workflow-site-nav .links a[aria-current="page"] {
-      color: var(--cobalt);
-      font-weight: 600;
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: #071426; padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+    .identity { display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+    .identity:hover { text-decoration: none; }
+    .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
+    .monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
+    .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+    .site-nav { display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
+    .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
+    .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
+    .menu-toggle { display: none; color: #fff; border: 1px solid #53657b; background: transparent; padding: 10px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+    @media (max-width: 980px) {
+      .menu-toggle { display: block; }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0b2037; padding: 22px; flex-direction: column; align-items: flex-start; gap: 14px; z-index: 20; }
+      .site-nav.open { display: flex; }
+      .identity small { display: none; }
     }
 
     .container {
@@ -136,12 +117,71 @@
       gap: 6px;
     }
     .meta-chip svg { width: 15px; height: 15px; color: var(--cobalt); flex-shrink: 0; }
-    .not-live {
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 750;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .live-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      box-shadow: 0 4px 14px rgba(16, 44, 77, 0.04);
+    }
+    .pillar-card .kicker {
+      font-size: 10.5px;
+      font-weight: 750;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted-light);
+      color: var(--cobalt);
+    }
+    .pillar-card h2 {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .pillar-card .stat {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-strong);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 5px 8px;
     }
 
     /* Landscape Scene */
@@ -517,40 +557,68 @@
 </head>
 <body>
   <!-- Top Site Bar -->
-  <nav class="workflow-site-nav" aria-label="Site navigation">
-    <a class="brand" href="index.html">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Global Healthcare Atlas</span>
-    </a>
-    <div class="links">
-      <a href="index.html">Atlas Home</a>
-      <a href="index.html#research">US Options (Track B)</a>
-      <a href="index.html#about">Sources &amp; Method</a>
-      <a href="architecture.html" aria-current="page">Architecture Walkthrough</a>
-      <a href="https://johnbojanski.com/documentation/reporting-workflow/" target="_blank" rel="noopener">johnbojanski.com ↗</a>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a class="identity" href="index.html" aria-label="Global Healthcare Atlas home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="arch-nav" aria-expanded="false">Menu</button>
+    <nav id="arch-nav" class="site-nav" aria-label="Atlas">
+      <a href="index.html#blueprint">The ideal system</a>
+      <a href="index.html#ranking">US today</a>
+      <a href="index.html#research">US options</a>
+      <a href="plan.html">Shareable US Plan</a>
+      <a href="index.html#financing">Evidence</a>
+      <a href="index.html#countries">Countries</a>
+      <a href="index.html#about">How we know</a>
+      <a href="architecture.html" aria-current="page">Architecture</a>
+      <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
+    </nav>
+  </header>
 
   <main>
     <div class="container">
-      <!-- Header / Intro -->
       <header class="intro">
-        <p class="eyebrow">GLOBAL HEALTHCARE ATLAS <span class="sep">/</span> ARCHITECTURE WALKTHROUGH <span class="sep">/</span> TARGET GCP PIPELINE</p>
-        <h1>From primary sources to verified US policy evidence.</h1>
-        <p class="lede">Deterministic indexing, parallel Vertex workers, one cold review wall. <strong>You make the final call.</strong></p>
+        <p class="eyebrow">GLOBAL HEALTHCARE ATLAS <span class="sep">/</span> LIVE PRODUCTION ARCHITECTURE <span class="sep">/</span> GCP &amp; FIREBASE</p>
+        <h1>Evidence engine, US policy plan, and grounded advocacy AI.</h1>
+        <p class="lede">Scheduled primary-source research, deterministic cold verification, BigQuery analytics, a standalone US reform whitepaper, and a read-only Cloud Run advocacy chatbot—all anchored to <strong>5,647 verified claims across 55 countries.</strong></p>
         <div class="meta-strip">
           <div class="left">
             <span class="meta-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Weekly $0 indicator checks · scheduled or on-demand Cloud Run
+              Weekly schedules: Sun 02:03 CT Vertex Gemini agent · Mon 06:17 UTC $0 official stats
             </span>
             <span class="meta-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
-              $15/mo hard GCS cap · ~$5–$10/mo maintenance
+              Hard monthly caps: $15 research · $10 core chat + $4 external PMC checks
             </span>
           </div>
-          <span class="not-live">ILLUSTRATED WORKFLOW · NOT LIVE</span>
+          <span class="live-badge">LIVE IN PRODUCTION</span>
         </div>
+
+        <section class="pillars-grid" aria-label="Live production subsystems">
+          <article class="pillar-card">
+            <span class="kicker">1 · Autonomous Maintenance</span>
+            <h2>Research Agent &amp; Official Stats Crons</h2>
+            <p>Cloud Scheduler runs <code>research-agent</code> weekly on Vertex Gemini (<code>Flash-Lite</code> triage + Playwright 403 fallback, async <code>Flash</code> drafting, cold <code>Pro</code> review), paired with a Monday <code>$0</code> Python refresh for World Bank, WHO, OECD &amp; Eurostat.</p>
+            <div class="stat">3 2 * * 0 America/Chicago · 17 6 * * 1 UTC · $4/run · $15/mo cap</div>
+          </article>
+          <article class="pillar-card">
+            <span class="kicker">2 · Dual-Verified Knowledge Base</span>
+            <h2>55 Countries, 15 Topics &amp; BigQuery</h2>
+            <p>Every factual statement keeps exact SHA-256 character offsets pinned in source text, must clear zero-12-word-copy and 10-year freshness gates, passes isolated cold review, and loads into BigQuery <code>atlas_ci</code>, <code>atlas_staging</code>, and <code>atlas</code>.</p>
+            <div class="stat">55 countries · 5,647 verified claims · 15 topics · 13 reports · 1,790 indicators</div>
+          </article>
+          <article class="pillar-card">
+            <span class="kicker">3 · Policy &amp; Public Deliverables</span>
+            <h2>Atlas Web App &amp; Shareable US Plan</h2>
+            <p>Compiled data powers interactive benchmarks alongside the printable <a href="plan.html">Shareable US Plan (<code>plan.html</code>)</a>: $5.3T financing ledger, 120%–140% Medicare hospital floor, 3-Way Comparison (<code>Atlas</code>, <code>S. 1506</code>, <code>Cuban 10Plan</code>), and ACA Impact Statement.</p>
+            <div class="stat">Firebase CDN edge · 7-day PR previews · manual prod approval</div>
+          </article>
+          <article class="pillar-card">
+            <span class="kicker">4 · Grounded Discussion AI</span>
+            <h2>Ask the Atlas Advocacy Chatbot</h2>
+            <p>Scale-to-zero Cloud Run service (<code>atlas-chat</code>) queries an embedded SQLite FTS5 index (<code>atlas_chat.db</code>) behind HMAC PoW, strict CORS/Origin, rate limits, <code>Flash-Lite</code> topic gating, optional 10-yr Europe PMC counterargument checks, and <code>Flash</code> synthesis.</p>
+            <div class="stat">5,647 claims + 115 report sections · $10 core + $4 ext cap · ≤5 flags/day</div>
+          </article>
+        </section>
       </header>
 
       <!-- Interactive Isometric Landscape -->
@@ -798,11 +866,13 @@
           <div class="scenario-picker">
             <label for="scenario-select">Explore another path:</label>
             <select id="scenario-select">
-              <option value="routine">Track B investigation (with Veer Check pause)</option>
+              <option value="routine">Weekly autonomous research run (Vertex Gemini · Sun 02:03 CT)</option>
+              <option value="chatbot">Ask the Atlas chatbot debate &amp; Europe PMC counterargument check</option>
+              <option value="planDelivery">Verified corpus → BigQuery, #plan &amp; Shareable /plan PDF</option>
               <option value="blocked403">403-blocked PDF &amp; manual GCS drop</option>
-              <option value="weeklyStats">Weekly $0 stats refresh (no LLM calls)</option>
+              <option value="weeklyStats">Monday $0 official stats refresh (World Bank / WHO / OECD / Eurostat)</option>
               <option value="nothingDue">Nothing new or due (quiet exit)</option>
-              <option value="budgetCap">Monthly cap reached ($15/mo admission stop)</option>
+              <option value="budgetCap">Monthly cap reached ($15 research / $10+$4 chat guard)</option>
             </select>
           </div>
           <span class="disclaimer">Playback does not run agents, send alerts, or approve production.</span>
@@ -828,68 +898,92 @@
         </div>
 
         <div class="accordions">
-          <details class="spec">
+          <details class="spec" open>
             <summary>
-              <span>Tools &amp; data-point invariants across the solution</span>
+              <span>Data corpus, verification pipeline &amp; Shareable US Plan delivery</span>
               <span class="hint">Click to expand stack</span>
             </summary>
             <div class="spec-grid">
               <div class="spec-card">
                 <h3>Collect &amp; Index ($0 AI)</h3>
-                <p><code>fetch_indicators.py</code> pulls World Bank, WHO, OECD, and Eurostat series directly. <code>sourcetext.py</code> caches normalized text and queries a local SQLite FTS5 / DuckDB index—returning only ~1.5 KB matching paragraphs instead of feeding whole PDFs to models.</p>
+                <p><code>fetch_indicators.py</code> pulls World Bank, WHO, OECD, and Eurostat series directly (<code>1,790</code> indicators across <code>55</code> countries). <code>sourcetext.py</code> caches normalized texts in GCS and queries local SQLite FTS5 / DuckDB passages (~1.5 KB) instead of feeding whole PDFs to models.</p>
               </div>
               <div class="spec-card">
                 <h3>Draft &amp; Fingerprint</h3>
-                <p><code>Gemini Flash</code> runs asynchronously per country or Track B slice, paraphrasing statements in its own words. <code>anchor.py</code> stamps exact <code>char_start</code>, <code>char_end</code>, page number, SHA-256 hash, and pinned <code>pypdf</code>/<code>bs4</code> extractor versions.</p>
+                <p><code>agent/gemini_runner.py</code> dispatches async Vertex <code>Gemini Flash</code> workers per country or Track B slice. <code>anchor.py</code> records exact <code>char_start</code>, <code>char_end</code>, page number, SHA-256 hash, and pinned <code>pypdf</code>/<code>bs4</code> versions.</p>
               </div>
               <div class="spec-card">
                 <h3>Verify &amp; Gate</h3>
-                <p><code>verify_claims.py</code> verifies passage hashes and rejects <code>12+</code> consecutive copied words. <code>validate.py</code> enforces schemas, 10-year freshness, and <code>[[claim id]]</code> report links. <code>test_scripts.py</code> proves every highlight and chart bar maps to a verified claim or indicator.</p>
+                <p><code>verify_claims.py --check</code> verifies all <code>5,647</code> claim hashes and blocks <code>12+</code> consecutive copied words. <code>validate.py</code> enforces schemas, 10-year freshness, and <code>[[claim id]]</code> citations across all <code>13</code> published reports.</p>
               </div>
               <div class="spec-card">
                 <h3>Cold Isolation Review</h3>
-                <p>The reviewer (<code>Gemini Pro</code> or benchmarked <code>Opus 5.5</code>) receives <em>only</em> claim ID, statement, and <code>anchor.py --show</code> text in 20-claim batches—zero drafting notes. One rewrite allowed; twice-failed claims are deleted.</p>
+                <p><code>Gemini Pro</code> receives <em>only</em> claim ID, statement, and <code>anchor.py --show</code> text in isolated batches—never drafting notes. One rewrite allowed; twice-failed claims are deleted automatically.</p>
               </div>
               <div class="spec-card">
-                <h3>Store &amp; Analyze</h3>
-                <p>GitHub remains the sole master copy. On every PR, merge, and prod release, <code>load_bigquery.py</code> rebuilds <code>atlas_ci</code> (24h TTL), <code>atlas_staging</code>, and <code>atlas</code> inside GCP's free tier, alongside 90-day GCS source caches.</p>
+                <h3>BigQuery &amp; Static Bundle</h3>
+                <p><code>load_bigquery.py</code> rebuilds <code>atlas_ci</code> (PR previews), <code>atlas_staging</code>, and <code>atlas</code> tables on GCP free tier. <code>build_site_data.py</code> compiles verified country/topic/report/indicator bundles for static edge delivery.</p>
               </div>
               <div class="spec-card">
-                <h3>Stage, Notify &amp; Deliver</h3>
-                <p>GitHub Actions (keyless WIF) deploys ephemeral <code>pr-N</code> Firebase previews, writes a <strong>Veer Check</strong> PR digest, and waits for human approval in the <code>production</code> environment before updating <code>healthcare.johnbojanski.com</code>.</p>
+                <h3>Atlas UI &amp; Shareable /plan</h3>
+                <p>Serves interactive maps, 11-country OECD wage benchmarks, Drug Prices, and the <a href="plan.html">Shareable US Plan (<code>plan.html</code>)</a>: Print/PDF expansion, $5.3T financing ledger, 3-Way Plan Comparison, 4-stakeholder tradeoffs, and ACA Subsidy Impact Statement.</p>
               </div>
             </div>
           </details>
 
           <details class="spec">
             <summary>
-              <span>Model boundaries, monthly cost controls &amp; internal docs</span>
-              <span class="hint">Click to expand rules</span>
+              <span>Ask the Atlas advocacy chatbot: FTS5 retrieval, firewall &amp; cost guardrails</span>
+              <span class="hint">Click to expand chatbot stack</span>
             </summary>
             <div class="spec-grid">
               <div class="spec-card">
-                <h3>Model Tier Boundaries</h3>
+                <h3>Compiled SQLite FTS5 Knowledge Base</h3>
+                <p><code>chatbot/build_index.py</code> compiles the verified repo at Docker build time into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,647</code> cold-verified claims, <code>115</code> report sections, and <code>1,790</code> indicators—giving $0 deterministic retrieval before any Vertex call.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Pre-LLM Firewall &amp; Abuse Controls</h3>
+                <p><code>chatbot/guardrails.py</code> enforces a <code>900</code>-character ceiling, regex injection/project blocks, strict <code>Origin</code> allowlist (prod/staging/PR previews), optional Turnstile, HMAC-SHA256 3-zero PoW challenges, and per-IP/session limits (<code>8/min</code>, <code>40/hr</code>, <code>25/session</code>).</p>
+              </div>
+              <div class="spec-card">
+                <h3>Topic Gate + Europe PMC Counterarguments</h3>
+                <p>Vertex <code>gemini-3.1-flash-lite</code> scores healthcare relevance and detects empirical counterarguments. Credible objections trigger a bounded <code>10</code>-year Europe PMC REST query (<code>max 4</code> studies; <code>1/session</code>, <code>3/IP/day</code>, <code>300/mo</code>) before <code>gemini-3.8-flash</code> synthesizes cited replies.</p>
+              </div>
+              <div class="spec-card">
+                <h3>Two-Bucket Caps, Fallback &amp; Author Flags</h3>
+                <p>GCS ledger tracks separate monthly caps: <code>$10/mo</code> core chat and <code>$4/mo</code> external checks. Reaching a cap gracefully degrades to <code>$0</code> retrieval-only Atlas citations. Novel valid counterarguments log <code>good_point_flagged</code> alerts (capped at <code>5/day</code>).</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="spec">
+            <summary>
+              <span>Autonomous schedules, CI/CD workflows &amp; model cost governance</span>
+              <span class="hint">Click to expand ops &amp; CI/CD</span>
+            </summary>
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h3>Scheduled Autonomous Crons</h3>
                 <ul>
-                  <li><strong>Python only ($0):</strong> queue selection, branch deduplication, indicator pulls, FTS5 indexing, hash &amp; schema checks.</li>
-                  <li><strong>Flash-Lite ($0.25/$1.50 per 1M):</strong> query planning &amp; source triage.</li>
-                  <li><strong>Flash ($0.75/$3.75 in 2026):</strong> parallel drafting from ~1.5 KB hits.</li>
-                  <li><strong>Pro / Opus ($3–$4 in):</strong> isolated cold review &amp; Track B synthesis only.</li>
+                  <li><strong>Sundays 02:03 CT (<code>3 2 * * 0</code>):</strong> Cloud Scheduler triggers <code>research-agent</code> Cloud Run job (<code>vertex_gemini</code>, <code>$4/run</code>, <code>$15/mo</code> GCS cap).</li>
+                  <li><strong>Mondays 06:17 UTC (<code>17 6 * * 1</code>):</strong> <code>indicators.yml</code> runs pure-Python stats refresh (<code>$0</code> LLM tokens) and opens a PR only if scores changed.</li>
+                  <li>Playwright Chromium handles public JS/403 PDFs; CAPTCHAs route transparently to <code>manual/</code>.</li>
                 </ul>
               </div>
               <div class="spec-card">
-                <h3>Budget &amp; Autonomy Rules</h3>
+                <h3>Coordinated GitHub Actions (Keyless WIF)</h3>
                 <ul>
-                  <li>Atomic <code>gs://...-source-cache/ledger/YYYY-MM.json</code> blocks jobs before Vertex calls if <code>mtd + cap &gt; MONTHLY_CAP_USD</code> ($15/mo maintenance).</li>
-                  <li>Track B <code>#7 → #8 → #9</code> never auto-chain without a PR review &amp; brief check.</li>
-                  <li>Playwright Chromium fallback handles JS/403 public PDFs; CAPTCHAs route to <code>manual/</code>.</li>
+                  <li><code>site.yml</code>: Unit tests, <code>validate.py</code>, <code>verify_claims.py --check</code>, BigQuery dry-run, Chromium Playwright smoke suite (<code>test_smoke.py</code>), PR preview, staging, and gated <code>production</code> deploy.</li>
+                  <li><code>chat.yml</code>: Builds <code>chatbot/Dockerfile</code> + <code>DRY_RUN=1</code> on PR, auto-deploys staging Cloud Run, and waits for <code>production</code> approval.</li>
+                  <li><code>agent.yml</code> &amp; <code>terraform.yml</code>: Container publishing and Terraform state plans/applies.</li>
                 </ul>
               </div>
               <div class="spec-card">
-                <h3>Internal Repository Specs</h3>
+                <h3>Internal Architecture Specs</h3>
                 <ul>
                   <li><code>docs/architecture/system-design.md</code> — 5-layer provenance &amp; 3-stage pipeline.</li>
                   <li><code>docs/architecture/autonomous-ops.md</code> — Cloud Run ledger, Veer Check digest &amp; BigQuery extension.</li>
-                  <li><code>docs/architecture/site-components.md</code> — Visual system, ES module refactor &amp; Equity Simulator spec.</li>
+                  <li><code>docs/architecture/site-components.md</code> — Visual system, Equity Simulator &amp; whitepaper UI specs.</li>
                 </ul>
               </div>
             </div>
@@ -902,16 +996,16 @@
   <footer>
     <div class="container footer-grid">
       <div>
-        <strong>Target Architecture · December 2026</strong>
-        Mac-free autonomous execution on GitHub Actions and Google Cloud Run (Vertex AI Gemini), preserving GitHub as master copy.
+        <strong>Live Production Architecture · December 2026</strong>
+        Autonomous Cloud Run research (Vertex AI Gemini), GitHub Actions CI/CD, BigQuery datasets, Firebase Edge CDN, and Cloud Run Advocacy AI (<code>atlas-chat</code>).
       </div>
       <div>
-        <strong>Execution &amp; Budget Caveats</strong>
-        Streams show logical flow, not fixed runtime timing. GCS ledger checks act as hard admission controls before any model spend.
+        <strong>Cost &amp; Integrity Safeguards</strong>
+        Hard GCS monthly caps ($15 research · $10 core chat + $4 external Europe PMC checks), deterministic FTS5 grounding, and cold verification before publish.
       </div>
       <div>
-        <strong>Human validation before production.</strong>
-        Every claim requires dual verification, and every production deployment and Track B brief transition awaits explicit human approval.
+        <strong>Explore the Platform</strong>
+        <a href="index.html">Atlas Home</a> · <a href="plan.html">Shareable US Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a>
       </div>
     </div>
   </footer>
@@ -931,13 +1025,34 @@
       routine: {
         disabled: [],
         steps: [
-          { ch: 0, kicker: "STEP 1 OF 7 · HARVEST & INDEX", title: "Pre-flight pulls stats and indexes sources for $0.", body: "Cloud Run checks the GCS ledger cap, deduplicates branches, updates indicators via fetch_indicators.py, and indexes downloaded PDFs into SQLite FTS5 / DuckDB—returning ~1.5 KB passages.", meta: "Cost so far: $0.00 AI tokens · Stage 0 Python" },
-          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Async Vertex Flash workers draft anchored claims.", body: "Multiple asyncio workers read only the compact FTS5 hits, paraphrase findings in original words, and run anchor.py to record exact character offsets and SHA-256 fingerprints.", meta: "Model: Vertex Gemini Flash · ~$0.18–$0.37/run" },
-          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Deterministic scripts enforce schema, copy, and age rules.", body: "verify_claims.py confirms every passage hash and blocks 12+ copied words; validate.py checks schemas, Tier 1–3 constraints, 10-year freshness, and [[claim id]] references.", meta: "Cost: $0.00 · Automated integrity check" },
-          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Isolated Pro reviewer checks each claim cold.", body: "The reviewer sees only claim ID, statement, and anchor.py --show text in 20-claim batches—never drafting notes. One rewrite is allowed; twice-failed claims are deleted.", meta: "Model: Gemini Pro (or Opus) · ~$0.21–$0.28/run" },
-          { ch: 4, kicker: "STEP 5 OF 7 · STAGE & DIGEST", title: "GitHub opens a PR with Firebase preview and BigQuery CI.", body: "site.yml runs Playwright smoke tests, loads atlas_ci (_prN tables), deploys a 7-day Firebase preview link, and attaches the Veer Check digest at the top of the PR.", meta: "CI: Public GitHub Actions + keyless WIF ($0)" },
-          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Your approval—and Veer Check—is the final gate.", body: "Cloud Run pauses after opening the Track B PR. From any browser or phone, inspect the preview, verify whether findings change the next Track B brief, and approve or edit before advancing.", meta: "Status: awaiting human decision · Mac stays off", isGate: true },
-          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Merge promotes staging, reloads BigQuery, and tags release.", body: "Once approved in GitHub's production environment, BigQuery atlas reloads from main, healthcare.johnbojanski.com updates on Firebase CDN, and the release is tagged.", meta: "Runtime hosting: Static CDN (~$0–$1/mo)" }
+          { ch: 0, kicker: "STEP 1 OF 7 · HARVEST & INDEX (SUN 02:03 CT)", title: "Pre-flight pulls stats and indexes sources for $0.", body: "Cloud Run checks the GCS ledger cap ($15/mo), deduplicates branches, updates indicators via fetch_indicators.py, and indexes downloaded PDFs into SQLite FTS5 / DuckDB—returning ~1.5 KB passages.", meta: "Cost so far: $0.00 AI tokens · Stage 0 Python" },
+          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Async Vertex Flash workers draft anchored claims.", body: "Multiple asyncio workers read only the compact FTS5 hits, paraphrase findings in original words, and run anchor.py to record exact character offsets and SHA-256 fingerprints across 55 countries & 15 topics.", meta: "Model: Vertex gemini-3.8-flash · ~$0.18–$0.37/run" },
+          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Deterministic scripts enforce schema, copy, and age rules.", body: "verify_claims.py confirms all 5,647 passage hashes and blocks 12+ copied words; validate.py checks schemas, Tier 1–3 constraints, 10-year freshness, and [[claim id]] references.", meta: "Cost: $0.00 · Automated integrity check" },
+          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Isolated Pro reviewer checks each claim cold.", body: "The reviewer sees only claim ID, statement, and anchor.py --show text in 20-claim batches—never drafting notes. One rewrite is allowed; twice-failed claims are deleted.", meta: "Model: Vertex gemini-3.1-pro · isolated cold wall" },
+          { ch: 4, kicker: "STEP 5 OF 7 · STAGE & DIGEST", title: "GitHub opens a PR with Firebase preview, BigQuery CI & chat check.", body: "site.yml runs Playwright smoke tests, loads atlas_ci (_prN tables), and deploys a 7-day Firebase preview; chat.yml builds the SQLite FTS5 atlas_chat.db container and runs DRY_RUN=1.", meta: "CI: GitHub Actions + keyless WIF ($0)" },
+          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Your approval—and Veer Check—is the final gate.", body: "Merged PRs deploy automatically to staging and pause in GitHub's 'production' environment. Inspect the staging site, /plan whitepaper, or Veer Check digest from any browser before approving prod.", meta: "Status: awaiting human decision · Mac stays off", isGate: true },
+          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Approval updates BigQuery, CDN, Shareable /plan, and atlas-chat.", body: "Once approved in production, BigQuery atlas reloads from main, healthcare.johnbojanski.com and /plan update on Firebase CDN, and chat.yml promotes the refreshed atlas-chat revision.", meta: "Live Production · Static CDN + scale-to-zero Cloud Run" }
+        ]
+      },
+      chatbot: {
+        disabled: [3],
+        steps: [
+          { ch: 0, kicker: "STEP 1 OF 6 · BUILD-TIME FTS5 KNOWLEDGE BASE", title: "Verified Atlas data compiles into read-only atlas_chat.db.", body: "chatbot/build_index.py indexes 55 countries, 5,647 cold-verified claims, 115 report sections, and 1,790 official indicators directly inside the Cloud Run container image ($0 retrieval latency).", meta: "Build: chat.yml → chatbot/Dockerfile (DRY_RUN verified)" },
+          { ch: 1, kicker: "STEP 2 OF 6 · $0 FIREWALL & TOPIC GATE", title: "Deterministic abuse checks + Flash-Lite topic firewall.", body: "chatbot/guardrails.py enforces 900-char bounds, HMAC-SHA256 3-zero PoW, strict Origin lock, and IP/session rate limits (8/min, 40/hr, 25/session). Vertex gemini-3.1-flash-lite blocks off-topic or project-execution prompts.", meta: "Read-only assistant · blocks agent/PR execution" },
+          { ch: 2, kicker: "STEP 3 OF 6 · COUNTERARGUMENT CHECK (EUROPE PMC)", title: "Testably challenging claims trigger bounded 10-year study lookup.", body: "When Flash-Lite flags an empirical counterargument, atlas-chat queries Europe PMC REST API ($0 API, last 10 years, max 4 studies; capped at 1/session, 3/IP/day, 300/mo, $4/mo external cap).", meta: "Grounded external check · strict 10-yr & rate bounds" },
+          { ch: 4, kicker: "STEP 4 OF 6 · GROUNDED SYNTHESIS & FLAGS", title: "Flash synthesizes cited replies and flags valid visitor points.", body: "Vertex gemini-3.8-flash answers in 120–260 words citing exact Atlas doc_ids and pre-paid framing. Genuine unresolved visitor objections emit deduplicated good_point_flagged alerts (≤5/day).", meta: "Caps: $10/mo core + $4/mo ext · falls back to $0 search at cap" },
+          { ch: 5, kicker: "STEP 5 OF 6 · AUTHOR NOTIFICATION GATE", title: "Flagged counterarguments notify you for potential Track B study.", body: "The chatbot never edits files or starts runs itself—it emails flagged visitor arguments via Cloud Monitoring so you decide whether to open a new verified Atlas investigation.", meta: "Human editorial control preserved", isGate: true },
+          { ch: 6, kicker: "STEP 6 OF 6 · LIVE ENDPOINT", title: "Scale-to-zero Cloud Run serves Ask the Atlas in real time.", body: "min=0, max=2 instances (512Mi RAM, 30s timeout) respond via the persistent header button and bottom-right drawer on healthcare.johnbojanski.com.", meta: "Production Cloud Run · us-central1 atlas-chat" }
+        ]
+      },
+      planDelivery: {
+        disabled: [1, 3],
+        steps: [
+          { ch: 0, kicker: "STEP 1 OF 5 · VERIFIED SOURCES", title: "55 country profiles, 15 topics & OECD SHA feed policy outputs.", body: "Cold-verified country claims, S. 1506 statutory citations, Mark Cuban 10Plan / Cost Plus Wellness data, H.R. 11321 telehealth updates, and ACA 400% FPL cliff claims all reside cleanly in Git.", meta: "13/13 published reports · 0 unverified citations" },
+          { ch: 2, kicker: "STEP 2 OF 5 · DETERMINISTIC BUILD & TEST", title: "build_site_data.py + Playwright verify every table and PDF section.", body: "validate.py, verify_claims.py --check, and tests/browser/test_smoke.py assert 11-country OECD parity, auto-expanding PDF sections, and zero mobile/desktop horizontal overflow.", meta: "Automated Chromium smoke test on every PR" },
+          { ch: 4, kicker: "STEP 3 OF 5 · STAGING & BIGQUERY SYNC", title: "PR preview and staging refresh #plan, plan.html & BigQuery.", body: "site.yml loads atlas_staging and deploys healthcare-atlas-staging.web.app so you can test the interactive #plan view and standalone /plan PDF whitepaper before prod.", meta: "Staging + BigQuery atlas_staging verified" },
+          { ch: 5, kicker: "STEP 4 OF 5 · PRODUCTION RELEASE GATE", title: "Single GitHub environment approval promotes all deliverables.", body: "Inspect staging, verify layout & citations, and approve the GitHub 'production' deployment job from desktop or mobile.", meta: "Human approval gate", isGate: true },
+          { ch: 6, kicker: "STEP 5 OF 5 · LIVE DELIVERABLES", title: "Interactive #plan + Shareable /plan Whitepaper & PDF go live.", body: "Users can browse inside the Atlas, print/save the full expanded PDF whitepaper, inspect the 3-Way Comparison (Atlas vs. S. 1506 vs. Cuban), and read the ACA Subsidy Impact Statement.", meta: "Live on healthcare.johnbojanski.com/plan.html" }
         ]
       },
       blocked403: {
@@ -978,15 +1093,15 @@
     };
 
     const NODE_INFO = {
-      sources:  { kicker: "STAGE 0 · SOURCES & INDEX", title: "Sources & Local FTS5 / DuckDB Index", body: "Pulls official APIs (World Bank, WHO, OECD, Eurostat, PubMed, Europe PMC) and indexes cached texts locally so models only ever receive ~1.5 KB matching paragraphs with exact offsets.", meta: "scripts/fetch_indicators.py · scripts/sourcetext.py · $0 AI tokens" },
-      harvest:  { kicker: "STAGE 1 · HARVESTER", title: "Flash-Lite Triage + Playwright 403 Fallback", body: "Ranks candidate studies against the research brief and uses headless Chromium in Cloud Run when public non-CAPTCHA PDFs return 403s; CAPTCHAs route cleanly to manual/.", meta: "Vertex Gemini Flash-Lite ($0.25/$1.50 per 1M) · agent/Dockerfile" },
-      draft:    { kicker: "STAGE 2 · PARALLEL DRAFTERS", title: "Async Vertex Flash Workers", body: "Stateless asyncio workers draft paraphrased statements from retrieved snippets (no 12+ word copying) and anchor SHA-256 passage hashes via anchor.py.", meta: "Vertex Gemini Flash ($0.75/$3.75 in 2026) · scripts/anchor.py" },
-      gates:    { kicker: "STAGE 2B · DETERMINISTIC GATES", title: "Schema, Copy, Freshness & Chart Binding", body: "validate.py, verify_claims.py, and pytest verify every claim hash, 10-year freshness rule, [[claim id]] report link, and Track B chart/highlight value.", meta: "scripts/validate.py · scripts/verify_claims.py · tests/test_scripts.py" },
-      coldwall: { kicker: "STAGE 3 · ISOLATION WALL", title: "Cold Support Review & Report Synthesis", body: "Reviewer sees only claim ID, statement, and anchor.py --show passage—never drafting notes. Failed claims get 1 rewrite max before deletion. Pro synthesizes Track B reports.", meta: "Vertex Gemini Pro (or Opus 5.5) · ~$0.21–$0.28/run" },
-      staging:  { kicker: "STAGE 4 · DATA & PREVIEW", title: "BigQuery Warehouse & Firebase PR Preview", body: "GitHub Actions loads atlas_ci (_prN tables expiring in 24h) via load_bigquery.py and publishes an isolated 7-day Firebase preview link on the PR.", meta: ".github/workflows/site.yml · scripts/load_bigquery.py" },
-      alerts:   { kicker: "STAGE 4B · DIGEST & LEDGER", title: "Veer Check Digest & GCS Budget Ledger", body: "Posts claims added/dropped, blocked URLs, and suggested edits for the next Track B brief right in the PR, backed by GCS ledger caps and Monitoring email alerts.", meta: "gs://<project>-source-cache/ledger/ · infra/terraform/modules/monitoring/" },
-      review:   { kicker: "STAGE 5 · HUMAN GATE", title: "Browser / Phone Approval & Brief Steering", body: "You inspect the preview site and Veer Check digest from any browser. Dependent Track B steps (#7 → #8 → #9) wait here until you approve or refine the next brief.", meta: "GitHub PR merge + 'production' environment approval · Mac stays off", isGate: true },
-      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "Static Firebase Edge CDN (healthcare.johnbojanski.com)", body: "Approved merges rebuild BigQuery atlas and deploy static HTML/JS/JSON assets globally with zero always-on server compute.", meta: "firebase.json · infra/terraform/modules/hosting/ · ~$0–$1/mo" }
+      sources:  { kicker: "STAGE 0 · SOURCES & INDEXES", title: "Official APIs + SQLite FTS5 / DuckDB Indexes", body: "Pulls World Bank, WHO, OECD, Eurostat, PubMed, and Europe PMC. Powers BOTH the weekly research-agent (~1.5 KB snippets) and the live Ask the Atlas chatbot's compiled read-only atlas_chat.db (55 countries, 5,647 claims, 115 report sections, 1,790 indicators).", meta: "scripts/fetch_indicators.py · scripts/sourcetext.py · chatbot/build_index.py" },
+      harvest:  { kicker: "STAGE 1 · HARVESTER & TOPIC FIREWALL", title: "Vertex Flash-Lite Triage + Playwright 403 + Chat Gate", body: "In batch runs: Flash-Lite ranks studies and headless Chromium fetches public non-CAPTCHA PDFs when hosts return 403. In live chat: Flash-Lite blocks off-topic/injection prompts and routes testable counterarguments to bounded 10-year Europe PMC lookups.", meta: "Vertex gemini-3.1-flash-lite ($0.25/$1.50 per 1M) · agent/Dockerfile" },
+      draft:    { kicker: "STAGE 2 · PARALLEL DRAFTERS & CHAT SYNTHESIS", title: "Async Vertex Flash Workers & Grounded Reply Engine", body: "Batch research runs async Flash workers to draft paraphrased claims with SHA-256 offsets via anchor.py. In atlas-chat, gemini-3.8-flash synthesizes 120–260 word cited policy replies from retrieved Atlas claims and optional Europe PMC studies.", meta: "Vertex gemini-3.8-flash ($0.75/$3.75 per 1M) · chatbot/server.py" },
+      gates:    { kicker: "STAGE 2B · DETERMINISTIC GATES", title: "Schema, Copy, Freshness, PoW & Abuse Controls", body: "Offline CI runs validate.py, verify_claims.py --check, and Chromium Playwright test_smoke.py across index.html, plan.html, and architecture.html. Online chat adds 900-char caps, HMAC PoW challenges, Origin allowlists, and IP/session rate limits.", meta: "scripts/validate.py · verify_claims.py · chatbot/guardrails.py" },
+      coldwall: { kicker: "STAGE 3 · ISOLATION WALL", title: "Cold Support Review & Track B Report Synthesis", body: "Isolated gemini-3.1-pro receives only claim ID, statement, and anchor.py --show text—never drafting notes. Twice-failed claims are deleted. Feeds the 13 Track B reports, #plan, and the Shareable /plan Whitepaper.", meta: "Vertex gemini-3.1-pro · 5,647 cold-verified claims · 13 reports" },
+      staging:  { kicker: "STAGE 4 · DATA, STAGING & CONTAINER CI", title: "BigQuery Warehouse, Firebase Preview & Staging Cloud Run", body: "site.yml loads BigQuery atlas_ci/atlas_staging and deploys Firebase PR previews + staging. chat.yml compiles atlas_chat.db inside chatbot/Dockerfile and auto-deploys staging atlas-chat.", meta: ".github/workflows/site.yml · chat.yml · scripts/load_bigquery.py" },
+      alerts:   { kicker: "STAGE 4B · LEDGERS, DIGESTS & FLAGS", title: "GCS Spend Caps, Veer Check PRs & Chatbot Flag Alerts", body: "Hard GCS ledgers guard $15/mo research + $10 core / $4 external chat caps. PRs include Veer Check digests; Ask the Atlas emits deduplicated good_point_flagged emails (≤5/day) when visitors surface strong empirical counterarguments.", meta: "GCS ledger/ · infra/terraform/modules/monitoring/ · FlagNotifier" },
+      review:   { kicker: "STAGE 5 · HUMAN GATE", title: "Browser / Phone Approval & Brief Steering", body: "You inspect Firebase staging, Shareable /plan PDF updates, and Veer Check digests from any browser. Neither research runs nor chatbot flags can alter production without your PR merge + 'production' environment approval.", meta: "GitHub PR merge + 'production' environment approval · Mac stays off", isGate: true },
+      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "healthcare.johnbojanski.com + /plan + atlas-chat Cloud Run", body: "Approved merges rebuild BigQuery atlas, deploy the static Atlas SPA and standalone Shareable US Plan (/plan + PDF) on Firebase CDN, and update the scale-to-zero Cloud Run advocacy chatbot.", meta: "Firebase Hosting CDN + Cloud Run atlas-chat (us-central1)" }
     };
 
     const MECH_INFO = {
@@ -1098,8 +1213,8 @@
       if (stepIdx < 0) {
         narEl.className = "narration";
         narKicker.textContent = "READY TO EXPLORE";
-        narTitle.textContent = "Follow the evidence. See every handoff.";
-        narBody.textContent = "Start the walkthrough to trace how primary reports and official statistics move through indexing, parallel Vertex drafting, cold verification, and staging—stopping cleanly at your human approval gate.";
+        narTitle.textContent = "Follow the live evidence, plan, and chatbot flows.";
+        narBody.textContent = "Choose a workflow below—or click any pedestal above—to trace how primary reports, official statistics, the Shareable US Plan (/plan), and the Ask the Atlas Cloud Run chatbot stay grounded, cost-capped, and human-approved.";
         narMeta.textContent = "Click any pedestal above or choose a scenario below.";
         highlightScene(null);
         renderActionButtons(null);
@@ -1202,6 +1317,11 @@
       });
     });
 
+    document.querySelector(".menu-toggle")?.addEventListener("click", function () {
+      const nav = document.getElementById("arch-nav");
+      const open = nav.classList.toggle("open");
+      this.setAttribute("aria-expanded", String(open));
+    });
     updateView();
   </script>
 </body>

@@ -152,7 +152,11 @@
       display: grid;
       gap: 6px;
       align-content: start;
+      min-width: 0;
       box-shadow: 0 4px 14px rgba(16, 44, 77, 0.04);
+    }
+    .pillars-grid {
+      min-width: 0;
     }
     .pillar-card .kicker {
       font-size: 10.5px;
@@ -240,12 +244,15 @@
       padding-bottom: 36px;
       display: grid;
       gap: 16px;
+      min-width: 0;
     }
+    .journey > * { min-width: 0; }
     .track-bar {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 16px;
       align-items: center;
+      min-width: 0;
     }
     .play-btn {
       width: 54px;
@@ -266,6 +273,8 @@
       grid-template-columns: repeat(7, minmax(95px, 1fr));
       gap: 8px;
       overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
       padding: 2px 0;
     }
     .chapter {
@@ -406,6 +415,8 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
     .scenario-picker label {
       font-weight: 600;
@@ -419,6 +430,8 @@
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
+      max-width: 100%;
+      text-overflow: ellipsis;
     }
     .disclaimer {
       font-size: 12px;
@@ -550,6 +563,7 @@
 
     @media (max-width: 820px) {
       .narration { grid-template-columns: 1fr; }
+      .narration > *, .spec-card, .pillar-card { min-width: 0; overflow-wrap: anywhere; }
       .track-bar { grid-template-columns: 1fr; }
       .play-btn { width: 46px; height: 46px; }
     }

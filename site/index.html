@@ -371,8 +371,8 @@ a.ro-step:hover .ro-main { border-color: #2f80ed; }
 .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
 .monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
 .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
-.site-nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; }
+.site-nav { display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; }
 .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
 .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
@@ -496,7 +496,7 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
 
 <a class="skip" href="#view">Skip to content</a>
 <header class="site-header">
-  <a class="identity" href="https://johnbojanski.com/" aria-label="John Bojanski home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
+  <a class="identity" href="index.html" aria-label="Global Healthcare Atlas home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
   <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
   <nav id="site-nav" class="site-nav" aria-label="Atlas"></nav>
 </header>
@@ -520,7 +520,7 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
     <span><b style="color:#ee8e78">−</b> weakness</span>
     <span><b>·</b> descriptive</span>
   </div>
-  <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
+  <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">How we know</a> · <a href="plan.html">Shareable US Plan</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
   <p class="copyright">© 2026 John Bojanski · Every fact belongs to the source it cites.</p>
 </footer>
 
@@ -2077,8 +2077,8 @@ async function renderOutcomes(index, preselect) {
 const STORY = [
   { id: "BLUEPRINT", hash: "blueprint", label: "The ideal system", blurb: "The thirteen parts of a health system, what the atlas measures for each, and how far the evidence has got." },
   { id: "RANKING", hash: "ranking", label: "Where the US stands", menu: "US today", blurb: "Every country scored from official statistics on coverage, financial protection and health outcomes." },
-  { id: "RESEARCH", hash: "research", label: "How the US could get there", menu: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
-  { id: "PLAN", hash: "plan", label: "Concrete US plan", menu: "US plan", blurb: "A unified pre-paid US blueprint, 11-country wage comparison, and Mark Cuban 10Plan intersections." },
+  { id: "RESEARCH", hash: "research", label: "How the US could get there", group: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
+  { id: "PLAN", hash: "plan", label: "Concrete US plan overview", group: "US options", blurb: "A unified pre-paid US blueprint, 11-country wage comparison, and Mark Cuban 10Plan intersections." },
   { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
   { id: "SPENDING", hash: "spending", label: "Where the money goes", group: "Evidence", blurb: "Hospitals, doctors, pharmacies, nursing homes and administration: what each receives, and where the extra US dollars go." },
   { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
@@ -2401,12 +2401,20 @@ async function start() {
   const toggle = document.querySelector(".menu-toggle");
   toggle.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
   const seen = new Set();
-  nav.innerHTML = STORY.map(s => {
+  const navLinks = [];
+  for (const s of STORY) {
     const key = s.group || s.id;
-    if (seen.has(key)) return "";
+    if (seen.has(key)) continue;
     seen.add(key);
-    return `<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`;
-  }).join("") + `<a href="plan.html" data-nav="PLAN-DOC">Shareable US Plan ↗</a><button id="chat-nav-btn" class="nav-chat" type="button" hidden aria-controls="chat-drawer" aria-expanded="false">Ask the Atlas</button><a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`;
+    navLinks.push(`<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`);
+    if (key === "US options") {
+      navLinks.push(`<a href="plan.html" data-nav="PLAN-DOC">Shareable US Plan</a>`);
+    }
+  }
+  navLinks.push(`<a href="architecture.html" data-nav="ARCH">Architecture</a>`);
+  navLinks.push(`<button id="chat-nav-btn" class="nav-chat" type="button" hidden aria-controls="chat-drawer" aria-expanded="false">Ask the Atlas</button>`);
+  navLinks.push(`<a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`);
+  nav.innerHTML = navLinks.join("");
   nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
   try {
     const index = await getJSON("data/index.json");

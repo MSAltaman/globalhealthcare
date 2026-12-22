@@ -139,5 +139,30 @@ def test_standalone_plan_document_renders(browser):
     assert page.locator("#plan-aca-impact").count() == 1
     assert page.locator("#plan-tradeoffs").count() == 1
     assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open && document.getElementById('plan-tradeoffs').open && document.getElementById('plan-aca-impact').open; })()") is True
+    nav_texts = page.locator("#plan-nav a").all_inner_texts()
+    assert "Architecture" in nav_texts and "Shareable US Plan" in nav_texts
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert not errors, errors
+
+
+@pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS.keys())
+def test_architecture_page_and_unified_nav(browser, width):
+    """Architecture page reflects the live system (research, BigQuery, /plan, chatbot) with unified header nav and zero overflow."""
+    page, errors = open_page(browser, width)
+    page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
+    page.wait_for_selector(".pillars-grid .pillar-card", timeout=10_000)
+    assert page.locator(".pillars-grid .pillar-card").count() == 4
+    body = page.inner_text("main").lower()
+    assert "ask the atlas" in body
+    assert "shareable us plan" in body
+    assert "5,647" in body
+    page.select_option("#scenario-select", "chatbot")
+    page.click("#next-btn")
+    assert "atlas_chat.db" in page.inner_text("#nar-title").lower()
+    assert "5,647" in page.inner_text("#nar-body")
+    if width <= 980:
+        page.click(".menu-toggle")
+    nav_texts = page.locator("#arch-nav a").all_inner_texts()
+    assert "Architecture" in nav_texts and "Shareable US Plan" in nav_texts and "How we know" in nav_texts
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors

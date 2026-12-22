@@ -258,3 +258,51 @@ def test_http_endpoint_enforces_origin_and_pow(tmp_path):
     assert st == 200
     assert data["status"] == "ok"
     assert "spends significantly more" in data["answer"]
+
+
+def test_extract_json_salvages_truncated_json_and_followup_history(tmp_path):
+    # Truncated JSON from token limit still salvages the conversational answer field
+    partial = '{"answer": "Our **pre-paid** plan covers all residents; **S. 1506** bans duplicate insurers.", "cited_doc_ids": ["US'
+    parsed = server._extract_json(partial)
+    assert "pre-paid" in parsed["answer"]
+
+    db_path = tmp_path / "chat.db"
+    build_index.build_database(root=ROOT, out_path=db_path)
+    fake = _fake_client([
+        {
+            "verdict": "ALLOWED_HEALTHCARE",
+            "is_counterargument": False,
+            "search_query": "",
+            "atlas_query": "Germany multi-payer hospital rates out of pocket",
+            "topic": "germany-followup",
+        },
+        {
+            "answer": "In Germany, households pay lower OOP costs under regulated sickness funds.\n\n- **OOP spend:** Bounded by an income cap.",
+            "cited_doc_ids": [],
+            "flag_worthy": False,
+            "flag_reason": "",
+        },
+    ])
+    eng = server.AtlasChatEngine(db_path=db_path, genai_client=fake)
+    hist = [{"role": "user", "text": "How does Germany work?"}, {"role": "assistant", "text": "Multi-payer sickness funds."}]
+    code, reply = eng.handle_chat("What about out-of-pocket caps there?", hist, "7.7.7.7", "sess-hist")
+    assert code == 200 and reply["status"] == "ok"
+    assert "recent_history" in fake.models.calls[0]["contents"]
+    assert "Germany" in reply["answer"]
+
+    # Plain-text retry saves the conversation even when JSON synthesis returns empty
+    fake_retry = _fake_client([
+        {"verdict": "ALLOWED_HEALTHCARE", "is_counterargument": False, "search_query": "", "atlas_query": "Mark Cuban 10Plan", "topic": "cuban"},
+        {},
+        "Clean conversational fallback reply from Gemini.",
+    ])
+    fake_retry.models.generate_content = lambda model, contents, config: (
+        SimpleNamespace(
+            text=(lambda p: p if isinstance(p, str) else json.dumps(p))(fake_retry.models.responses.pop(0)),
+            usage_metadata=SimpleNamespace(prompt_token_count=200, candidates_token_count=50),
+        )
+    )
+    eng_r = server.AtlasChatEngine(db_path=db_path, genai_client=fake_retry)
+    c_r, r_r = eng_r.handle_chat("How does Cuban's 10Plan work?", [], "8.8.8.8", "sess-retry")
+    assert c_r == 200 and r_r["status"] == "ok"
+    assert "Clean conversational fallback reply" in r_r["answer"]

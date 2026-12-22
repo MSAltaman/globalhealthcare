@@ -466,7 +466,7 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
 .chat-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #fff; border: 2px solid rgba(255, 255, 255, .9); border-radius: 999px; padding: .8rem 1.25rem; font: 700 .95rem var(--body); cursor: pointer; box-shadow: 0 12px 30px rgba(13, 47, 94, .38); }
 .chat-fab:hover { background: #1857ad; transform: translateY(-1px); }
 .chat-fab[hidden] { display: none; }
-.chat-drawer { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: min(27rem, calc(100vw - 1.5rem)); height: min(40rem, calc(100vh - 3rem)); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 18px 42px rgba(7, 20, 38, .28); display: flex; flex-direction: column; overflow: hidden; }
+.chat-drawer { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: min(31rem, calc(100vw - 1.5rem)); height: min(42rem, calc(100vh - 3rem)); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 18px 42px rgba(7, 20, 38, .28); display: flex; flex-direction: column; overflow: hidden; }
 .chat-drawer[hidden] { display: none; }
 .chat-head { background: var(--navy); color: #fff; padding: .85rem 1rem; display: flex; align-items: start; justify-content: space-between; gap: .75rem; }
 .chat-head strong { display: block; font-size: 1rem; }
@@ -475,9 +475,13 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
 .chat-head button { background: transparent; color: #d6e4f5; border: 1px solid #354c6b; border-radius: 6px; padding: .22rem .5rem; font: 500 .75rem var(--body); cursor: pointer; }
 .chat-head button:hover { background: #132847; color: #fff; }
 .chat-log { flex: 1; overflow-y: auto; padding: .9rem; display: grid; gap: .75rem; align-content: start; background: #fafcff; }
-.chat-msg { max-width: 92%; padding: .65rem .8rem; border-radius: 10px; font-size: .9rem; line-height: 1.5; white-space: pre-wrap; }
-.chat-msg.user { justify-self: end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; }
-.chat-msg.bot { justify-self: start; background: var(--surface); border: 1px solid var(--rule); border-bottom-left-radius: 3px; }
+.chat-msg { max-width: 92%; padding: .7rem .88rem; border-radius: 12px; font-size: .9rem; line-height: 1.55; }
+.chat-msg.user { justify-self: end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; white-space: pre-wrap; }
+.chat-msg.bot { justify-self: start; background: var(--surface); border: 1px solid var(--rule); border-bottom-left-radius: 3px; display: grid; gap: .45rem; }
+.chat-msg p { margin: 0; }
+.chat-msg ul { margin: .1rem 0 .15rem; padding-left: 1.15rem; display: grid; gap: .3rem; }
+.chat-msg code { font-family: var(--mono); font-size: .82em; background: var(--chip); padding: .08rem .3rem; border-radius: 4px; }
+.chat-msg.typing { color: var(--muted); font-style: italic; }
 .chat-cites, .chat-ext { margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--rule); font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 .chat-cites a { background: var(--chip); color: var(--accent); text-decoration: none; padding: .15rem .45rem; border-radius: 999px; font-family: var(--mono); font-size: .72rem; }
 .chat-ext { display: grid; gap: .25rem; background: #fff9ee; border: 1px solid #f0dfb4; border-radius: 6px; padding: .45rem .55rem; margin-top: .55rem; }
@@ -2473,9 +2477,9 @@ async function initChat() {
   const sessionId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
   const history = [];
   const STARTERS = [
-    "Can rural hospitals survive on 120-140% of Medicare rates?",
-    "Why does pre-paid universal care cost less per person?",
-    "How do peer countries manage surgical wait times?",
+    "How does our US plan compare to Bernie's M4A and Mark Cuban's 10Plan?",
+    "Can rural hospitals survive on 120–140% of Medicare?",
+    "What happens as enhanced ACA subsidies expire?",
   ];
 
   const solvePow = async (token, prefix) => {
@@ -2512,13 +2516,40 @@ async function initChat() {
   input.addEventListener("input", () => { chars.textContent = `${input.value.length}/900`; });
   input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
 
+  const inlineFmt = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  const formatChatHtml = text => {
+    const blocks = [];
+    let listItems = [];
+    const flushList = () => {
+      if (listItems.length) {
+        blocks.push(`<ul>${listItems.map(li => `<li>${inlineFmt(li)}</li>`).join("")}</ul>`);
+        listItems = [];
+      }
+    };
+    for (const rawLine of String(text || "").split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) { flushList(); continue; }
+      const bullet = line.match(/^[-*•]\s+(.*)$/);
+      if (bullet) { listItems.push(bullet[1]); continue; }
+      flushList();
+      blocks.push(`<p>${inlineFmt(line.replace(/^#{1,4}\s+/, ""))}</p>`);
+    }
+    flushList();
+    return blocks.join("") || `<p>${esc(text)}</p>`;
+  };
+
   const appendMsg = (role, text, extraHtml = "") => {
     const div = document.createElement("div");
     div.className = `chat-msg ${role}`;
-    div.textContent = text;
+    if (role === "bot") div.innerHTML = formatChatHtml(text);
+    else div.textContent = text;
     if (extraHtml) div.insertAdjacentHTML("beforeend", extraHtml);
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    return div;
   };
 
   form.addEventListener("submit", async e => {
@@ -2528,8 +2559,10 @@ async function initChat() {
     input.value = "";
     chars.textContent = "0/900";
     appendMsg("user", msg);
+    const typingEl = appendMsg("bot", "Thinking…");
+    typingEl.classList.add("typing");
     sendBtn.disabled = true;
-    sendBtn.textContent = "Checking…";
+    sendBtn.textContent = "…";
     try {
       const chRes = await fetch(`${baseUrl}/api/challenge`);
       if (!chRes.ok) throw new Error(`Challenge error (${chRes.status})`);
@@ -2541,6 +2574,7 @@ async function initChat() {
         body: JSON.stringify({ message: msg, history: history.slice(-8), session_id: sessionId, challenge_token: ch.token, challenge_solution: sol }),
       });
       const data = await res.json();
+      typingEl.remove();
       if (!res.ok) throw new Error(data.error || data.answer || `HTTP ${res.status}`);
       let extra = "";
       if (data.atlas_citations?.length) {
@@ -2555,6 +2589,7 @@ async function initChat() {
       appendMsg("bot", data.answer, extra);
       if (data.status === "ok") history.push({ role: "user", text: msg }, { role: "assistant", text: data.answer });
     } catch (err) {
+      typingEl.remove();
       appendMsg("bot", `Could not reach the discussion service: ${err.message}`);
     } finally {
       sendBtn.disabled = false;

@@ -2,7 +2,7 @@
   "iso3": "USA",
   "name": "United States",
   "wave": 0,
-  "system_as_of": "2026-12-20",
+  "system_as_of": "2026-12-22",
   "status": "verified",
   "model": {
     "type": "mixed",
@@ -3074,6 +3074,28 @@
           "checked_on": "2026-12-20",
           "checked_by": "agent"
         }
+      },
+      {
+        "id": "USA-reforms-021",
+        "statement": "KFF estimated from CPS data that 48% of under-65 adults in direct-purchase individual coverage are affiliated with small businesses or self-employed, and 38% of adult enrollees above the 400% FPL subsidy cliff are self-employed versus 7% nationwide.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-2026-smallbiz",
+        "locator": {
+          "section": "Small Business Owners and Self-Employed Share",
+          "char_start": 1593,
+          "char_end": 2587,
+          "passage_sha256": "680327fa362d110384653fe98dfa23b8f4dd1c5fd84473f321f9418f084b233c",
+          "head_sha256": "1e1bc2e5efe18e8e294b56d0faff6a22890309a9641c2618ecfe0a881953e1d1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ],
     "us_lessons": [
@@ -3781,6 +3803,17 @@
       "year": 2025,
       "url": "https://www.healthreformbeyondthebasics.org/wp-content/uploads/2024/08/REFERENCE_YearlyGuidelines_CY2026-rev.pdf",
       "accessed": "2026-12-20"
+    },
+    {
+      "id": "kff-2026-smallbiz",
+      "title": "About Half of Adults with ACA Marketplace Coverage are Small Business Owners, Employees, or Self-Employed",
+      "publisher": "KFF",
+      "authors": "Matt McGough, Gary Claxton, Matthew Rae, Cynthia Cox",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://www.kff.org/affordable-care-act/about-half-of-adults-with-aca-marketplace-coverage-are-small-business-owners-employees-or-self-employed/",
+      "accessed": "2026-12-22"
     }
   ],
   "rankings": [

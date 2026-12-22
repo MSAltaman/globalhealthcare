@@ -4,7 +4,7 @@
   "question": "Of each dollar the US spends on health care, how much goes to care, to administration and to profit, which companies and sectors keep it, and how do integrated companies move money between the businesses they own?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-11",
+  "updated": "2026-12-22",
   "indicators": [],
   "sections": {
     "USA": [
@@ -653,6 +653,95 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
+      },
+      {
+        "id": "USA-money_flows-036",
+        "statement": "Following the end-2025 lapse of enhanced ACA credits, average consumer monthly Marketplace net premiums climbed 58% ($113 to $178) in 2026—below KFF's projected 114% increase for staying in the same plan mainly because buyers shifted into higher-deductible tiers or dropped coverage past the cliff.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-aca",
+        "locator": {
+          "section": "Increases in Premium Payments",
+          "char_start": 11475,
+          "char_end": 12175,
+          "passage_sha256": "6e02768ce10b2b0043b1faa20fa025b0351d1e687d62dfe6e4b4d167729512d9",
+          "head_sha256": "ab3b795830f072df03f992350fe4c265078fc35408e1cedf473a98a4e1363447",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-money_flows-037",
+        "statement": "KFF projected 2026 effectuated ACA Marketplace enrollment would drop from 22.3 million to 16.5–17.5 million, with enrollees between 400% and 500% FPL accounting for 27% of dropped sign-ups as average Marketplace deductibles climbed 37% (+$1,027) to a record $3,786.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-aca",
+        "locator": {
+          "section": "Key Findings",
+          "char_start": 1502,
+          "char_end": 2614,
+          "passage_sha256": "43e1d00a82869ff18aac7c68e71c129ea1c05934064b108dc9fa9b8af1e1b9e9",
+          "head_sha256": "487924ebf1a3b0b4672c0445dd2b78d9729bccfbd036e29f5e53d6239f57d3e1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-money_flows-038",
+        "statement": "Federal Marketplace rules cap annual ACA out-of-pocket spending for covered in-network care at $10,600 for individuals and $21,200 for families in 2026, rising to $12,000 and $24,000 in 2027.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "healthcaregov-moop-2026",
+        "locator": {
+          "section": "Out-of-pocket limit for Marketplace plans",
+          "char_start": 1346,
+          "char_end": 1546,
+          "passage_sha256": "0c1a090d75bd4500b26b8a9c2f54b5ef0fac0a4aadb63d47424b836379c9f26e",
+          "head_sha256": "a4a1f5c5b70ceeb487056655f6c2385acc2d57aefca1793ef45e5712beb8626d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-money_flows-039",
+        "statement": "Without enhanced ACA subsidies in 2026, households exceeding 400% of federal poverty—$62,600 for one person or $128,600 for a family of four—lose all premium tax credit eligibility.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "cbpp-fpl-2026",
+        "locator": {
+          "section": "Expected Premium Contribution & 2025 Poverty Guidelines",
+          "page": 1,
+          "char_start": 85,
+          "char_end": 934,
+          "passage_sha256": "563606e97f06b9507fc953b591fb43ef7ad47a917a120b1e7547f201788141e4",
+          "head_sha256": "37ca3f6bd0cb18975fbd85376e71b70fc430564366f7e470cb071ea8d77505ba",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ],
     "NLD": [
@@ -1261,6 +1350,37 @@
       "url": "https://ppri.goeg.at/system/files/inline-files/PPRI_Pharma_Brief_DE_2025_bf.pdf",
       "accessed": "2026-12-11",
       "content_sha256": "eddd3409ab1204709b6226513d5cb2b1d0e40bb76ab34cca9bb6c53b35aad313"
+    },
+    {
+      "id": "kff-2026-aca",
+      "title": "What We Know So Far About 2026 ACA Marketplace Enrollment, Premiums, and Deductibles",
+      "publisher": "KFF",
+      "authors": "Matt McGough, Jared Ortaliza, Justin Lo, Cynthia Cox",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "healthcaregov-moop-2026",
+      "title": "Out-of-pocket maximum/limit (Marketplace Glossary)",
+      "publisher": "U.S. Centers for Medicare & Medicaid Services (HealthCare.gov)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "cbpp-fpl-2026",
+      "title": "Yearly Guidelines & Thresholds (Coverage Year 2026)",
+      "publisher": "Center on Budget and Policy Priorities (Health Reform Beyond the Basics)",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://www.healthreformbeyondthebasics.org/wp-content/uploads/2024/08/REFERENCE_YearlyGuidelines_CY2026-rev.pdf",
+      "accessed": "2026-12-22"
     }
   ],
   "changelog": [

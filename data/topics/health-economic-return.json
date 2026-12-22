@@ -4,7 +4,7 @@
   "question": "How does improving population health through universal, pre-paid healthcare affect labor supply, productivity, business competitiveness, hospital capacity and pricing, and GDP—and what do US studies and peer countries establish versus leave unmeasured?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "indicators": [],
   "sections": {
     "cross_country": [
@@ -361,6 +361,72 @@
           "checked_by": "gemini-3.1-pro-preview"
         },
         "data_year": 2025
+      },
+      {
+        "id": "USA-health_economic_return-011",
+        "statement": "KFF estimated using CPS data that 48% of under-65 adults buying direct individual insurance are small-business owners, self-employed workers, or employed at firms under 25 workers, and that 38% of enrollees earning over 400% FPL are self-employed compared with 7% nationwide.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-2026-smallbiz",
+        "locator": {
+          "section": "Small Business Owners and Self-Employed Share",
+          "char_start": 1593,
+          "char_end": 2587,
+          "passage_sha256": "680327fa362d110384653fe98dfa23b8f4dd1c5fd84473f321f9418f084b233c",
+          "head_sha256": "1e1bc2e5efe18e8e294b56d0faff6a22890309a9641c2618ecfe0a881953e1d1",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-health_economic_return-012",
+        "statement": "In October 2026 KFF polling, 28% of U.S. adults reported skipping or delaying medical care over the past year due to cost, rising to 62% among uninsured adults under age 65 and 40% among young adults under age 30.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-costs",
+        "locator": {
+          "section": "Main takeaways",
+          "char_start": 1343,
+          "char_end": 1730,
+          "passage_sha256": "d1daf7cdf9dc2830b21e8e89f4543849a6bffa29338edf4f7e8c00dfd213cff9",
+          "head_sha256": "57455a38025cdf363af387572ec9c67545fc47d99ba31d18f384a4f7dd37c835",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-health_economic_return-013",
+        "statement": "KFF reported in October 2026 that 22% of U.S. adults struggled or failed to pay medical bills over the prior year—including 14% cutting basic necessities—while 43% did not take prescribed medications because of cost.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-2026-costs",
+        "locator": {
+          "section": "Main takeaways",
+          "char_start": 2170,
+          "char_end": 2862,
+          "passage_sha256": "e703ab57904c81a4e47bbd672961b4c634bfd5b16f9e0574934ee2573666f763",
+          "head_sha256": "fd50e0c424bc82ed65ea8e74d90e53fe7fa6c8a86b7faf0317e57b0dc421dda8",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ],
     "DEU": [
@@ -454,6 +520,27 @@
       "accessed": "2026-12-18",
       "text_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12180168/fullTextXML",
       "doi": "10.1186/s13012-025-01433-8"
+    },
+    {
+      "id": "kff-2026-smallbiz",
+      "title": "About Half of Adults with ACA Marketplace Coverage are Small Business Owners, Employees, or Self-Employed",
+      "publisher": "KFF",
+      "authors": "Matt McGough, Gary Claxton, Matthew Rae, Cynthia Cox",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2025,
+      "url": "https://www.kff.org/affordable-care-act/about-half-of-adults-with-aca-marketplace-coverage-are-small-business-owners-employees-or-self-employed/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "id": "kff-2026-costs",
+      "title": "Americans' Challenges with Health Care Costs",
+      "publisher": "KFF",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/health-costs/americans-challenges-with-health-care-costs/",
+      "accessed": "2026-12-22"
     }
   ],
   "changelog": [

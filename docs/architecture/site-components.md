@@ -1,40 +1,35 @@
-# Frontend & Visual Documentation Architecture (`site/` & `johnbojanski.com`)
+# Frontend & Visual Documentation Architecture (`site/`)
 
-**Goal:** Align the Global Healthcare Atlas UI and its workflow documentation with the visual, progressive-disclosure standard of `johnbojanski.com/documentation/reporting-workflow/`.
+**Goal:** Deliver a cohesive user experience across the interactive Atlas ([site/index.html](../../site/index.html)), the standalone Shareable US Plan whitepaper ([site/plan.html](../../site/plan.html)), and the live Architecture walkthrough ([site/architecture.html](../../site/architecture.html)), aligned with the visual system of `johnbojanski.com`.
 
 ---
 
-## 1. Visual Design System
+## 1. Unified Shell & Design System
 
-Shared palette and interaction grammar across `site/architecture.html` and the modularized `site/` application:
+All three top-level entrypoints (`index.html`, `plan.html`, `architecture.html`) share the same dark-navy JB `.site-header` (`#071426`), `JB` monogram identity, responsive mobile menu drawer (`<= 980px`), `favicon.svg` monogram icon, and consistent navigation links:
+
+- **The ideal system** (`#blueprint`) · **US today** (`#ranking`) · **US options** (`#research` / `#plan` sub-tabs) · **Shareable US Plan** (`plan.html`) · **Evidence** (`#financing`..`#outcomes`) · **Countries** (`#countries`) · **How we know** (`#about`) · **Architecture** (`architecture.html`) · **Ask the Atlas** (chat drawer trigger when configured) · **`johnbojanski.com ↗`**.
 
 | Token / Role | Hex / Value | Usage |
 | :--- | :--- | :--- |
-| Canvas & Lower Band | `#f8fbff` / `#f0f6fb` | Airy ice-white top walkthrough stage; cool pale-blue technical deep-dive band |
-| Primary Ink & Headings | `#102c4d` / `#183d65` | High-contrast navy typography (`Inter` / system sans + `ui-monospace` tabular figures) |
-| Automated Flow Accents | `#1265db`, `#247de3`, `#087fa4` | Cobalt/cyan highlights for automated collection, indexing, drafting, CI, and staging |
-| Human Accountability Gate | `#ae750a` (ink), `#fff4de` (fill), `#d2a84a` (border) | Reserved strictly for human PR review, *"Veer Check"* pauses, and budget-cap refusals |
-| Honesty & Scope Markers | `ILLUSTRATED WORKFLOW · NOT LIVE` | Explicit boundary labels on interactive walkthroughs and *"atlas arithmetic"* tags |
+| Header & Hero Surface | `#071426` (`--navy`) | Unified top navigation bar, page hero banners, and print hero on `plan.html` |
+| Architecture Stage Palette | `#f8fbff` / `#f0f6fb` | Cool sky/pale-blue interactive pipeline canvas (`site/architecture.html`) |
+| Automated Flow Accents | `#1265db`, `#247de3`, `#087fa4` | Cobalt/cyan highlights for indexing, drafting, CI/BigQuery, and CodeRabbit gates |
+| Human Accountability Gate | `#ae750a` (ink), `#fff4de` (fill), `#d2a84a` (border) | Human PR approval, `"Veer Check"` pauses, and monthly cap stops |
+| Live Status Marker | `#166534` / `#dcfce7` (`LIVE IN PRODUCTION`) | Production status chip on `site/architecture.html` |
 
 ---
 
-## 2. Architecture Walkthrough Page (`site/architecture.html` → `/architecture`)
+## 2. Live Entrypoints (`site/`)
 
-Modeled on `johnbojanski.com/documentation/reporting-workflow/`:
-1. **Header & Allowance Strip:** Title, lede (*"One pre-indexed pipeline, parallel Vertex workers, one cold review wall. You make the final call."*), cadence summary, and `$15/mo` cap badge.
-2. **Illustrated Landscape + 8 Interactive Hotspots:** Bespoke isometric landscape (`site/assets/architecture-landscape.png`) with overlaid circular hotspots, animated data packets, and cool-blue-to-amber transition at `Human review → Production`.
-3. **7-Stage Playback Bar + 5 Scenarios:**
-   - Stages: `Harvest` → `Draft` → `Gate` → `Verify` → `Stage` → `Review` → `Publish`
-   - Scenarios: *Topic or country run*, *Track B "Veer Check" pause*, *403 fallback & manual drop*, *Budget cap reached ($15/mo)*, and *Weekly $0 indicator refresh*.
-4. **"Behind the Flow" Technical Accordions:** Mechanism pills + collapsed `<details>` reference grids detailing GCP Terraform modules, SHA-256 anchoring, cold-wall isolation, and Vertex AI model boundaries.
+### A. Interactive Atlas (`site/index.html`)
+- **Hash-routed SPA:** 13-part Ideal System blueprint, Country Ranking (with sort & weight sensitivity), Track B Research (`Ten questions, in order`), Concrete US Plan summary, 9 Comparative Evidence tabs, Interactive World & Cost-Growth Maps (`Leaflet` + `assets/world.js`), 55 country modal profiles, Drug Price comparator, and Sources/Method audit.
+- **Ask the Atlas Chat Drawer (`#chat-drawer`):** Solves stateless SHA-256 PoW challenges against Cloud Run `atlas-chat`, formats **bold** / bulleted Grok-style conversational responses via XSS-escaped markdown rendering (`formatChatHtml`), shows clickable verified Atlas doc chips and separate external Europe PMC links, and highlights flagged visitor counterarguments.
 
----
+### B. Shareable US Plan Whitepaper (`site/plan.html` → `/plan`)
+- Standalone policy report compiling verified US/peer data: 55-country myth audit, collapsible **ACA Subsidy Expiration Impact Statement**, 11-country OECD wage & OOP table, `$5.3T` fiscal ledger, 6 pillars (`120%–140%` Medicare hospital floor, job-portable pool, PBM/vertical separation), **3-Way Comparison** (`Atlas` vs. `Bernie Sanders S. 1506` vs. `Mark Cuban 10Plan / Cost Plus Wellness` + `H.R. 11321`), 4-stakeholder pros/cons, 6-year rollout, and auto-expanding **Print / Save Full PDF** support.
 
-## 3. Planned Modularization of `site/index.html` (Phase 3)
-
-`site/index.html` is currently 2,197 lines in a single file. Refactor into clean ES modules under `site/js/` (zero backend runtime; preserves `data/bundle.js` for `file://` and Playwright `tests/browser/test_smoke.py`):
-- `site/js/router.js` — Hash routing, `STORY` navigation, and modal window (`#profile-window`).
-- `site/js/charts.js` — Maps (`world.js` + Leaflet), bar charts, and financing stacked bars.
-- `site/js/blueprint.js` — **13-Part Ideal System Blueprint** view (unlocked once ≥4 `PARTS` are scored; links each part to benchmark peer countries, US gap, and Track B report).
-- `site/js/equity-simulator.js` — **Interactive 4-Stakeholder US Transition Model** (*Patients, Doctors & Health Workers, Companies, Countries & Taxpayers*). Every baseline number, lever bound, and *"atlas arithmetic"* formula binds directly to verified Track B claims and `data/indicators/`.
-- `site/js/evidence.js` — Clickable `[[claim_id]]` citation drawer showing source tier, funding note, exact `locator`, and dual-verification status.
+### C. Architecture Walkthrough (`site/architecture.html`)
+1. **Header, Live Chips & 4 Subsystem Cards:** Real counts (`55` countries, `5,647` verified claims, `15` topics, `13` reports, `1,790` indicators), scheduled cron cadences, `/plan` delivery, CodeRabbit PR governance, and Cloud Run advocacy AI.
+2. **9-Node Isometric SVG Pipeline + 7-Chapter Playback & 7 Scenarios:** Covers weekly Vertex Gemini runs, Ask the Atlas chatbot debate + Europe PMC check, compiled `/plan` & BigQuery delivery, HTTP `403` Playwright fallback, Monday `$0` stats refresh, no-op exits, and GCS spend-cap stops—highlighting **CodeRabbit PR Review, Security + $15 Cap** directly inline before Human Approval.
+3. **Expandable Reference Accordions:** Exact file lineage, chatbot FTS5/guardrail specs, CodeRabbit scanner inventory, GitHub Actions workflows, and internal design docs.

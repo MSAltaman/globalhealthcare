@@ -1,23 +1,69 @@
-# Global Healthcare Atlas — System Design & Data-Point Lineage
+# Global Healthcare Atlas — Live Production Architecture & Data Lineage
 
-**Status:** Target Architecture (Phase 1 Cutover Spec)  
-**Scope:** End-to-end research pipeline, strict data-point provenance, pre-LLM indexing, and GCP infrastructure.
+**Status:** Live Production Architecture (December 2026)  
+**Scope:** End-to-end research pipeline, strict data-point provenance, pre-LLM FTS5 indexing, CodeRabbit PR governance & security analysis, Shareable US Plan delivery, Ask the Atlas advocacy chatbot, and GCP/Firebase infrastructure.
 
 ---
 
-## 1. Core Architectural Principle
+## 1. End-to-End Architecture Diagram
+
+```mermaid
+flowchart LR
+  subgraph Sources["1 · Primary Sources & Scheduled Automation ($0 Pre-Flight)"]
+    CRON_RES["Cloud Scheduler (3 2 * * 0 CT)<br/>Cloud Run: research-agent<br/>Vertex AI Gemini + Playwright 403"]
+    CRON_STATS["GitHub Actions (17 6 * * 1 UTC)<br/>indicators.yml ($0 Python)<br/>WB / WHO / OECD / Eurostat"]
+    MANUAL["GCS manual/<br/>CAPTCHA-gated PDFs"]
+  end
+
+  subgraph Verify["2 · Cold Verification Wall & Code Gates"]
+    FTS["SQLite FTS5 / DuckDB<br/>~1.5 KB passage hits"]
+    GATES["Deterministic Gates<br/>validate.py · verify_claims.py<br/>SHA-256 · <12w · 10-yr"]
+    COLD["Isolated Cold Review<br/>Vertex Gemini Pro<br/>(passage vs. statement only)"]
+  end
+
+  subgraph PRGate["3 · Pull Request & Inline CodeRabbit Governance"]
+    PR["GitHub Pull Request"]
+    CR_PR["CodeRabbit GitHub App + MCP<br/>AI Code Review · Gitleaks · Trivy<br/>Checkov · Semgrep · OSV · actionlint"]
+    CI_SITE["site.yml CI<br/>pytest · BigQuery atlas_ci<br/>Chromium Playwright · 7d Preview"]
+    CI_CHAT["chat.yml CI<br/>Compile atlas_chat.db (FTS5)<br/>DRY_RUN=1 smoke test"]
+  end
+
+  subgraph Live["4 · Staging -> Human Prod Gate -> Live Production"]
+    STAGING["Staging Auto-Deploy<br/>healthcare-atlas-staging.web.app<br/>BigQuery atlas_staging · atlas-chat"]
+    HUMAN{{"Human Production<br/>Approval Gate"}}
+    PROD["healthcare.johnbojanski.com<br/>55 countries · /plan PDF<br/>BigQuery atlas"]
+    CHAT["Ask the Atlas (Cloud Run)<br/>Flash-Lite Firewall + Europe PMC<br/>Flash Synthesis ($10+$4/mo cap)"]
+  end
+
+  CRON_RES --> FTS
+  MANUAL --> FTS
+  CRON_STATS --> GATES
+  FTS --> GATES --> COLD --> PR
+  PR --> CR_PR
+  PR --> CI_SITE --> STAGING
+  PR --> CI_CHAT --> STAGING
+  CR_PR -.->|inline review & autofix| PR
+  STAGING --> HUMAN
+  HUMAN -->|approved| PROD
+  HUMAN -->|approved| CHAT
+  CHAT -.->|Flagged counterarguments ≤5/day| PR
+```
+
+---
+
+## 2. Core Architectural Principle
 
 Every posted number, year, chart bar, highlight, and prose statement on the site traces mechanically to either:
 1. A deterministic API series (`scripts/fetch_indicators.py`, `scripts/fetch_drug_prices.py`, `scripts/score.py`), or
-2. A dual-verified claim (`data/countries/*.json`, `data/topics/*.json`) anchored to a normalized primary source passage via SHA-256 fingerprint and cold-reviewed in isolation.
+2. A dual-verified claim (`data/countries/*.json`, `data/topics/*.json`) anchored to a normalized primary source passage via SHA-256 fingerprint and cold-reviewed in isolation (`5,647` verified claims across `55` country profiles and `15` topic studies as of December 2026).
 
-Autonomy lives in **deterministic Python and CI orchestration**, not in multi-tier LLM hierarchies. LLMs only perform tasks that genuinely require language understanding: query triage, faithful paraphrasing from compact retrieved passages, isolated cold support verification, and report synthesis.
+Autonomy lives in **deterministic Python and CI orchestration**, not in multi-tier LLM hierarchies. LLMs only perform tasks that genuinely require language understanding: query triage, faithful paraphrasing from compact retrieved passages, isolated cold support verification, report synthesis, and grounded visitor Q&A.
 
 ---
 
-## 2. Five-Layer Data-Point Provenance Contract
+## 3. Five-Layer Data-Point Provenance Contract
 
-All upcoming features (Track B `#7–#9`, Track A 13-part Blueprint, and the 4-Stakeholder Equity Simulator) must preserve these invariants enforced in `scripts/validate.py`, `scripts/verify_claims.py`, and `tests/test_scripts.py`:
+All features (`site/index.html`, `site/plan.html`, Track B reports, and `chatbot/build_index.py`) preserve these invariants enforced in `scripts/validate.py`, `scripts/verify_claims.py`, and `tests/test_scripts.py`:
 
 1. **Schema strictness (`schema/country.schema.json`, `schema/topic.schema.json`):**
    - `additionalProperties: false` on profiles, topics, claims, and locators.
@@ -25,7 +71,7 @@ All upcoming features (Track B `#7–#9`, Track A 13-part Blueprint, and the 4-S
 2. **Code-checked passage fidelity (`scripts/verify_claims.py`):**
    - Re-computes SHA-256 over normalized `.cache/sources/<source_id>.txt[char_start:char_end]`.
    - Rejects any statement sharing `12+` consecutive words with its source (`COPY_RUN_WORDS = 12`).
-   - Enforces identical `pypdf` and `beautifulsoup4` versions across `requirements.txt` and `agent/requirements.txt` (`test_requirements_pinned_and_identical_everywhere`).
+   - Enforces identical `pypdf` and `beautifulsoup4` versions across `requirements.txt` and `agent/requirements.txt`.
 3. **Source & freshness governance (`scripts/validate.py`):**
    - Tier-4 sources can never be the sole support for a claim.
    - `us_lessons` claims require Tier 1–3 sources.
@@ -33,33 +79,26 @@ All upcoming features (Track B `#7–#9`, Track A 13-part Blueprint, and the 4-S
 4. **Cold isolation review (`verification.supports`):**
    - The reviewer receives **only** `{claim_id, statement, passage}` from `anchor.py --show`. Drafting notes, search history, and earlier reasoning are never passed across the isolation wall.
    - Maximum one rewrite per failed claim; a claim that fails twice is deleted.
-5. **UI & Report Binding (`tests/test_scripts.py`):**
-   - Every `[[claim id]]` in `docs/research/*.md` is validated by `check_report()` in `validate.py`.
-   - Every adoption year in `config/uhc_years.json` must appear inside its cited verified claim (`test_uhc_years_rest_on_verified_claims`).
-   - Every Track B highlight and chart bar in `config/research_plan.json` must resolve to an existing indicator value, reference baseline, or verified claim containing that exact figure (`test_research_highlights_rest_on_verified_claims`, `test_research_charts_rest_on_verified_claims`).
+5. **UI & Report Binding (`tests/test_scripts.py` + `tests/browser/test_smoke.py`):**
+   - Every `[[claim id]]` in `docs/research/*.md` (`13` reports) is validated by `check_report()` in `validate.py`.
+   - Track B highlights, UHC years, and comparative tables bind directly to verified claims and indicators, and Chromium Playwright tests verify desktop (`1280px`) and mobile (`390px`) layouts across `index.html`, `plan.html`, and `architecture.html`.
 
 ---
 
-## 3. Three-Stage Research Pipeline (Replacing Monolithic `claude -p`)
+## 4. Subsystems in Production (GCP + GitHub)
 
-| Stage | Engine / Model | Inputs | Outputs | Cost Control |
-| :--- | :--- | :--- | :--- | :--- |
-| **0. Pre-Flight & Indexing** | Python (`run.py`, `fetch_indicators.py`, `sourcetext.py`, Playwright fallback, SQLite FTS5 / DuckDB) | `config/topics.json`, `config/countries.json`, GCS `ledger/` & `cache/` | Refreshed indicators, cached source `.txt`, FTS5/DuckDB paragraph index (`~1.5 KB` hits + exact offsets) | **$0 AI tokens**. Eliminates full-PDF scanning in LLM context. |
-| **1. Harvester Triage** | Vertex AI `Gemini Flash-Lite` | Research brief questions + candidate metadata from Europe PMC / PubMed / OECD | Ranked source list + targeted search queries for FTS5 index | Low input/output volume (`~$0.015/run`). |
-| **2. Sharded Drafting & Anchoring** | Vertex AI `Gemini Flash` (`asyncio` fan-out across slices) | Brief + top 3–5 FTS5-retrieved passages (`~1.5 KB` each) | Paraphrased claims anchored via `anchor.py` + checked by `verify_claims.py` + `validate.py` | Stateless calls prevent multi-turn context snowballs (`~$0.18–$0.37/run`). |
-| **3. Cold Review & Synthesis** | Vertex AI `Gemini Pro` (or `Opus 5.5` via secret if benchmark requires) | **Cold check:** `{id, statement, passage}` only (20-claim batches). **Synthesis:** Verified `[[claim id]]`s only | `supports: pass/fail`, updated `docs/research/*.md`, PR `"Veer Check"` Digest | Small payloads (`~$0.21–$0.28/run`). Optional Vertex Batch API for 50% discount. |
-
-### 403-Blocked Public Sources
-When `sourcetext.py fetch` receives HTTP 403 or JS-challenge HTML from public sites (e.g., `cbo.gov`, `commonwealthfund.org`, FTC):
-1. `sourcetext.py` invokes a headless Chromium fallback (Playwright, installed in `agent/Dockerfile`) for standard public PDFs/pages—never attempting to bypass CAPTCHAs or paywalls.
-2. If gated by a CAPTCHA or login, `run.py` skips the source, records its title/URL in the PR body, and checks `gs://<project>-source-cache/manual/<source_id>.pdf` on subsequent runs so an operator can upload the official PDF from any browser without using a Mac.
-
----
-
-## 4. Infrastructure Consolidation (GCP + GitHub)
-
-* **Keep & Extend (`infra/terraform/`):**
-  * **GitHub Actions + WIF:** Keyless authentication to `healthcare-atlas-staging` and `healthcare-atlas-prod`. Public repo runners handle CI checks and weekly `$0` indicator refreshes (`fetch_indicators.py --stats-only`).
-  * **BigQuery (`atlas_ci`, `atlas_staging`, `atlas`):** Extend `scripts/load_bigquery.py` to ingest `data/topics/*.json` (`topic_claims`, `topic_sources`) and Track B stakeholder equity metrics alongside country tables.
-  * **Firebase Hosting + Cloud DNS:** Static edge CDN for PR previews (`7d`), `healthcare-atlas-staging.web.app`, and `healthcare.johnbojanski.com`.
-* **Retire:** Legacy Azure Bicep definitions (`infra/*.bicep`, `infra/params/`, `infra/site-only/`) once confirmed unused.
+* **Research Agent (`agent/gemini_runner.py` on Cloud Run Job):**
+  * **Stage 0 (`$0` Python):** Queue check, `fetch_indicators.py`, GCS cache warming, and SQLite FTS5/DuckDB passage indexing (`~1.5 KB` snippets).
+  * **Stage 1 (`gemini-3.1-flash-lite` + Playwright):** Triage and headless Chromium fallback for public non-CAPTCHA HTTP `403` PDFs (CAPTCHA URLs route to `gs://<project>-source-cache/manual/`).
+  * **Stage 2 (`gemini-3.8-flash` async):** Parallel drafting with `anchor.py` SHA-256 offsets + `validate.py` / `verify_claims.py`.
+  * **Stage 3 (`gemini-3.1-pro`):** Isolated cold check + Track B report synthesis + PR `"Veer Check"` digest.
+* **Ask the Atlas Advocacy Chatbot (`chatbot/` on Cloud Run Service `atlas-chat`):**
+  * Compiles verified data into read-only SQLite FTS5 `atlas_chat.db` inside `chatbot/Dockerfile` (`55` countries, `5,647` claims, `115` report sections, `1,790` indicators).
+  * Defended by `$0` deterministic input/injection guards (`900` chars), HMAC-SHA256 PoW challenges, strict `Origin` checks, IP/session rate limits (`8/min`, `40/hr`, `25/session`), `gemini-3.1-flash-lite` topic firewall + context-resolved query rewriting, bounded `10`-year Europe PMC counterargument checks (`$4/mo`, `300/mo`), `gemini-3.8-flash` conversational synthesis (`$10/mo`), `$0` retrieval-only fallback, and `FlagNotifier` author alerts (`<=5/day`).
+* **CodeRabbit PR Code Review & Security Governance:**
+  * Active across `MSAltaman/globalhealthcare` on GitHub PRs (`auto_review: true`, `auto_incremental_review: true`) and connected inside Antigravity via the `coderabbit_coderabbit` MCP server (`autofix`, `coderabbit-secure`, `coderabbit-config`).
+  * Runs built-in static analysis, secret scanning, container, workflow, and Terraform security scanners (`gitleaks`, `trufflehog`, `trivy`, `checkov`, `tflint`, `opengrep`, `semgrep`, `osvScanner`, `actionlint`, `zizmor`, `ruff`, `hadolint`) inline alongside GitHub Actions PR checks.
+* **Data Warehouse & Static Edge Delivery (`infra/terraform/` + `.github/workflows/`):**
+  * **GitHub Actions + Keyless WIF:** Runs `site.yml`, `chat.yml`, `agent.yml`, `indicators.yml`, and `terraform.yml`.
+  * **BigQuery (`atlas_ci`, `atlas_staging`, `atlas`):** Automated warehouse reloads via `scripts/load_bigquery.py`.
+  * **Firebase Hosting:** Static CDN for 7-day PR previews, `healthcare-atlas-staging.web.app`, and `healthcare.johnbojanski.com` (including `#plan` and standalone printable `plan.html`).

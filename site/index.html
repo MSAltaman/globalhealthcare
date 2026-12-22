@@ -524,7 +524,7 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
     <span><b style="color:#ee8e78">−</b> weakness</span>
     <span><b>·</b> descriptive</span>
   </div>
-  <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">How we know</a> · <a href="plan.html">Shareable US Plan</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
+  <div>Each claim passes two checks before it counts as verified: code confirms the cited passage still exists unchanged in the source, and a separate review confirms the passage supports the statement as written. Statistics come straight from the World Bank, WHO and OECD data services. <a href="#about">How we know</a> · <a href="plan.html">UCA Plan</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
   <p class="copyright">© 2026 John Bojanski · Every fact belongs to the source it cites.</p>
 </footer>
 
@@ -1044,7 +1044,7 @@ async function renderResearch(index, slug) {
     <section class="ro-tracka">
       <div><p class="eyebrow on-light">Track A</p><h3>The ideal system, part by part</h3>
         <p>The other track asks what the best system looks like without starting from the US. It fills in as each part is scored.</p></div>
-      <a class="button primary" href="#plan">See the Concrete US Plan →</a> <a class="button" href="#blueprint">See the ideal system →</a>
+      <a class="button primary" href="#plan">See UCA (Universal Care for All) →</a> <a class="button" href="#blueprint">See the ideal system →</a>
     </section>
     ${others.length ? `<section style="display:grid;gap:.8rem"><h3 style="font-size:1.3rem">Other reviews</h3><div class="research-list">${others.map(x => `<a class="research-card" href="#research-${esc(x.slug)}"><span class="label">${esc(x.label)} · ${esc(x.date)}</span><strong>${esc(x.title)}</strong><span>${esc(x.summary)}</span></a>`).join("")}</div></section>` : ""}
   </article>`;
@@ -1141,9 +1141,9 @@ async function renderPlan(index) {
   const planReport = reports.find(r => r.slug === "us-concrete-plan");
   view.innerHTML = `<article style="display:grid;gap:2.25rem">
     <div class="country-head">
-      <span class="label">US Blueprint · Concrete Policy Synthesis</span>
-      <h2>A Concrete US Healthcare-for-All Plan</h2>
-      <div class="model">Pre-paid universal coverage built on all-payer hospital viability (120%–140% of Medicare), vertical insurer/PBM separation, all-payer drug negotiation, upfront clinician capacity, and direct intersections with Mark Cuban's 10Plan and Cost Plus model.</div>
+      <span class="label">US Policy Plan · Evidence Source: Global Healthcare Atlas</span>
+      <h2>UCA — Universal Care for All</h2>
+      <div class="model">Pre-paid, job-independent universal coverage built on all-payer hospital viability (120%–140% of Medicare), vertical insurer/PBM separation, all-payer drug negotiation, upfront clinician capacity, and direct intersections with Mark Cuban's 10Plan and Cost Plus model—backed by the Global Healthcare Atlas.</div>
       <div class="hero-proof" style="margin-top:18px;padding-top:16px">
         <div><b>100%</b><span>resident pool (vs. 46M carve-out)</span></div>
         <div><b>120–140%</b><span>Medicare hospital viability floor</span></div>
@@ -1151,7 +1151,7 @@ async function renderPlan(index) {
         <div><b>4 equity</b><span>citizens · clinicians · firms · govt</span></div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:16px">
-        <a class="button primary" href="plan.html">Open Standalone Shareable US Plan (/plan) →</a>
+        <a class="button primary" href="plan.html">Open Shareable UCA Whitepaper (/plan) →</a>
         <button class="button" type="button" onclick="window.open('plan.html','_blank','noopener')">Print / Save PDF</button>
       </div>
     </div>
@@ -1173,7 +1173,7 @@ async function renderPlan(index) {
     </section>
 
     ${planReport ? `<section class="research" style="display:grid;gap:1rem">
-      <div class="section-intro"><p class="eyebrow on-light">Concrete US architecture</p><h2>Six pillars, Mark Cuban intersections, and phased rollout</h2></div>
+      <div class="section-intro"><p class="eyebrow on-light">UCA Architecture</p><h2>Six pillars, Mark Cuban intersections, and phased rollout</h2></div>
       <div class="research-body" id="plan-report-body">${planReport.html}</div>
     </section>` : ""}
   </article>`;
@@ -2082,7 +2082,7 @@ const STORY = [
   { id: "BLUEPRINT", hash: "blueprint", label: "The ideal system", blurb: "The thirteen parts of a health system, what the atlas measures for each, and how far the evidence has got." },
   { id: "RANKING", hash: "ranking", label: "Where the US stands", menu: "US today", blurb: "Every country scored from official statistics on coverage, financial protection and health outcomes." },
   { id: "RESEARCH", hash: "research", label: "How the US could get there", group: "US options", blurb: "Investigations into bringing the best available options into the US system, and what each would take." },
-  { id: "PLAN", hash: "plan", label: "Concrete US plan overview", group: "US options", blurb: "A unified pre-paid US blueprint, 11-country wage comparison, and Mark Cuban 10Plan intersections." },
+  { id: "PLAN", hash: "plan", label: "UCA — Universal Care for All", group: "US options", blurb: "A unified pre-paid US plan grounded in the Atlas, with 11-country wage comparisons and Mark Cuban 10Plan intersections." },
   { id: "FINANCING", hash: "financing", label: "Who pays", group: "Evidence", blurb: "Taxes, payroll contributions, premiums and payments at the point of care, side by side." },
   { id: "SPENDING", hash: "spending", label: "Where the money goes", group: "Evidence", blurb: "Hospitals, doctors, pharmacies, nursing homes and administration: what each receives, and where the extra US dollars go." },
   { id: "GROWTH", hash: "growth", label: "Cost growth", group: "Evidence", blurb: "How fast health spending has grown against inflation and the economy, country by country, since each moved to universal coverage." },
@@ -2412,7 +2412,7 @@ async function start() {
     seen.add(key);
     navLinks.push(`<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`);
     if (key === "US options") {
-      navLinks.push(`<a href="plan.html" data-nav="PLAN-DOC">Shareable US Plan</a>`);
+      navLinks.push(`<a href="plan.html" data-nav="PLAN-DOC">UCA Plan</a>`);
     }
   }
   navLinks.push(`<a href="architecture.html" data-nav="ARCH">Architecture</a>`);
@@ -2477,7 +2477,7 @@ async function initChat() {
   const sessionId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
   const history = [];
   const STARTERS = [
-    "How does our US plan compare to Bernie's M4A and Mark Cuban's 10Plan?",
+    "How does UCA compare to Bernie's M4A and Mark Cuban's 10Plan?",
     "Can rural hospitals survive on 120–140% of Medicare?",
     "What happens as enhanced ACA subsidies expire?",
   ];

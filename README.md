@@ -1,6 +1,6 @@
 # Global Healthcare Atlas
 
-A verified, country-by-country comparison of **55** health systems alongside **15** US reform investigations, **13** published synthesis reports, a concrete pre-paid US Healthcare-for-All plan (`/plan`), and a read-only **Ask the Atlas** advocacy chatbot grounded in **5,647** cold-verified claims.
+A verified, country-by-country comparison of **55** health systems alongside **15** US reform investigations, **13** published synthesis reports, **UCA — Universal Care for All** (`/plan`, grounded in Atlas evidence), and a read-only **Ask the Atlas** advocacy chatbot grounded in **5,647** cold-verified claims.
 
 Every statement on the site is tied to a primary source and exact normalized character offsets, passing two checks before publication:
 
@@ -13,7 +13,7 @@ Official statistics (`1,790` indicator series) come straight from World Bank WDI
 
 - [System Design & Lineage](docs/architecture/system-design.md) — End-to-end Mermaid diagram, 5-layer provenance contract, Vertex Gemini research pipeline, `atlas-chat` Cloud Run chatbot, and CodeRabbit PR governance.
 - [Autonomous Operations & Governance](docs/architecture/autonomous-ops.md) — Scheduled weekly crons (`research-agent` & `indicators.yml`), **CodeRabbit** inline code review + built-in security scanners (`gitleaks`, `trivy`, `checkov`, `semgrep`, `osvScanner`, `actionlint`, `zizmor`, `ruff`), Veer Check digests, and GCS spend caps.
-- [Frontend & Visual Architecture](docs/architecture/site-components.md) — Unified dark-navy shell across `site/index.html`, `site/plan.html`, and `site/architecture.html`.
+- [Frontend & Visual Architecture](docs/architecture/site-components.md) — Unified dark-navy shell across `site/index.html`, `site/plan.html` (`UCA — Universal Care for All`), and `site/architecture.html`.
 
 ## Run Checks Locally
 
@@ -34,4 +34,4 @@ To run the full browser smoke suite (`tests/browser/test_smoke.py`), install Pla
   - `.github/workflows/indicators.yml` (`17 6 * * 1` UTC, `$0` Python refresh of official indicators and composite scores).
 - **PR Code Review & Security (`CodeRabbit` + CI):** Every pull request is reviewed inline by the **CodeRabbit** GitHub App (code review + built-in security/IaC/secret checks, paired with Antigravity `coderabbit_coderabbit` MCP tools) alongside `site.yml` and `chat.yml` automated checks and 7-day Firebase preview links.
 - **Advocacy Chatbot (`chatbot/`):** Scale-to-zero Cloud Run service (`atlas-chat`) serving compiled SQLite FTS5 (`atlas_chat.db`) behind PoW/Origin/rate guardrails, Vertex Gemini synthesis, bounded 10-year Europe PMC counterargument checks, and `$10 + $4/mo` budget caps.
-- **Hosting & Analytics (`infra/terraform/`):** Static Firebase Hosting CDN (`https://healthcare.johnbojanski.com/`, staging at `https://healthcare-atlas-staging.web.app`) and BigQuery datasets (`atlas_ci`, `atlas_staging`, `atlas`), with explicit human approval gates before production promotion.
+- **How We Deliver:** Compiled static bundle on Firebase CDN (`https://healthcare.johnbojanski.com/`, staging at `https://healthcare-atlas-staging.web.app`), BigQuery datasets (`atlas_ci`, `atlas_staging`, `atlas`), standalone **UCA — Universal Care for All (`/plan`)**, and gated `production` promotion.

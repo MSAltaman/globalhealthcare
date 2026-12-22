@@ -1,7 +1,7 @@
 # Global Healthcare Atlas — Live Production Architecture & Data Lineage
 
 **Status:** Live Production Architecture (December 2026)  
-**Scope:** End-to-end research pipeline, strict data-point provenance, pre-LLM FTS5 indexing, CodeRabbit PR governance & security analysis, Shareable US Plan delivery, Ask the Atlas advocacy chatbot, and GCP/Firebase infrastructure.
+**Scope:** End-to-end research pipeline, strict data-point provenance, pre-LLM FTS5 indexing, CodeRabbit PR governance & security analysis, UCA (Universal Care for All) whitepaper delivery, Ask the Atlas advocacy chatbot, and GCP/Firebase infrastructure.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart LR
   subgraph Live["4 · Staging -> Human Prod Gate -> Live Production"]
     STAGING["Staging Auto-Deploy<br/>healthcare-atlas-staging.web.app<br/>BigQuery atlas_staging · atlas-chat"]
     HUMAN{{"Human Production<br/>Approval Gate"}}
-    PROD["healthcare.johnbojanski.com<br/>55 countries · /plan PDF<br/>BigQuery atlas"]
+    PROD["healthcare.johnbojanski.com<br/>55 countries · UCA /plan PDF<br/>BigQuery atlas"]
     CHAT["Ask the Atlas (Cloud Run)<br/>Flash-Lite Firewall + Europe PMC<br/>Flash Synthesis ($10+$4/mo cap)"]
   end
 

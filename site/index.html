@@ -1023,7 +1023,7 @@ async function renderResearch(index, slug) {
       <div class="hero-proof" style="margin-top:18px;padding-top:16px"><div><b>${done} of ${steps.length}</b><span>investigations published</span></div><div><b>${steps.find(s => !s.report)?.n ? String(steps.find(s => !s.report).n).padStart(2, "0") : "–"}</b><span>next: ${esc(steps.find(s => !s.report)?.short || "")}</span></div></div>
     </div>
     <section style="display:grid;gap:1rem">
-      <div class="section-intro"><p class="eyebrow on-light">The path so far</p><h2>Nine questions, in order</h2>
+      <div class="section-intro"><p class="eyebrow on-light">The path so far</p><h2>Ten questions, in order</h2>
         <p>Each figure comes from a verified claim in the report it summarises.</p></div>
       <ol class="ro-path">${steps.map(s => s.report ? `
         <li class="done"><a class="ro-step" href="#research-${esc(s.slug)}">

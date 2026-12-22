@@ -71,6 +71,10 @@
     thead th { background: var(--chip); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
     tr.is-us td { background: #eef4fc; font-weight: 600; }
     tr.total-row td { background: var(--chip); font-weight: 700; border-top: 2px solid var(--rule); }
+    th.col-atlas { background: #dce9fc; color: var(--ink); }
+    td.col-atlas { background: #f4f8fe; }
+    table.cmp { font-size: 13px; line-height: 1.5; }
+    table.cmp th, table.cmp td { padding: 10px 11px; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
     .caption { font-size: 12.5px; color: var(--muted); margin: 0; }
@@ -117,7 +121,7 @@
   <section class="hero">
     <p class="eyebrow">Policy Whitepaper · Global Healthcare Atlas</p>
     <h1>A Concrete, Pre-Paid Healthcare-for-All Plan for the United States</h1>
-    <p class="lead">Nothing in healthcare is "free." Universal systems replace fragmented premiums, medical debt, and billing bureaucracy with predictable, <strong>pre-paid</strong> pooled funding. This document lays out the exact mechanics, dollar-for-dollar financing ledger, statutory rate bands, four-stakeholder equity protections, Mark Cuban <code>10Plan</code> &amp; Cost Plus intersections, and six-year legislative rollout backed by verified primary evidence.</p>
+    <p class="lead">Nothing in healthcare is "free." Universal systems replace fragmented premiums, medical debt, and billing bureaucracy with predictable, <strong>pre-paid</strong> pooled funding that stays <strong>100% independent of employment</strong>. This document lays out the exact mechanics, dollar-for-dollar financing ledger, statutory rate bands, four-stakeholder equity protections, a three-way comparison alongside <strong>Bernie Sanders's S. 1506</strong> and <strong>Mark Cuban's 10Plan &amp; Cost Plus Wellness</strong>, and six-year rollout backed by verified primary evidence.</p>
     <div class="hero-actions no-print">
       <button class="btn primary" id="print-pdf-btn" type="button">Print / Save Full PDF</button>
       <button class="btn" id="copy-link" type="button">Copy Share Link</button>
@@ -137,7 +141,7 @@
       <a href="#sec-11countries">2. 11-Country Comparison</a>
       <a href="#sec-ledger">3. Fiscal &amp; Cost Ledger</a>
       <a href="#sec-pillars">4. Detailed Six-Pillar Plan</a>
-      <a href="#sec-cuban">5. Mark Cuban 10Plan Comparison</a>
+      <a href="#sec-cuban">5. 3-Way Plan Comparison</a>
       <a href="#sec-equity">6. Four-Stakeholder Deal</a>
       <a href="#plan-tradeoffs">Pros, Cons &amp; Stakeholders</a>
       <a href="#sec-rollout">7. Years 1–6 Rollout</a>
@@ -245,8 +249,8 @@
       <div class="grid-2">
         <div class="box">
           <span class="pill">Pillar 1 · Universal Pre-Paid Core</span>
-          <h3>Automatic 100% resident pool with supplementary private options</h3>
-          <p><strong>Design:</strong> Every legal US resident is enrolled automatically at birth or residency verification in a standardized core benefit basket covering primary care, preventive screening, inpatient/outpatient hospital care, emergency services, mental health, maternity, and prescription drugs with <strong>$0 visit bills</strong> for essential services.</p>
+          <h3>Automatic 100% resident pool — never tied to a job</h3>
+          <p><strong>Design &amp; job portability:</strong> Every legal US resident is enrolled automatically from birth or residency verification in a standardized core benefit basket covering primary care, preventive screening, inpatient/outpatient care, emergency services, mental health, maternity, and drugs with <strong>$0 visit bills</strong> for essential care. <strong>Coverage never depends on employment:</strong> changing jobs, layoffs, starting a business, or retiring early never alters your doctor or benefits—zero COBRA and zero employer gatekeeping.</p>
           <p><strong>Role of private insurers:</strong> Mirrors European multi-payer practice rather than banning private firms. Private insurers either administer regulated regional plans under identical prices, benefits, and risk adjustment, or offer strictly optional supplementary coverage (dental, private hospital rooms, supplemental amenities) without fragmented claims rules.</p>
         </div>
         <div class="box">
@@ -269,9 +273,9 @@
         </div>
         <div class="box">
           <span class="pill">Pillar 5 · Equitable Pre-Paid Financing</span>
-          <h3>Convert volatile premiums &amp; tax exclusions into transparent payroll/tax shares</h3>
+          <h3>Payroll &amp; tax pool — funding without employer control</h3>
           <p><strong>Current incidence flaw:</strong> Employer-sponsored premiums are hidden wage deductions that cost US workers an estimated <strong>$125,340</strong> in cumulative lost earnings (1988–2019), while the federal employer-exclusion tax subsidy costs <strong>$295.7B/year</strong> ($3.8T over 2026–2035) disproportionately favoring high earners.</p>
-          <p><strong>The fix:</strong> Replace commercial premiums and the regressive tax exclusion with a dedicated, uncapped progressive payroll contribution split between employers and workers (expanding Medicare's existing 1.45% + 1.45% payroll rail) plus general-revenue progressive top-ups—preserving empirically documented wage pass-through (~103% in peer reviews) while capping corporate healthcare outlays.</p>
+          <p><strong>The fix:</strong> Like Medicare Part A, businesses and workers contribute through a dedicated, uncapped progressive payroll split plus progressive general-revenue top-ups—preserving empirical wage pass-through (~103%) and capping business outlays while <strong>decoupling health insurance completely from your employer</strong> (employers help fund the pool, never choose or cancel coverage).</p>
         </div>
         <div class="box">
           <span class="pill">Pillar 6 · Supply &amp; Scope Sequencing</span>
@@ -284,50 +288,85 @@
 
     <section class="card-sec" id="sec-cuban">
       <div class="sec-head">
-        <p class="eyebrow dark">5 · Mark Cuban Intersections &amp; Policy Upgrades</p>
-        <h2>Direct comparison: Atlas Concrete US Plan vs. Mark Cuban's <code>10Plan</code>, Cost Plus Drugs &amp; Cost Plus Wellness</h2>
-        <p>Mark Cuban's initiatives target the exact same U.S. cost pathologies—opaque chargemasters, carrier "ASO arbitrage," PBM spreads, and household medical bankruptcy. Beyond Cost Plus Drugs and the <code>10Plan</code> (evaluated in a 2021 RAND microsimulation), his open-source <strong>Cost Plus Wellness</strong> (<code>costpluswellness.com</code>) platform publishes <strong>84 direct-to-employer medical contracts</strong> (42 used in Texas by Mark Cuban Companies), born after a self-funded carrier network billed MCC <strong>&gt;$45,000</strong> for an ER visit whose hospital transparency file priced the same care at <strong>$14,000</strong> for the carrier's fully insured book:</p>
+        <p class="eyebrow dark">5 · Three-Way Comparison: Comprehensive vs. Single-Payer vs. Gap Models</p>
+        <h2>Three paths compared: Atlas Concrete US Plan vs. Bernie Sanders S. 1506 vs. Mark Cuban</h2>
+        <p>Both our <strong>Atlas Plan</strong> and Senator Bernie Sanders's <strong>S. 1506</strong> (<em>Medicare for All Act</em>, 119th Congress, introduced April 29, 2025) are <strong>comprehensive universal systems</strong> reaching 100% of U.S. residents, whereas <strong>Mark Cuban's</strong> proposals act primarily as <strong>targeted gap and employer carve-out solutions</strong> (covering the ~46M–48M uninsured/nongroup gap under <code>10Plan</code> and publishing 84 direct ERISA contracts on <code>costpluswellness.com</code>):</p>
+      </div>
+      <div class="grid-3">
+        <div class="box" style="border-top:3px solid var(--accent)">
+          <span class="pill good">Comprehensive · Pre-Paid All-Payer</span>
+          <h3>Atlas Concrete US Plan</h3>
+          <p><strong>100% job-independent resident coverage</strong> funded upfront via payroll/taxes (never tied to an employer). Preserves regulated private insurers and nonprofit/for-profit hospitals inside a <strong>120%–140% Medicare floor + rural global budgets</strong>, separates PBMs, and expands residency capacity first.</p>
+        </div>
+        <div class="box" style="border-top:3px solid var(--muted)">
+          <span class="pill">Comprehensive · Single-Payer (S. 1506)</span>
+          <h3>Bernie Sanders Medicare for All</h3>
+          <p>One federal trust fund replacing Medicare, Medicaid, ACA, and employer plans by Year 4 (<code>Sec. 106, 901</code>). Sets <strong>$0 cost-sharing</strong> (up to $200/yr Rx cap), <strong>bans duplicate private insurance</strong> (<code>Sec. 107</code>), pays hospitals quarterly global budgets, <strong>prohibits provider profit</strong> (<code>Sec. 615</code>), and omits tax rates in the bill (<code>Sec. 701</code>).</p>
+        </div>
+        <div class="box" style="border-top:3px solid var(--warn)">
+          <span class="pill cuban">Gap &amp; Carve-Out · Market Fixes</span>
+          <h3>Mark Cuban <code>10Plan</code> &amp; Cost Plus</h3>
+          <p><code>10Plan</code> replaces premiums for ~46M–48M uninsured/ACA buyers via Medicare-rate care + 3% loans capped at 10% of income (RAND 2021). Separately, <strong>Cost Plus Wellness</strong> publishes <strong>84 ERISA direct contracts</strong> (42 in Texas) after MCC saw a carrier bill &gt;$45k for a $14k ER visit—with 30-day prompt pay and retrospective outlier audits.</p>
+        </div>
       </div>
       <div class="tbl-wrap">
-        <table>
+        <table class="cmp">
           <thead>
             <tr>
-              <th class="left">Design Dimension</th>
-              <th class="left">Mark Cuban <code>10Plan</code> + Cost Plus Wellness / Drugs</th>
-              <th class="left">Atlas Concrete US Plan</th>
-              <th class="left">Verdict (Intersection vs. Upgrade)</th>
+              <th class="left" style="width:16%">Dimension</th>
+              <th class="left col-atlas" style="width:28%">Atlas Concrete US Plan</th>
+              <th class="left" style="width:28%">Bernie Sanders <code>S. 1506</code> (Medicare for All)</th>
+              <th class="left" style="width:28%">Mark Cuban <code>10Plan</code> + Cost Plus Wellness / Drugs</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Target Population</strong></td>
-              <td class="left"><strong>Carve-outs:</strong> <code>10Plan</code> covers ~46M–48M uninsured/ACA buyers; Cost Plus Wellness (84 contracts, 42 MCC) operates strictly inside opt-in ERISA employers (carrier firewall).</td>
-              <td class="left"><strong>100% of US residents:</strong> Consolidates uninsured, ACA, Medicaid, Medicare, and ERISA employer pools under one rulebook.</td>
-              <td class="left"><strong>Upgrade:</strong> Voluntary carve-outs cannot cover the 8.2% uninsured/Medicaid/Medicare or standardize billing across 67% ERISA + commercial plans.</td>
+              <td><strong>Scope &amp; Role</strong></td>
+              <td class="left col-atlas"><strong>Comprehensive (100% residents):</strong> Unifies uninsured, ACA, Medicaid, Medicare, and ERISA pools under one national rulebook.</td>
+              <td class="left"><strong>Comprehensive (100% residents):</strong> Single federal payer consolidating public programs and ending ACA Exchanges by Year 4 (<code>Secs. 106, 901–902</code>).</td>
+              <td class="left"><strong>Targeted Gap &amp; Carve-out:</strong> <code>10Plan</code> targets ~46M–48M uninsured/nongroup buyers; CPW targets opt-in self-funded ERISA firms (carries insurer firewall).</td>
             </tr>
             <tr>
-              <td><strong>Hospital &amp; Clinic Pricing</strong></td>
-              <td class="left">Transparent <strong>Medicare-pegged rates</strong> (<code>100%</code> in 10Plan; % of Medicare / bundled rates + 30-day 100% prompt pay &amp; zero patient collection chases in CPW).</td>
-              <td class="left"><strong>120%–140% Medicare all-payer floor</strong> + prospective global budgets for rural/safety-net hospitals + 100% prompt electronic settlement.</td>
-              <td class="left"><strong>Intersection + Guardrail:</strong> Both abolish 254%–279% markups &amp; ASO arbitrage (&gt;$45k vs $14k); Atlas raises Medicare's -12.1% floor to protect rural/nonprofit hospitals.</td>
+              <td><strong>Job Link &amp; Portability</strong></td>
+              <td class="left col-atlas"><strong>Never tied to employment:</strong> Coverage follows the resident from birth; payroll/tax pooling funds care without HR owning or revoking plans.</td>
+              <td class="left"><strong>Never tied to employment:</strong> Universal resident entitlement from birth; prohibits duplicate ERISA employee benefits (<code>Sec. 801</code>).</td>
+              <td class="left"><code>10Plan</code>: Job-independent. <strong>CPW</strong>: Tied to participating self-funded ERISA employers; ends if worker leaves for a non-CPW firm.</td>
             </tr>
             <tr>
-              <td><strong>PBMs, Spreads &amp; Prior Auth</strong></td>
-              <td class="left">Acquisition-cost + flat dispensing transparency; bans spread pricing, shared-savings fees &amp; anti-steering; CPW drops upfront prior auth via <strong>retrospective outlier review</strong>.</td>
-              <td class="left">Structural insurer–PBM separation + Cost Plus generic transparency + all-payer IRA negotiation (22%–44% net cuts) + retrospective outlier audit &amp; MA parity.</td>
-              <td class="left"><strong>Complete Alignment:</strong> Incorporates Cost Plus pass-through rules and CPW's retrospective outlier model system-wide during Phase 1–2.</td>
+              <td><strong>Private Insurers &amp; PBMs</strong></td>
+              <td class="left col-atlas">Private insurers allowed as regulated plan administrators or supplemental carriers (51/55 peer model); bans vertical PBM–clinic self-dealing.</td>
+              <td class="left"><strong>Bans duplicative private insurance</strong> (<code>Sec. 107</code>); restricts carriers strictly to supplemental non-covered items; single HHS payer.</td>
+              <td class="left"><code>10Plan</code> leaves 67% ERISA plans untouched. CPW excludes carriers, bans spread/shared-savings/anti-steering fees, and uses pass-through PBMs.</td>
             </tr>
             <tr>
-              <td><strong>Household Payment &amp; Cap</strong></td>
-              <td class="left"><code>10Plan</code>: $0 premiums, $25 copay + 3% loan capped at 10% income. CPW Tier 1: $0 OOP (plan collects deductibles separately on HSA plans per IRS rules).</td>
-              <td class="left"><strong>Pre-paid upfront</strong> via progressive payroll/taxes; $0 essential visit bills (never labeled "free"); hard statutory protection without debt deferral or HSA clashes.</td>
-              <td class="left"><strong>Upgrade:</strong> Eliminates RAND's projected ~$487/yr new OOP loan debt for uninsured care-seekers under 10Plan and avoids IRS HDHP deductibles.</td>
+              <td><strong>Cost-Sharing &amp; Framing</strong></td>
+              <td class="left col-atlas"><strong>Pre-paid upfront</strong> (never called "free"); $0 essential visit bills, income-scaled protections on ancillary/uncovered items, zero debt deferral.</td>
+              <td class="left"><strong>Zero point-of-care cost-sharing</strong> (<code>Sec. 202</code>) except an optional Rx schedule capped at <strong>$200/yr</strong> (exempts preventive Rx &amp; ≤250% FPL).</td>
+              <td class="left"><code>10Plan</code>: $0 premiums, $25 copay + 3% loan capped at 10% income (RAND modeled ~$487/yr new OOP debt). CPW: $0 Tier 1 OOP (plan settles HSA deductibles post-pay).</td>
             </tr>
             <tr>
-              <td><strong>Macro Fiscal Evidence</strong></td>
-              <td class="left"><code>10Plan</code> (RAND 15-yr): -$33B total spend, -$17B federal outlays, -$1,300/yr nongroup OOP. CPW has not yet published audited full-plan PMPM savings.</td>
-              <td class="left">Track B / CBO range: -$0.7T to +$0.3T net on $5.3T spend by 2030 when pairing pre-paid coverage with all-payer prices &amp; billing simplicity.</td>
-              <td class="left"><strong>Scope Difference:</strong> Carve-outs prove unit-price waste locally; full national savings require all-payer hospital/drug/admin capture.</td>
+              <td><strong>Hospitals, Doctors &amp; Profit</strong></td>
+              <td class="left col-atlas"><strong>120%–140% Medicare floor</strong> + rural global budgets + 100% electronic settlement; shields clinician earnings (8.6% spend) and hospital margins.</td>
+              <td class="left">Quarterly institutional <strong>global budgets</strong> (<code>Sec. 611</code>) + national fee schedule (<code>Sec. 612</code>); <strong>prohibits funding provider profit or net revenue</strong> (<code>Sec. 615(a)</code>) and moves capital to federal grants.</td>
+              <td class="left"><code>10Plan</code>: 100% Medicare FFS (risks rural/nonprofit hospitals given -12.1% Medicare margin). CPW: % of Medicare/bundles, 30-day 100% prompt pay, no prior auth via <strong>retrospective outlier review</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Benefits &amp; Long-Term Care</strong></td>
+              <td class="left col-atlas">Core medical, Rx, mental health, maternity first; <strong>dental ($189.2B) &amp; LTC ($219.9B + $169.4B)</strong> phased in Years 5–6 with dedicated supply.</td>
+              <td class="left">Covers medical, dental, vision, hearing, Rx, abortion/gender-affirming care (<code>Sec. 201</code>), and HCBS LTSS; <strong>keeps institutional nursing-home LTC in Medicaid (<code>Sec. 204</code>)</strong>.</td>
+              <td class="left">Medical + Rx essentials (<code>10Plan</code>); elective ASCs, imaging, labs, DPC, and specialists (CPW). Excludes long-term care and dental.</td>
+            </tr>
+            <tr>
+              <td><strong>Transition &amp; Workforce</strong></td>
+              <td class="left col-atlas"><strong>Years 1–6 capacity-first:</strong> Expands GME seats upfront (for 9,541 unmatched 2025 grads) + single claims portal before dropping visit bills.</td>
+              <td class="left"><strong>4-year transition (<code>Secs. 106, 1011</code>):</strong> Covers &lt;19 in Year 1; lowers Medicare buy-in (55 → 45); earmarks <strong>1% for 5 yrs for displaced admin workers (<code>Sec. 602</code>)</strong>; no GME expansion in text.</td>
+              <td class="left">Immediate voluntary adoption by individuals (<code>10Plan</code>) or ERISA employers (CPW), though CPW requires manual front-desk scripts &amp; individual provider opt-ins.</td>
+            </tr>
+            <tr>
+              <td><strong>Fiscal &amp; Tax Design</strong></td>
+              <td class="left col-atlas"><strong>-$0.6T savings to +$0.3T net</strong> on $5.3T (CBO 2030: -$0.7T to +$0.3T); pairs $0.5T–$0.9T/yr offsets with redirected $295.7B/yr tax exclusion + payroll/tax pool.</td>
+              <td class="left"><strong>Taxes unspecified in S. 1506 (<code>Sec. 701</code>)</strong> (transfers existing program funds + repeal gains); <em>CRFB</em> projects <strong>+$25T–$35T 10-yr federal shift</strong> requiring major payroll/income/VAT taxes.</td>
+              <td class="left"><code>10Plan</code> (RAND 15-yr): -$33B total spend, -$17B federal outlays. CPW: live <strong>&gt;$45,000 vs. $14,000</strong> ER ASO arbitrage proof; no audited full-plan PMPM data yet.</td>
             </tr>
           </tbody>
         </table>

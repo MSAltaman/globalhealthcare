@@ -4,7 +4,7 @@
   "question": "What legal authorities, institutional sequences, and transition protections must align to move the US from today's multi-payer system to universal coverage with regulated all-payer prices and standard billing—and in what order must reforms happen so patients, clinicians, companies, and governments stay protected during the switch?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "indicators": [],
   "sections": {
     "USA": [
@@ -293,6 +293,72 @@
           "checked_on": "2026-12-20",
           "checked_by": "agent"
         }
+      },
+      {
+        "id": "USA-transition_path-014",
+        "statement": "Under Section 106 of S. 1506 (119th Congress), universal Medicare for All coverage begins January 1 of the fourth calendar year after enactment, while individuals under age 19 gain coverage on January 1 of the first calendar year with an option to retain existing plans during transition.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 106 Effective Date of Benefits",
+          "char_start": 10005,
+          "char_end": 11116,
+          "passage_sha256": "127ae5b6602267d4dc7ebedb7698feba2b69b825e2b2d9f15129bc479db9e222",
+          "head_sha256": "af699ce8354e495814bbd3c7558726c48a3688be46731155b58dc2eed10f2bb5",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-transition_path-015",
+        "statement": "Once full Medicare for All benefits begin under S. 1506 Section 107, private insurers and employers are barred from selling or providing policies that duplicate program benefits, permitting only supplemental coverage for non-covered items.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 107 Prohibition Against Duplicating Coverage",
+          "char_start": 11117,
+          "char_end": 11950,
+          "passage_sha256": "80d38ad3ac9edeafd8f45a4db94430ccbfa7119c467a67574e8ffbfbe183f7dc",
+          "head_sha256": "bc80f9216d0165cdebb18bbaabe9332b2dba2835aa7bfb93b471ba36fea0c5ec",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-transition_path-016",
+        "statement": "S. 1506 Section 602 earmarks at least 1% of the national health budget for up to five years after full implementation to support dislocated insurance and administrative workers through wage replacement, retirement, training, and hiring preferences.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 602 Temporary Worker Assistance",
+          "char_start": 65850,
+          "char_end": 66533,
+          "passage_sha256": "db9c17a6f087b5cfd29f5f952f36049792f88e6805215bfde131a5750c361661",
+          "head_sha256": "65b82584f8f45325931b6a953871b4509628d0a7e15c465832327dc5566b8286",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ]
   },
@@ -362,6 +428,16 @@
       "year": 2026,
       "url": "https://fiscallab.org/score/health-care-extenders-and-improvement-act/",
       "accessed": "2026-12-20"
+    },
+    {
+      "id": "s1506-m4a-2025",
+      "title": "S. 1506: Medicare for All Act (119th Congress, As Introduced)",
+      "publisher": "U.S. Congress (GovInfo / U.S. Government Publishing Office)",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm",
+      "accessed": "2026-12-22"
     }
   ],
   "changelog": [

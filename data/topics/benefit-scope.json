@@ -4,7 +4,7 @@
   "question": "What should a universal US benefit package cover—and what do US spending/unmet-need data and peer countries show about including versus separating adult dental care, vision/hearing, behavioral health, and long-term care (LTC)?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "indicators": [],
   "sections": {
     "USA": [
@@ -227,6 +227,50 @@
           "checked_by": "cold review"
         },
         "data_year": 2022
+      },
+      {
+        "id": "USA-benefit_scope-011",
+        "statement": "Section 202 of S. 1506 bars deductibles, copayments, and coinsurance on Medicare for All benefits, allowing only an evidence-based prescription drug fee schedule capped at $200 annually per person while exempting preventive drugs and households at or below 250% of poverty.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 202 No Patient Cost-Sharing",
+          "char_start": 17006,
+          "char_end": 17877,
+          "passage_sha256": "a1b4016ea1516dcaaefc814e7d8411759dd285c03eed2bac960d8e19d6238119",
+          "head_sha256": "62c0be691434e000f4b32de90eb17fac5d223d7be84c78553908917f208fc753",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-benefit_scope-012",
+        "statement": "While covering home- and community-based supports inside the federal program, S. 1506 Section 204 leaves institutional long-term care services administered under state Medicaid plans rather than folding nursing home coverage into Medicare for All.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 204 Continued Coverage of Institutional Long-Term Care",
+          "char_start": 20408,
+          "char_end": 21335,
+          "passage_sha256": "79236ccff5f0d483cbdbe0ddc7c0c0fb2f65cb0405a1163a0f05b93c75e75a25",
+          "head_sha256": "f24edce99f0be1db7bd8cf1f045a0b9d660a128d085147694c24cf418457c2e9",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ],
     "JPN": [
@@ -346,6 +390,16 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12778965/",
       "doi": "10.1377/hlthaff.2025.00636",
       "accessed": "2026-12-15"
+    },
+    {
+      "id": "s1506-m4a-2025",
+      "title": "S. 1506: Medicare for All Act (119th Congress, As Introduced)",
+      "publisher": "U.S. Congress (GovInfo / U.S. Government Publishing Office)",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm",
+      "accessed": "2026-12-22"
     }
   ],
   "changelog": [

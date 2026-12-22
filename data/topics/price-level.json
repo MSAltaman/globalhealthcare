@@ -4,7 +4,7 @@
   "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-11",
+  "updated": "2026-12-22",
   "indicators": [],
   "sections": {
     "USA": [
@@ -519,6 +519,50 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
+      },
+      {
+        "id": "USA-price_level-025",
+        "statement": "Under Section 611 of S. 1506, hospitals, skilled nursing facilities, and independent dialysis providers are paid lump-sum quarterly global budgets covering all inpatient and outpatient operating expenses as payment in full.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 611 Payments to Institutional Providers Based on Global Budgets",
+          "char_start": 66568,
+          "char_end": 67550,
+          "passage_sha256": "a2e612215794144cbc274367cc50bb71d9933c024a705a5c3037429a4fca920e",
+          "head_sha256": "c88c72b5e5b4ebc542e51e98e12297b13783175e655c1de3bf6020442d0d5268",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-price_level-026",
+        "statement": "Section 615 of S. 1506 prohibits federal Medicare for All provider payments from reflecting or funding provider profit, net revenue growth, marketing, or political contributions, instead funding facility capital projects separately through regional grant applications.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "s1506-m4a-2025",
+        "locator": {
+          "section": "Sec. 615 Payment Prohibitions and Capital Expenditures",
+          "char_start": 85681,
+          "char_end": 86856,
+          "passage_sha256": "2df78838197ad32e07810fda9fdbdef1de93f5ce1d9a1f0a165c084ec363722a",
+          "head_sha256": "4bca832534b0e3dd94f89a32ee229dbc5d384b1daad0c86bb77402ed0491147a",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-22",
+          "checked_by": "agent"
+        }
       }
     ],
     "cross_country": [
@@ -1236,6 +1280,16 @@
       "funding_note": "Free-market think tank that argues against single-payer and hospital rate regulation; the report's figures are drawn from CMS and AHRQ data. Treat its framing as a stated position.",
       "accessed": "2026-12-11",
       "content_sha256": "af29cbe79824df1c9357db95ae8ee0a31945c7093cfec68a8def2a80f67728c6"
+    },
+    {
+      "id": "s1506-m4a-2025",
+      "title": "S. 1506: Medicare for All Act (119th Congress, As Introduced)",
+      "publisher": "U.S. Congress (GovInfo / U.S. Government Publishing Office)",
+      "tier": 1,
+      "type": "government",
+      "year": 2025,
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm",
+      "accessed": "2026-12-22"
     }
   ],
   "changelog": [

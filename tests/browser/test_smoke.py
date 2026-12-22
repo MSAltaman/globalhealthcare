@@ -133,6 +133,7 @@ def test_standalone_plan_document_renders(browser):
     page.wait_for_selector("#plan-11-tbody tr.is-us", timeout=10_000)
     assert page.locator("#plan-11-tbody tr").count() == 11
     assert "mark cuban" in page.inner_text("main").lower()
+    assert "s. 1506" in page.inner_text("main").lower()
     assert page.locator("#sec-ledger").count() == 1
     assert page.locator("#sec-cuban").count() == 1
     assert page.locator("#plan-tradeoffs").count() == 1

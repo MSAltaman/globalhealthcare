@@ -158,7 +158,8 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "5,647" in body
     page.select_option("#scenario-select", "chatbot")
     page.click("#next-btn")
-    assert "atlas_chat.db" in page.inner_text("#nar-body").lower()
+    assert "atlas_chat.db" in page.inner_text("#nar-title").lower()
+    assert "5,647" in page.inner_text("#nar-body")
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

@@ -148,20 +148,30 @@ def test_standalone_plan_document_renders(browser):
 
 @pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS.keys())
 def test_architecture_page_and_unified_nav(browser, width):
-    """Architecture page reflects the live system (research, BigQuery, /plan, chatbot) with unified header nav and zero overflow."""
+    """Architecture page reflects the live system with interactive topology/security tabs, sanitized public posture, unified header nav, and zero overflow."""
     page, errors = open_page(browser, width)
     page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
     page.wait_for_selector(".pillars-grid .pillar-card", timeout=10_000)
     assert page.locator(".pillars-grid .pillar-card").count() == 4
+    raw_html = page.content().lower()
+    for sensitive in ("healthcare-atlas-prod", "healthcare-atlas-staging", ".a.run.app", "gs://", "iam.gserviceaccount.com"):
+        assert sensitive not in raw_html, f"Sensitive operational identifier leaked in public architecture.html: {sensitive}"
     body = page.inner_text("main").lower()
     assert "ask the atlas" in body
     assert "uca" in body
     assert "coderabbit" in body
     assert "5,647" in body
-    page.select_option("#scenario-select", "chatbot")
-    page.click("#next-btn")
-    assert "atlas_chat.db" in page.inner_text("#nar-title").lower()
-    assert "5,647" in page.inner_text("#nar-body")
+    # Interactive topology flow filter & node inspector
+    page.click('.flow-btn[data-flow="chatbot"]')
+    page.click('.comp-node[data-id="chatservice"]')
+    assert "ask the atlas" in page.inner_text("#insp-title").lower()
+    assert "sqlite fts5" in page.inner_text("#insp-desc").lower()
+    # Switch tabs cleanly across security funnel & platform comparison
+    page.click('.view-tab[data-tab="security"]')
+    assert "separated service identities" in page.inner_text("#tab-security").lower()
+    page.click('.view-tab[data-tab="comparison"]')
+    assert "live stack" in page.inner_text("#tab-comparison").lower()
+    page.click('.view-tab[data-tab="topology"]')
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

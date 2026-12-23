@@ -127,11 +127,11 @@
       position: sticky; top: 0; z-index: 15; background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
     }
-    .flow-bar .w { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 10px; align-items: center; }
+    .flow-bar .w { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 9px; align-items: center; }
     .flow-btn, .ctrl-btn {
-      font: 500 13.5px var(--sans); min-height: 40px; padding: 0 13px;
+      font: 500 13px var(--sans); min-height: 36px; padding: 0 10.5px;
       border: 1.5px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .14s;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .14s; white-space: nowrap;
     }
     .flow-btn:hover, .ctrl-btn:hover { border-color: var(--cob); }
     .flow-btn i { width: 16px; height: 4px; border-radius: 2px; background: var(--c, var(--ink)); display: inline-block; }
@@ -152,7 +152,7 @@
     @media (max-width: 700px) { .cost { text-align: left; } }
 
     figure { margin: 0; }
-    .arch-svg { display: block; width: 100%; min-width: 1240px; height: auto; }
+    .arch-svg { display: block; width: 100%; min-width: 1080px; height: auto; }
     .fit .arch-svg { min-width: 0; }
     .arch-svg text { font-family: var(--sans); fill: var(--ink); }
     .z { fill: var(--zone); stroke: var(--line); stroke-width: 1.3; }
@@ -261,7 +261,7 @@
     details.spec summary::-webkit-details-marker { display: none; }
     details.spec summary .hint { font: 500 12.5px var(--sans); color: var(--soft); }
     .spec-grid {
-      padding: 0 18px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      padding: 0 18px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 12px; border-top: 1px solid var(--line); padding-top: 15px;
     }
     .spec-card { background: #f8fbff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
@@ -347,7 +347,7 @@
         <div class="head">
           <div>
             <h2>Google Cloud &amp; Firebase (Live Stack + Planned Mobile)</h2>
-            <p>One Firebase domain caches static Atlas bundles, <code>UCA (/plan)</code>, and public answers close to readers. Blue <strong>Running</strong> tags mark production components running today; unbadged boxes show the planned mobile app and notification path.</p>
+            <p>One Firebase domain caches static Atlas bundles, <code>UCA (/plan)</code>, and public answers close to readers. Blue <strong>Running</strong> tags mark production components live today; pink <strong>Planned</strong> tags mark the upcoming mobile app and notification path.</p>
           </div>
           <div class="cost">Under $10 / mo live<small>mostly Gemini inference; static hosting + SQLite FTS5</small></div>
         </div>
@@ -757,7 +757,7 @@
         return [
           ['stats', 'Research & verification', [
             [1, 'Pre-flight pulls public sources and indexes ~1.5 KB passages with FTS5 ($0 AI).'],
-            [2, 'Vertex Flash drafts claims while an isolated Pro Cold Wall verifies every passage.'],
+            [2, g ? 'Vertex Flash drafts claims while an isolated Pro Cold Wall verifies every passage.' : 'Azure AI Foundry drafts claims while an isolated model Cold Wall verifies every passage.'],
             [3, 'Source texts cache for 90 days alongside atomic monthly spend ledgers.'],
             [4, 'Passing SHA-256 anchored claims open pull requests back into GitHub.']
           ]],
@@ -782,7 +782,7 @@
           ]],
           ['ship', 'CodeRabbit & deploy', [
             ['A', 'Every PR triggers CodeRabbit diff analysis plus 11 security/IaC scanners and Playwright tests.'],
-            ['B', 'Keyless OIDC deploys infrastructure, Cloud Run APIs, BigQuery views, staging, and gated prod.'],
+            ['B', g ? 'Keyless OIDC deploys infrastructure, Cloud Run APIs, BigQuery views, staging, and gated prod.' : 'Federated credential deploys Container Apps APIs, PostgreSQL schemas, staging, and gated prod.'],
             ['C', 'Planned mobile commits build iOS and Android binaries cleanly in CI.'],
             ['D', 'Signed mobile releases ship to App Store and Google Play review queues.']
           ]]

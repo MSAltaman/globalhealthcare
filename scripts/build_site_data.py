@@ -9,6 +9,7 @@ site/data/research.json. Used by the deploy workflow and for local previews.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 import shutil
@@ -100,8 +101,22 @@ def main() -> None:
 
     # Topic studies (data/topics/<id>.json) go out whole; the site shows verified claims only.
     (OUT / "topics").mkdir()
-    for f in sorted((DATA / "topics").glob("*.json")):
+    topic_files = sorted((DATA / "topics").glob("*.json"))
+    topic_verified = 0
+    for f in topic_files:
+        tdoc = json.loads(f.read_text(encoding="utf-8"))
+        for claims in tdoc.get("sections", {}).values():
+            topic_verified += sum(
+                1 for c in claims
+                if c.get("verification", {}).get("passage_found") == "pass"
+                and c.get("verification", {}).get("supports") == "pass"
+            )
         shutil.copy(f, OUT / "topics" / f.name)
+
+    ind_count = 0
+    for f in sorted((OUT / "indicators").glob("*.json")):
+        ind_doc = json.loads(f.read_text(encoding="utf-8"))
+        ind_count += sum(1 for item in ind_doc.get("indicators", []) if item.get("value") is not None)
 
     # Drug price comparisons (data/drug_prices/<edition>.json); the newest edition is
     # also written as latest.json, which the Drug prices page reads.
@@ -129,7 +144,24 @@ def main() -> None:
     plan_path = ROOT / "config" / "research_plan.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {"track_b": []}
     (OUT / "research_plan.json").write_text(json.dumps(plan, ensure_ascii=False) + "\n", encoding="utf-8")
-    bundle = {"data/index.json": index, "data/research.json": research, "data/uhc_years.json": uhc_years, "data/research_plan.json": plan}
+
+    telemetry = {
+        "countries": len(index),
+        "claims_verified": sum(r["verified"] for r in index) + topic_verified,
+        "topics": len(topic_files),
+        "reports": len(research),
+        "indicators": ind_count,
+        "built_on": dt.date.today().isoformat(),
+    }
+    (OUT / "telemetry.json").write_text(json.dumps(telemetry, indent=2) + "\n", encoding="utf-8")
+
+    bundle = {
+        "data/index.json": index,
+        "data/research.json": research,
+        "data/uhc_years.json": uhc_years,
+        "data/research_plan.json": plan,
+        "data/telemetry.json": telemetry,
+    }
     if scores.exists():
         bundle["data/scores.json"] = json.loads(scores.read_text(encoding="utf-8"))
     for f in sorted(OUT.glob("*/*.json")):

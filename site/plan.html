@@ -6,22 +6,39 @@
   <title>UCA — Universal Care for All · Policy Whitepaper</title>
   <meta name="description" content="UCA (Universal Care for All): a unified, pre-paid, job-independent US healthcare plan backed by Global Healthcare Atlas evidence — fiscal ledger, 11-country wage comparison, 120-140% Medicare hospital viability, PBM separation, and 3-way comparison with S. 1506 and Mark Cuban 10Plan." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <script src="assets/theme.js"></script>
   <style>
     :root {
-      --bg: #f6f9fd;
+      --bg: #faf8f3;
       --surface: #ffffff;
-      --ink: #102c4d;
-      --muted: #51637a;
-      --rule: #d5e2f0;
-      --accent: #1d63c6;
+      --ink: #1b2838;
+      --muted: #546070;
+      --rule: #e1dbd0;
+      --accent: #1d5bb8;
       --navy: #071426;
-      --chip: #edf3fa;
-      --good: #1f6d46;
+      --chip: #f2eee4;
+      --good: #256b49;
       --warn: #8c5a08;
       --bad: #a6402d;
+      --serif: "Newsreader", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
+    :root[data-theme="dark"] {
+      --bg: #0d121a;
+      --surface: #151c28;
+      --ink: #ece8df;
+      --muted: #a1aebe;
+      --rule: #273347;
+      --accent: #68a0ff;
+      --navy: #060d18;
+      --chip: #1c2638;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+    }
+    h1, h2 { font-family: var(--serif); }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); text-decoration: none; }
@@ -36,7 +53,17 @@
     .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
     .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
+    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .site-nav .nav-theme:hover { border-color: #7eb3ff; color: #fff; }
+    .site-nav .nav-theme[aria-pressed="true"] { background: #1e3d6b; border-color: #7eb3ff; color: #fff; }
     .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
+    :root[data-theme="dark"] .box p, :root[data-theme="dark"] .box li, :root[data-theme="dark"] .ev-box ol { color: #c7d6ee; }
+    :root[data-theme="dark"] tr.is-us td { background: #172b4d; color: #fff; }
+    :root[data-theme="dark"] th.col-atlas { background: #1c3a6e; color: #fff; }
+    :root[data-theme="dark"] td.col-atlas { background: #132544; }
+    :root[data-theme="dark"] .pill.cuban { background: #33230a; color: #fbbf24; }
+    :root[data-theme="dark"] .pill.good { background: #133b27; color: #86efac; }
+    :root[data-theme="dark"] .toc-bar a:hover { background: #21375c; }
     .menu-toggle { display: none; color: #fff; border: 1px solid #53657b; background: transparent; padding: 10px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
     @media (max-width: 980px) {
       .menu-toggle { display: block; }
@@ -103,6 +130,7 @@
     footer a { color: #9fc4f2; }
     @page { margin: 0.55in 0.6in; }
     @media print {
+      :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --chip: #eef3f9; --rule: #cbd5e1; }
       .site-header, .hero-actions, .toc-bar, .no-print, .ev-bar { display: none !important; }
       body { background: #fff; font-size: 10pt; line-height: 1.5; color: #111; }
       .hero { background: #071426 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 24px; }
@@ -132,6 +160,7 @@
       <a href="index.html#countries">Countries</a>
       <a href="index.html#about">How we know</a>
       <a href="architecture.html">Architecture</a>
+      <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
       <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
     </nav>
   </header>

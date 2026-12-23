@@ -607,25 +607,25 @@
               </defs>
 
               <!-- Background Zone Containers -->
-              <rect x="12" y="14" width="236" height="622" rx="12" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
-              <text x="26" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#52657d">1 · USERS, SOURCES &amp; STEERING</text>
+              <rect x="12" y="14" width="236" height="632" rx="12" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
+              <text x="24" y="37" font-size="11.5" font-weight="800" letter-spacing="0.05em" fill="#52657d">1 · USERS, SOURCES &amp; GATES</text>
 
-              <rect x="268" y="14" width="322" height="622" rx="12" fill="#ffffff" stroke="#1265db" stroke-width="1.6" stroke-dasharray="6 4" />
-              <text x="282" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#1265db">2 · GCP CLOUD RUN &amp; VERTEX AI</text>
+              <rect x="268" y="14" width="322" height="632" rx="12" fill="#ffffff" stroke="#1265db" stroke-width="1.6" stroke-dasharray="6 4" />
+              <text x="282" y="37" font-size="11.5" font-weight="800" letter-spacing="0.05em" fill="#1265db">2 · GCP CLOUD RUN &amp; VERTEX AI</text>
 
-              <rect x="610" y="14" width="270" height="622" rx="12" fill="#ffffff" stroke="#087fa4" stroke-width="1.6" />
-              <text x="624" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#087fa4">3 · GITHUB, CI/CD &amp; CODERABBIT</text>
+              <rect x="610" y="14" width="270" height="632" rx="12" fill="#ffffff" stroke="#087fa4" stroke-width="1.6" />
+              <text x="624" y="37" font-size="11.5" font-weight="800" letter-spacing="0.05em" fill="#087fa4">3 · GITHUB, CI/CD &amp; CODERABBIT</text>
 
-              <rect x="900" y="14" width="268" height="622" rx="12" fill="#ffffff" stroke="#166534" stroke-width="1.6" />
-              <text x="914" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#166534">4 · DATA WAREHOUSE &amp; LIVE CDN</text>
+              <rect x="900" y="14" width="268" height="632" rx="12" fill="#ffffff" stroke="#166534" stroke-width="1.6" />
+              <text x="914" y="37" font-size="11.5" font-weight="800" letter-spacing="0.05em" fill="#166534">4 · DATA WAREHOUSE &amp; LIVE CDN</text>
 
               <!-- ==================== EDGES ==================== -->
               <!-- Triggers -> Pre-Flight -->
               <path data-edge="triggers->preflight" data-flows="research" class="flow-line flow-animated" d="M 234 238 C 252 238, 250 105, 282 105" fill="none" stroke="#1265db" stroke-width="2.2" marker-end="url(#m-blue)" />
               <!-- External Sources -> Pre-Flight -->
               <path data-edge="sources->preflight" data-flows="research provenance" class="flow-line flow-animated" d="M 234 365 C 255 365, 256 125, 282 125" fill="none" stroke="#087fa4" stroke-width="2" marker-end="url(#m-cyan)" />
-              <!-- External Sources -> Stats Cron / CI -->
-              <path data-edge="sources->ci" data-flows="provenance" class="flow-line flow-animated" d="M 130 434 L 130 626 L 745 626 L 745 456" fill="none" stroke="#087fa4" stroke-width="1.8" marker-end="url(#m-cyan)" />
+              <!-- External Sources -> Stats Cron / CI (routed cleanly below node cards) -->
+              <path data-edge="sources->ci" data-flows="provenance" class="flow-line flow-animated" d="M 234 422 C 254 422, 254 636, 480 636 L 745 636 L 745 538" fill="none" stroke="#087fa4" stroke-width="1.8" marker-end="url(#m-cyan)" />
               <!-- Pre-Flight -> Async Vertex -->
               <line data-edge="preflight->vertex" data-flows="research provenance" class="flow-line flow-animated" x1="429" y1="162" x2="429" y2="188" stroke="#1265db" stroke-width="2.4" marker-end="url(#m-blue)" />
               <!-- Async Vertex -> Cold Wall -->
@@ -656,8 +656,8 @@
               <path data-edge="visitors->chatservice" data-flows="chatbot delivery" class="flow-line flow-animated" d="M 234 486 L 282 486" fill="none" stroke="#166534" stroke-width="2.4" marker-end="url(#m-green)" />
               <!-- Europe PMC -> Chat Service -->
               <path data-edge="sources->chatservice" data-flows="chatbot" class="flow-line" d="M 234 405 C 258 405, 258 468, 282 468" fill="none" stroke="#087fa4" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m-cyan)" />
-              <!-- Chat Service -> Guardrails/Alerts -->
-              <path data-edge="chatservice->human" data-flows="chatbot" class="flow-line" d="M 576 516 C 600 516, 600 598, 745 598 C 520 630, 320 630, 125 170" fill="none" stroke="#ae750a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#m-amber)" />
+              <!-- Chat Service -> Human Alert Gate (routed cleanly in corridor gap) -->
+              <path data-edge="chatservice->human" data-flows="chatbot" class="flow-line" d="M 282 528 C 252 528, 252 152, 234 152" fill="none" stroke="#ae750a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m-amber)" />
 
               <!-- ==================== 14 COMPONENT NODES ==================== -->
               <!-- Zone 1 -->
@@ -692,7 +692,7 @@
 
               <g class="comp-node" data-id="visitors" data-flows="delivery chatbot">
                 <rect class="node-box" x="26" y="452" width="208" height="106" rx="8" fill="#ffffff" stroke="#166534" stroke-width="1.8" />
-                <text x="38" y="474" font-size="13" font-weight="750" fill="#0f2947">Public Visitors &amp; Policy Readers</text>
+                <text x="38" y="474" font-size="12.5" font-weight="750" fill="#0f2947">Public Visitors &amp; UCA Readers</text>
                 <text x="38" y="494" font-size="12" fill="#52657d">• Explore 55 countries &amp; maps</text>
                 <text x="38" y="513" font-size="12" fill="#52657d">• Print/share UCA (/plan PDF)</text>
                 <text x="38" y="532" font-size="12" fill="#52657d">• Debate via Ask the Atlas AI</text>
@@ -739,7 +739,7 @@
               <g class="comp-node" data-id="cache" data-flows="research chatbot">
                 <rect class="node-box" x="282" y="570" width="294" height="54" rx="8" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
                 <text x="294" y="592" font-size="12.5" font-weight="750" fill="#0f2947">Managed Cloud Storage &amp; Budgets</text>
-                <text x="294" y="611" font-size="11.5" fill="#52657d">90-day normalized cache · atomic monthly spend caps</text>
+                <text x="294" y="611" font-size="11.5" fill="#52657d">90-day cache · atomic spend caps</text>
               </g>
 
               <!-- Zone 3 -->
@@ -765,7 +765,7 @@
               <g class="comp-node" data-id="ci" data-flows="provenance release chatbot">
                 <rect class="node-box" x="624" y="342" width="242" height="196" rx="8" fill="#ffffff" stroke="#087fa4" stroke-width="1.8" />
                 <text x="636" y="364" font-size="13" font-weight="750" fill="#0f2947">GitHub Actions CI/CD (WIF)</text>
-                <text x="636" y="383" font-size="11.5" font-weight="650" fill="#087fa4">Keyless OIDC Auth · Zero Long-Lived Keys</text>
+                <text x="636" y="383" font-size="11.5" font-weight="650" fill="#087fa4">Keyless OIDC · Zero Static Keys</text>
                 <text x="636" y="404" font-size="12" fill="#52657d">1. Unit suite &amp; validate.py</text>
                 <text x="636" y="423" font-size="12" fill="#52657d">2. verify_claims.py --check</text>
                 <text x="636" y="442" font-size="12" fill="#52657d">3. build_site_data.py bundle</text>
@@ -879,7 +879,7 @@
               <text x="702" y="172" font-size="11" font-weight="700" fill="#1265db">XSS-escaped client HTML</text>
 
               <rect x="922" y="50" width="192" height="140" rx="8" fill="#fffdf8" stroke="#ae750a" stroke-width="1.6" />
-              <text x="932" y="72" font-size="12.5" font-weight="750" fill="#8a5607">5 · Least-Privilege Boundary</text>
+              <text x="932" y="72" font-size="12" font-weight="750" fill="#8a5607">5 · Least-Privilege Scope</text>
               <text x="932" y="92" font-size="11.5" fill="#52657d">• Zero GitHub / PR tokens</text>
               <text x="932" y="110" font-size="11.5" fill="#52657d">• Zero Cloud Run invoke role</text>
               <text x="932" y="128" font-size="11.5" fill="#52657d">• Zero BigQuery write access</text>
@@ -897,18 +897,18 @@
 
               <rect x="26" y="260" width="340" height="72" rx="7" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.4" />
               <text x="36" y="280" font-size="12" font-weight="750" fill="#0f2947">Cold Isolation Wall (Stage 3)</text>
-              <text x="36" y="298" font-size="11.5" fill="#52657d">Auditor receives ONLY statement + SHA-256 anchored passage.</text>
-              <text x="36" y="315" font-size="11.5" fill="#52657d">Zero drafting notes, zero model self-grading; 1 retry then delete.</text>
+              <text x="36" y="298" font-size="11" fill="#52657d">Auditor sees ONLY claim + SHA-256 passage.</text>
+              <text x="36" y="315" font-size="11" fill="#52657d">Zero drafting notes; 1 retry then delete.</text>
 
-              <rect x="388" y="260" width="350" height="72" rx="7" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.4" />
-              <text x="398" y="280" font-size="12" font-weight="750" fill="#0f2947">CodeRabbit PR &amp; Secret Scanning</text>
-              <text x="398" y="298" font-size="11.5" fill="#52657d">Static code, container, workflow, IaC, and secret checks on diffs</text>
-              <text x="398" y="315" font-size="11.5" fill="#52657d">(Gitleaks, Trufflehog, Trivy, Checkov, Semgrep, OSV, actionlint).</text>
+              <rect x="384" y="260" width="358" height="72" rx="7" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.4" />
+              <text x="394" y="280" font-size="12" font-weight="750" fill="#0f2947">CodeRabbit PR &amp; Secret Scanning</text>
+              <text x="394" y="298" font-size="11" fill="#52657d">Static, container, workflow &amp; IaC checks on PRs</text>
+              <text x="394" y="315" font-size="11" fill="#52657d">(Gitleaks, Trivy, Checkov, Semgrep, OSV, Ruff).</text>
 
               <rect x="760" y="260" width="354" height="72" rx="7" fill="#fffdf8" stroke="#ae750a" stroke-width="1.4" />
-              <text x="770" y="280" font-size="12" font-weight="750" fill="#8a5607">Keyless WIF &amp; Protected Prod Environment</text>
-              <text x="770" y="298" font-size="11.5" fill="#52657d">Short-lived OIDC federation per GitHub Actions job—no JSON keys.</text>
-              <text x="770" y="315" font-size="11.5" fill="#52657d">Production deployer identity blocked outside human-approved prod jobs.</text>
+              <text x="770" y="280" font-size="12" font-weight="750" fill="#8a5607">Keyless WIF &amp; Protected Prod Gate</text>
+              <text x="770" y="298" font-size="11" fill="#52657d">Short-lived OIDC tokens per CI job—no JSON keys.</text>
+              <text x="770" y="315" font-size="11" fill="#52657d">Prod identity gated behind human approval.</text>
             </svg>
           </div>
 

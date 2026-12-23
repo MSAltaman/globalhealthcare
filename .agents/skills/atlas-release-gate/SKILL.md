@@ -1,30 +1,29 @@
 ---
 name: atlas-release-gate
 description: >-
-  Run end-to-end Global Healthcare Atlas pre-merge validation, CodeRabbit review
-  checks, CI tracking, squash merge, and cache-busted staging browser verification.
-  Use when preparing or landing PRs across data/, docs/research/, chatbot/, or site/.
+  Serve Global Healthcare Atlas changes locally first for user visual preview
+  and explicit approval before creating PRs, pushing branches, or merging to
+  main/staging/production. Use when iterating on site/, chatbot/, or UI changes.
 ---
 
-# Atlas Release Gate
+# Atlas Local-First Review & Release Gate
 
-Execute every verification step cleanly before merging changes to `main` or
-recommending production approval.
+Always generate and verify UI, architecture, and content changes **locally
+first** so the user can view and approve them without waiting on PR/CI queues.
 
 ## Steps
 
-1. Run full local integrity checks in the workspace virtualenv:
+1. Run local build & integrity checks in the workspace virtualenv:
    - `python scripts/build_site_data.py`
    - `python scripts/validate.py`
    - `python scripts/verify_claims.py --check`
    - `python -m pytest -q tests --ignore=tests/browser`
-2. Scan staged HTML/JS/Markdown changes to confirm zero internal GCP project IDs,
-   `gs://` bucket URIs, service account emails, `.a.run.app` endpoints, or raw
-   chatbot firewall thresholds appear in public `site/` or `docs/` files.
-3. Push the feature branch, confirm `Check data and deploy site` (including
-   Chromium Playwright smoke tests) and CodeRabbit PR checks pass with zero
-   unresolved critical findings.
-4. Squash-merge to `main`, wait for the `staging` deploy job on `main` to finish,
-   and visually inspect the target staging route with a `?v=<short_sha>`
-   query parameter (bypassing the 5-minute `Cache-Control` edge TTL) before
-   reporting ready for production approval.
+2. Scan modified public HTML/JS/Markdown files to confirm zero internal GCP
+   project IDs, `gs://` bucket URIs, service account emails, `.a.run.app`
+   endpoints, or raw chatbot firewall thresholds are present.
+3. Serve `site/` locally (`http://127.0.0.1:<port>/...`) and provide both the
+   local HTTP preview URL and `file://` path so the user can inspect and
+   approve the exact output before pushing or opening an isolated PR.
+4. Only after explicit user approval, push to a branch, confirm `Check data and
+   deploy site` (Playwright smoke tests) and CodeRabbit pass, and follow
+   requested staging/production promotion steps.

@@ -148,45 +148,49 @@ def test_standalone_plan_document_renders(browser):
 
 @pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS.keys())
 def test_architecture_page_and_unified_nav(browser, width):
-    """Architecture Workbench renders exact live GCP topology, 4 lenses, security testbench, pure-GCP economics, growth options, sanitized posture, and zero overflow."""
+    """Architecture Studio renders live telemetry, GCP SVG, clickable inspector, walkthrough, security & cost simulators, sanitized security posture, and zero overflow."""
     page, errors = open_page(browser, width)
     page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
-    page.wait_for_selector("#gcp-svg .node", timeout=10_000)
-    assert page.locator(".kpi-grid .kpi").count() == 4
-    assert page.locator("#gcp-svg .node").count() >= 13
+    page.wait_for_selector("#gcp .b", timeout=10_000)
+    assert page.locator(".pillars-grid .pillar-card").count() == 4
+    assert page.locator("#gcp .b").count() >= 14
     raw_html = page.content().lower()
-    for sensitive in ("healthcare-atlas-prod", "healthcare-atlas-staging", ".a.run.app", "gs://", "iam.gserviceaccount.com"):
-        assert sensitive not in raw_html, f"Sensitive operational identifier leaked in public architecture.html: {sensitive}"
-    hero_txt = page.inner_text(".hero").lower()
-    assert "5,647 verified claims" in hero_txt
-    assert "1,790" in hero_txt
-    # Interactive flow filter, node click inspector, and map expansion preview
+    for sensitive in ("healthcare-atlas-prod", "healthcare-atlas-staging", ".a.run.app", "gs://", "iam.gserviceaccount.com", "azure"):
+        assert sensitive not in raw_html, f"Disallowed/sensitive term found in architecture.html: {sensitive}"
+    body = page.inner_text("main").lower()
+    assert "ask the atlas" in body
+    assert "uca" in body
+    assert "coderabbit" in body
+    assert "5,647" in body
+    assert "1,790" in body
+    assert "iphone app" in body and "android app" in body
+    assert "separated service identities" in body
+    # Interactive flow filters, fit toggle, motion toggle, dark studio, and walkthrough
     page.click('button[data-f="chat"]')
     assert page.get_attribute('button[data-f="chat"]', "aria-pressed") == "true"
-    page.click('#gcp-svg .node[data-id="chatbot"]')
-    assert "ask the atlas" in page.inner_text("#insp-title").lower()
-    page.select_option("#map-option-select", "mobile")
-    assert "firebase mobile" in page.inner_text("#gcp-svg").lower()
+    assert page.get_attribute("#m", "data-f") == "chat"
+    page.click('button[data-f="mobile"]')
+    assert page.get_attribute("#m", "data-f") == "mobile"
+    page.click("#fit")
+    assert page.get_attribute("#fit", "aria-pressed") == "true"
+    page.click("#move")
+    assert page.get_attribute("#move", "aria-pressed") == "false"
+    page.click("#theme-toggle")
+    assert page.evaluate("document.documentElement.getAttribute('data-studio')") == "dark"
+    page.click("#theme-toggle")
+    page.click("#walk")
+    assert page.get_attribute("#walk", "aria-pressed") == "true"
+    page.click("#walk-next")
+    page.click("#walk-stop")
+    assert page.get_attribute("#walk", "aria-pressed") == "false"
     page.click('button[data-f="all"]')
-    # Switch cleanly across all 4 Lenses
-    page.click('.lens-btn[data-lens="security"]')
+    # Clickable component inspector + interactive security & cost simulators
+    page.click('#gcp .b[data-id="chat"]')
+    assert "ask the atlas" in page.inner_text("#insp-title").lower()
     page.click('button[data-sim="inject"]')
-    assert "blocked at layer 1" in page.inner_text("#sim-out").lower()
-    assert "separated service identities" in page.inner_text("#lens-security").lower()
-    page.click('.lens-btn[data-lens="economics"]')
-    page.click('#econ-traffic button[data-v="50k"]')
-    assert "50k monthly readers" in page.inner_text("#econ-summary").lower()
-    page.click('.lens-btn[data-lens="options"]')
-    assert "firebase auth" in page.inner_text("#opt-detail").lower()
-    page.click('.opt-item[data-opt="legis"]')
-    assert "legislative impact monitor" in page.inner_text("#opt-detail").lower()
-    page.click('.lens-btn[data-lens="topology"]')
-    # Workbench studio controls
-    page.click("#fit-btn")
-    assert page.get_attribute("#fit-btn", "aria-pressed") == "true"
-    page.click("#theme-btn")
-    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
-    page.click("#theme-btn")
+    assert "blocked at layer 1" in page.inner_text("#sim-verdict").lower()
+    page.click('#scale-devices button[data-v="10k"]')
+    assert "10,000 push devices" in page.inner_text("#scale-note").lower()
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

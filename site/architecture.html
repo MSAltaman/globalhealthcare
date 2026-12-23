@@ -3,26 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evidence Pipeline &amp; Cloud Architecture · Global Healthcare Atlas</title>
-  <meta name="description" content="Interactive walkthrough of how Global Healthcare Atlas turns primary health-system sources into verified, dual-checked public evidence in the cloud." />
+  <title>Live System &amp; Cloud Architecture · Global Healthcare Atlas &amp; UCA</title>
+  <meta name="description" content="Interactive blueprint of the Global Healthcare Atlas, UCA (Universal Care for All), CodeRabbit PR security gates, and the Ask the Atlas Cloud Run AI on Google Cloud and Firebase." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #f8fbff;
-      --bg-lower: #f0f6fb;
+      --bg: #f6f9fd;
+      --bg-lower: #edf4fb;
       --surface: #ffffff;
-      --ink: #102c4d;
+      --ink: #0f2947;
       --ink-strong: #14385c;
-      --muted: #56667e;
+      --muted: #52657d;
       --muted-light: #6d8199;
       --rule: #d5e4f1;
       --cobalt: #1265db;
       --blue: #006cdb;
       --cyan: #087fa4;
+      --teal: #0f766e;
+      --green: #166534;
+      --green-bg: #dcfce7;
+      --green-rule: #86efac;
       --amber: #ae750a;
-      --amber-ink: #98600c;
-      --amber-bg: #fff4de;
-      --amber-rule: #d2a84a;
+      --amber-ink: #8a5607;
+      --amber-bg: #fff6e3;
+      --amber-rule: #deb35a;
+      --navy: #071426;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
@@ -36,13 +41,13 @@
     }
     a { color: var(--cobalt); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible {
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
 
-    /* Top site nav */
-    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: #071426; padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+    /* Unified JB dark-navy site header */
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: var(--navy); padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
     .identity { display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; }
     .identity:hover { text-decoration: none; }
     .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
@@ -62,53 +67,53 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 22px;
+      min-width: 0;
     }
 
     /* Intro header */
-    .intro {
-      padding: 36px 0 20px;
-    }
+    .intro { padding: 32px 0 18px; }
     .eyebrow {
       font-size: 11px;
       font-weight: 750;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--cobalt);
-      margin: 0 0 10px;
+      margin: 0 0 8px;
     }
     .eyebrow .sep { color: #99b2cf; margin: 0 6px; }
     .intro h1 {
       margin: 0 0 10px;
-      font-size: clamp(28px, 3.3vw, 48px);
+      font-size: clamp(26px, 3.1vw, 44px);
       line-height: 1.13;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.035em;
       font-weight: 800;
       color: var(--ink);
     }
     .lede {
-      margin: 0 0 18px;
-      font-size: clamp(16px, 1.45vw, 21px);
-      line-height: 1.45;
+      margin: 0 0 16px;
+      font-size: clamp(15px, 1.3vw, 18px);
+      line-height: 1.5;
       color: var(--muted);
-      max-width: 58ch;
+      max-width: 70ch;
     }
     .lede strong { color: var(--ink-strong); font-weight: 650; }
+
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 20px;
+      gap: 10px 18px;
       font-size: 13px;
       color: var(--muted);
     }
     .meta-strip .left {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 20px;
+      gap: 8px 18px;
       align-items: center;
     }
     .meta-chip {
@@ -125,9 +130,9 @@
       font-weight: 750;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: #166534;
-      background: #dcfce7;
-      border: 1px solid #86efac;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-rule);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -138,25 +143,25 @@
       border-radius: 50%;
       background: #16a34a;
     }
+
+    /* 4 Live Subsystems Grid */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin: 18px 0 24px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 13px;
+      margin: 18px 0 22px;
+      min-width: 0;
     }
     .pillar-card {
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       display: grid;
       gap: 6px;
       align-content: start;
       min-width: 0;
       box-shadow: 0 4px 14px rgba(16, 44, 77, 0.04);
-    }
-    .pillars-grid {
-      min-width: 0;
     }
     .pillar-card .kicker {
       font-size: 10.5px;
@@ -167,7 +172,7 @@
     }
     .pillar-card h2 {
       margin: 0;
-      font-size: 16.5px;
+      font-size: 16px;
       line-height: 1.25;
       color: var(--ink);
     }
@@ -186,186 +191,62 @@
       border: 1px solid var(--rule);
       border-radius: 6px;
       padding: 5px 8px;
+      overflow-wrap: anywhere;
     }
 
-    /* Landscape Scene */
-    .scene-wrap {
-      margin: 8px 0 18px;
-      border-radius: 16px;
-      border: 1px solid var(--rule);
-      background: linear-gradient(180deg, #e7f2fc 0%, #f6faff 100%);
-      overflow-x: auto;
-      box-shadow: 0 10px 30px rgba(16, 44, 77, 0.06);
-    }
-    .scene {
-      position: relative;
-      min-width: 960px;
-      width: 100%;
-    }
-    .scene svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    @keyframes packetPulse {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.22); opacity: 1; }
-    }
-    @keyframes dashStream {
-      to { stroke-dashoffset: -36; }
-    }
-    .stream-flow {
-      stroke-dasharray: 8 10;
-      animation: dashStream 1.4s linear infinite;
-    }
-    .paused .stream-flow { animation-play-state: paused; }
-    @media (prefers-reduced-motion: reduce) {
-      .stream-flow { animation: none; }
-    }
-    .pedestal-group {
-      cursor: pointer;
-      transition: opacity 200ms ease, filter 200ms ease;
-    }
-    .pedestal-group:hover { filter: brightness(1.03); }
-    .pedestal-group.dimmed { opacity: 0.35; }
-    .pedestal-ring {
-      opacity: 0;
-      transition: opacity 200ms ease;
-    }
-    .pedestal-group:hover .pedestal-ring,
-    .pedestal-group.active .pedestal-ring {
-      opacity: 1;
-    }
-    .stream-path { transition: opacity 220ms ease; }
-    .stream-path.dimmed { opacity: 0.18; }
-
-    /* Journey / Playback Bar */
-    .journey {
-      padding-bottom: 36px;
-      display: grid;
-      gap: 16px;
-      min-width: 0;
-    }
-    .journey > * { min-width: 0; }
-    .track-bar {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 16px;
-      align-items: center;
-      min-width: 0;
-    }
-    .play-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: none;
-      background: var(--blue);
-      color: #fff;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 16px rgba(0, 108, 219, 0.28);
-      transition: transform 140ms ease, background 140ms ease;
-    }
-    .play-btn:hover { transform: scale(1.04); background: var(--cobalt); }
-    .chapters {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(95px, 1fr));
-      gap: 8px;
-      overflow-x: auto;
-      min-width: 0;
-      max-width: 100%;
-      padding: 2px 0;
-    }
-    .chapter {
-      appearance: none;
-      background: transparent;
-      border: none;
-      border-top: 2px solid var(--rule);
-      padding: 10px 6px 4px;
-      text-align: center;
-      cursor: pointer;
-      font: inherit;
-      color: var(--muted);
-      transition: color 150ms ease, border-color 150ms ease, opacity 150ms ease;
-    }
-    .chapter .ico {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      margin-bottom: 4px;
-    }
-    .chapter strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .chapter span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-    .chapter.done { border-top-color: var(--cyan); }
-    .chapter.done .ico, .chapter.done strong { color: var(--cyan); }
-    .chapter.active { border-top-color: var(--blue); border-top-width: 3px; }
-    .chapter.active .ico, .chapter.active strong { color: var(--blue); }
-    .chapter.gate.active { border-top-color: var(--amber); }
-    .chapter.gate.active .ico, .chapter.gate.active strong { color: var(--amber); }
-    .chapter:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* Narration / Component Detail Card */
-    .narration {
+    /* Interactive Workspace Shell */
+    .blueprint-shell {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 18px 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 41, 71, 0.06);
+      overflow: hidden;
+      margin-bottom: 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .blueprint-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule);
+      background: #f9fcff;
       display: grid;
-      grid-template-columns: 150px 1fr auto;
-      gap: 14px 24px;
-      align-items: center;
-      box-shadow: 0 4px 14px rgba(16, 44, 77, 0.04);
-      transition: background 180ms ease, border-color 180ms ease;
+      gap: 12px;
+      min-width: 0;
     }
-    .narration.gate {
-      background: var(--amber-bg);
-      border-color: var(--amber-rule);
-    }
-    .narration .kicker {
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cobalt);
-    }
-    .narration.gate .kicker { color: var(--amber-ink); }
-    .narration h2 {
-      margin: 0 0 4px;
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    .narration p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 72ch;
-      line-height: 1.55;
-    }
-    .narration.gate p { color: #5b4114; }
-    .narration .meta-tag {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted-light);
-    }
-    .narration .actions {
+    .head-top {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .view-tab {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--muted);
+      font: 650 12.5px var(--sans);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .view-tab:hover { border-color: var(--cobalt); color: var(--ink); }
+    .view-tab[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .head-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
@@ -374,123 +255,190 @@
       border: 1px solid var(--rule);
       background: var(--surface);
       color: var(--ink);
-      font: 600 13px var(--sans);
-      padding: 9px 14px;
+      font: 600 12.5px var(--sans);
+      padding: 7px 12px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
       transition: border-color 140ms ease, background 140ms ease;
     }
-    .btn:hover { border-color: var(--cobalt); }
-    .btn.primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
-    .btn.gate-btn {
-      background: var(--surface);
-      border-color: var(--amber-rule);
-      color: var(--amber-ink);
-    }
-    .btn.gate-btn:hover { background: #fff9ec; }
-    .btn.icon-btn {
-      padding: 9px 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .btn:hover { border-color: var(--cobalt); background: #f3f8fe; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: var(--cobalt); }
 
-    /* Scenario switcher strip */
-    .scenario-row {
+    .flow-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .scenario-picker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid #e7eff7;
       min-width: 0;
-      max-width: 100%;
     }
-    .scenario-picker label {
-      font-weight: 600;
-      color: var(--ink);
+    .flow-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-right: 4px;
     }
-    .scenario-picker select {
-      font: 500 13px var(--sans);
-      padding: 7px 12px;
-      border-radius: 8px;
+    .flow-btn {
+      appearance: none;
       border: 1px solid var(--rule);
       background: var(--surface);
-      color: var(--ink);
+      color: var(--muted);
+      font: 600 12px var(--sans);
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
-      max-width: 100%;
-      text-overflow: ellipsis;
+      transition: all 140ms ease;
     }
-    .disclaimer {
-      font-size: 12px;
-      color: var(--muted-light);
+    .flow-btn:hover { border-color: var(--cobalt); color: var(--ink); }
+    .flow-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
     }
 
-    /* Lower Architecture / Behind the Flow Band */
+    /* Interactive Diagram Canvas */
+    .tab-panel { display: none; padding: 16px 18px 18px; min-width: 0; }
+    .tab-panel.active { display: block; }
+    .canvas-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      border-radius: 10px;
+      background: #f9fcff;
+      border: 1px solid #e1ecf6;
+      padding: 10px;
+    }
+    .canvas-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 900px;
+      height: auto;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -24; } }
+    .flow-line { transition: opacity 180ms ease, stroke-width 180ms ease; }
+    .flow-animated { stroke-dasharray: 6 6; animation: flowDash 1.15s linear infinite; }
+    .paused .flow-animated { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .flow-animated { animation: none; } }
+    .comp-node { cursor: pointer; transition: opacity 180ms ease, filter 150ms ease; }
+    .comp-node:hover { filter: brightness(0.985); }
+    .comp-node.selected rect.node-box { stroke-width: 2.6; filter: drop-shadow(0 4px 10px rgba(18, 101, 219, 0.22)); }
+    .dimmed { opacity: 0.2 !important; }
+
+    /* Deep 4-Column Component Inspector */
+    .inspector {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 16px 20px;
+      min-width: 0;
+    }
+    .inspector > * { min-width: 0; overflow-wrap: anywhere; }
+    .insp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .insp-badge {
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .insp-badge.gate { background: var(--amber); }
+    .insp-badge.sec { background: var(--green); }
+    .inspector h3 { margin: 0; font-size: 15.5px; font-weight: 750; color: var(--ink); }
+    .inspector p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .insp-col {
+      border-left: 1px solid var(--rule);
+      padding-left: 16px;
+      display: grid;
+      gap: 5px;
+      align-content: start;
+    }
+    .insp-col .col-lbl {
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .insp-col .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-strong);
+      line-height: 1.5;
+    }
+    .insp-col .text { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Defense-in-Depth Security Funnel Cards */
+    .sec-funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      min-width: 0;
+    }
+    .funnel-step {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--cobalt);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 5px;
+      align-content: start;
+      min-width: 0;
+    }
+    .funnel-step.green { border-top-color: var(--green); }
+    .funnel-step.amber { border-top-color: var(--amber); background: #fffdf8; }
+    .funnel-step small { font-size: 10.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cobalt); }
+    .funnel-step.green small { color: var(--green); }
+    .funnel-step.amber small { color: var(--amber-ink); }
+    .funnel-step h4 { margin: 0; font-size: 14px; color: var(--ink); }
+    .funnel-step p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+
+    /* Comparison Table */
+    .cmp-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--rule); border-radius: 10px; }
+    table.arch-cmp { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+    table.arch-cmp th, table.arch-cmp td { padding: 11px 13px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.5; }
+    table.arch-cmp thead th { background: #eaf2fb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-strong); font-weight: 750; }
+    table.arch-cmp th.col-live, table.arch-cmp td.col-live { background: #f2f8ff; border-left: 2px solid #bfdbfe; border-right: 2px solid #bfdbfe; }
+    table.arch-cmp td strong { color: var(--ink); }
+    .note-banner {
+      margin-top: 12px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-rule);
+      color: var(--green);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* Lower Architecture / Behind the Flow Accordions */
     .architecture {
       background: var(--bg-lower);
       border-top: 1px solid var(--rule);
-      padding: 44px 0 48px;
+      padding: 36px 0 46px;
     }
-    .arch-head {
-      margin-bottom: 20px;
-    }
-    .arch-head h2 {
-      margin: 0 0 6px;
-      font-size: clamp(22px, 2.4vw, 30px);
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    .arch-head p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 66ch;
-      font-size: 14px;
-    }
-    .mech-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .mech-pill {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      color: var(--ink);
-      font: 600 13px var(--sans);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
-    }
-    .mech-pill:hover, .mech-pill.active {
-      border-color: var(--cobalt);
-      color: var(--cobalt);
-      background: #f5f9ff;
-    }
-
-    .accordions {
-      display: grid;
-      gap: 12px;
-    }
+    .arch-head { margin-bottom: 16px; }
+    .arch-head h2 { margin: 0 0 6px; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -0.025em; color: var(--ink); }
+    .arch-head p { margin: 0; color: var(--muted); max-width: 68ch; font-size: 14px; }
+    .accordions { display: grid; gap: 12px; min-width: 0; }
     details.spec {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 14px 18px;
+      min-width: 0;
     }
     details.spec summary {
       cursor: pointer;
@@ -500,77 +448,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       list-style: none;
     }
     details.spec summary::-webkit-details-marker { display: none; }
-    details.spec summary .hint {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted-light);
-    }
+    details.spec summary .hint { font-size: 12px; font-weight: 500; color: var(--muted-light); flex-shrink: 0; }
     .spec-grid {
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--rule);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 13px;
+      min-width: 0;
     }
     .spec-card {
       background: var(--bg);
       border: 1px solid var(--rule);
       border-radius: 8px;
       padding: 13px 15px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
-    .spec-card h3 {
-      margin: 0 0 6px;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cobalt);
-    }
-    .spec-card p, .spec-card ul {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .spec-card h3 { margin: 0 0 6px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cobalt); }
+    .spec-card p, .spec-card ul { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
     .spec-card ul { padding-left: 16px; display: grid; gap: 4px; }
-    .spec-card code {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink);
-    }
+    .spec-card code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--rule);
       background: var(--surface);
-      padding: 28px 0 36px;
+      padding: 26px 0 34px;
       font-size: 12.5px;
       color: var(--muted);
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px 28px;
-    }
-    .footer-grid strong {
-      display: block;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 28px; }
+    .footer-grid strong { display: block; color: var(--ink); margin-bottom: 4px; }
 
-    @media (max-width: 820px) {
-      .narration { grid-template-columns: 1fr; }
-      .narration > *, .spec-card, .pillar-card { min-width: 0; overflow-wrap: anywhere; }
-      .track-bar { grid-template-columns: 1fr; }
-      .play-btn { width: 46px; height: 46px; }
+    @media (max-width: 900px) {
+      .inspector { grid-template-columns: 1fr; }
+      .insp-col { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <!-- Top Site Bar -->
   <header class="site-header">
     <a class="identity" href="index.html" aria-label="Global Healthcare Atlas home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
     <button class="menu-toggle" type="button" aria-controls="arch-nav" aria-expanded="false">Menu</button>
@@ -589,326 +510,492 @@
 
   <main>
     <div class="container">
+      <!-- Intro Header -->
       <header class="intro">
-        <p class="eyebrow">GLOBAL HEALTHCARE ATLAS <span class="sep">/</span> LIVE PRODUCTION ARCHITECTURE <span class="sep">/</span> GCP &amp; FIREBASE</p>
-        <h1>Evidence engine, US policy plan, and grounded advocacy AI.</h1>
-        <p class="lede">Scheduled primary-source research, deterministic cold verification, BigQuery analytics, <strong>CodeRabbit PR review &amp; security checks</strong>, a standalone US reform whitepaper, and a read-only Cloud Run advocacy chatbot—all anchored to <strong>5,647 verified claims across 55 countries.</strong></p>
+        <p class="eyebrow">GLOBAL HEALTHCARE ATLAS <span class="sep">/</span> INTERACTIVE SYSTEM BLUEPRINT <span class="sep">/</span> GOOGLE CLOUD &amp; FIREBASE</p>
+        <h1>100% cloud architecture, AI guardrails, and verified data lineage.</h1>
+        <p class="lede">Explore every layer of the live platform—scheduled research automation, isolated cold verification, <strong>CodeRabbit PR review &amp; security scans</strong>, <strong>UCA (Universal Care for All)</strong> deliverables, and the read-only <strong>Ask the Atlas</strong> AI backed by <strong>5,647 verified claims across 55 countries.</strong></p>
         <div class="meta-strip">
           <div class="left">
             <span class="meta-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Weekly schedules: Sun 02:03 CT Vertex Gemini agent · Mon 06:17 UTC $0 official stats
+              Autonomous weekly crons · Vertex Gemini agent + $0 stats refresh
             </span>
             <span class="meta-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>
-              Hard monthly caps: $15 research · $10 core chat + $4 external PMC checks
+              Zero-trust human prod gates · Least-privilege runtime boundaries
             </span>
           </div>
           <span class="live-badge">LIVE IN PRODUCTION</span>
         </div>
 
+        <!-- 4 Live Production Subsystems -->
         <section class="pillars-grid" aria-label="Live production subsystems">
           <article class="pillar-card">
             <span class="kicker">1 · Autonomous Maintenance</span>
-            <h2>Research Agent &amp; Official Stats Crons</h2>
-            <p>Cloud Scheduler runs <code>research-agent</code> weekly on Vertex Gemini (<code>Flash-Lite</code> triage + Playwright 403 fallback, async <code>Flash</code> drafting, cold <code>Pro</code> review), paired with a Monday <code>$0</code> Python refresh for World Bank, WHO, OECD &amp; Eurostat.</p>
-            <div class="stat">3 2 * * 0 America/Chicago · 17 6 * * 1 UTC · $4/run · $15/mo cap</div>
+            <h2>Research Agent &amp; Official Stats</h2>
+            <p>Scheduled Cloud Run research on Vertex Gemini (<code>Flash-Lite</code> triage + Playwright 403 handling, async <code>Flash</code> drafting, isolated <code>Pro</code> cold wall), paired with a weekly <code>$0</code> Python refresh for World Bank, WHO, OECD &amp; Eurostat.</p>
+            <div class="stat">Weekly automated crons · hard monthly spend cap</div>
           </article>
           <article class="pillar-card">
-            <span class="kicker">2 · Dual-Verified Knowledge Base</span>
-            <h2>55 Countries, 15 Topics &amp; CodeRabbit PR Gate</h2>
-            <p>Every statement keeps SHA-256 character offsets, clears 10-year freshness and cold review, loads into BigQuery (<code>atlas_ci</code> / <code>atlas_staging</code> / <code>atlas</code>), and triggers inline <strong>CodeRabbit</strong> AI code review and security checks on every GitHub PR.</p>
+            <span class="kicker">2 · Provenance &amp; CodeRabbit Gate</span>
+            <h2>55 Countries, 15 Topics &amp; PR Review</h2>
+            <p>Every claim pins exact SHA-256 source offsets, clears copy/freshness checks and isolated review, loads into BigQuery datasets, and passes GitHub Actions CI alongside <strong>CodeRabbit</strong> PR review &amp; security scans.</p>
             <div class="stat">55 countries · 5,647 verified claims · 15 topics · 13 reports · 1,790 indicators</div>
           </article>
           <article class="pillar-card">
-            <span class="kicker">3 · Policy &amp; Public Deliverables</span>
-            <h2>Atlas Web App &amp; UCA Plan</h2>
-            <p>Compiled data serves as the evidence base for interactive benchmarks alongside the printable <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: $5.3T financing ledger, 120%–140% Medicare floor, 3-Way Comparison (<code>UCA</code>, <code>S. 1506</code>, <code>Cuban 10Plan</code>), and ACA Impact Statement.</p>
-            <div class="stat">Firebase CDN edge · 7-day PR previews · manual prod approval</div>
+            <span class="kicker">3 · Policy Deliverables</span>
+            <h2>Atlas Web App &amp; UCA (/plan)</h2>
+            <p>Global Healthcare Atlas serves interactive comparative views alongside the standalone <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: $5.3T ledger, 120%–140% Medicare floor, 3-way plan comparison, and ACA impact analysis.</p>
+            <div class="stat">Static Firebase CDN · PR previews · human prod approval</div>
           </article>
           <article class="pillar-card">
-            <span class="kicker">4 · Grounded Discussion AI</span>
+            <span class="kicker">4 · Hardened Conversational AI</span>
             <h2>Ask the Atlas Advocacy Chatbot</h2>
-            <p>Scale-to-zero Cloud Run service (<code>atlas-chat</code>) queries an embedded SQLite FTS5 index (<code>atlas_chat.db</code>) behind HMAC PoW, strict CORS/Origin, rate limits, <code>Flash-Lite</code> topic gating, optional 10-yr Europe PMC counterargument checks, and <code>Flash</code> synthesis.</p>
-            <div class="stat">5,647 claims + 115 report sections · $10 core + $4 ext cap · ≤5 flags/day</div>
+            <p>Scale-to-zero Cloud Run service querying a compiled read-only SQLite FTS5 knowledge base (<code>atlas_chat.db</code>) behind strict origin locks, cryptographic anti-bot PoW, injection blocks, bounded Europe PMC checks, and Vertex Gemini synthesis.</p>
+            <div class="stat">Read-only container · zero Git/infra access · monthly cap fallback</div>
           </article>
         </section>
       </header>
 
-      <!-- Interactive Isometric Landscape -->
-      <section class="scene-wrap" aria-label="Interactive evidence pipeline landscape">
-        <div class="scene" id="scene">
-          <svg viewBox="0 0 1320 500" role="img" aria-label="Evidence pipeline flowing from sources and indexing through parallel drafting, cold review, staging, human review, and production">
-            <defs>
-              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e3f0fc" />
-                <stop offset="65%" stop-color="#f5f9ff" />
-                <stop offset="100%" stop-color="#ffffff" />
-              </linearGradient>
-              <linearGradient id="streamBlue" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1265db" />
-                <stop offset="55%" stop-color="#0ea5e9" />
-                <stop offset="100%" stop-color="#0891b2" />
-              </linearGradient>
-              <linearGradient id="streamGate" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0891b2" />
-                <stop offset="45%" stop-color="#d97706" />
-                <stop offset="100%" stop-color="#f59e0b" />
-              </linearGradient>
-              <radialGradient id="pedGlowBlue" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="pedGlowAmber" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.42" />
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-              </radialGradient>
-              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
-                <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#102c4d" flood-opacity="0.12" />
-              </filter>
-            </defs>
-
-            <!-- Background Sky & Alpine Ridges -->
-            <rect width="1320" height="500" fill="url(#skyGrad)" />
-            <!-- Soft clouds -->
-            <ellipse cx="220" cy="68" rx="95" ry="22" fill="#ffffff" opacity="0.7" />
-            <ellipse cx="640" cy="52" rx="130" ry="24" fill="#ffffff" opacity="0.65" />
-            <ellipse cx="1060" cy="72" rx="110" ry="20" fill="#ffffff" opacity="0.75" />
-            <!-- Distant mountains -->
-            <path d="M0 240 L150 110 L290 210 L470 95 L650 220 L820 115 L990 215 L1170 120 L1320 205 L1320 500 L0 500 Z" fill="#dcebf9" />
-            <path d="M0 275 L210 170 L390 255 L580 155 L770 255 L970 175 L1140 245 L1320 185 L1320 500 L0 500 Z" fill="#eaf3fc" />
-            <!-- Snowy terrain rolling foreground -->
-            <path d="M0 320 Q 260 280 540 315 T 1060 290 T 1320 310 L1320 500 L0 500 Z" fill="#f7fbff" />
-            <path d="M0 390 Q 340 355 680 395 T 1320 375 L1320 500 L0 500 Z" fill="#ffffff" opacity="0.85" />
-
-            <!-- Stylized Minimal Pine Silhouettes -->
-            <g fill="#bfd6ec" opacity="0.75">
-              <polygon points="75,230 87,192 99,230" />
-              <polygon points="96,238 106,208 116,238" />
-              <polygon points="525,180 536,145 547,180" />
-              <polygon points="745,205 755,172 765,205" />
-              <polygon points="1145,195 1157,158 1169,195" />
-              <polygon points="1172,202 1182,174 1192,202" />
-            </g>
-
-            <!-- Glowing River Channels -->
-            <!-- Sources -> 3 Parallel Streams -->
-            <g class="stream-path" data-stages="0 1">
-              <path d="M 145 275 C 245 275, 270 125, 385 125" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
-              <path d="M 145 275 C 245 275, 270 125, 385 125" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
-            </g>
-            <g class="stream-path" data-stages="0 1">
-              <path d="M 145 275 C 250 275, 275 268, 385 268" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
-              <path d="M 145 275 C 250 275, 275 268, 385 268" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
-            </g>
-            <g class="stream-path" data-stages="0 2">
-              <path d="M 145 275 C 245 275, 270 405, 385 405" fill="none" stroke="#bde0fe" stroke-width="18" stroke-linecap="round" opacity="0.65" />
-              <path d="M 145 275 C 245 275, 270 405, 385 405" fill="none" stroke="url(#streamBlue)" stroke-width="7" class="stream-flow" />
-            </g>
-
-            <!-- 3 Streams -> Cold Isolation Wall -->
-            <g class="stream-path" data-stages="1 2 3">
-              <path d="M 385 125 C 500 125, 515 268, 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
-              <path d="M 385 125 C 500 125, 515 268, 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
-              <path d="M 385 268 L 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
-              <path d="M 385 268 L 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
-              <path d="M 385 405 C 500 405, 515 268, 630 268" fill="none" stroke="#bde0fe" stroke-width="16" stroke-linecap="round" opacity="0.6" />
-              <path d="M 385 405 C 500 405, 515 268, 630 268" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
-            </g>
-
-            <!-- Cold Wall -> BigQuery/Staging & PR/Veer Check -->
-            <g class="stream-path" data-stages="3 4">
-              <path d="M 630 268 C 725 268, 745 155, 835 155" fill="none" stroke="#bae6fd" stroke-width="16" stroke-linecap="round" opacity="0.65" />
-              <path d="M 630 268 C 725 268, 745 155, 835 155" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
-              <path d="M 630 268 C 725 268, 745 368, 835 368" fill="none" stroke="#bae6fd" stroke-width="16" stroke-linecap="round" opacity="0.65" />
-              <path d="M 630 268 C 725 268, 745 368, 835 368" fill="none" stroke="url(#streamBlue)" stroke-width="6.5" class="stream-flow" />
-            </g>
-
-            <!-- Staging & PR -> Human Review (Blue to Amber Transition!) -->
-            <g class="stream-path" data-stages="4 5">
-              <path d="M 835 155 C 930 155, 930 298, 1030 298" fill="none" stroke="#fde68a" stroke-width="16" stroke-linecap="round" opacity="0.6" />
-              <path d="M 835 155 C 930 155, 930 298, 1030 298" fill="none" stroke="url(#streamGate)" stroke-width="6.5" class="stream-flow" />
-              <path d="M 835 368 C 925 368, 945 298, 1030 298" fill="none" stroke="#fde68a" stroke-width="18" stroke-linecap="round" opacity="0.7" />
-              <path d="M 835 368 C 925 368, 945 298, 1030 298" fill="none" stroke="url(#streamGate)" stroke-width="7" class="stream-flow" />
-            </g>
-
-            <!-- Human Review -> Live Production -->
-            <g class="stream-path" data-stages="5 6">
-              <path d="M 1030 298 C 1105 298, 1130 250, 1205 250" fill="none" stroke="#fde68a" stroke-width="18" stroke-linecap="round" opacity="0.75" />
-              <path d="M 1030 298 C 1105 298, 1130 250, 1205 250" fill="none" stroke="url(#streamGate)" stroke-width="7" class="stream-flow" />
-            </g>
-
-            <!-- ==================== 9 ISOMETRIC PEDESTAL NODES ==================== -->
-            <!-- 1. Sources & FTS5 Index -->
-            <g class="pedestal-group" data-node="sources" data-stages="0" tabindex="0" role="button" aria-label="Sources and FTS5 Index">
-              <circle cx="145" cy="275" r="64" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="145" cy="275" r="56" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="145" cy="283" rx="52" ry="26" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="145" cy="275" rx="52" ry="26" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <ellipse cx="145" cy="275" rx="38" ry="18" fill="#1265db" />
-              <rect x="129" y="246" width="32" height="28" rx="4" fill="#247de3" stroke="#ffffff" stroke-width="1.5" />
-              <path d="M135 256 h20 M135 262 h14" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-              <text x="145" y="330" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Sources &amp; FTS5 Index</text>
-              <text x="145" y="348" text-anchor="middle" font-size="12" fill="#56667e">APIs + 0-token chunk lookup</text>
-            </g>
-
-            <!-- 2. Harvester & 403 Browser -->
-            <g class="pedestal-group" data-node="harvest" data-stages="0 1" tabindex="0" role="button" aria-label="Harvester and 403 Fallback">
-              <circle cx="385" cy="125" r="54" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="385" cy="125" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="385" cy="132" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="385" cy="125" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <circle cx="385" cy="112" r="19" fill="#0891b2" stroke="#ffffff" stroke-width="2" />
-              <path d="M377 112 h16 M385 104 v16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-              <text x="385" y="175" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Harvest &amp; 403 Browser</text>
-              <text x="385" y="192" text-anchor="middle" font-size="12" fill="#56667e">Flash-Lite + Playwright</text>
-            </g>
-
-            <!-- 3. Parallel Flash Drafting -->
-            <g class="pedestal-group" data-node="draft" data-stages="1" tabindex="0" role="button" aria-label="Parallel Vertex Flash Drafting">
-              <circle cx="385" cy="268" r="54" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="385" cy="268" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="385" cy="275" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="385" cy="268" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <circle cx="385" cy="255" r="19" fill="#1265db" stroke="#ffffff" stroke-width="2" />
-              <path d="M378 255 l5 5 l10 -10" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="385" y="318" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Async Vertex Flash</text>
-              <text x="385" y="335" text-anchor="middle" font-size="12" fill="#56667e">Paraphrase + anchor.py</text>
-            </g>
-
-            <!-- 4. Deterministic Code Gates -->
-            <g class="pedestal-group" data-node="gates" data-stages="2" tabindex="0" role="button" aria-label="Deterministic Code and Schema Gates">
-              <circle cx="385" cy="405" r="54" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="385" cy="405" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="385" cy="412" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="385" cy="405" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <circle cx="385" cy="392" r="19" fill="#087fa4" stroke="#ffffff" stroke-width="2" />
-              <path d="M385 381 l9 4 v6 c0 5-4 8-9 10-5-2-9-5-9-10v-6l9-4z" fill="none" stroke="#ffffff" stroke-width="2" />
-              <text x="385" y="455" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">Code &amp; Schema Gates</text>
-              <text x="385" y="472" text-anchor="middle" font-size="12" fill="#56667e">SHA-256 + &lt;12w + 10-yr check</text>
-            </g>
-
-            <!-- 5. Cold Isolation Wall -->
-            <g class="pedestal-group" data-node="coldwall" data-stages="3" tabindex="0" role="button" aria-label="Cold Isolation Wall">
-              <circle cx="630" cy="268" r="60" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="630" cy="268" r="52" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="630" cy="276" rx="48" ry="23" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="630" cy="268" rx="48" ry="23" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5" />
-              <rect x="612" y="236" width="36" height="30" rx="5" fill="#1265db" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M622 251 l5 5 l11 -11" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="630" y="322" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Cold Isolation Wall</text>
-              <text x="630" y="340" text-anchor="middle" font-size="12" fill="#56667e">Pro / Opus · passage only</text>
-            </g>
-
-            <!-- 6. BigQuery & Firebase Staging -->
-            <g class="pedestal-group" data-node="staging" data-stages="4" tabindex="0" role="button" aria-label="BigQuery and Firebase Staging">
-              <circle cx="835" cy="155" r="54" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="835" cy="155" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="835" cy="162" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="835" cy="155" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <rect x="815" y="126" width="40" height="27" rx="4" fill="#247de3" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M821 146 v-8 M830 146 v-12 M839 146 v-6 M848 146 v-10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-              <text x="835" y="205" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">BigQuery &amp; Staging</text>
-              <text x="835" y="222" text-anchor="middle" font-size="12" fill="#56667e">atlas_ci + pr-N preview</text>
-            </g>
-
-            <!-- 7. CodeRabbit PR Review, Security & Ledger -->
-            <g class="pedestal-group" data-node="alerts" data-stages="4 5" tabindex="0" role="button" aria-label="CodeRabbit PR Review, Security Scans, Digest and GCS Ledger">
-              <circle cx="835" cy="368" r="54" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="835" cy="368" r="48" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="835" cy="375" rx="44" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="835" cy="368" rx="44" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <rect x="817" y="341" width="36" height="25" rx="4" fill="#087fa4" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M819 344 l16 11 l16 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
-              <text x="835" y="418" text-anchor="middle" font-size="13.5" font-weight="750" fill="#102c4d">CodeRabbit &amp; Ledger</text>
-              <text x="835" y="435" text-anchor="middle" font-size="12" fill="#56667e">PR Review, Security + $15 cap</text>
-            </g>
-
-            <!-- 8. Human Review (WARM AMBER GATE) -->
-            <g class="pedestal-group" data-node="review" data-stages="5" tabindex="0" role="button" aria-label="Human Review and Brief Steering">
-              <circle cx="1030" cy="298" r="62" fill="url(#pedGlowAmber)" />
-              <circle class="pedestal-ring" cx="1030" cy="298" r="53" fill="none" stroke="#ae750a" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="1030" cy="306" rx="48" ry="23" fill="#f6dfb0" filter="url(#softShadow)" />
-              <ellipse cx="1030" cy="298" rx="48" ry="23" fill="#fffaf0" stroke="#d2a84a" stroke-width="2.5" />
-              <circle cx="1030" cy="278" r="20" fill="#d97706" stroke="#ffffff" stroke-width="2" />
-              <circle cx="1030" cy="273" r="5" fill="#ffffff" />
-              <path d="M1021 288 c2 -5 16 -5 18 0" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-              <text x="1030" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#98600c">Human Review</text>
-              <text x="1030" y="370" text-anchor="middle" font-size="12" fill="#98600c">Browser / phone approval</text>
-            </g>
-
-            <!-- 9. Live Production -->
-            <g class="pedestal-group" data-node="prod" data-stages="6" tabindex="0" role="button" aria-label="Live Production Site">
-              <circle cx="1205" cy="250" r="56" fill="url(#pedGlowBlue)" />
-              <circle class="pedestal-ring" cx="1205" cy="250" r="49" fill="none" stroke="#006cdb" stroke-width="3" stroke-dasharray="6 4" />
-              <ellipse cx="1205" cy="258" rx="45" ry="21" fill="#d3e6f7" filter="url(#softShadow)" />
-              <ellipse cx="1205" cy="250" rx="45" ry="21" fill="#ffffff" stroke="#8ec2f3" stroke-width="2" />
-              <rect x="1186" y="216" width="38" height="32" rx="4" fill="#1265db" stroke="#ffffff" stroke-width="1.8" />
-              <path d="M1193 240 v-9 M1202 240 v-15 M1211 240 v-11 M1218 240 v-18" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
-              <text x="1205" y="302" text-anchor="middle" font-size="14" font-weight="750" fill="#102c4d">Live Atlas Prod</text>
-              <text x="1205" y="320" text-anchor="middle" font-size="12" fill="#56667e">healthcare.johnbojanski.com</text>
-            </g>
-          </svg>
-        </div>
-      </section>
-
-      <!-- Walkthrough Playback & Narration -->
-      <section class="journey" aria-label="Walkthrough playback">
-        <div class="track-bar">
-          <button id="play-btn" class="play-btn" type="button" aria-label="Play walkthrough">
-            <svg id="play-ico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-          <div class="chapters" id="chapters"></div>
-        </div>
-
-        <div class="narration" id="narration">
-          <div class="kicker" id="nar-kicker">READY TO EXPLORE</div>
-          <div>
-            <h2 id="nar-title">Follow the evidence. See every handoff.</h2>
-            <p id="nar-body">Start the walkthrough to trace how primary reports and official statistics move through indexing, parallel Vertex drafting, cold verification, and staging—stopping cleanly at your human approval gate.</p>
-            <div class="meta-tag" id="nar-meta">Click any pedestal above or choose a scenario below.</div>
+      <!-- Interactive Multi-View Architecture Canvas -->
+      <section class="blueprint-shell" aria-label="Interactive cloud architecture explorer">
+        <div class="blueprint-head">
+          <div class="head-top">
+            <div class="view-tabs" role="tablist" aria-label="Architecture diagram views">
+              <button class="view-tab" type="button" role="tab" aria-selected="true" data-tab="topology">1 · Live System Topology</button>
+              <button class="view-tab" type="button" role="tab" aria-selected="false" data-tab="security">2 · AI Firewall &amp; Isolation Security</button>
+              <button class="view-tab" type="button" role="tab" aria-selected="false" data-tab="comparison">3 · Platform &amp; Security Comparison</button>
+            </div>
+            <div class="head-actions" id="topo-controls">
+              <button id="anim-toggle" class="btn" type="button">Pause Flow</button>
+              <button id="reset-btn" class="btn primary" type="button">Reset View</button>
+            </div>
           </div>
-          <div class="actions" id="nar-actions">
-            <button id="next-btn" class="btn primary" type="button">Next step →</button>
-            <button id="reset-btn" class="btn icon-btn" type="button" title="Reset walkthrough" aria-label="Reset walkthrough">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            </button>
+
+          <div class="flow-bar" id="flow-bar">
+            <span class="flow-lbl">Trace flow:</span>
+            <button data-flow="all" class="flow-btn active" type="button">All Components</button>
+            <button data-flow="research" class="flow-btn" type="button">1. Research Agent Run</button>
+            <button data-flow="chatbot" class="flow-btn" type="button">2. Ask the Atlas Q&amp;A</button>
+            <button data-flow="provenance" class="flow-btn" type="button">3. CodeRabbit, CI &amp; BigQuery</button>
+            <button data-flow="release" class="flow-btn" type="button">4. Staging → Prod Release</button>
+            <button data-flow="delivery" class="flow-btn" type="button">5. User &amp; UCA (/plan)</button>
           </div>
         </div>
 
-        <div class="scenario-row">
-          <div class="scenario-picker">
-            <label for="scenario-select">Explore another path:</label>
-            <select id="scenario-select">
-              <option value="routine">Weekly autonomous research run (Vertex Gemini · Sun 02:03 CT)</option>
-              <option value="chatbot">Ask the Atlas chatbot debate &amp; Europe PMC counterargument check</option>
-              <option value="planDelivery">Verified corpus → BigQuery, #plan &amp; Shareable UCA (/plan) PDF</option>
-              <option value="blocked403">403-blocked PDF &amp; manual GCS drop</option>
-              <option value="weeklyStats">Monday $0 official stats refresh (World Bank / WHO / OECD / Eurostat)</option>
-              <option value="nothingDue">Nothing new or due (quiet exit)</option>
-              <option value="budgetCap">Monthly cap reached ($15 research / $10+$4 chat guard)</option>
-            </select>
+        <!-- TAB 1: Interactive 4-Zone System Topology SVG -->
+        <div id="tab-topology" class="tab-panel active" role="tabpanel">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <svg id="arch-svg" viewBox="0 0 1180 650" role="img" aria-label="Interactive 4-zone Google Cloud, GitHub, CodeRabbit, UCA and Ask the Atlas architecture map">
+              <defs>
+                <marker id="m-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6d8199" />
+                </marker>
+                <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1265db" />
+                </marker>
+                <marker id="m-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#087fa4" />
+                </marker>
+                <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#166534" />
+                </marker>
+                <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ae750a" />
+                </marker>
+              </defs>
+
+              <!-- Background Zone Containers -->
+              <rect x="12" y="14" width="236" height="622" rx="12" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
+              <text x="26" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#52657d">1 · USERS, SOURCES &amp; STEERING</text>
+
+              <rect x="268" y="14" width="322" height="622" rx="12" fill="#ffffff" stroke="#1265db" stroke-width="1.6" stroke-dasharray="6 4" />
+              <text x="282" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#1265db">2 · GCP CLOUD RUN &amp; VERTEX AI</text>
+
+              <rect x="610" y="14" width="270" height="622" rx="12" fill="#ffffff" stroke="#087fa4" stroke-width="1.6" />
+              <text x="624" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#087fa4">3 · GITHUB, CI/CD &amp; CODERABBIT</text>
+
+              <rect x="900" y="14" width="268" height="622" rx="12" fill="#ffffff" stroke="#166534" stroke-width="1.6" />
+              <text x="914" y="37" font-size="12" font-weight="800" letter-spacing="0.06em" fill="#166534">4 · DATA WAREHOUSE &amp; LIVE CDN</text>
+
+              <!-- ==================== EDGES ==================== -->
+              <!-- Triggers -> Pre-Flight -->
+              <path data-edge="triggers->preflight" data-flows="research" class="flow-line flow-animated" d="M 234 238 C 252 238, 250 105, 282 105" fill="none" stroke="#1265db" stroke-width="2.2" marker-end="url(#m-blue)" />
+              <!-- External Sources -> Pre-Flight -->
+              <path data-edge="sources->preflight" data-flows="research provenance" class="flow-line flow-animated" d="M 234 365 C 255 365, 256 125, 282 125" fill="none" stroke="#087fa4" stroke-width="2" marker-end="url(#m-cyan)" />
+              <!-- External Sources -> Stats Cron / CI -->
+              <path data-edge="sources->ci" data-flows="provenance" class="flow-line flow-animated" d="M 130 434 L 130 626 L 745 626 L 745 456" fill="none" stroke="#087fa4" stroke-width="1.8" marker-end="url(#m-cyan)" />
+              <!-- Pre-Flight -> Async Vertex -->
+              <line data-edge="preflight->vertex" data-flows="research provenance" class="flow-line flow-animated" x1="429" y1="162" x2="429" y2="188" stroke="#1265db" stroke-width="2.4" marker-end="url(#m-blue)" />
+              <!-- Async Vertex -> Cold Wall -->
+              <line data-edge="vertex->coldwall" data-flows="research provenance" class="flow-line flow-animated" x1="429" y1="294" x2="429" y2="318" stroke="#087fa4" stroke-width="2.4" marker-end="url(#m-cyan)" />
+              <!-- Pre-Flight <-> Managed Cloud Cache -->
+              <path data-edge="preflight->cache" data-flows="research" class="flow-line" d="M 282 140 C 260 140, 260 590, 282 590" fill="none" stroke="#6d8199" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m-muted)" />
+              <!-- Cold Wall -> GitHub Master Repo -->
+              <path data-edge="coldwall->repo" data-flows="research provenance" class="flow-line flow-animated" d="M 576 365 C 594 365, 594 115, 624 115" fill="none" stroke="#087fa4" stroke-width="2.4" marker-end="url(#m-cyan)" />
+              <!-- Repo -> CodeRabbit -->
+              <line data-edge="repo->coderabbit" data-flows="provenance release" class="flow-line flow-animated" x1="745" y1="196" x2="745" y2="216" stroke="#087fa4" stroke-width="2.2" marker-end="url(#m-cyan)" />
+              <!-- CodeRabbit -> CI -->
+              <line data-edge="coderabbit->ci" data-flows="provenance release" class="flow-line flow-animated" x1="745" y1="322" x2="745" y2="342" stroke="#087fa4" stroke-width="2.2" marker-end="url(#m-cyan)" />
+              <!-- Repo -> Human Gate (Digest) -->
+              <path data-edge="repo->human" data-flows="research release" class="flow-line flow-animated" d="M 624 84 C 460 12, 340 12, 234 84" fill="none" stroke="#ae750a" stroke-width="2.2" marker-end="url(#m-amber)" />
+              <!-- Human Gate -> Repo (Merge & Prod Approval) -->
+              <path data-edge="human->repo" data-flows="research release" class="flow-line flow-animated" d="M 234 116 C 340 44, 460 44, 624 102" fill="none" stroke="#ae750a" stroke-width="2.2" marker-end="url(#m-amber)" />
+              <!-- Repo -> Chat Service (Compiled DB) -->
+              <path data-edge="repo->chatservice" data-flows="chatbot release" class="flow-line flow-animated" d="M 624 176 C 594 176, 596 490, 576 490" fill="none" stroke="#166534" stroke-width="2.2" marker-end="url(#m-green)" />
+              <!-- CI -> BigQuery -->
+              <path data-edge="ci->bigquery" data-flows="provenance release" class="flow-line flow-animated" d="M 866 368 C 884 368, 884 125, 914 125" fill="none" stroke="#087fa4" stroke-width="2.2" marker-end="url(#m-cyan)" />
+              <!-- CI -> Staging Env -->
+              <path data-edge="ci->staging" data-flows="provenance release" class="flow-line flow-animated" d="M 866 398 C 884 398, 884 265, 914 265" fill="none" stroke="#1265db" stroke-width="2.2" marker-end="url(#m-blue)" />
+              <!-- Staging -> Prod CDN -->
+              <line data-edge="staging->prod" data-flows="release delivery" class="flow-line flow-animated" x1="1034" y1="322" x2="1034" y2="352" stroke="#166534" stroke-width="2.4" marker-end="url(#m-green)" />
+              <!-- Prod CDN -> Visitors -->
+              <path data-edge="prod->visitors" data-flows="delivery chatbot" class="flow-line flow-animated" d="M 914 486 C 720 606, 360 606, 234 510" fill="none" stroke="#166534" stroke-width="2" marker-end="url(#m-green)" />
+              <!-- Visitors <-> Chat Service -->
+              <path data-edge="visitors->chatservice" data-flows="chatbot delivery" class="flow-line flow-animated" d="M 234 486 L 282 486" fill="none" stroke="#166534" stroke-width="2.4" marker-end="url(#m-green)" />
+              <!-- Europe PMC -> Chat Service -->
+              <path data-edge="sources->chatservice" data-flows="chatbot" class="flow-line" d="M 234 405 C 258 405, 258 468, 282 468" fill="none" stroke="#087fa4" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#m-cyan)" />
+              <!-- Chat Service -> Guardrails/Alerts -->
+              <path data-edge="chatservice->human" data-flows="chatbot" class="flow-line" d="M 576 516 C 600 516, 600 598, 745 598 C 520 630, 320 630, 125 170" fill="none" stroke="#ae750a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#m-amber)" />
+
+              <!-- ==================== 14 COMPONENT NODES ==================== -->
+              <!-- Zone 1 -->
+              <g class="comp-node" data-id="human" data-flows="research release chatbot">
+                <rect class="node-box" x="26" y="54" width="208" height="114" rx="8" fill="#fffdf8" stroke="#ae750a" stroke-width="2" />
+                <rect x="26" y="54" width="208" height="26" rx="8" fill="#ae750a" />
+                <text x="38" y="72" font-size="13" font-weight="750" fill="#ffffff">Human Approval Gate</text>
+                <text x="38" y="99" font-size="12" fill="#52657d">• Review PR + Veer Digest</text>
+                <text x="38" y="118" font-size="12" fill="#52657d">• Approve production gate</text>
+                <text x="38" y="137" font-size="12" fill="#52657d">• Triage flagged chat notes</text>
+                <text x="38" y="156" font-size="11.5" font-weight="700" fill="#8a5607">Mac stays off · Browser/Phone</text>
+              </g>
+
+              <g class="comp-node" data-id="triggers" data-flows="research provenance">
+                <rect class="node-box" x="26" y="184" width="208" height="106" rx="8" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
+                <text x="38" y="206" font-size="13" font-weight="750" fill="#0f2947">Scheduled Crons &amp; Dispatch</text>
+                <text x="38" y="226" font-size="12" fill="#52657d">• Weekly GCP Research Cron</text>
+                <text x="38" y="245" font-size="12" fill="#52657d">• Monday $0 Stats Workflow</text>
+                <text x="38" y="264" font-size="12" fill="#52657d">• Manual workflow_dispatch</text>
+                <text x="38" y="281" font-size="11.5" font-weight="650" fill="#1265db">Autonomous maintenance</text>
+              </g>
+
+              <g class="comp-node" data-id="sources" data-flows="research provenance chatbot">
+                <rect class="node-box" x="26" y="306" width="208" height="128" rx="8" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
+                <text x="38" y="328" font-size="13" font-weight="750" fill="#0f2947">Primary Sources &amp; APIs</text>
+                <text x="38" y="348" font-size="12" fill="#52657d">• WB / WHO / OECD / Eurostat</text>
+                <text x="38" y="367" font-size="12" fill="#52657d">• PubMed &amp; Europe PMC</text>
+                <text x="38" y="386" font-size="12" fill="#52657d">• S. 1506 / CBO / KFF / HiT</text>
+                <text x="38" y="405" font-size="12" fill="#52657d">• 10-yr bounded live checks</text>
+                <text x="38" y="423" font-size="11.5" font-weight="650" fill="#087fa4">Tier 1–3 evidence rules</text>
+              </g>
+
+              <g class="comp-node" data-id="visitors" data-flows="delivery chatbot">
+                <rect class="node-box" x="26" y="452" width="208" height="106" rx="8" fill="#ffffff" stroke="#166534" stroke-width="1.8" />
+                <text x="38" y="474" font-size="13" font-weight="750" fill="#0f2947">Public Visitors &amp; Policy Readers</text>
+                <text x="38" y="494" font-size="12" fill="#52657d">• Explore 55 countries &amp; maps</text>
+                <text x="38" y="513" font-size="12" fill="#52657d">• Print/share UCA (/plan PDF)</text>
+                <text x="38" y="532" font-size="12" fill="#52657d">• Debate via Ask the Atlas AI</text>
+                <text x="38" y="549" font-size="11.5" font-weight="650" fill="#166534">Origin + PoW protected</text>
+              </g>
+
+              <!-- Zone 2 -->
+              <g class="comp-node" data-id="preflight" data-flows="research provenance">
+                <rect class="node-box" x="282" y="54" width="294" height="108" rx="8" fill="#ffffff" stroke="#1265db" stroke-width="1.8" />
+                <text x="294" y="76" font-size="13" font-weight="750" fill="#0f2947">Stage 1 · Pre-Flight &amp; FTS5 Index</text>
+                <text x="294" y="95" font-size="11.5" font-weight="650" fill="#1265db">Python + Playwright + SQLite FTS5 ($0 AI)</text>
+                <text x="294" y="115" font-size="12" fill="#52657d">• Checks monthly cap &amp; dedups branches</text>
+                <text x="294" y="134" font-size="12" fill="#52657d">• Fetches APIs + non-CAPTCHA 403 PDFs</text>
+                <text x="294" y="153" font-size="12" fill="#52657d">• Indexes full text → ~1.5 KB hits only</text>
+              </g>
+
+              <g class="comp-node" data-id="vertex" data-flows="research provenance">
+                <rect class="node-box" x="282" y="188" width="294" height="106" rx="8" fill="#ffffff" stroke="#1265db" stroke-width="1.8" />
+                <text x="294" y="210" font-size="13" font-weight="750" fill="#0f2947">Stage 2 · Async Vertex AI Workers</text>
+                <text x="294" y="229" font-size="11.5" font-weight="650" fill="#1265db">Flash-Lite triage + Async Flash workers</text>
+                <text x="294" y="249" font-size="12" fill="#52657d">• Paraphrases from hits (&lt;12 copied words)</text>
+                <text x="294" y="268" font-size="12" fill="#52657d">• anchor.py stamps SHA-256 char offsets</text>
+                <text x="294" y="285" font-size="11.5" font-weight="650" fill="#1265db">No full-PDF LLM token bloat</text>
+              </g>
+
+              <g class="comp-node" data-id="coldwall" data-flows="research provenance">
+                <rect class="node-box" x="282" y="318" width="294" height="102" rx="8" fill="#ffffff" stroke="#087fa4" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="294" y="340" font-size="13" font-weight="750" fill="#0f2947">Stage 3 · Cold Isolation Wall</text>
+                <text x="294" y="359" font-size="11.5" font-weight="650" fill="#087fa4">Gemini Pro — sees passage + claim ONLY</text>
+                <text x="294" y="379" font-size="12" fill="#52657d">• Never receives drafting notes or search logs</text>
+                <text x="294" y="398" font-size="12" fill="#52657d">• Drops twice-failed claims; writes digest</text>
+                <text x="294" y="413" font-size="11.5" font-weight="650" fill="#087fa4">5,647 cold-verified claims</text>
+              </g>
+
+              <g class="comp-node" data-id="chatservice" data-flows="chatbot release">
+                <rect class="node-box" x="282" y="438" width="294" height="118" rx="8" fill="#f7fcf9" stroke="#166534" stroke-width="2" />
+                <text x="294" y="460" font-size="13" font-weight="750" fill="#0f2947">Ask the Atlas (Cloud Run Service)</text>
+                <text x="294" y="479" font-size="11.5" font-weight="650" fill="#166534">Scale-to-zero · Read-only · atlas_chat.db</text>
+                <text x="294" y="499" font-size="12" fill="#52657d">• Input firewall + PoW + rate/spend caps</text>
+                <text x="294" y="518" font-size="12" fill="#52657d">• Flash-Lite topic gate + Europe PMC check</text>
+                <text x="294" y="537" font-size="12" fill="#52657d">• Flash conversational synthesis + flags</text>
+              </g>
+
+              <g class="comp-node" data-id="cache" data-flows="research chatbot">
+                <rect class="node-box" x="282" y="570" width="294" height="54" rx="8" fill="#ffffff" stroke="#d5e4f1" stroke-width="1.5" />
+                <text x="294" y="592" font-size="12.5" font-weight="750" fill="#0f2947">Managed Cloud Storage &amp; Budgets</text>
+                <text x="294" y="611" font-size="11.5" fill="#52657d">90-day normalized cache · atomic monthly spend caps</text>
+              </g>
+
+              <!-- Zone 3 -->
+              <g class="comp-node" data-id="repo" data-flows="research provenance release chatbot">
+                <rect class="node-box" x="624" y="54" width="242" height="142" rx="8" fill="#ffffff" stroke="#087fa4" stroke-width="1.8" />
+                <text x="636" y="76" font-size="13" font-weight="750" fill="#0f2947">GitHub Master Repository</text>
+                <text x="636" y="95" font-size="11.5" font-weight="650" fill="#087fa4">Single Source of Truth</text>
+                <text x="636" y="115" font-size="12" fill="#52657d">• 55 countries &amp; 15 topic datasets</text>
+                <text x="636" y="134" font-size="12" fill="#52657d">• 13 research &amp; UCA reports</text>
+                <text x="636" y="153" font-size="12" fill="#52657d">• Chatbot, agent &amp; Terraform IaC</text>
+                <text x="636" y="172" font-size="12" fill="#52657d">• Branch rules require PR merge</text>
+              </g>
+
+              <g class="comp-node" data-id="coderabbit" data-flows="provenance release">
+                <rect class="node-box" x="624" y="216" width="242" height="106" rx="8" fill="#f7fbff" stroke="#1265db" stroke-width="1.8" />
+                <text x="636" y="238" font-size="13" font-weight="750" fill="#0f2947">CodeRabbit Review &amp; Security</text>
+                <text x="636" y="257" font-size="11.5" font-weight="650" fill="#1265db">Inline PR App + IDE MCP Tools</text>
+                <text x="636" y="277" font-size="12" fill="#52657d">• Diff review &amp; AI slop checks</text>
+                <text x="636" y="296" font-size="12" fill="#52657d">• Gitleaks, Trivy, Checkov, Semgrep</text>
+                <text x="636" y="313" font-size="11.5" fill="#52657d">• OSV-Scanner, tflint, Ruff, Hadolint</text>
+              </g>
+
+              <g class="comp-node" data-id="ci" data-flows="provenance release chatbot">
+                <rect class="node-box" x="624" y="342" width="242" height="196" rx="8" fill="#ffffff" stroke="#087fa4" stroke-width="1.8" />
+                <text x="636" y="364" font-size="13" font-weight="750" fill="#0f2947">GitHub Actions CI/CD (WIF)</text>
+                <text x="636" y="383" font-size="11.5" font-weight="650" fill="#087fa4">Keyless OIDC Auth · Zero Long-Lived Keys</text>
+                <text x="636" y="404" font-size="12" fill="#52657d">1. Unit suite &amp; validate.py</text>
+                <text x="636" y="423" font-size="12" fill="#52657d">2. verify_claims.py --check</text>
+                <text x="636" y="442" font-size="12" fill="#52657d">3. build_site_data.py bundle</text>
+                <text x="636" y="461" font-size="12" fill="#52657d">4. Chromium Playwright smoke</text>
+                <text x="636" y="480" font-size="12" fill="#52657d">5. Chatbot image build + DRY_RUN</text>
+                <text x="636" y="504" font-size="11.5" font-weight="650" fill="#087fa4">Blocks unverified claims/UI</text>
+              </g>
+
+              <!-- Zone 4 -->
+              <g class="comp-node" data-id="bigquery" data-flows="provenance release">
+                <rect class="node-box" x="914" y="54" width="240" height="132" rx="8" fill="#ffffff" stroke="#087fa4" stroke-width="1.8" />
+                <text x="926" y="76" font-size="13" font-weight="750" fill="#0f2947">BigQuery Analytics</text>
+                <text x="926" y="95" font-size="11.5" font-weight="650" fill="#087fa4">load_bigquery.py + SQL Views</text>
+                <text x="926" y="115" font-size="12" fill="#52657d">• Ephemeral PR tables (24h TTL)</text>
+                <text x="926" y="134" font-size="12" fill="#52657d">• Staging &amp; Prod datasets</text>
+                <text x="926" y="153" font-size="12" fill="#52657d">• 55 profiles, claims &amp; indicators</text>
+                <text x="926" y="172" font-size="11.5" font-weight="650" fill="#087fa4">Rebuilt deterministically from Git</text>
+              </g>
+
+              <g class="comp-node" data-id="staging" data-flows="provenance release">
+                <rect class="node-box" x="914" y="206" width="240" height="116" rx="8" fill="#ffffff" stroke="#1265db" stroke-width="1.8" />
+                <text x="926" y="228" font-size="13" font-weight="750" fill="#0f2947">Staging &amp; PR Channels</text>
+                <text x="926" y="247" font-size="11.5" font-weight="650" fill="#1265db">Auto-deployed before prod approval</text>
+                <text x="926" y="268" font-size="12" fill="#52657d">• 7-day isolated PR preview URLs</text>
+                <text x="926" y="287" font-size="12" fill="#52657d">• Staging web app + staging chat</text>
+                <text x="926" y="306" font-size="12" fill="#52657d">• Pauses at environment gate</text>
+              </g>
+
+              <g class="comp-node" data-id="prod" data-flows="release delivery chatbot">
+                <rect class="node-box" x="914" y="352" width="240" height="206" rx="8" fill="#f7fcf9" stroke="#166534" stroke-width="2" />
+                <text x="926" y="374" font-size="13" font-weight="750" fill="#0f2947">Production CDN &amp; UCA (/plan)</text>
+                <text x="926" y="393" font-size="11.5" font-weight="650" fill="#166534">healthcare.johnbojanski.com</text>
+                <text x="926" y="415" font-size="12" fill="#52657d">• 55-Country Atlas &amp; Leaflet Maps</text>
+                <text x="926" y="434" font-size="12" fill="#52657d">• 13-Part Blueprint &amp; 15 Topics</text>
+                <text x="926" y="453" font-size="12" fill="#52657d">• UCA — Universal Care for All</text>
+                <text x="926" y="472" font-size="12" fill="#52657d">  (S. 1506 / 10Plan / ACA Impact)</text>
+                <text x="926" y="491" font-size="12" fill="#52657d">• Printable Full PDF Whitepaper</text>
+                <text x="926" y="510" font-size="12" fill="#52657d">• Ask the Atlas Chat Drawer</text>
+                <text x="926" y="534" font-size="11.5" font-weight="650" fill="#166534">Static CDN · zero DB exposure</text>
+              </g>
+            </svg>
           </div>
-          <span class="disclaimer">Playback does not run agents, send alerts, or approve production.</span>
+
+          <!-- Interactive Component Inspector -->
+          <div class="inspector" id="inspector" aria-live="polite">
+            <div>
+              <div class="insp-head">
+                <span class="insp-badge" id="insp-badge">Component Inspector</span>
+                <h3 id="insp-title">Click any component above to inspect its architecture, data rules &amp; security boundary</h3>
+              </div>
+              <p id="insp-desc">Every node in the diagram operates cleanly inside its own boundary: research workers cannot merge code, the public chatbot runs read-only with zero repository or Cloud Run job permissions, and production changes always cross GitHub CI gates plus explicit human approval.</p>
+            </div>
+            <div class="insp-col">
+              <span class="col-lbl">Modules &amp; Capabilities</span>
+              <div class="mono" id="insp-files">agent/ · chatbot/ · scripts/validate.py · scripts/verify_claims.py · infra/terraform/</div>
+            </div>
+            <div class="insp-col">
+              <span class="col-lbl">Security &amp; Cost Boundary</span>
+              <div class="text" id="insp-cost">Keyless OIDC WIF auth, separate runtime service identities, read-only embedded FTS5 DB, and hard monthly spend caps.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: AI Firewall & Defense-in-Depth Security Architecture -->
+        <div id="tab-security" class="tab-panel" role="tabpanel">
+          <div class="canvas-wrap">
+            <svg viewBox="0 0 1140 360" role="img" aria-label="Five-layer defense-in-depth funnel for Ask the Atlas public AI and Research Agent cold isolation">
+              <defs>
+                <marker id="s-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1265db" />
+                </marker>
+                <marker id="s-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#166534" />
+                </marker>
+              </defs>
+
+              <!-- Top Banner: Public Chatbot Security Funnel -->
+              <rect x="12" y="12" width="1116" height="196" rx="10" fill="#ffffff" stroke="#166534" stroke-width="1.6" />
+              <text x="26" y="34" font-size="12" font-weight="800" letter-spacing="0.08em" fill="#166534">A · PUBLIC CHATBOT DEFENSE-IN-DEPTH (ASK THE ATLAS · ZERO INFRASTRUCTURE WRITE ACCESS)</text>
+
+              <rect x="26" y="50" width="196" height="140" rx="8" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.5" />
+              <text x="36" y="72" font-size="12.5" font-weight="750" fill="#0f2947">1 · Transport &amp; Input Guard</text>
+              <text x="36" y="92" font-size="11.5" fill="#52657d">• Strict Origin allowlist</text>
+              <text x="36" y="110" font-size="11.5" fill="#52657d">• Concise character cap</text>
+              <text x="36" y="128" font-size="11.5" fill="#52657d">• Deterministic injection block</text>
+              <text x="36" y="146" font-size="11.5" fill="#52657d">• Blocks project/PR requests</text>
+              <text x="36" y="172" font-size="11" font-weight="700" fill="#166534">$0 spent before LLM</text>
+
+              <rect x="248" y="50" width="196" height="140" rx="8" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.5" />
+              <text x="258" y="72" font-size="12.5" font-weight="750" fill="#0f2947">2 · Anti-Bot &amp; Throttle</text>
+              <text x="258" y="92" font-size="11.5" fill="#52657d">• Stateless HMAC PoW</text>
+              <text x="258" y="110" font-size="11.5" fill="#52657d">• One-time challenge token</text>
+              <text x="258" y="128" font-size="11.5" fill="#52657d">• Network &amp; session windows</text>
+              <text x="258" y="146" font-size="11.5" fill="#52657d">• Optional CAPTCHA verify</text>
+              <text x="258" y="172" font-size="11" font-weight="700" fill="#166534">Blocks raw scripted floods</text>
+
+              <rect x="470" y="50" width="196" height="140" rx="8" fill="#f9fcff" stroke="#1265db" stroke-width="1.5" />
+              <text x="480" y="72" font-size="12.5" font-weight="750" fill="#0f2947">3 · Topic Gate &amp; Quota</text>
+              <text x="480" y="92" font-size="11.5" fill="#52657d">• Flash-Lite topic firewall</text>
+              <text x="480" y="110" font-size="11.5" fill="#52657d">• History-aware search query</text>
+              <text x="480" y="128" font-size="11.5" fill="#52657d">• Separate core vs. ext budgets</text>
+              <text x="480" y="146" font-size="11.5" fill="#52657d">• Graceful $0 FTS5 fallback</text>
+              <text x="480" y="172" font-size="11" font-weight="700" fill="#1265db">Hard monthly cost ceiling</text>
+
+              <rect x="692" y="50" width="204" height="140" rx="8" fill="#f9fcff" stroke="#1265db" stroke-width="1.5" />
+              <text x="702" y="72" font-size="12.5" font-weight="750" fill="#0f2947">4 · Grounded Synthesis</text>
+              <text x="702" y="92" font-size="11.5" fill="#52657d">• Read-only atlas_chat.db</text>
+              <text x="702" y="110" font-size="11.5" fill="#52657d">• Bounded 10-yr Europe PMC</text>
+              <text x="702" y="128" font-size="11.5" fill="#52657d">• Conversational synthesis</text>
+              <text x="702" y="146" font-size="11.5" fill="#52657d">• Verified doc_id badge check</text>
+              <text x="702" y="172" font-size="11" font-weight="700" fill="#1265db">XSS-escaped client HTML</text>
+
+              <rect x="922" y="50" width="192" height="140" rx="8" fill="#fffdf8" stroke="#ae750a" stroke-width="1.6" />
+              <text x="932" y="72" font-size="12.5" font-weight="750" fill="#8a5607">5 · Least-Privilege Boundary</text>
+              <text x="932" y="92" font-size="11.5" fill="#52657d">• Zero GitHub / PR tokens</text>
+              <text x="932" y="110" font-size="11.5" fill="#52657d">• Zero Cloud Run invoke role</text>
+              <text x="932" y="128" font-size="11.5" fill="#52657d">• Zero BigQuery write access</text>
+              <text x="932" y="146" font-size="11.5" fill="#52657d">• Deduplicated author flags</text>
+              <text x="932" y="172" font-size="11" font-weight="700" fill="#8a5607">Human review required</text>
+
+              <line x1="222" y1="120" x2="246" y2="120" stroke="#166534" stroke-width="2" marker-end="url(#s-arr-g)" />
+              <line x1="444" y1="120" x2="468" y2="120" stroke="#1265db" stroke-width="2" marker-end="url(#s-arr)" />
+              <line x1="666" y1="120" x2="690" y2="120" stroke="#1265db" stroke-width="2" marker-end="url(#s-arr)" />
+              <line x1="896" y1="120" x2="920" y2="120" stroke="#1265db" stroke-width="2" marker-end="url(#s-arr)" />
+
+              <!-- Bottom Banner: Research Provenance & Release Trust Boundary -->
+              <rect x="12" y="224" width="1116" height="122" rx="10" fill="#ffffff" stroke="#1265db" stroke-width="1.5" />
+              <text x="26" y="246" font-size="12" font-weight="800" letter-spacing="0.08em" fill="#1265db">B · EVIDENCE INTEGRITY &amp; RELEASE SUPPLY CHAIN ISOLATION</text>
+
+              <rect x="26" y="260" width="340" height="72" rx="7" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.4" />
+              <text x="36" y="280" font-size="12" font-weight="750" fill="#0f2947">Cold Isolation Wall (Stage 3)</text>
+              <text x="36" y="298" font-size="11.5" fill="#52657d">Auditor receives ONLY statement + SHA-256 anchored passage.</text>
+              <text x="36" y="315" font-size="11.5" fill="#52657d">Zero drafting notes, zero model self-grading; 1 retry then delete.</text>
+
+              <rect x="388" y="260" width="350" height="72" rx="7" fill="#f9fcff" stroke="#d5e4f1" stroke-width="1.4" />
+              <text x="398" y="280" font-size="12" font-weight="750" fill="#0f2947">CodeRabbit PR &amp; Secret Scanning</text>
+              <text x="398" y="298" font-size="11.5" fill="#52657d">Static code, container, workflow, IaC, and secret checks on diffs</text>
+              <text x="398" y="315" font-size="11.5" fill="#52657d">(Gitleaks, Trufflehog, Trivy, Checkov, Semgrep, OSV, actionlint).</text>
+
+              <rect x="760" y="260" width="354" height="72" rx="7" fill="#fffdf8" stroke="#ae750a" stroke-width="1.4" />
+              <text x="770" y="280" font-size="12" font-weight="750" fill="#8a5607">Keyless WIF &amp; Protected Prod Environment</text>
+              <text x="770" y="298" font-size="11.5" fill="#52657d">Short-lived OIDC federation per GitHub Actions job—no JSON keys.</text>
+              <text x="770" y="315" font-size="11.5" fill="#52657d">Production deployer identity blocked outside human-approved prod jobs.</text>
+            </svg>
+          </div>
+
+          <div class="sec-funnel">
+            <article class="funnel-step green">
+              <small>Boundary 1 · Identity</small>
+              <h4>Separated Service Identities</h4>
+              <p>The public chatbot identity only holds Vertex inference, logging, and its own isolated state bucket—zero access to GitHub, Cloud Run job execution, or BigQuery writes.</p>
+            </article>
+            <article class="funnel-step">
+              <small>Boundary 2 · Knowledge</small>
+              <h4>Compiled Read-Only Index</h4>
+              <p><code>atlas_chat.db</code> is compiled cleanly at container build time from verified repository files, preventing untrusted live user prompts from mutating site data or SQL schemas.</p>
+            </article>
+            <article class="funnel-step">
+              <small>Boundary 3 · Supply Chain</small>
+              <h4>Pinned Extractors &amp; CI Parity</h4>
+              <p>Identical PDF/HTML parser pins plus Chromium smoke tests guarantee that automated checks, manual uploads, and staging renders stay deterministic and XSS-safe.</p>
+            </article>
+            <article class="funnel-step amber">
+              <small>Boundary 4 · Governance</small>
+              <h4>Explicit Production Approval</h4>
+              <p>Every push to main stops after staging behind GitHub's protected <code>production</code> environment gate, preventing unattended autonomous pushes directly to live visitors.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 3: Cloud Platform & Architecture Comparison -->
+        <div id="tab-comparison" class="tab-panel" role="tabpanel">
+          <div class="cmp-wrap">
+            <table class="arch-cmp">
+              <thead>
+                <tr>
+                  <th style="width:19%">Architecture Dimension</th>
+                  <th class="col-live" style="width:29%">Live Stack · GCP + Firebase + GitHub</th>
+                  <th style="width:26%">Retired Earlier Setup (Local / Azure)</th>
+                  <th style="width:26%">Typical Multi-Agent RAG Wrapper</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Compute &amp; Execution</strong></td>
+                  <td class="col-live"><strong>100% Cloud, Scale-to-Zero:</strong> Cloud Scheduler → Cloud Run research job; scale-to-zero Cloud Run chat; Edge CDN static site.</td>
+                  <td>Local workstation dependency for scheduled runs + separate legacy Bicep resources.</td>
+                  <td>Always-on backend servers or stateful agent orchestration daemons billing idle hours.</td>
+                </tr>
+                <tr>
+                  <td><strong>Model Strategy &amp; Speed</strong></td>
+                  <td class="col-live"><strong>3-Tier Vertex AI Gemini:</strong> Fast <code>Flash-Lite</code> gating/triage, async <code>Flash</code> drafting &amp; conversational chat, isolated <code>Pro</code> cold auditor.</td>
+                  <td>Single-session CLI runner scanning full PDFs sequentially across long contexts.</td>
+                  <td>Single large frontier model running whole-PDF prompts and self-grading its own output.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Provenance &amp; Hallucination Guard</strong></td>
+                  <td class="col-live"><strong>Deterministic + Cold Wall:</strong> SHA-256 character offsets, zero-12-word copy gate, 10-yr freshness rule, and isolated passage-only verification.</td>
+                  <td>Manual/ad-hoc checks with slower feedback on citation drift across updates.</td>
+                  <td>Vector embeddings returning unanchored chunks with no cryptographic source hash or cold check.</td>
+                </tr>
+                <tr>
+                  <td><strong>Security &amp; Blast Radius</strong></td>
+                  <td class="col-live"><strong>Strict Privilege Isolation:</strong> Keyless OIDC WIF, CodeRabbit PR scanning, read-only embedded FTS5 container, and hard monthly budget caps.</td>
+                  <td>Required broader local credentials and separate cloud deployment scripts.</td>
+                  <td>Shared DB credentials, broad API scopes, and unconstrained recursive tool loops.</td>
+                </tr>
+                <tr>
+                  <td><strong>Release &amp; Human Steering</strong></td>
+                  <td class="col-live"><strong>Staged + Gated:</strong> Automated PR previews (7d) + <code>BigQuery</code> CI tables + Veer Check digest + staging auto-deploy + human approval for prod.</td>
+                  <td>Ad-hoc pushes without unified staging preview channels or automated Chromium checks.</td>
+                  <td>Autonomous bots pushing unreviewed answers or code straight into production.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-banner">
+            <strong>Security disclosure policy:</strong> This public architecture map intentionally documents logical boundaries, verification invariants, and platform choices without publishing internal GCP project IDs, bucket names, service account addresses, internal service endpoints, or raw firewall rule parameters.
+          </div>
         </div>
       </section>
     </div>
 
-    <!-- Lower Band: Behind the Flow -->
-    <section class="architecture" aria-label="Technical architecture details">
+    <!-- Lower Band: Reference Accordions -->
+    <section class="architecture" aria-label="Technical architecture reference">
       <div class="container">
         <div class="arch-head">
-          <p class="eyebrow">BEHIND THE FLOW</p>
-          <h2>Every handoff has a purpose.</h2>
-          <p>Select a mechanism below to inspect it in the detail card above, or expand the reference tables for exact files, data invariants, and model caps.</p>
-        </div>
-
-        <div class="mech-row" id="mech-row">
-          <button class="mech-pill" data-mech="preflight" type="button">Pre-flight &amp; FTS5 index</button>
-          <button class="mech-pill" data-mech="workers" type="button">Async Vertex workers</button>
-          <button class="mech-pill" data-mech="coldwall" type="button">Cold isolation wall</button>
-          <button class="mech-pill" data-mech="ledger" type="button">CodeRabbit, Security &amp; Ledger</button>
-          <button class="mech-pill" data-mech="delivery" type="button">BigQuery &amp; Firebase WIF</button>
+          <p class="eyebrow">TECHNICAL REFERENCE</p>
+          <h2>Modules, CI/CD workflows, and governance invariants.</h2>
+          <p>Expand each specification block below for exact repository scripts, CodeRabbit tooling, and workflow gates.</p>
         </div>
 
         <div class="accordions">
@@ -920,84 +1007,84 @@
             <div class="spec-grid">
               <div class="spec-card">
                 <h3>Collect &amp; Index ($0 AI)</h3>
-                <p><code>fetch_indicators.py</code> pulls World Bank, WHO, OECD, and Eurostat series directly (<code>1,790</code> indicators across <code>55</code> countries). <code>sourcetext.py</code> caches normalized texts in GCS and queries local SQLite FTS5 / DuckDB passages (~1.5 KB) instead of feeding whole PDFs to models.</p>
+                <p><code>fetch_indicators.py</code> pulls World Bank, WHO, OECD, and Eurostat series (<code>1,790</code> indicators across <code>55</code> countries). <code>sourcetext.py</code> caches normalized texts and queries local SQLite FTS5 / DuckDB passages (~1.5 KB) instead of passing whole PDFs to models.</p>
               </div>
               <div class="spec-card">
                 <h3>Draft &amp; Fingerprint</h3>
-                <p><code>agent/gemini_runner.py</code> dispatches async Vertex <code>Gemini Flash</code> workers per country or Track B slice. <code>anchor.py</code> records exact <code>char_start</code>, <code>char_end</code>, page number, SHA-256 hash, and pinned <code>pypdf</code>/<code>bs4</code> versions.</p>
+                <p><code>agent/gemini_runner.py</code> runs async Vertex <code>Flash</code> workers per slice. <code>anchor.py</code> records exact <code>char_start</code>, <code>char_end</code>, page number, SHA-256 hash, and pinned extractor versions.</p>
               </div>
               <div class="spec-card">
                 <h3>Verify &amp; Gate</h3>
-                <p><code>verify_claims.py --check</code> verifies all <code>5,647</code> claim hashes and blocks <code>12+</code> consecutive copied words. <code>validate.py</code> enforces schemas, 10-year freshness, and <code>[[claim id]]</code> citations across all <code>13</code> published reports.</p>
+                <p><code>verify_claims.py --check</code> checks all <code>5,647</code> claim hashes and blocks <code>12+</code> consecutive copied words. <code>validate.py</code> enforces schemas, 10-year freshness, and <code>[[claim id]]</code> links across <code>13</code> reports.</p>
               </div>
               <div class="spec-card">
                 <h3>Cold Isolation Review</h3>
-                <p><code>Gemini Pro</code> receives <em>only</em> claim ID, statement, and <code>anchor.py --show</code> text in isolated batches—never drafting notes. One rewrite allowed; twice-failed claims are deleted automatically.</p>
+                <p><code>Gemini Pro</code> receives <em>only</em> claim ID, statement, and anchored passage—never drafting notes. One rewrite allowed; twice-failed claims are removed automatically.</p>
               </div>
               <div class="spec-card">
                 <h3>BigQuery &amp; Static Bundle</h3>
-                <p><code>load_bigquery.py</code> rebuilds <code>atlas_ci</code> (PR previews), <code>atlas_staging</code>, and <code>atlas</code> tables on GCP free tier. <code>build_site_data.py</code> compiles verified country/topic/report/indicator bundles for static edge delivery.</p>
+                <p><code>load_bigquery.py</code> rebuilds CI preview, staging, and production analytics tables from Git. <code>build_site_data.py</code> compiles verified bundles for fast edge delivery.</p>
               </div>
               <div class="spec-card">
                 <h3>Atlas UI &amp; UCA Whitepaper (/plan)</h3>
-                <p>Serves interactive maps, 11-country OECD wage benchmarks, Drug Prices, and the <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: Print/PDF expansion, $5.3T financing ledger, 3-Way Plan Comparison, 4-stakeholder tradeoffs, and ACA Subsidy Impact Statement.</p>
+                <p>Powers interactive maps, OECD wage benchmarks, Drug Prices, and the <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: Print/PDF expansion, $5.3T ledger, 3-way comparison, 4-stakeholder tradeoffs, and ACA Impact Statement.</p>
               </div>
             </div>
           </details>
 
           <details class="spec">
             <summary>
-              <span>Ask the Atlas advocacy chatbot: FTS5 retrieval, firewall &amp; cost guardrails</span>
+              <span>Ask the Atlas advocacy chatbot: FTS5 grounding &amp; security layers</span>
               <span class="hint">Click to expand chatbot stack</span>
             </summary>
             <div class="spec-grid">
               <div class="spec-card">
-                <h3>Compiled SQLite FTS5 Knowledge Base</h3>
-                <p><code>chatbot/build_index.py</code> compiles the verified repo at Docker build time into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,647</code> cold-verified claims, <code>115</code> report sections, and <code>1,790</code> indicators—giving $0 deterministic retrieval before any Vertex call.</p>
+                <h3>Compiled Read-Only Knowledge Base</h3>
+                <p><code>chatbot/build_index.py</code> compiles verified datasets inside the container build into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,647</code> cold-verified claims, <code>115</code> report sections, and <code>1,790</code> official indicators.</p>
               </div>
               <div class="spec-card">
-                <h3>Pre-LLM Firewall &amp; Abuse Controls</h3>
-                <p><code>chatbot/guardrails.py</code> enforces a <code>900</code>-character ceiling, regex injection/project blocks, strict <code>Origin</code> allowlist (prod/staging/PR previews), optional Turnstile, HMAC-SHA256 3-zero PoW challenges, and per-IP/session limits (<code>8/min</code>, <code>40/hr</code>, <code>25/session</code>).</p>
+                <h3>Firewall &amp; Abuse Protection</h3>
+                <p><code>chatbot/guardrails.py</code> enforces strict origin allowlists, concise length limits, deterministic injection/project-action refusal, stateless cryptographic anti-bot challenges, and sliding network/session rate limits.</p>
               </div>
               <div class="spec-card">
-                <h3>Topic Gate + Europe PMC Counterarguments</h3>
-                <p>Vertex <code>gemini-3.1-flash-lite</code> scores healthcare relevance and detects empirical counterarguments. Credible objections trigger a bounded <code>10</code>-year Europe PMC REST query (<code>max 4</code> studies; <code>1/session</code>, <code>3/IP/day</code>, <code>300/mo</code>) before <code>gemini-3.8-flash</code> synthesizes cited replies.</p>
+                <h3>Conversational Gate &amp; External Checks</h3>
+                <p>Vertex <code>Flash-Lite</code> enforces topic scope and resolves follow-up search context; empirical counterarguments run a bounded 10-year Europe PMC lookup before <code>Flash</code> synthesizes concise, citation-backed replies.</p>
               </div>
               <div class="spec-card">
-                <h3>Two-Bucket Caps, Fallback &amp; Author Flags</h3>
-                <p>GCS ledger tracks separate monthly caps: <code>$10/mo</code> core chat and <code>$4/mo</code> external checks. Reaching a cap gracefully degrades to <code>$0</code> retrieval-only Atlas citations. Novel valid counterarguments log <code>good_point_flagged</code> alerts (capped at <code>5/day</code>).</p>
+                <h3>Budget Isolation &amp; Escalation</h3>
+                <p>Separate monthly caps govern core chat vs. external checks, falling back smoothly to <code>$0</code> Atlas retrieval if exhausted. Novel valid visitor arguments are deduplicated and flagged for owner review without modifying the repo.</p>
               </div>
             </div>
           </details>
 
           <details class="spec">
             <summary>
-              <span>Autonomous schedules, CI/CD workflows &amp; model cost governance</span>
-              <span class="hint">Click to expand ops &amp; CI/CD</span>
+              <span>Autonomous schedules, CodeRabbit PR gates &amp; internal specs</span>
+              <span class="hint">Click to expand CI/CD &amp; docs</span>
             </summary>
             <div class="spec-grid">
               <div class="spec-card">
                 <h3>Scheduled Autonomous Crons</h3>
                 <ul>
-                  <li><strong>Sundays 02:03 CT (<code>3 2 * * 0</code>):</strong> Cloud Scheduler triggers <code>research-agent</code> Cloud Run job (<code>vertex_gemini</code>, <code>$4/run</code>, <code>$15/mo</code> GCS cap).</li>
-                  <li><strong>Mondays 06:17 UTC (<code>17 6 * * 1</code>):</strong> <code>indicators.yml</code> runs pure-Python stats refresh (<code>$0</code> LLM tokens) and opens a PR only if scores changed.</li>
-                  <li>Playwright Chromium handles public JS/403 PDFs; CAPTCHAs route transparently to <code>manual/</code>.</li>
+                  <li><strong>Weekly Research Cron:</strong> Cloud Scheduler runs the Vertex Gemini research job under strict per-run and monthly budget guards.</li>
+                  <li><strong>Weekly Official Stats Refresh:</strong> <code>indicators.yml</code> runs pure-Python indicator updates (<code>$0</code> LLM tokens) and opens a PR only on numeric changes.</li>
+                  <li>Playwright Chromium handles public non-CAPTCHA 403 PDFs; CAPTCHAs route transparently to manual review.</li>
                 </ul>
               </div>
               <div class="spec-card">
-                <h3>Coordinated GitHub Actions (Keyless WIF)</h3>
+                <h3>CI/CD &amp; CodeRabbit Security Gates</h3>
                 <ul>
-                  <li><code>site.yml</code>: Unit tests, <code>validate.py</code>, <code>verify_claims.py --check</code>, BigQuery dry-run, Chromium Playwright smoke suite (<code>test_smoke.py</code>), PR preview, staging, and gated <code>production</code> deploy.</li>
-                  <li><strong>CodeRabbit (PR App + Antigravity MCP):</strong> Runs inline <code>auto_review</code> + security/static scanners on every PR (<code>gitleaks</code>, <code>trufflehog</code>, <code>trivy</code>, <code>checkov</code>, <code>tflint</code>, <code>semgrep</code>/<code>opengrep</code>, <code>osvScanner</code>, <code>ruff</code>, <code>hadolint</code>, <code>actionlint</code>, <code>zizmor</code>).</li>
-                  <li><code>chat.yml</code>, <code>agent.yml</code> &amp; <code>terraform.yml</code>: Cloud Run container builds, staging deploys, and gated prod/IaC applies.</li>
+                  <li><code>site.yml</code> &amp; <code>chat.yml</code>: Unit tests, schema/hash checks, container <code>DRY_RUN</code>, Chromium Playwright smoke suite (<code>test_smoke.py</code>), staging auto-deploy, and human-gated <code>production</code> promotion.</li>
+                  <li><strong>CodeRabbit (PR App + IDE MCP):</strong> Inline diff review plus <code>gitleaks</code>, <code>trufflehog</code>, <code>trivy</code>, <code>checkov</code>, <code>tflint</code>, <code>semgrep</code>, <code>osvScanner</code>, <code>ruff</code>, <code>hadolint</code>, <code>actionlint</code>, and <code>zizmor</code>.</li>
+                  <li><code>agent.yml</code> &amp; <code>terraform.yml</code>: Image publishing and keyless IaC state management.</li>
                 </ul>
               </div>
               <div class="spec-card">
-                <h3>Internal Architecture Specs</h3>
+                <h3>Internal Repository Architecture Docs</h3>
                 <ul>
-                  <li><code>docs/architecture/system-design.md</code> — 5-layer provenance &amp; 3-stage pipeline.</li>
-                  <li><code>docs/architecture/autonomous-ops.md</code> — Cloud Run ledger, Veer Check digest &amp; BigQuery extension.</li>
-                  <li><code>docs/architecture/site-components.md</code> — Visual system, Equity Simulator &amp; whitepaper UI specs.</li>
+                  <li><code>docs/architecture/system-design.md</code> — 5-layer provenance &amp; Mermaid lineage.</li>
+                  <li><code>docs/architecture/autonomous-ops.md</code> — Crons, CodeRabbit governance &amp; spend caps.</li>
+                  <li><code>docs/architecture/site-components.md</code> — Unified shell, UCA whitepaper &amp; chat UI.</li>
                 </ul>
               </div>
             </div>
@@ -1011,11 +1098,11 @@
     <div class="container footer-grid">
       <div>
         <strong>Live Production Architecture · December 2026</strong>
-        Autonomous Cloud Run research (Vertex AI Gemini), GitHub Actions CI/CD, CodeRabbit inline PR code review &amp; security analysis, BigQuery datasets, Firebase Edge CDN, and Cloud Run Advocacy AI (<code>atlas-chat</code>).
+        Autonomous GCP research &amp; Ask the Atlas AI (Vertex Gemini), CodeRabbit PR security checks, BigQuery analytics, and Firebase Edge CDN.
       </div>
       <div>
-        <strong>Cost &amp; Integrity Safeguards</strong>
-        Hard GCS monthly caps ($15 research · $10 core chat + $4 external Europe PMC checks), deterministic FTS5 grounding, and cold verification before publish.
+        <strong>Public Architecture Boundaries</strong>
+        Internal project IDs, bucket names, service accounts, internal service URLs, and raw firewall thresholds are omitted from public docs.
       </div>
       <div>
         <strong>Explore the Platform</strong>
@@ -1025,318 +1112,244 @@
   </footer>
 
   <script>
-    const CHAPTERS = [
-      { id: "harvest",  label: "Harvest",  sub: "Sources & FTS5",   nodes: ["sources", "harvest"] },
-      { id: "draft",    label: "Draft",    sub: "Async Flash",      nodes: ["draft"] },
-      { id: "gate",     label: "Gate",     sub: "SHA-256 & 10-yr",  nodes: ["gates"] },
-      { id: "verify",   label: "Verify",   sub: "Cold review wall", nodes: ["coldwall"] },
-      { id: "stage",    label: "Stage",    sub: "BQ & CodeRabbit",  nodes: ["staging", "alerts"] },
-      { id: "review",   label: "Review",   sub: "Veer Check gate",  nodes: ["review"], gate: true },
-      { id: "publish",  label: "Publish",  sub: "Controlled prod",  nodes: ["prod"] }
-    ];
-
-    const SCENARIOS = {
-      routine: {
-        disabled: [],
-        steps: [
-          { ch: 0, kicker: "STEP 1 OF 7 · HARVEST & INDEX (SUN 02:03 CT)", title: "Pre-flight pulls stats and indexes sources for $0.", body: "Cloud Run checks the GCS ledger cap ($15/mo), deduplicates branches, updates indicators via fetch_indicators.py, and indexes downloaded PDFs into SQLite FTS5 / DuckDB—returning ~1.5 KB passages.", meta: "Cost so far: $0.00 AI tokens · Stage 0 Python" },
-          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Async Vertex Flash workers draft anchored claims.", body: "Multiple asyncio workers read only the compact FTS5 hits, paraphrase findings in original words, and run anchor.py to record exact character offsets and SHA-256 fingerprints across 55 countries & 15 topics.", meta: "Model: Vertex gemini-3.8-flash · ~$0.18–$0.37/run" },
-          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Deterministic scripts enforce schema, copy, and age rules.", body: "verify_claims.py confirms all 5,647 passage hashes and blocks 12+ copied words; validate.py checks schemas, Tier 1–3 constraints, 10-year freshness, and [[claim id]] references.", meta: "Cost: $0.00 · Automated integrity check" },
-          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Isolated Pro reviewer checks each claim cold.", body: "The reviewer sees only claim ID, statement, and anchor.py --show text in 20-claim batches—never drafting notes. One rewrite is allowed; twice-failed claims are deleted.", meta: "Model: Vertex gemini-3.1-pro · isolated cold wall" },
-          { ch: 4, kicker: "STEP 5 OF 7 · STAGE, CODERABBIT & DIGEST", title: "GitHub opens a PR with CodeRabbit review, Firebase preview & BigQuery.", body: "CodeRabbit runs inline AI code review + Gitleaks/Trivy/Checkov/Semgrep security scans on the PR; site.yml runs Playwright smoke tests and 7-day Firebase previews; chat.yml builds atlas_chat.db and runs DRY_RUN=1.", meta: "CodeRabbit PR App + GitHub Actions + keyless WIF" },
-          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Your approval—and Veer Check—is the final gate.", body: "Merged PRs deploy automatically to staging and pause in GitHub's 'production' environment. Inspect the staging site, /plan whitepaper, or Veer Check digest from any browser before approving prod.", meta: "Status: awaiting human decision · Mac stays off", isGate: true },
-          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Approval updates BigQuery, CDN, Shareable /plan, and atlas-chat.", body: "Once approved in production, BigQuery atlas reloads from main, healthcare.johnbojanski.com and /plan update on Firebase CDN, and chat.yml promotes the refreshed atlas-chat revision.", meta: "Live Production · Static CDN + scale-to-zero Cloud Run" }
-        ]
+    const COMPONENTS = {
+      human: {
+        badge: "Human Steering",
+        badgeClass: "gate",
+        title: "Human Approval Gate (PR Merge & Production Gate)",
+        desc: "You review each autonomous PR's 'Veer Check' digest, inspect live 7-day preview channels and staging deployments from any browser, triage flagged chatbot arguments, and approve protected production releases.",
+        files: "GitHub PRs · Protected 'production' environment gate · docs/briefs/",
+        cost: "Zero local workstation uptime required. Human-in-the-loop before every prod promotion."
       },
-      chatbot: {
-        disabled: [3],
-        steps: [
-          { ch: 0, kicker: "STEP 1 OF 6 · BUILD-TIME FTS5 KNOWLEDGE BASE", title: "Verified Atlas data compiles into read-only atlas_chat.db.", body: "chatbot/build_index.py indexes 55 countries, 5,647 cold-verified claims, 115 report sections, and 1,790 official indicators directly inside the Cloud Run container image ($0 retrieval latency).", meta: "Build: chat.yml → chatbot/Dockerfile (DRY_RUN verified)" },
-          { ch: 1, kicker: "STEP 2 OF 6 · $0 FIREWALL & TOPIC GATE", title: "Deterministic abuse checks + Flash-Lite topic firewall.", body: "chatbot/guardrails.py enforces 900-char bounds, HMAC-SHA256 3-zero PoW, strict Origin lock, and IP/session rate limits (8/min, 40/hr, 25/session). Vertex gemini-3.1-flash-lite blocks off-topic or project-execution prompts.", meta: "Read-only assistant · blocks agent/PR execution" },
-          { ch: 2, kicker: "STEP 3 OF 6 · COUNTERARGUMENT CHECK (EUROPE PMC)", title: "Testably challenging claims trigger bounded 10-year study lookup.", body: "When Flash-Lite flags an empirical counterargument, atlas-chat queries Europe PMC REST API ($0 API, last 10 years, max 4 studies; capped at 1/session, 3/IP/day, 300/mo, $4/mo external cap).", meta: "Grounded external check · strict 10-yr & rate bounds" },
-          { ch: 4, kicker: "STEP 4 OF 6 · GROUNDED SYNTHESIS & FLAGS", title: "Flash synthesizes cited replies and flags valid visitor points.", body: "Vertex gemini-3.8-flash answers in 120–260 words citing exact Atlas doc_ids and pre-paid framing. Genuine unresolved visitor objections emit deduplicated good_point_flagged alerts (≤5/day).", meta: "Caps: $10/mo core + $4/mo ext · falls back to $0 search at cap" },
-          { ch: 5, kicker: "STEP 5 OF 6 · AUTHOR NOTIFICATION GATE", title: "Flagged counterarguments notify you for potential Track B study.", body: "The chatbot never edits files or starts runs itself—it emails flagged visitor arguments via Cloud Monitoring so you decide whether to open a new verified Atlas investigation.", meta: "Human editorial control preserved", isGate: true },
-          { ch: 6, kicker: "STEP 6 OF 6 · LIVE ENDPOINT", title: "Scale-to-zero Cloud Run serves Ask the Atlas in real time.", body: "min=0, max=2 instances (512Mi RAM, 30s timeout) respond via the persistent header button and bottom-right drawer on healthcare.johnbojanski.com.", meta: "Production Cloud Run · us-central1 atlas-chat" }
-        ]
+      triggers: {
+        badge: "Automation",
+        badgeClass: "",
+        title: "Scheduled Cloud & GitHub Crons",
+        desc: "Cloud Scheduler triggers weekly Cloud Run research maintenance; GitHub Actions triggers weekly $0 Python updates for World Bank, WHO, OECD, and Eurostat; manual workflow_dispatch works from any browser.",
+        files: "infra/terraform/modules/agent/ · .github/workflows/indicators.yml · agent.yml",
+        cost: "Cloud Scheduler free tier + public GitHub Actions runners."
       },
-      planDelivery: {
-        disabled: [1, 3],
-        steps: [
-          { ch: 0, kicker: "STEP 1 OF 5 · VERIFIED SOURCES", title: "55 country profiles, 15 topics & OECD SHA feed policy outputs.", body: "Cold-verified country claims, S. 1506 statutory citations, Mark Cuban 10Plan / Cost Plus Wellness data, H.R. 11321 telehealth updates, and ACA 400% FPL cliff claims all reside cleanly in Git.", meta: "13/13 published reports · 0 unverified citations" },
-          { ch: 2, kicker: "STEP 2 OF 5 · DETERMINISTIC BUILD & TEST", title: "build_site_data.py + Playwright verify every table and PDF section.", body: "validate.py, verify_claims.py --check, and tests/browser/test_smoke.py assert 11-country OECD parity, auto-expanding PDF sections, and zero mobile/desktop horizontal overflow.", meta: "Automated Chromium smoke test on every PR" },
-          { ch: 4, kicker: "STEP 3 OF 5 · STAGING & BIGQUERY SYNC", title: "PR preview and staging refresh #plan, plan.html & BigQuery.", body: "site.yml loads atlas_staging and deploys healthcare-atlas-staging.web.app so you can test the interactive #plan view and standalone /plan PDF whitepaper before prod.", meta: "Staging + BigQuery atlas_staging verified" },
-          { ch: 5, kicker: "STEP 4 OF 5 · PRODUCTION RELEASE GATE", title: "Single GitHub environment approval promotes all deliverables.", body: "Inspect staging, verify layout & citations, and approve the GitHub 'production' deployment job from desktop or mobile.", meta: "Human approval gate", isGate: true },
-          { ch: 6, kicker: "STEP 5 OF 5 · LIVE DELIVERABLES", title: "Interactive #plan + Shareable /plan Whitepaper & PDF go live.", body: "Users can browse inside the Atlas, print/save the full expanded PDF whitepaper, inspect the 3-Way Comparison (Atlas vs. S. 1506 vs. Cuban), and read the ACA Subsidy Impact Statement.", meta: "Live on healthcare.johnbojanski.com/plan.html" }
-        ]
+      sources: {
+        badge: "Primary Evidence",
+        badgeClass: "",
+        title: "Primary Official APIs & Institutional Sources",
+        desc: "Pulls statistical series (World Bank, WHO GHO, OECD SDMX, Eurostat), peer-reviewed biomedical databases (PubMed, Europe PMC), and legislative/health-system texts (CBO, KFF, European Observatory HiT, Congress).",
+        files: "config/sources.json · scripts/fetch_indicators.py · chatbot/guardrails.py",
+        cost: "Public APIs & Tier 1–3 governance (no Tier-4-only claims)."
       },
-      blocked403: {
-        disabled: [],
-        steps: [
-          { ch: 0, kicker: "STEP 1 OF 7 · 403 FALLBACK", title: "Chromium fallback fetches JS-gated public PDFs.", body: "When sourcetext.py receives a 403 from sites like cbo.gov or commonwealthfund.org, headless Playwright in the Cloud Run container retrieves public non-CAPTCHA PDFs automatically.", meta: "Fallback: Playwright Chromium inside agent/Dockerfile" },
-          { ch: 1, kicker: "STEP 2 OF 7 · PARALLEL DRAFT", title: "Drafting proceeds on retrieved and manual/ sources.", body: "If a source hits a true CAPTCHA, run.py skips it, logs the exact URL in the PR, and checks gs://<project>-source-cache/manual/ where you can drop the PDF from any browser.", meta: "Zero CAPTCHA bypassing · transparent PR gap log" },
-          { ch: 2, kicker: "STEP 3 OF 7 · CODE GATE", title: "Manual PDFs pass the identical SHA-256 extractor check.", body: "Pinned pypdf and beautifulsoup4 versions ensure a manual PDF uploaded to GCS produces the exact same normalized text offsets as any automated download.", meta: "Pinned via requirements.txt == agent/requirements.txt" },
-          { ch: 3, kicker: "STEP 4 OF 7 · COLD ISOLATION WALL", title: "Cold reviewer checks newly anchored passages.", body: "Every newly unlocked claim from the manual/ drop or Playwright fetch undergoes the same blind passage-vs-statement check before entering the report.", meta: "Same quality bar regardless of fetch path" },
-          { ch: 4, kicker: "STEP 5 OF 7 · STAGE & DIGEST", title: "PR lists resolved sources and any remaining blocked URLs.", body: "Firebase preview builds the updated research page and BigQuery loads atlas_ci so you can review the new citations side-by-side.", meta: "7-day preview URL posted on PR" },
-          { ch: 5, kicker: "STEP 6 OF 7 · HUMAN GATE", title: "Review restored citations before merging.", body: "Confirm that any newly attached CBO or FTC findings match your intent and approve the PR from any device.", meta: "Human approval gate", isGate: true },
-          { ch: 6, kicker: "STEP 7 OF 7 · PUBLISH", title: "Verified report ships cleanly to production.", body: "Production BigQuery and Firebase Hosting update from the merged commit.", meta: "Published on healthcare.johnbojanski.com" }
-        ]
+      visitors: {
+        badge: "End Users",
+        badgeClass: "sec",
+        title: "Public Visitors, Policy Analysts & UCA Readers",
+        desc: "Browse 55 country profiles, compare OECD wages and drug prices, share/print the standalone UCA — Universal Care for All whitepaper (/plan), and question or challenge evidence in Ask the Atlas.",
+        files: "site/index.html · site/plan.html · site/architecture.html",
+        cost: "Strict CORS Origin check, XSS-escaped chat output, static edge delivery."
       },
-      weeklyStats: {
-        disabled: [1, 3],
-        steps: [
-          { ch: 0, kicker: "STEP 1 OF 5 · $0 STATS CRON", title: "GitHub Actions polls World Bank, WHO, OECD, and Eurostat.", body: "A scheduled workflow runs fetch_indicators.py --stats-only and score.py completely in Python—no Cloud Run container or Vertex AI model is invoked.", meta: "AI token spend: $0.00 · Public GHA runner ($0)" },
-          { ch: 2, kicker: "STEP 2 OF 5 · CODE GATE", title: "validate.py and test_scripts.py verify updated figures.", body: "All schemas, composite scores, and chart indicator references are checked automatically against the refreshed JSON indicator files.", meta: "0 LLM tokens used" },
-          { ch: 4, kicker: "STEP 3 OF 5 · STAGE & PR", title: "Auto-PR opens with updated scores and preview site.", body: "If official statistics changed, GitHub opens a clean PR with BigQuery atlas_ci tables and a Firebase preview URL showing updated maps and rankings.", meta: "Zero manual intervention required" },
-          { ch: 5, kicker: "STEP 4 OF 5 · HUMAN GATE", title: "Quick glance at ranking shifts before merge.", body: "Verify any new year's World Bank/OECD changes on the preview ranking table and click Merge + Approve.", meta: "Human approval gate", isGate: true },
-          { ch: 6, kicker: "STEP 5 OF 5 · PUBLISH", title: "Updated statistics go live across all 55 country pages.", body: "Firebase CDN and BigQuery atlas refresh deterministically from main.", meta: "Total run cost: $0.00" }
-        ]
+      preflight: {
+        badge: "Stage 1 · $0 AI",
+        badgeClass: "",
+        title: "Cloud Run Pre-Flight & Local FTS5 Indexing",
+        desc: "Checks monthly cap headroom before starting, deduplicates open PR branches, fetches official indicators, retrieves non-CAPTCHA 403 PDFs via Playwright Chromium, and indexes normalized text into compact ~1.5 KB hits.",
+        files: "agent/run.py · scripts/sourcetext.py · agent/Dockerfile",
+        cost: "Zero LLM tokens consumed during pre-flight and local FTS5/DuckDB search."
       },
-      nothingDue: {
-        disabled: [1, 2, 3, 4, 5, 6],
-        steps: [
-          { ch: 0, kicker: "EARLY EXIT · PRE-FLIGHT", title: "Queue check finds no open items and no stale profiles.", body: "run.py checks config/backfill.json, topics.py next, and 6-month system_as_of dates in pure Python. Nothing needs updating, so it exits cleanly without calling Vertex AI or opening a PR.", meta: "Run duration: ~4 seconds · AI cost: $0.00" }
-        ]
+      vertex: {
+        badge: "Stage 2 · Async AI",
+        badgeClass: "",
+        title: "Async Vertex AI Workers (Flash-Lite & Flash)",
+        desc: "Flash-Lite prioritizes target documents and queries; parallel async Flash workers paraphrase claims from ~1.5 KB indexed hits without copying 12+ consecutive source words, anchoring SHA-256 passage offsets.",
+        files: "agent/gemini_runner.py · scripts/anchor.py · scripts/topics.py",
+        cost: "Stateless parallel workers keep token spend bounded and predictable."
       },
-      budgetCap: {
-        disabled: [1, 2, 3, 4, 6],
-        steps: [
-          { ch: 0, kicker: "ADMISSION CONTROL · LEDGER CHECK", title: "Pre-flight reads monthly spend from GCS ledger.", body: "Before initializing Vertex AI or cloning full caches, run.py adds month-to-date spend in ledger/YYYY-MM.json plus MAX_BUDGET_USD.", meta: "Atomic check against MONTHLY_CAP_USD ($15/mo)" },
-          { ch: 5, kicker: "BLOCKED BY CAP · HUMAN ALERT", title: "Work held pending—spending cap protected.", body: "Because another run would cross MONTHLY_CAP_USD, run.py logs an ERROR (triggering an email alert to you) and exits cleanly with zero model spend until you raise the cap or the month resets.", meta: "Hard stop · $0.00 spent on blocked run", isGate: true }
-        ]
+      coldwall: {
+        badge: "Stage 3 · Isolation Wall",
+        badgeClass: "sec",
+        title: "Cold Verification Wall & Report Synthesis (Pro)",
+        desc: "Enforces strict code isolation: the cold reviewer sees ONLY {claim_id, statement, anchored passage}—never drafting notes or query logs. Twice-failed claims are deleted automatically; passing claims feed 13 reports & UCA.",
+        files: "scripts/verify_claims.py · docs/research/*.md · config/research_plan.json",
+        cost: "Independent verification wall guarantees high-trust 5,647-claim corpus."
+      },
+      chatservice: {
+        badge: "Cloud Run · Read-Only AI",
+        badgeClass: "sec",
+        title: "Ask the Atlas Advocacy Chatbot Service",
+        desc: "Scale-to-zero Cloud Run container serving a compiled read-only SQLite FTS5 index (55 countries, 5,647 claims, 115 report sections, 1,790 indicators). Combines input/origin firewall, cryptographic PoW, Flash-Lite routing, bounded Europe PMC checks, and concise Grok-style synthesis.",
+        files: "chatbot/server.py · chatbot/guardrails.py · chatbot/build_index.py · chatbot/Dockerfile",
+        cost: "Separate core vs. external monthly caps with graceful $0 retrieval fallback; zero Git/BigQuery write privileges."
+      },
+      cache: {
+        badge: "Cloud Storage",
+        badgeClass: "",
+        title: "Managed Cache & Atomic Spend Caps",
+        desc: "Persists normalized source texts for 90 days across sequential jobs, accepts manual uploads for CAPTCHA-gated sources, and maintains atomic monthly spend ledgers that block runs cleanly before hitting hard limits.",
+        files: "infra/terraform/modules/agent/ · infra/terraform/modules/chatbot/",
+        cost: "Hard admission controls stop spend automatically before overruns."
+      },
+      repo: {
+        badge: "Master Copy",
+        badgeClass: "",
+        title: "GitHub Master Repository",
+        desc: "Stores all verified JSON datasets, Track B reports, UCA policy tables, chatbot source, agent runner, and Terraform infrastructure definitions. Protected branch rules require pull requests and passing checks.",
+        files: "data/countries/ · data/topics/ · docs/research/ · infra/terraform/",
+        cost: "Single authoritative source of truth—never hand-edited in cloud databases."
+      },
+      coderabbit: {
+        badge: "PR Governance & Security",
+        badgeClass: "sec",
+        title: "CodeRabbit PR Code Review & Security Scanners",
+        desc: "Connected to the repository for inline PR diff review, AI-slop detection, and built-in security & IaC checks (Gitleaks, Trufflehog, Trivy, Checkov, tflint, Semgrep, OSV-Scanner, Ruff, Hadolint, actionlint, zizmor) plus IDE MCP tools.",
+        files: "GitHub CodeRabbit App · Antigravity coderabbit_coderabbit MCP",
+        cost: "Catches leaked secrets, IaC drifts, container CVEs, and logic bugs at PR time."
+      },
+      ci: {
+        badge: "CI/CD Gate · Keyless",
+        badgeClass: "",
+        title: "GitHub Actions CI/CD (Workload Identity Federation)",
+        desc: "Runs Python unit tests, schema & freshness validation, SHA-256 claim checks, BigQuery dry runs, Chromium Playwright smoke tests (desktop + mobile), and chatbot DRY_RUN container builds using short-lived OIDC tokens.",
+        files: ".github/workflows/{site,chat,agent,indicators,terraform}.yml",
+        cost: "Zero long-lived static credentials stored in GitHub Secrets."
+      },
+      bigquery: {
+        badge: "SQL Analytics",
+        badgeClass: "",
+        title: "BigQuery Warehouse Datasets",
+        desc: "Loads verified country profiles, claims, topic tables, and official indicators into ephemeral CI PR tables (auto-expiring), staging datasets on merge, and production analytics on approved releases.",
+        files: "scripts/load_bigquery.py · bigquery/views/*.sql · infra/terraform/modules/bigquery/",
+        cost: "Deterministically rebuilt from Git inside GCP free-tier allowances."
+      },
+      staging: {
+        badge: "Pre-Prod Verification",
+        badgeClass: "gate",
+        title: "Staging Apps & Ephemeral PR Previews",
+        desc: "Every PR builds a 7-day preview channel and CI BigQuery tables; merges to main auto-deploy both the staging Atlas site and staging chatbot Cloud Run revision while production awaits human approval.",
+        files: "firebase.json · .github/workflows/site.yml · .github/workflows/chat.yml",
+        cost: "Catch visual, data, and conversational issues safely before public visitors see them."
+      },
+      prod: {
+        badge: "Live Edge Delivery",
+        badgeClass: "sec",
+        title: "Production Edge CDN & UCA (/plan)",
+        desc: "Serves healthcare.johnbojanski.com globally on Firebase Hosting CDN with compiled static assets, interactive maps, the standalone UCA — Universal Care for All whitepaper (/plan + Print/PDF), and the Ask the Atlas chat widget.",
+        files: "site/index.html · site/plan.html · site/architecture.html · firebase.json",
+        cost: "Near-zero compute static delivery protected behind human approval gates."
       }
     };
 
-    const NODE_INFO = {
-      sources:  { kicker: "STAGE 0 · SOURCES & INDEXES", title: "Official APIs + SQLite FTS5 / DuckDB Indexes", body: "Pulls World Bank, WHO, OECD, Eurostat, PubMed, and Europe PMC. Powers BOTH the weekly research-agent (~1.5 KB snippets) and the live Ask the Atlas chatbot's compiled read-only atlas_chat.db (55 countries, 5,647 claims, 115 report sections, 1,790 indicators).", meta: "scripts/fetch_indicators.py · scripts/sourcetext.py · chatbot/build_index.py" },
-      harvest:  { kicker: "STAGE 1 · HARVESTER & TOPIC FIREWALL", title: "Vertex Flash-Lite Triage + Playwright 403 + Chat Gate", body: "In batch runs: Flash-Lite ranks studies and headless Chromium fetches public non-CAPTCHA PDFs when hosts return 403. In live chat: Flash-Lite blocks off-topic/injection prompts and routes testable counterarguments to bounded 10-year Europe PMC lookups.", meta: "Vertex gemini-3.1-flash-lite ($0.25/$1.50 per 1M) · agent/Dockerfile" },
-      draft:    { kicker: "STAGE 2 · PARALLEL DRAFTERS & CHAT SYNTHESIS", title: "Async Vertex Flash Workers & Grounded Reply Engine", body: "Batch research runs async Flash workers to draft paraphrased claims with SHA-256 offsets via anchor.py. In atlas-chat, gemini-3.8-flash synthesizes 120–260 word cited policy replies from retrieved Atlas claims and optional Europe PMC studies.", meta: "Vertex gemini-3.8-flash ($0.75/$3.75 per 1M) · chatbot/server.py" },
-      gates:    { kicker: "STAGE 2B · DETERMINISTIC GATES", title: "Schema, Copy, Freshness, PoW & Abuse Controls", body: "Offline CI runs validate.py, verify_claims.py --check, and Chromium Playwright test_smoke.py across index.html, plan.html, and architecture.html. Online chat adds 900-char caps, HMAC PoW challenges, Origin allowlists, and IP/session rate limits.", meta: "scripts/validate.py · verify_claims.py · chatbot/guardrails.py" },
-      coldwall: { kicker: "STAGE 3 · ISOLATION WALL", title: "Cold Support Review & Track B Report Synthesis", body: "Isolated gemini-3.1-pro receives only claim ID, statement, and anchor.py --show text—never drafting notes. Twice-failed claims are deleted. Feeds the 13 Track B reports, #plan, and the Shareable /plan Whitepaper.", meta: "Vertex gemini-3.1-pro · 5,647 cold-verified claims · 13 reports" },
-      staging:  { kicker: "STAGE 4 · DATA, STAGING & CONTAINER CI", title: "BigQuery Warehouse, Firebase Preview & Staging Cloud Run", body: "site.yml loads BigQuery atlas_ci/atlas_staging and deploys Firebase PR previews + staging. chat.yml compiles atlas_chat.db inside chatbot/Dockerfile and auto-deploys staging atlas-chat.", meta: ".github/workflows/site.yml · chat.yml · scripts/load_bigquery.py" },
-      alerts:   { kicker: "STAGE 4B · CODERABBIT, DIGEST & LEDGER", title: "CodeRabbit PR Review & Security + Veer Check & GCS Ledgers", body: "CodeRabbit reviews every PR diff inline with built-in security & IaC scanners (Gitleaks, Trufflehog, Trivy, Checkov, tflint, Semgrep/Opengrep, OSV-Scanner, Ruff, Hadolint, actionlint, zizmor) and connects to Antigravity via MCP. GCS ledgers cap research ($15/mo) & chat ($10+$4/mo), while Ask the Atlas emits deduplicated good_point_flagged alerts (≤5/day).", meta: "CodeRabbit PR App + coderabbit_coderabbit MCP · GCS ledger/" },
-      review:   { kicker: "STAGE 5 · HUMAN GATE", title: "Browser / Phone Approval & Brief Steering", body: "You inspect Firebase staging, Shareable /plan PDF updates, and Veer Check digests from any browser. Neither research runs nor chatbot flags can alter production without your PR merge + 'production' environment approval.", meta: "GitHub PR merge + 'production' environment approval · Mac stays off", isGate: true },
-      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "healthcare.johnbojanski.com + UCA /plan + atlas-chat Cloud Run", body: "Approved merges rebuild BigQuery atlas, deploy the static Atlas SPA and standalone UCA (Universal Care for All) whitepaper (/plan + PDF) on Firebase CDN, and update the scale-to-zero Cloud Run advocacy chatbot.", meta: "Firebase Hosting CDN + Cloud Run atlas-chat (us-central1)" }
-    };
-
-    const MECH_INFO = {
-      preflight: NODE_INFO.sources,
-      workers:   NODE_INFO.draft,
-      coldwall:  NODE_INFO.coldwall,
-      ledger:    NODE_INFO.alerts,
-      delivery:  NODE_INFO.staging
-    };
-
-    const chaptersEl = document.getElementById("chapters");
-    const narEl = document.getElementById("narration");
-    const narKicker = document.getElementById("nar-kicker");
-    const narTitle = document.getElementById("nar-title");
-    const narBody = document.getElementById("nar-body");
-    const narMeta = document.getElementById("nar-meta");
-    const narActions = document.getElementById("nar-actions");
-    const playBtn = document.getElementById("play-btn");
-    const playIco = document.getElementById("play-ico");
-    const sceneEl = document.getElementById("scene");
-    const scenarioSel = document.getElementById("scenario-select");
-
-    let scenarioKey = "routine";
-    let stepIdx = -1;
-    let approved = false;
-    let timer = null;
-    let inspectingComponent = false;
-
-    const ICONS = [
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
-    ];
-
-    function renderChapters() {
-      const sc = SCENARIOS[scenarioKey];
-      const activeStep = stepIdx >= 0 ? sc.steps[stepIdx] : null;
-      const activeCh = activeStep ? activeStep.ch : -1;
-      chaptersEl.innerHTML = CHAPTERS.map((c, i) => {
-        const disabled = sc.disabled.includes(i) || (i === 6 && !approved && activeCh !== 6);
-        const cls = ["chapter"];
-        if (c.gate) cls.push("gate");
-        if (activeCh === i) cls.push("active");
-        else if (activeCh > i && !sc.disabled.includes(i)) cls.push("done");
-        return `<button type="button" class="${cls.join(" ")}" data-ch="${i}" ${disabled ? "disabled" : ""}>
-          <span class="ico">${ICONS[i]}</span>
-          <strong>${c.label}</strong>
-          <span>${c.sub}</span>
-        </button>`;
-      }).join("");
-
-      chaptersEl.querySelectorAll(".chapter").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const ch = Number(btn.dataset.ch);
-          const idx = sc.steps.findIndex(s => s.ch === ch);
-          if (idx >= 0) { stopAuto(); inspectingComponent = false; stepIdx = idx; updateView(); }
-        });
-      });
-    }
-
-    function highlightScene(stagesList, explicitNodes = null) {
-      document.querySelectorAll(".pedestal-group").forEach(g => {
-        const nodeStages = (g.dataset.stages || "").split(" ").map(Number);
-        const match = explicitNodes
-          ? explicitNodes.includes(g.dataset.node)
-          : stagesList === null || nodeStages.some(s => stagesList.includes(s));
-        g.classList.toggle("dimmed", !match);
-        g.classList.toggle("active", Boolean((stagesList && match) || (explicitNodes && match)));
-      });
-      document.querySelectorAll(".stream-path").forEach(p => {
-        const pStages = (p.dataset.stages || "").split(" ").map(Number);
-        const match = stagesList === null || pStages.some(s => stagesList.includes(s));
-        p.classList.toggle("dimmed", !match);
-      });
-    }
-
-    function renderActionButtons(step) {
-      const sc = SCENARIOS[scenarioKey];
-      const resetHtml = `<button id="reset-btn" class="btn icon-btn" type="button" title="Reset walkthrough" aria-label="Reset walkthrough"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>`;
-      if (inspectingComponent) {
-        narActions.innerHTML = `<button id="back-walk-btn" class="btn primary" type="button">Back to walkthrough</button>${resetHtml}`;
-        document.getElementById("back-walk-btn").addEventListener("click", () => { inspectingComponent = false; updateView(); });
-      } else if (step && step.isGate && stepIdx < sc.steps.length - 1 && !approved) {
-        narActions.innerHTML = `<button id="approve-btn" class="btn gate-btn" type="button">Demonstrate approval →</button>${resetHtml}`;
-        document.getElementById("approve-btn").addEventListener("click", () => {
-          approved = true;
-          stepIdx++;
-          updateView();
-        });
-      } else {
-        const isLast = stepIdx >= sc.steps.length - 1;
-        const nextLabel = stepIdx < 0 ? "Start walkthrough →" : isLast ? "Replay →" : "Next step →";
-        narActions.innerHTML = `<button id="next-btn" class="btn primary" type="button">${nextLabel}</button>${resetHtml}`;
-        document.getElementById("next-btn").addEventListener("click", advance);
-      }
-      document.getElementById("reset-btn").addEventListener("click", reset);
-    }
-
-    function updateView() {
-      renderChapters();
-      document.querySelectorAll(".mech-pill").forEach(p => p.classList.remove("active"));
-      if (inspectingComponent) return;
-
-      const sc = SCENARIOS[scenarioKey];
-      if (stepIdx < 0) {
-        narEl.className = "narration";
-        narKicker.textContent = "READY TO EXPLORE";
-        narTitle.textContent = "Follow the live evidence, plan, and chatbot flows.";
-        narBody.textContent = "Choose a workflow below—or click any pedestal above—to trace how primary reports, official statistics, UCA (/plan), and the Ask the Atlas Cloud Run chatbot stay grounded, cost-capped, and human-approved.";
-        narMeta.textContent = "Click any pedestal above or choose a scenario below.";
-        highlightScene(null);
-        renderActionButtons(null);
-        return;
-      }
-
-      const step = sc.steps[stepIdx];
-      narEl.className = step.isGate ? "narration gate" : "narration";
-      narKicker.textContent = step.kicker;
-      narTitle.textContent = step.title;
-      narBody.textContent = step.body;
-      narMeta.textContent = step.meta;
-      highlightScene([step.ch]);
-      renderActionButtons(step);
-    }
-
-    function showDetails(info, nodeIds, mechKey = null) {
-      stopAuto();
-      inspectingComponent = true;
-      document.querySelectorAll(".mech-pill").forEach(p => p.classList.toggle("active", p.dataset.mech === mechKey));
-      narEl.className = info.isGate ? "narration gate" : "narration";
-      narKicker.textContent = info.kicker;
-      narTitle.textContent = info.title;
-      narBody.textContent = info.body;
-      narMeta.textContent = info.meta;
-      highlightScene(null, nodeIds);
-      renderActionButtons(null);
-    }
-
-    function advance() {
-      const sc = SCENARIOS[scenarioKey];
-      inspectingComponent = false;
-      if (stepIdx >= sc.steps.length - 1) {
-        stepIdx = 0;
-        approved = false;
-      } else {
-        const cur = stepIdx >= 0 ? sc.steps[stepIdx] : null;
-        if (cur && cur.isGate && !approved) {
-          stopAuto();
-          return;
-        }
-        stepIdx++;
-      }
-      updateView();
-    }
-
-    function stopAuto() {
-      if (timer) { clearInterval(timer); timer = null; }
-      playIco.innerHTML = '<path d="M8 5v14l11-7z"/>';
-      playBtn.setAttribute("aria-label", "Play walkthrough");
-    }
-
-    function togglePlay() {
-      if (timer) { stopAuto(); return; }
-      inspectingComponent = false;
-      if (stepIdx < 0 || stepIdx >= SCENARIOS[scenarioKey].steps.length - 1) {
-        stepIdx = 0;
-        approved = false;
-        updateView();
-      }
-      playIco.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
-      playBtn.setAttribute("aria-label", "Pause walkthrough");
-      timer = setInterval(() => {
-        const sc = SCENARIOS[scenarioKey];
-        const cur = sc.steps[stepIdx];
-        if ((cur && cur.isGate && !approved) || stepIdx >= sc.steps.length - 1) {
-          stopAuto();
-          return;
-        }
-        stepIdx++;
-        updateView();
-      }, 2800);
-    }
-
-    function reset() {
-      stopAuto();
-      inspectingComponent = false;
-      stepIdx = -1;
-      approved = false;
-      updateView();
-    }
-
-    playBtn.addEventListener("click", togglePlay);
-    scenarioSel.addEventListener("change", () => {
-      scenarioKey = scenarioSel.value;
-      reset();
-    });
-
-    document.querySelectorAll(".pedestal-group").forEach(g => {
-      const open = () => showDetails(NODE_INFO[g.dataset.node], [g.dataset.node]);
-      g.addEventListener("click", open);
-      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-    });
-
-    document.querySelectorAll(".mech-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.mech;
-        const map = { preflight: ["sources", "harvest"], workers: ["draft", "gates"], coldwall: ["coldwall"], ledger: ["alerts", "review"], delivery: ["staging", "prod"] };
-        showDetails(MECH_INFO[k], map[k], k);
-      });
-    });
-
+    // Navigation mobile toggle
     document.querySelector(".menu-toggle")?.addEventListener("click", function () {
       const nav = document.getElementById("arch-nav");
       const open = nav.classList.toggle("open");
       this.setAttribute("aria-expanded", String(open));
     });
-    updateView();
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".view-tab");
+    const panels = {
+      topology: document.getElementById("tab-topology"),
+      security: document.getElementById("tab-security"),
+      comparison: document.getElementById("tab-comparison")
+    };
+    const flowBar = document.getElementById("flow-bar");
+    const topoControls = document.getElementById("topo-controls");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === target));
+        const isTopo = target === "topology";
+        flowBar.style.display = isTopo ? "flex" : "none";
+        topoControls.style.display = isTopo ? "flex" : "none";
+      });
+    });
+
+    // Interactive Topology Map Controls
+    const nodes = document.querySelectorAll(".comp-node");
+    const edges = document.querySelectorAll(".flow-line");
+    const flowBtns = document.querySelectorAll(".flow-btn");
+    const canvasWrap = document.getElementById("canvas-wrap");
+    const animBtn = document.getElementById("anim-toggle");
+    const resetBtn = document.getElementById("reset-btn");
+
+    const inspBadge = document.getElementById("insp-badge");
+    const inspTitle = document.getElementById("insp-title");
+    const inspDesc = document.getElementById("insp-desc");
+    const inspFiles = document.getElementById("insp-files");
+    const inspCost = document.getElementById("insp-cost");
+
+    const DEFAULT_INSP = {
+      badge: "Component Inspector",
+      badgeClass: "",
+      title: "Click any component above to inspect its architecture, data rules & security boundary",
+      desc: "Every node in the diagram operates cleanly inside its own boundary: research workers cannot merge code, the public chatbot runs read-only with zero repository or Cloud Run job permissions, and production changes always cross GitHub CI gates plus explicit human approval.",
+      files: "agent/ · chatbot/ · scripts/validate.py · scripts/verify_claims.py · infra/terraform/",
+      cost: "Keyless OIDC WIF auth, separate runtime service identities, read-only embedded FTS5 DB, and hard monthly spend caps."
+    };
+
+    function setInspector(info) {
+      inspBadge.textContent = info.badge;
+      inspBadge.className = "insp-badge" + (info.badgeClass ? " " + info.badgeClass : "");
+      inspTitle.textContent = info.title;
+      inspDesc.textContent = info.desc;
+      inspFiles.textContent = info.files;
+      inspCost.textContent = info.cost;
+    }
+
+    function applyFlow(flow) {
+      flowBtns.forEach(b => b.classList.toggle("active", b.dataset.flow === flow));
+      nodes.forEach(n => {
+        n.classList.remove("selected");
+        const flows = (n.dataset.flows || "").split(" ");
+        n.classList.toggle("dimmed", flow !== "all" && !flows.includes(flow));
+      });
+      edges.forEach(e => {
+        const flows = (e.dataset.flows || "").split(" ");
+        e.classList.toggle("dimmed", flow !== "all" && !flows.includes(flow));
+      });
+      setInspector(DEFAULT_INSP);
+    }
+
+    function isConnected(a, b) {
+      for (const e of edges) {
+        const [u, v] = (e.dataset.edge || "").split("->");
+        if ((u === a && v === b) || (v === a && u === b)) return true;
+      }
+      return false;
+    }
+
+    function selectComponent(id) {
+      const info = COMPONENTS[id];
+      if (!info) return;
+      nodes.forEach(n => {
+        const nid = n.dataset.id;
+        n.classList.toggle("selected", nid === id);
+        n.classList.toggle("dimmed", nid !== id && !isConnected(id, nid));
+      });
+      edges.forEach(e => {
+        const [u, v] = (e.dataset.edge || "").split("->");
+        e.classList.toggle("dimmed", u !== id && v !== id);
+      });
+      setInspector(info);
+    }
+
+    flowBtns.forEach(btn => btn.addEventListener("click", () => applyFlow(btn.dataset.flow)));
+
+    nodes.forEach(n => {
+      n.setAttribute("tabindex", "0");
+      n.setAttribute("role", "button");
+      const pick = () => selectComponent(n.dataset.id);
+      n.addEventListener("click", pick);
+      n.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+      });
+    });
+
+    animBtn.addEventListener("click", () => {
+      const paused = canvasWrap.classList.toggle("paused");
+      animBtn.textContent = paused ? "Resume Flow" : "Pause Flow";
+    });
+
+    resetBtn.addEventListener("click", () => applyFlow("all"));
   </script>
 </body>
 </html>

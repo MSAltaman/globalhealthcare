@@ -73,6 +73,9 @@ def test_every_page_loads(browser, width):
             continue  # the page is optional until it ships
         assert len(text.strip()) > 200, f"#{h} rendered almost nothing at {width}px"
         assert "Could not load" not in text, f"#{h}: {text[:200]}"
+        if h == "":
+            assert page.locator(".warm-human-band .warm-photo-card").count() == 2
+            assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors
 
 
@@ -175,9 +178,6 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert page.get_attribute("#fit", "aria-pressed") == "true"
     page.click("#move")
     assert page.get_attribute("#move", "aria-pressed") == "false"
-    page.click("#theme-toggle")
-    assert page.evaluate("document.documentElement.getAttribute('data-studio')") == "dark"
-    page.click("#theme-toggle")
     page.click("#walk")
     assert page.get_attribute("#walk", "aria-pressed") == "true"
     page.click("#walk-next")
@@ -191,6 +191,21 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "blocked at layer 1" in page.inner_text("#sim-verdict").lower()
     page.click('#scale-devices button[data-v="10k"]')
     assert "10,000 push devices" in page.inner_text("#scale-note").lower()
+    if width <= 980:
+        page.click(".menu-toggle")
+    # Global header Light/Dark mode switcher persists via localStorage across all pages
+    page.click("[data-theme-toggle]")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    assert page.get_attribute("[data-theme-toggle]", "aria-pressed") == "true"
+    page.goto((ROOT / "site" / "plan.html").as_uri(), wait_until="domcontentloaded")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    page.goto((ROOT / "site" / "index.html").as_uri(), wait_until="domcontentloaded")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
+    if width <= 980:
+        page.click(".menu-toggle")
+    page.click("[data-theme-toggle]")
+    assert page.evaluate("document.documentElement.getAttribute('data-theme')") is None
+    page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

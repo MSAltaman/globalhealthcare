@@ -4,23 +4,41 @@
 <meta name="description" content="The ideal health system, and how far the US is from it: a country-by-country comparison, every statement sourced and checked.">
 <meta name="theme-color" content="#071426">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <style>
-/* Layout: reference-work column; country header, indicator ledger vs US, then sourced claim lists */
+/* Layout: reference-work column; warm editorial paper & active documentary photography */
 :root {
-  --bg: #f6f8fc;
+  --bg: #faf8f3;
   --surface: #ffffff;
-  --ink: #21344d;
-  --muted: #53657b;
-  --rule: #dae5f1;
-  --accent: #2367c2;
+  --ink: #1b2838;
+  --muted: #546070;
+  --rule: #e1dbd0;
+  --accent: #1d5bb8;
+  --warm: #b45134;
   --navy: #071426;
-  --good: #2f7350;
+  --good: #256b49;
   --bad: #a6402d;
   --pending: #8a6d1a;
-  --chip: #eef3f9;
-  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --chip: #f2eee4;
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Newsreader", Georgia, -apple-system, BlinkMacSystemFont, "Segoe UI", serif;
   --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0d121a;
+  --surface: #151c28;
+  --ink: #ece8df;
+  --muted: #a1aebe;
+  --rule: #273347;
+  --accent: #68a0ff;
+  --warm: #e48264;
+  --navy: #060d18;
+  --good: #4ade80;
+  --bad: #fb7185;
+  --pending: #fbbf24;
+  --chip: #1c2638;
 }
 * { box-sizing: border-box; }
 body {
@@ -405,9 +423,27 @@ a.ro-step:hover .ro-main { border-color: #2f80ed; }
 #page-hero .pill.needs_review { color: #ee8e78; }
 #page-hero .notice { color: var(--ink); }
 #page-hero .tag { color: #9ebde1; }
-.home-hero { background: radial-gradient(ellipse at 70% 10%, #183d63, transparent 60%); margin: -32px calc(-1 * max(22px, calc((100vw - 64rem) / 2 + 22px))) -30px; padding: 56px max(22px, calc((100vw - 64rem) / 2 + 22px)) 44px; }
-.home-hero h1 { font-size: clamp(36px, 4.8vw, 62px); letter-spacing: -.045em; line-height: 1.07; color: #fff; margin: 0 0 20px; max-width: 54rem; }
-.home-hero .intro { font-size: 17px; line-height: 1.7; color: #bfd0e5; max-width: 46rem; margin: 0; }
+.home-hero { background: radial-gradient(ellipse at 70% 10%, #163759, transparent 62%); margin: -32px calc(-1 * max(22px, calc((100vw - 64rem) / 2 + 22px))) -30px; padding: 48px max(22px, calc((100vw - 64rem) / 2 + 22px)) 42px; }
+.home-hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 36px; align-items: center; }
+.home-hero h1 { font-size: clamp(32px, 4.3vw, 54px); font-weight: 500; letter-spacing: -.03em; line-height: 1.07; color: #fff; margin: 0 0 18px; max-width: 44rem; }
+.home-hero .intro { font-size: 16.5px; line-height: 1.68; color: #d3dfee; max-width: 44rem; margin: 0; }
+.hero-photo-frame { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 10px; }
+.hero-photo-frame img { width: 100%; height: 270px; object-fit: cover; border-radius: 8px; display: block; }
+.hero-photo-cap { font-size: 12px; color: #c7d8ed; margin-top: 8px; line-height: 1.45; }
+@media (max-width: 860px) { .home-hero-grid { grid-template-columns: 1fr; } .hero-photo-frame img { height: 220px; } }
+.warm-human-band { display: grid; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.warm-author-note { border-left: 3px solid var(--warm); padding: 4px 0 4px 16px; font-size: 15px; color: var(--ink); max-width: 54rem; }
+.warm-author-note em { font-family: var(--serif); font-size: 17px; font-style: italic; display: block; color: var(--ink); margin-bottom: 4px; }
+.warm-author-note span { font-size: 12.5px; color: var(--muted); }
+.warm-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.warm-photo-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 190px 1fr; text-decoration: none; color: inherit; transition: border-color .15s; }
+.warm-photo-card:hover { border-color: var(--warm); text-decoration: none; }
+.warm-photo-card img { width: 100%; height: 100%; min-height: 148px; object-fit: cover; display: block; }
+.warm-photo-body { padding: 14px 16px; display: grid; gap: 5px; align-content: center; }
+.warm-photo-body small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--warm); font-weight: 700; }
+.warm-photo-body strong { font-family: var(--serif); font-size: 17px; line-height: 1.25; color: var(--ink); }
+.warm-photo-body p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.48; }
+@media (max-width: 780px) { .warm-photos { grid-template-columns: 1fr; } .warm-photo-card { grid-template-columns: 130px 1fr; } }
 .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #88b9f8; margin: 0 0 16px; }
 .eyebrow.on-light { color: #3477ce; margin-bottom: 8px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -496,6 +532,54 @@ footer.site-footer { border: 0; background: #06101f; color: #bed1e7; font-size: 
 .chat-form button[type="submit"] { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .55rem .9rem; font: 600 .86rem var(--body); cursor: pointer; }
 .chat-form button[type="submit"]:disabled { opacity: .55; cursor: wait; }
 .chat-meta { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--body); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.site-nav .nav-theme:hover { border-color: #7eb3ff; color: #fff; }
+.site-nav .nav-theme[aria-pressed="true"] { background: #1e3d6b; border-color: #7eb3ff; color: #fff; }
+:root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3 { color: #dce9ff; }
+:root[data-theme="dark"] .gr-chart,
+:root[data-theme="dark"] .map-wrap,
+:root[data-theme="dark"] .map-tip.leaflet-tooltip,
+:root[data-theme="dark"] .ro-main,
+:root[data-theme="dark"] .ro-tracka,
+:root[data-theme="dark"] .ro-figs-top,
+:root[data-theme="dark"] .ro-table,
+:root[data-theme="dark"] .ro-pop,
+:root[data-theme="dark"] .ro-chart,
+:root[data-theme="dark"] .part,
+:root[data-theme="dark"] .story a,
+:root[data-theme="dark"] .subnav a,
+:root[data-theme="dark"] .country-filter,
+:root[data-theme="dark"] .todo .ro-n,
+:root[data-theme="dark"] dialog.profile-window { background: var(--surface); border-color: var(--rule); color: var(--ink); }
+:root[data-theme="dark"] .ro-chart.compact,
+:root[data-theme="dark"] .ro-table th,
+:root[data-theme="dark"] .ro-t { background: var(--chip); }
+:root[data-theme="dark"] .gr-stats b,
+:root[data-theme="dark"] .map-tip strong,
+:root[data-theme="dark"] .ro-fig b,
+:root[data-theme="dark"] .ro-toc a.on,
+:root[data-theme="dark"] .ro-evidence summary,
+:root[data-theme="dark"] .ro-chart figcaption,
+:root[data-theme="dark"] .roc-v,
+:root[data-theme="dark"] .part strong,
+:root[data-theme="dark"] .lenses b,
+:root[data-theme="dark"] .next-step a strong { color: #e2edff; }
+:root[data-theme="dark"] .part .num,
+:root[data-theme="dark"] .story span,
+:root[data-theme="dark"] .ro-kicker,
+:root[data-theme="dark"] .roc-group,
+:root[data-theme="dark"] .map-tip .tip-card .num { color: #8cb7f2; }
+:root[data-theme="dark"] .eyebrow.on-light { color: #6fa8ff; }
+:root[data-theme="dark"] .status.scored { background: #133b27; color: #86efac; }
+:root[data-theme="dark"] .status.shown { background: #162e54; color: #93c5fd; }
+:root[data-theme="dark"] .status.profiles { background: var(--chip); color: var(--muted); }
+:root[data-theme="dark"] .status.planned { border-color: #3a4f78; color: var(--muted); }
+:root[data-theme="dark"] .atlas-map, :root[data-theme="dark"] .atlas-map.leaflet-container { background: #0c1b33; }
+:root[data-theme="dark"] .sp-row.is-us .sp-stack { outline-color: #7eb3ff; }
+:root[data-theme="dark"] .chat-log { background: #0c1526; }
+:root[data-theme="dark"] .chat-ext { background: #231e12; border-color: #6b5220; }
+:root[data-theme="dark"] .chat-ext b { color: #fbbf24; }
+:root[data-theme="dark"] .chat-form textarea { background: var(--bg); color: var(--ink); border-color: var(--rule); }
 </style>
 
 <a class="skip" href="#view">Skip to content</a>
@@ -2141,17 +2225,49 @@ async function renderHome(index) {
   const verified = index.reduce((n, r) => n + (r.verified || 0), 0);
   const first = STORY[0];
   document.getElementById("page-hero").innerHTML = `<div class="home-hero">
-    <p class="eyebrow">Global Healthcare Atlas · every statement sourced and checked</p>
-    <h1>The ideal health system, and how far the US is from it.</h1>
-    <p class="intro">No country does everything best. The atlas compares, part by part, how ${index.length - 1} countries with universal coverage and the United States pay for care, provide it and what results they get, from official statistics and published research. The aim is a system that is fair to patients, health workers, companies and taxpayers, and an honest account of what it would take in the US.</p>
-    <div class="actions"><a class="button primary" href="#${first.hash}">${esc(first.label)} →</a><a class="button secondary" href="#ranking">Where the US stands</a></div>
+    <div class="home-hero-grid">
+      <div>
+        <p class="eyebrow">Global Healthcare Atlas · every statement sourced and checked</p>
+        <h1>The ideal health system, and how far the US is from it.</h1>
+        <p class="intro">No country does everything best. The atlas compares how ${index.length - 1} universal systems and the United States pay for care, keep clinics solvent, and protect everyday families—from World Bank, WHO, OECD, and cold-verified research.</p>
+        <div class="actions"><a class="button primary" href="plan.html">Read UCA Plan →</a><a class="button secondary" href="#${first.hash}">${esc(first.label)}</a><a class="button secondary" href="#ranking">Where the US stands</a></div>
+      </div>
+      <div class="hero-photo-frame">
+        <img src="assets/photos/active-family.jpg" alt="Healthy multi-generational family walking together outdoors">
+        <div class="hero-photo-cap">Good health systems show up in ordinary mornings: residents covered for life, free to change jobs or retire without medical bankruptcy.</div>
+      </div>
+    </div>
     <div class="hero-proof">
       <div><b>${index.length}</b><span>country profiles</span></div>
       <div><b>${verified.toLocaleString("en-US")}</b><span>verified statements</span></div>
       ${us && us.rank ? `<div><b>${us.rank} of ${ranked}</b><span>US in the atlas ranking</span></div>` : ""}
       <div><b>${reports.length}</b><span>research reports</span></div>
     </div></div>`;
-  view.innerHTML = `<article style="display:grid;gap:2.75rem">
+  view.innerHTML = `<article style="display:grid;gap:2.5rem">
+    <section class="warm-human-band" aria-label="Human reality behind the numbers">
+      <div class="warm-author-note">
+        <em>“The US spends $5.3 trillion a year on health care—yet families and small employers still absorb $45k–$68k renewals. Every metric in this atlas exists to find what actually works for real people.”</em>
+        <span>John Bojanski · Empirical Policy &amp; Cloud Reference</span>
+      </div>
+      <div class="warm-photos">
+        <a class="warm-photo-card" href="plan.html">
+          <img src="assets/photos/active-trail.jpg" alt="Active adults jogging along sunlit coastal trail">
+          <div class="warm-photo-body">
+            <small>For Families &amp; Workers</small>
+            <strong>Coverage tied to life, never a job</strong>
+            <p>See how UCA replaces fragmented commercial renewals with predictable pre-paid pools and capped out-of-pocket costs.</p>
+          </div>
+        </a>
+        <a class="warm-photo-card" href="#research">
+          <img src="assets/photos/care-conversation.jpg" alt="Primary care doctor smiling and talking warmly with older adult patient">
+          <div class="warm-photo-body">
+            <small>For Doctors &amp; Hospitals</small>
+            <strong>Time back with patients, stable clinics</strong>
+            <p>Inspect how 120%–140% Medicare floors and unified claims work in Germany, Switzerland, and France.</p>
+          </div>
+        </a>
+      </div>
+    </section>
     <section style="display:grid;gap:1rem">
       <div class="section-intro"><p class="eyebrow on-light">The ideal system, part by part</p>
         <h2>Thirteen parts, and how far the evidence has got</h2>
@@ -2417,8 +2533,10 @@ async function start() {
   }
   navLinks.push(`<a href="architecture.html" data-nav="ARCH">Architecture</a>`);
   navLinks.push(`<button id="chat-nav-btn" class="nav-chat" type="button" hidden aria-controls="chat-drawer" aria-expanded="false">Ask the Atlas</button>`);
+  navLinks.push(`<button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>`);
   navLinks.push(`<a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>`);
   nav.innerHTML = navLinks.join("");
+  window.AtlasTheme?.sync();
   nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
   try {
     const index = await getJSON("data/index.json");

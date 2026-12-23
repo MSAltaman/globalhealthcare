@@ -6,17 +6,18 @@
   <title>System Architecture &amp; Design Decisions · Global Healthcare Atlas &amp; UCA</title>
   <meta name="description" content="Definitive system architecture document for Global Healthcare Atlas, UCA (Universal Care for All), CodeRabbit security gates, and Ask the Atlas AI on Google Cloud and Firebase — detailing our selected components, isolation boundaries, and mobile roadmap." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script src="assets/theme.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f4f8fd;
+      --bg: #faf8f3;
+      --bg-alt: #f3efe6;
       --card: #ffffff;
-      --ink: #0c1829;
-      --soft: #495a72;
-      --zone: #eef3fc;
+      --ink: #161f2c;
+      --soft: #4e5b6d;
+      --zone: #f1ede4;
       --box: #ffffff;
-      --line: #c4d3ea;
+      --line: #dbd4c7;
       --navy: #071426;
       --cob: #1240e0;
       --stats: #1240e0;
@@ -25,30 +26,30 @@
       --read: #0e6f3f;
       --mobile: #a3127d;
       --ship: #4f5970;
-      --code-bg: #edf2fb;
-      --code-ink: #163159;
+      --code-bg: #efeae0;
+      --code-ink: #1d3557;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --display: "Space Grotesk", "Inter", system-ui, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
     :root[data-studio="dark"] {
-      --bg: #0b1120;
-      --bg-alt: #10192e;
-      --card: #131d34;
-      --ink: #edf2ff;
-      --soft: #a4b3d0;
-      --zone: #141e38;
-      --box: #1b2747;
-      --line: #33436e;
-      --cob: #4c74ff;
+      --bg: #0d121a;
+      --bg-alt: #131a26;
+      --card: #161f2e;
+      --ink: #ece8df;
+      --soft: #a4b0c2;
+      --zone: #151e2d;
+      --box: #1c273b;
+      --line: #2d3b54;
+      --cob: #5e86ff;
       --stats: #7ea0ff;
       --cron: #ff9c5e;
       --chat: #42d4c3;
       --read: #4ade80;
       --mobile: #ff7bd1;
       --ship: #9ea8c4;
-      --code-bg: #1e2a4a;
-      --code-ink: #bfd4ff;
+      --code-bg: #1e293d;
+      --code-ink: #c6d7f5;
     }
     * { box-sizing: border-box; min-width: 0; }
     body {
@@ -90,6 +91,9 @@
     .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
     .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
+    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .site-nav .nav-theme:hover { border-color: #7eb3ff; color: #fff; }
+    .site-nav .nav-theme[aria-pressed="true"] { background: #1e3d6b; border-color: #7eb3ff; color: #fff; }
     .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
     .menu-toggle {
       display: none; color: #fff; border: 1px solid #53657b; background: transparent;
@@ -393,6 +397,7 @@
       <a href="index.html#countries">Countries</a>
       <a href="index.html#about">How we know</a>
       <a href="architecture.html" aria-current="page">Architecture</a>
+      <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
       <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
     </nav>
   </header>
@@ -449,7 +454,6 @@
         <button id="walk" class="ctrl-btn" aria-pressed="false">Walkthrough</button>
         <button id="fit" class="ctrl-btn" aria-pressed="false">Fit to screen</button>
         <button id="move" class="ctrl-btn" aria-pressed="true">Motion</button>
-        <button id="theme-toggle" class="ctrl-btn" aria-pressed="false">Dark canvas</button>
       </div>
     </div>
   </nav>
@@ -1073,13 +1077,6 @@
         if (b.id === 'walk') return;
         if (b.id === 'fit') { b.setAttribute('aria-pressed', String($('m').classList.toggle('fit'))); return; }
         if (b.id === 'move') { b.setAttribute('aria-pressed', String(!$('m').classList.toggle('still'))); return; }
-        if (b.id === 'theme-toggle') {
-          const isDark = document.documentElement.getAttribute('data-studio') === 'dark';
-          if (isDark) document.documentElement.removeAttribute('data-studio');
-          else document.documentElement.setAttribute('data-studio', 'dark');
-          b.setAttribute('aria-pressed', String(!isDark));
-          return;
-        }
         if (b.dataset.f) {
           applyWalk(-1);
           $('m').dataset.f = b.dataset.f;

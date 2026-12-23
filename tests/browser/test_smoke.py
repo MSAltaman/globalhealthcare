@@ -148,11 +148,14 @@ def test_standalone_plan_document_renders(browser):
 
 @pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS.keys())
 def test_architecture_page_and_unified_nav(browser, width):
-    """Architecture page reflects the live system with interactive topology/security tabs, sanitized public posture, unified header nav, and zero overflow."""
+    """Architecture page renders same-layout GCP & Azure SVGs, interactive flow controls, mobile roadmap, sanitized security posture, and zero overflow."""
     page, errors = open_page(browser, width)
     page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
-    page.wait_for_selector(".pillars-grid .pillar-card", timeout=10_000)
+    page.wait_for_selector("#gcp .b", timeout=10_000)
+    page.wait_for_selector("#az .b", timeout=10_000)
     assert page.locator(".pillars-grid .pillar-card").count() == 4
+    assert page.locator("#gcp .b").count() >= 14
+    assert page.locator("#az .b").count() >= 14
     raw_html = page.content().lower()
     for sensitive in ("healthcare-atlas-prod", "healthcare-atlas-staging", ".a.run.app", "gs://", "iam.gserviceaccount.com"):
         assert sensitive not in raw_html, f"Sensitive operational identifier leaked in public architecture.html: {sensitive}"
@@ -161,17 +164,19 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "uca" in body
     assert "coderabbit" in body
     assert "5,647" in body
-    # Interactive topology flow filter & node inspector
-    page.click('.flow-btn[data-flow="chatbot"]')
-    page.click('.comp-node[data-id="chatservice"]')
-    assert "ask the atlas" in page.inner_text("#insp-title").lower()
-    assert "sqlite fts5" in page.inner_text("#insp-desc").lower()
-    # Switch tabs cleanly across security funnel & platform comparison
-    page.click('.view-tab[data-tab="security"]')
-    assert "separated service identities" in page.inner_text("#tab-security").lower()
-    page.click('.view-tab[data-tab="comparison"]')
-    assert "live stack" in page.inner_text("#tab-comparison").lower()
-    page.click('.view-tab[data-tab="topology"]')
+    assert "iphone app" in body and "android app" in body
+    assert "separated service identities" in body
+    # Interactive flow filters, fit toggle, and motion toggle
+    page.click('button[data-f="chat"]')
+    assert page.get_attribute('button[data-f="chat"]', "aria-pressed") == "true"
+    assert page.get_attribute("#m", "data-f") == "chat"
+    page.click('button[data-f="mobile"]')
+    assert page.get_attribute("#m", "data-f") == "mobile"
+    page.click("#fit")
+    assert page.get_attribute("#fit", "aria-pressed") == "true"
+    page.click("#move")
+    assert page.get_attribute("#move", "aria-pressed") == "false"
+    page.click('button[data-f="all"]')
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

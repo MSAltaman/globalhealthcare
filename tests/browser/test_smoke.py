@@ -148,7 +148,7 @@ def test_standalone_plan_document_renders(browser):
 
 @pytest.mark.parametrize("width", WIDTHS.values(), ids=WIDTHS.keys())
 def test_architecture_page_and_unified_nav(browser, width):
-    """Architecture page renders same-layout GCP & Azure SVGs, interactive flow controls, mobile roadmap, sanitized security posture, and zero overflow."""
+    """Architecture Studio renders live telemetry, GCP & Azure SVGs, clickable inspector, walkthrough, security & cost simulators, sanitized security posture, and zero overflow."""
     page, errors = open_page(browser, width)
     page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
     page.wait_for_selector("#gcp .b", timeout=10_000)
@@ -164,9 +164,10 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "uca" in body
     assert "coderabbit" in body
     assert "5,647" in body
+    assert "1,790" in body
     assert "iphone app" in body and "android app" in body
     assert "separated service identities" in body
-    # Interactive flow filters, fit toggle, and motion toggle
+    # Interactive flow filters, fit toggle, motion toggle, dark studio, and walkthrough
     page.click('button[data-f="chat"]')
     assert page.get_attribute('button[data-f="chat"]', "aria-pressed") == "true"
     assert page.get_attribute("#m", "data-f") == "chat"
@@ -176,7 +177,22 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert page.get_attribute("#fit", "aria-pressed") == "true"
     page.click("#move")
     assert page.get_attribute("#move", "aria-pressed") == "false"
+    page.click("#theme-toggle")
+    assert page.evaluate("document.documentElement.getAttribute('data-studio')") == "dark"
+    page.click("#theme-toggle")
+    page.click("#walk")
+    assert page.get_attribute("#walk", "aria-pressed") == "true"
+    page.click("#walk-next")
+    page.click("#walk-stop")
+    assert page.get_attribute("#walk", "aria-pressed") == "false"
     page.click('button[data-f="all"]')
+    # Clickable component inspector + interactive security & cost simulators
+    page.click('#gcp .b[data-id="chat"]')
+    assert "ask the atlas" in page.inner_text("#insp-title").lower()
+    page.click('button[data-sim="inject"]')
+    assert "blocked at layer 1" in page.inner_text("#sim-verdict").lower()
+    page.click('#scale-devices button[data-v="10k"]')
+    assert "10,000 push devices" in page.inner_text("#scale-note").lower()
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()

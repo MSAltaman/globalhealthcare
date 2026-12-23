@@ -165,7 +165,7 @@ def test_architecture_page_and_unified_nav(browser, width):
     page.click('.flow-btn[data-flow="chatbot"]')
     page.click('.comp-node[data-id="chatservice"]')
     assert "ask the atlas" in page.inner_text("#insp-title").lower()
-    assert "atlas_chat.db" in page.inner_text("#insp-desc").lower()
+    assert "sqlite fts5" in page.inner_text("#insp-desc").lower()
     # Switch tabs cleanly across security funnel & platform comparison
     page.click('.view-tab[data-tab="security"]')
     assert "separated service identities" in page.inner_text("#tab-security").lower()

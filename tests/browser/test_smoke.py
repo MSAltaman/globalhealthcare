@@ -139,8 +139,9 @@ def test_standalone_plan_document_renders(browser):
     assert page.locator("#plan-aca-impact").count() == 1
     assert page.locator("#plan-tradeoffs").count() == 1
     assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open && document.getElementById('plan-tradeoffs').open && document.getElementById('plan-aca-impact').open; })()") is True
+    assert "uca" in page.inner_text("section.hero").lower() and "uca" in page.inner_text("main").lower()
     nav_texts = page.locator("#plan-nav a").all_inner_texts()
-    assert "Architecture" in nav_texts and "Shareable US Plan" in nav_texts
+    assert "Architecture" in nav_texts and "UCA Plan" in nav_texts
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors
 
@@ -154,7 +155,7 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert page.locator(".pillars-grid .pillar-card").count() == 4
     body = page.inner_text("main").lower()
     assert "ask the atlas" in body
-    assert "shareable us plan" in body
+    assert "uca" in body
     assert "coderabbit" in body
     assert "5,647" in body
     page.select_option("#scenario-select", "chatbot")
@@ -164,6 +165,6 @@ def test_architecture_page_and_unified_nav(browser, width):
     if width <= 980:
         page.click(".menu-toggle")
     nav_texts = page.locator("#arch-nav a").all_inner_texts()
-    assert "Architecture" in nav_texts and "Shareable US Plan" in nav_texts and "How we know" in nav_texts
+    assert "Architecture" in nav_texts and "UCA Plan" in nav_texts and "How we know" in nav_texts
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors

@@ -578,7 +578,7 @@
       <a href="index.html#blueprint">The ideal system</a>
       <a href="index.html#ranking">US today</a>
       <a href="index.html#research">US options</a>
-      <a href="plan.html">Shareable US Plan</a>
+      <a href="plan.html">UCA Plan</a>
       <a href="index.html#financing">Evidence</a>
       <a href="index.html#countries">Countries</a>
       <a href="index.html#about">How we know</a>
@@ -622,8 +622,8 @@
           </article>
           <article class="pillar-card">
             <span class="kicker">3 · Policy &amp; Public Deliverables</span>
-            <h2>Atlas Web App &amp; Shareable US Plan</h2>
-            <p>Compiled data powers interactive benchmarks alongside the printable <a href="plan.html">Shareable US Plan (<code>plan.html</code>)</a>: $5.3T financing ledger, 120%–140% Medicare hospital floor, 3-Way Comparison (<code>Atlas</code>, <code>S. 1506</code>, <code>Cuban 10Plan</code>), and ACA Impact Statement.</p>
+            <h2>Atlas Web App &amp; UCA Plan</h2>
+            <p>Compiled data serves as the evidence base for interactive benchmarks alongside the printable <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: $5.3T financing ledger, 120%–140% Medicare floor, 3-Way Comparison (<code>UCA</code>, <code>S. 1506</code>, <code>Cuban 10Plan</code>), and ACA Impact Statement.</p>
             <div class="stat">Firebase CDN edge · 7-day PR previews · manual prod approval</div>
           </article>
           <article class="pillar-card">
@@ -882,7 +882,7 @@
             <select id="scenario-select">
               <option value="routine">Weekly autonomous research run (Vertex Gemini · Sun 02:03 CT)</option>
               <option value="chatbot">Ask the Atlas chatbot debate &amp; Europe PMC counterargument check</option>
-              <option value="planDelivery">Verified corpus → BigQuery, #plan &amp; Shareable /plan PDF</option>
+              <option value="planDelivery">Verified corpus → BigQuery, #plan &amp; Shareable UCA (/plan) PDF</option>
               <option value="blocked403">403-blocked PDF &amp; manual GCS drop</option>
               <option value="weeklyStats">Monday $0 official stats refresh (World Bank / WHO / OECD / Eurostat)</option>
               <option value="nothingDue">Nothing new or due (quiet exit)</option>
@@ -914,7 +914,7 @@
         <div class="accordions">
           <details class="spec" open>
             <summary>
-              <span>Data corpus, verification pipeline &amp; Shareable US Plan delivery</span>
+              <span>Data corpus, verification pipeline &amp; UCA Plan delivery</span>
               <span class="hint">Click to expand stack</span>
             </summary>
             <div class="spec-grid">
@@ -939,8 +939,8 @@
                 <p><code>load_bigquery.py</code> rebuilds <code>atlas_ci</code> (PR previews), <code>atlas_staging</code>, and <code>atlas</code> tables on GCP free tier. <code>build_site_data.py</code> compiles verified country/topic/report/indicator bundles for static edge delivery.</p>
               </div>
               <div class="spec-card">
-                <h3>Atlas UI &amp; Shareable /plan</h3>
-                <p>Serves interactive maps, 11-country OECD wage benchmarks, Drug Prices, and the <a href="plan.html">Shareable US Plan (<code>plan.html</code>)</a>: Print/PDF expansion, $5.3T financing ledger, 3-Way Plan Comparison, 4-stakeholder tradeoffs, and ACA Subsidy Impact Statement.</p>
+                <h3>Atlas UI &amp; UCA Whitepaper (/plan)</h3>
+                <p>Serves interactive maps, 11-country OECD wage benchmarks, Drug Prices, and the <a href="plan.html">UCA — Universal Care for All whitepaper (<code>plan.html</code>)</a>: Print/PDF expansion, $5.3T financing ledger, 3-Way Plan Comparison, 4-stakeholder tradeoffs, and ACA Subsidy Impact Statement.</p>
               </div>
             </div>
           </details>
@@ -1019,7 +1019,7 @@
       </div>
       <div>
         <strong>Explore the Platform</strong>
-        <a href="index.html">Atlas Home</a> · <a href="plan.html">Shareable US Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a>
+        <a href="index.html">Atlas Home</a> · <a href="plan.html">UCA Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a>
       </div>
     </div>
   </footer>
@@ -1115,7 +1115,7 @@
       staging:  { kicker: "STAGE 4 · DATA, STAGING & CONTAINER CI", title: "BigQuery Warehouse, Firebase Preview & Staging Cloud Run", body: "site.yml loads BigQuery atlas_ci/atlas_staging and deploys Firebase PR previews + staging. chat.yml compiles atlas_chat.db inside chatbot/Dockerfile and auto-deploys staging atlas-chat.", meta: ".github/workflows/site.yml · chat.yml · scripts/load_bigquery.py" },
       alerts:   { kicker: "STAGE 4B · CODERABBIT, DIGEST & LEDGER", title: "CodeRabbit PR Review & Security + Veer Check & GCS Ledgers", body: "CodeRabbit reviews every PR diff inline with built-in security & IaC scanners (Gitleaks, Trufflehog, Trivy, Checkov, tflint, Semgrep/Opengrep, OSV-Scanner, Ruff, Hadolint, actionlint, zizmor) and connects to Antigravity via MCP. GCS ledgers cap research ($15/mo) & chat ($10+$4/mo), while Ask the Atlas emits deduplicated good_point_flagged alerts (≤5/day).", meta: "CodeRabbit PR App + coderabbit_coderabbit MCP · GCS ledger/" },
       review:   { kicker: "STAGE 5 · HUMAN GATE", title: "Browser / Phone Approval & Brief Steering", body: "You inspect Firebase staging, Shareable /plan PDF updates, and Veer Check digests from any browser. Neither research runs nor chatbot flags can alter production without your PR merge + 'production' environment approval.", meta: "GitHub PR merge + 'production' environment approval · Mac stays off", isGate: true },
-      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "healthcare.johnbojanski.com + /plan + atlas-chat Cloud Run", body: "Approved merges rebuild BigQuery atlas, deploy the static Atlas SPA and standalone Shareable US Plan (/plan + PDF) on Firebase CDN, and update the scale-to-zero Cloud Run advocacy chatbot.", meta: "Firebase Hosting CDN + Cloud Run atlas-chat (us-central1)" }
+      prod:     { kicker: "STAGE 6 · PRODUCTION", title: "healthcare.johnbojanski.com + UCA /plan + atlas-chat Cloud Run", body: "Approved merges rebuild BigQuery atlas, deploy the static Atlas SPA and standalone UCA (Universal Care for All) whitepaper (/plan + PDF) on Firebase CDN, and update the scale-to-zero Cloud Run advocacy chatbot.", meta: "Firebase Hosting CDN + Cloud Run atlas-chat (us-central1)" }
     };
 
     const MECH_INFO = {
@@ -1228,7 +1228,7 @@
         narEl.className = "narration";
         narKicker.textContent = "READY TO EXPLORE";
         narTitle.textContent = "Follow the live evidence, plan, and chatbot flows.";
-        narBody.textContent = "Choose a workflow below—or click any pedestal above—to trace how primary reports, official statistics, the Shareable US Plan (/plan), and the Ask the Atlas Cloud Run chatbot stay grounded, cost-capped, and human-approved.";
+        narBody.textContent = "Choose a workflow below—or click any pedestal above—to trace how primary reports, official statistics, UCA (/plan), and the Ask the Atlas Cloud Run chatbot stay grounded, cost-capped, and human-approved.";
         narMeta.textContent = "Click any pedestal above or choose a scenario below.";
         highlightScene(null);
         renderActionButtons(null);

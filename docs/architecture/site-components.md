@@ -1,6 +1,6 @@
 # Frontend & Visual Documentation Architecture (`site/`)
 
-**Goal:** Deliver a cohesive user experience across the interactive Atlas ([site/index.html](../../site/index.html)), the standalone Shareable US Plan whitepaper ([site/plan.html](../../site/plan.html)), and the live Architecture walkthrough ([site/architecture.html](../../site/architecture.html)), aligned with the visual system of `johnbojanski.com`.
+**Goal:** Deliver a cohesive user experience across the interactive Atlas ([site/index.html](../../site/index.html)), the standalone UCA — Universal Care for All whitepaper ([site/plan.html](../../site/plan.html)), and the live Architecture walkthrough ([site/architecture.html](../../site/architecture.html)), aligned with the visual system of `johnbojanski.com`.
 
 ---
 
@@ -8,7 +8,7 @@
 
 All three top-level entrypoints (`index.html`, `plan.html`, `architecture.html`) share the same dark-navy JB `.site-header` (`#071426`), `JB` monogram identity, responsive mobile menu drawer (`<= 980px`), `favicon.svg` monogram icon, and consistent navigation links:
 
-- **The ideal system** (`#blueprint`) · **US today** (`#ranking`) · **US options** (`#research` / `#plan` sub-tabs) · **Shareable US Plan** (`plan.html`) · **Evidence** (`#financing`..`#outcomes`) · **Countries** (`#countries`) · **How we know** (`#about`) · **Architecture** (`architecture.html`) · **Ask the Atlas** (chat drawer trigger when configured) · **`johnbojanski.com ↗`**.
+- **The ideal system** (`#blueprint`) · **US today** (`#ranking`) · **US options** (`#research` / `#plan` sub-tabs) · **UCA Plan** (`plan.html`) · **Evidence** (`#financing`..`#outcomes`) · **Countries** (`#countries`) · **How we know** (`#about`) · **Architecture** (`architecture.html`) · **Ask the Atlas** (chat drawer trigger when configured) · **`johnbojanski.com ↗`**.
 
 | Token / Role | Hex / Value | Usage |
 | :--- | :--- | :--- |
@@ -23,10 +23,10 @@ All three top-level entrypoints (`index.html`, `plan.html`, `architecture.html`)
 ## 2. Live Entrypoints (`site/`)
 
 ### A. Interactive Atlas (`site/index.html`)
-- **Hash-routed SPA:** 13-part Ideal System blueprint, Country Ranking (with sort & weight sensitivity), Track B Research (`Ten questions, in order`), Concrete US Plan summary, 9 Comparative Evidence tabs, Interactive World & Cost-Growth Maps (`Leaflet` + `assets/world.js`), 55 country modal profiles, Drug Price comparator, and Sources/Method audit.
+- **Hash-routed SPA:** 13-part Ideal System blueprint, Country Ranking (with sort & weight sensitivity), Track B Research (`Ten questions, in order`), UCA (`#plan`) summary, 9 Comparative Evidence tabs, Interactive World & Cost-Growth Maps (`Leaflet` + `assets/world.js`), 55 country modal profiles, Drug Price comparator, and Sources/Method audit.
 - **Ask the Atlas Chat Drawer (`#chat-drawer`):** Solves stateless SHA-256 PoW challenges against Cloud Run `atlas-chat`, formats **bold** / bulleted Grok-style conversational responses via XSS-escaped markdown rendering (`formatChatHtml`), shows clickable verified Atlas doc chips and separate external Europe PMC links, and highlights flagged visitor counterarguments.
 
-### B. Shareable US Plan Whitepaper (`site/plan.html` → `/plan`)
+### B. UCA — Universal Care for All Whitepaper (`site/plan.html` → `/plan`)
 - Standalone policy report compiling verified US/peer data: 55-country myth audit, collapsible **ACA Subsidy Expiration Impact Statement**, 11-country OECD wage & OOP table, `$5.3T` fiscal ledger, 6 pillars (`120%–140%` Medicare hospital floor, job-portable pool, PBM/vertical separation), **3-Way Comparison** (`Atlas` vs. `Bernie Sanders S. 1506` vs. `Mark Cuban 10Plan / Cost Plus Wellness` + `H.R. 11321`), 4-stakeholder pros/cons, 6-year rollout, and auto-expanding **Print / Save Full PDF** support.
 
 ### C. Architecture Walkthrough (`site/architecture.html`)

@@ -164,6 +164,9 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "ask the atlas" in body
     assert "uca" in body
     assert "coderabbit" in body
+    assert "terraform" in body
+    assert "9 gcp modules" in body
+    assert "infrastructure as code" in body
     assert "5,647" in body
     assert "1,790" in body
     assert "iphone app" in body and "android app" in body

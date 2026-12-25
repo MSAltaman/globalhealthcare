@@ -434,9 +434,9 @@
         <p>Scale-to-zero Cloud Run container serving compiled SQLite FTS5 behind strict Origin, PoW, firewall, and hard spend caps.</p>
       </article>
       <article class="pillar-card">
-        <div class="kicker"><span>CI/CD &amp; Roadmap</span><span class="pill-live">WIF + Gate</span></div>
-        <h3>CodeRabbit + Planned iOS/Android</h3>
-        <p>Keyless OIDC deploy with 11 CodeRabbit scanners today; native iOS, Android, Firebase Auth, and Push Alerts staged next.</p>
+        <div class="kicker"><span>Terraform, CI/CD &amp; Roadmap</span><span class="pill-live">9 Modules + Gate</span></div>
+        <h3>9 Terraform Modules + CodeRabbit</h3>
+        <p>Declarative GCP infrastructure via 9 Terraform modules, keyless OIDC deploys, and 11 CodeRabbit scanners today; mobile apps next.</p>
       </article>
     </div>
   </div>
@@ -684,9 +684,10 @@
                 </ul>
               </div>
               <div class="spec-card">
-                <h3>CI/CD &amp; CodeRabbit Security Checks</h3>
+                <h3>Terraform IaC, CI/CD &amp; CodeRabbit Security Checks</h3>
                 <ul>
-                  <li><code>site.yml</code>, <code>chat.yml</code>, <code>agent.yml</code>, <code>terraform.yml</code>: unit checks, <code>DRY_RUN</code> build, Playwright Chromium tests, staging deploy, human-gated prod.</li>
+                  <li><strong>Terraform (9 GCP modules):</strong> <code>identity</code>, <code>services</code>, <code>atlas</code>, <code>agent</code>, <code>chatbot</code>, <code>bigquery</code>, <code>hosting</code>, <code>dns</code>, and <code>monitoring</code> under <code>infra/terraform/modules/</code> declare every Cloud Run, BigQuery, IAM/WIF, Storage, Scheduler, DNS, and Firebase resource.</li>
+                  <li><code>site.yml</code>, <code>chat.yml</code>, <code>agent.yml</code>, <code>terraform.yml</code>: unit checks, <code>DRY_RUN</code> build, Playwright Chromium tests, Terraform plan/apply, staging deploy, and human-gated prod.</li>
                   <li><strong>CodeRabbit:</strong> Inline PR review plus <code>Gitleaks</code>, <code>Trufflehog</code>, <code>Trivy</code>, <code>Checkov</code>, <code>tflint</code>, <code>Semgrep</code>, <code>OSV-Scanner</code>, <code>Ruff</code>, <code>Hadolint</code>, <code>actionlint</code>, <code>zizmor</code>.</li>
                 </ul>
               </div>
@@ -741,7 +742,7 @@
         'sources-med': { badge: 'Sources · Peer-Reviewed', title: 'Medical, Economic & Policy Evidence', desc: 'Fetches peer-reviewed literature and national policy reports across PubMed, Europe PMC, KFF, CBO, and European Observatory HiT profiles.', files: 'scripts/sourcetext.py · data/sources/', bound: 'Enforces 10-year freshness rules and Tier 1-3 institutional source tiers.' },
         'cron': { badge: 'GitHub Actions · $0 AI', title: 'Weekly Official Stats Workflow', desc: 'Deterministic Python runner refreshes 1,790 official indicators weekly and opens a PR only when actual numbers update.', files: '.github/workflows/indicators.yml · scripts/fetch_indicators.py', bound: 'Zero Vertex token spend; runs under read-only repo check gates before merge.' },
         'repo': { badge: 'Single Source of Truth', title: 'GitHub Master Repository', desc: 'Version-controlled store for all 55 country JSONs, 5,647 cold-verified claims, UCA whitepaper, chatbot, agent, and Terraform code.', files: 'data/ · docs/research/ · site/ · infra/terraform/', bound: 'Direct pushes to main blocked; every PR requires passing tests and review.' },
-        'ci': { badge: 'PR Gate & Security', title: 'CodeRabbit + GitHub Actions CI + Keyless WIF', desc: 'Runs Python unit tests, SHA-256 verification, Chromium Playwright smoke checks, and CodeRabbit with 11 static, secret, workflow, and container scanners.', files: '.github/workflows/{site,chat,agent,terraform}.yml', bound: 'Short-lived OIDC tokens only; zero long-lived cloud keys in GitHub Secrets.' },
+        'ci': { badge: 'Terraform IaC · CI/CD · WIF', title: 'CodeRabbit + GitHub Actions CI + Terraform (9 GCP Modules)', desc: 'Runs Python unit tests, SHA-256 verification, Chromium Playwright smoke checks, Checkov/tflint + CodeRabbit (11 scanners), and Terraform plan/apply via keyless WIF.', files: 'infra/terraform/modules/ · .github/workflows/{site,chat,agent,terraform}.yml', bound: 'Short-lived OIDC tokens only; zero long-lived cloud keys in GitHub Secrets.' },
         'mobile-ci': { badge: 'Planned Mobile Pipeline', title: 'Mobile Build Workflow (Planned Phase)', desc: 'Planned GitHub Actions workflow to compile signed native iOS (TestFlight / App Store) and Android (Play Console) binaries sharing the same API contract.', files: 'Planned mobile workspace / Fastlane CI', bound: 'Deferred cleanly until mobile app development begins ($0 cost today).' },
         'worker': { badge: 'Cloud Run Job · Stage 1', title: 'Autonomous Research Worker', desc: 'Pre-flight checks monthly spend headroom, handles Playwright retrieval for non-CAPTCHA PDFs, and builds ~1.5 KB SQLite FTS5 source hits.', files: 'agent/run.py · agent/Dockerfile · scripts/sourcetext.py', bound: 'Isolated worker identity; opens PRs only, cannot merge to main or promote prod.' },
         'ai': { badge: 'Vertex AI · Stage 2 & 3', title: 'Three-Tier Vertex AI Pipeline & Cold Wall', desc: 'Flash-Lite triages docs, async Flash drafts paraphrased claims with SHA-256 offsets, and isolated Pro auditors verify passages without drafting notes.', files: 'agent/gemini_runner.py · scripts/verify_claims.py · scripts/anchor.py', bound: 'Twice-failed claims delete automatically; zero 12+ word source copying allowed.' },
@@ -751,7 +752,7 @@
         'push': { badge: 'Planned Push Alerts', title: 'Firebase Cloud Messaging (Planned)', desc: 'Future push delivery notifying opted-in users when weekly stats crons or major legislation updates land on Atlas.', files: 'Planned FCM topic dispatch', bound: 'Unlimited free mobile/web push delivery; deferred cleanly until app launch.' },
         'chat': { badge: 'Cloud Run · Public AI', title: 'Ask the Atlas AI Container', desc: 'Scale-to-zero Cloud Run API serving read-only compiled SQLite FTS5 behind Origin verification, cryptographic PoW, injection blocks, and Flash-Lite triage.', files: 'chatbot/server.py · chatbot/guardrails.py · chatbot/build_index.py', bound: 'Separated least-privilege runtime identity: zero Git, BigQuery, or research permissions.' },
         'cdn': { badge: 'Firebase Hosting CDN', title: 'Edge CDN & Unified Proxy', desc: 'Serves pre-built static HTML bundles, Leaflet country maps, UCA (/plan), and public AI traffic cleanly under one origin domain.', files: 'firebase.json · site/index.html · site/plan.html · site/architecture.html', bound: 'Strict security headers, zero dynamic DB exposure, human approval before prod.' },
-        'ops': { badge: 'Cloud Governance', title: 'Identity, Secrets, Scanners & Spend Stops', desc: 'Cross-cutting platform controls spanning keyless WIF auth, Secret Manager, Artifact Registry scanning, CodeRabbit checks, and hard monthly ledgers.', files: 'infra/terraform/modules/', bound: 'Budget alarms pair with hard runtime ledger enforcement so overruns cannot occur.' },
+        'ops': { badge: 'Cloud Governance & IaC', title: '9 Terraform Modules, Identity, Secrets & Spend Stops', desc: 'Declarative Terraform modules (identity, services, atlas, agent, chatbot, bigquery, hosting, dns, monitoring) paired with keyless WIF auth, Secret Manager, CodeRabbit checks, and hard monthly ledgers.', files: 'infra/terraform/modules/{identity,services,atlas,agent,chatbot,bigquery,hosting,dns,monitoring}/', bound: 'Budget alarms pair with hard runtime ledger enforcement so overruns cannot occur.' },
         'ios': { badge: 'Planned Client', title: 'Native iPhone App (Planned)', desc: 'Future Swift/cross-platform mobile app consuming cached JSON bundles, offline UCA whitepaper, and Ask the Atlas Q&A.', files: 'Planned iOS client', bound: 'Shares read-only API boundary; never touches Cloud Run admin or repo state.' },
         'android': { badge: 'Planned Client', title: 'Native Android App (Planned)', desc: 'Future Google Play mobile client synced with Firebase Auth bookmarks and FCM legislation/data alerts.', files: 'Planned Android client', bound: 'Identical read-only API and Origin/App Check boundary.' },
         'web': { badge: 'Live Public Web', title: 'Atlas Web Explorer & Chat Drawer', desc: 'Interactive 55-country dashboard, OECD wages & drug prices comparison, Track B reports, and conversational Ask the Atlas drawer.', files: 'site/index.html', bound: 'Static files + XSS-escaped Markdown chat output; zero direct database credentials.' },
@@ -811,7 +812,7 @@
 
           box('cron', X[0], 118, 'cron', 'Weekly stats workflow', ['fetch_indicators', '.py ($0 runner)'], 'Opens PR on diff only', true) +
           box('repo', X[1], 118, 'stats cron read chat ship', 'Source of truth', ['GitHub repository'], '5,647 claims · UCA · code', true) +
-          box('ci', X[2], 118, 'ship', 'PR & deploy gates', ['CodeRabbit + CI', '& Keyless WIF'], '11 scanners + Chromium', true) +
+          box('ci', X[2], 118, 'ship', 'PR & deploy gates', ['GitHub Actions,', 'CI & Terraform'], 'CodeRabbit · WIF · 9 modules', true) +
           box('mobile-ci', X[3], 118, 'ship mobile', 'Mobile build pipeline', ['iOS & Android', 'app workflow'], 'Signed store releases', false, true) +
 
           box('worker', X[0], 332, 'stats', 'Autonomous researcher', c.job, c.jobd, g) +
@@ -866,7 +867,7 @@
         ai: ['Vertex AI Gemini'], raw: ['Cloud Storage'], db: ['BigQuery'], dbd: 'CI, staging & prod datasets',
         auth: ['Firebase', 'Authentication'], push: ['Firebase Cloud', 'Messaging'], api: ['Cloud Run service'],
         host: ['Firebase Hosting'], hostd: 'Global CDN + edge rewrites',
-        ops: [['Deploy identity', 'Workload Identity Fed.'], ['Secrets', 'Secret Manager'], ['PR scanning', 'CodeRabbit + 11 tools'], ['Containers', 'Artifact Registry'], ['Spend ceiling', 'Hard Ledger Caps']]
+        ops: [['Deploy identity', 'Workload Identity Fed.'], ['IaC foundation', '9 Terraform Modules'], ['Secrets', 'Secret Manager'], ['PR scanning', 'CodeRabbit + 11 tools'], ['Spend ceiling', 'Hard Ledger Caps']]
       };
 
       $('gcp').innerHTML = draw(G);
@@ -897,9 +898,9 @@
           [14, 'New WHO/OECD releases or verified UCA changes trigger policy alert events.'],
           [15, 'Firebase Cloud Messaging delivers unlimited free iOS, Android, and web alerts.']
         ]],
-        ['ship', 'CodeRabbit & deploy', [
-          ['A', 'Every PR triggers CodeRabbit diff analysis plus 11 security/IaC scanners and Playwright tests.'],
-          ['B', 'Keyless OIDC deploys infrastructure, Cloud Run APIs, BigQuery views, staging, and gated prod.'],
+        ['ship', 'CodeRabbit, Terraform & deploy', [
+          ['A', 'Every PR triggers CodeRabbit diff analysis plus 11 security/IaC scanners (Checkov, tflint) and Playwright tests.'],
+          ['B', 'Terraform (via keyless OIDC) provisions 9 GCP modules and CI deploys Cloud Run, BigQuery, staging, and gated prod.'],
           ['C', 'Planned mobile commits build iOS and Android binaries cleanly in CI.'],
           ['D', 'Signed mobile releases ship to App Store and Google Play review queues.']
         ]]
@@ -1058,6 +1059,7 @@
         ['Origin CDN & channels', 'Firebase Hosting + Cloud DNS', 'Live', 'Selected to serve static bundles, printable UCA (/plan) whitepapers, 7-day PR previews, and AI traffic from one HTTPS origin.'],
         ['Source cache & caps', 'Cloud Storage', 'Live', 'Selected for 90-day normalized text reuse across runs and atomic monthly JSON spend ledgers enforcing hard budget stops.'],
         ['PR review & security', 'CodeRabbit + 11 Static/IaC Scanners', 'Live', 'Selected to catch secrets, IaC drifts, container CVEs, and workflow hazards automatically on every PR (Gitleaks, Trufflehog, Trivy, Checkov, tflint, Semgrep, OSV, Ruff, Hadolint, actionlint, zizmor).'],
+        ['Infrastructure as Code', 'Terraform (9 GCP Modules)', 'Live', 'Selected to declare Cloud Run, BigQuery, IAM/WIF, Cloud Storage, Scheduler, DNS, and Firebase resources cleanly from Git with Checkov & tflint checks.'],
         ['Deploy authentication', 'Workload Identity Federation (OIDC)', 'Live', 'Selected to eliminate static long-lived cloud keys: CI mints short-lived OIDC tokens scoped to staging vs. human-gated prod.'],
         ['Mobile accounts', 'Firebase Authentication', 'Planned', 'Selected for turnkey sign-in and 50k MAU free tier when personal UCA watchlists and mobile bookmarks ship.'],
         ['Mobile & web alerts', 'Firebase Cloud Messaging', 'Planned', 'Selected for unlimited cross-platform iOS, Android, and browser alerts triggered directly by stats and UCA updates.']

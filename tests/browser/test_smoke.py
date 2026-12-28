@@ -232,6 +232,7 @@ def test_navigation_crosslinks_and_back_history(browser):
 
     page.click("#site-nav a[href='#plan']")
     page.wait_for_selector("#view a[href='#research-trackb-04-drug-prices']", timeout=10_000)
+    page.wait_for_selector("#site-nav a[href='#plan'][aria-current='page']", timeout=10_000)
     assert "drug prices" in page.inner_text("#view").lower()
     active_navs = page.locator("#site-nav a[aria-current='page']").all_inner_texts()
     assert active_navs == ["UCA Plan"], f"Expected single active nav on #plan, got {active_navs}"

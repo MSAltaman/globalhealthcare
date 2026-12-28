@@ -2672,8 +2672,9 @@ async function start() {
       if (PAGES[id]) job = PAGES[id](index, h);
       else if (index.some(r => r.iso3 === h)) { id = "COUNTRY"; job = renderCountry(h, index); }
       else { id = "HOME"; job = renderHome(index); }
+      decorate(id);
       window.scrollTo(0, 0);
-      Promise.resolve(job).then(() => decorate(id)).catch(err => {
+      Promise.resolve(job).catch(err => {
         view.innerHTML = `<p class="empty">Could not load this page: ${esc(err.message)}</p>`;
       });
     };

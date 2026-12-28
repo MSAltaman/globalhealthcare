@@ -7,48 +7,50 @@
   <meta name="description" content="Definitive system architecture document for Global Healthcare Atlas, UCA (Universal Care for All), CodeRabbit security gates, and Ask the Atlas AI on Google Cloud and Firebase — detailing our selected components, isolation boundaries, and mobile roadmap." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script src="assets/theme.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf8f3;
       --bg-alt: #f3efe6;
       --card: #ffffff;
-      --ink: #161f2c;
-      --soft: #4e5b6d;
-      --zone: #f1ede4;
+      --ink: #1b2838;
+      --soft: #546070;
+      --zone: #f2eee4;
       --box: #ffffff;
-      --line: #dbd4c7;
+      --line: #e1dbd0;
       --navy: #071426;
-      --cob: #1240e0;
-      --stats: #1240e0;
-      --cron: #b84300;
-      --chat: #00756b;
-      --read: #0e6f3f;
-      --mobile: #a3127d;
-      --ship: #4f5970;
-      --code-bg: #efeae0;
-      --code-ink: #1d3557;
+      --cob: #1d5bb8;
+      --stats: #1d5bb8;
+      --cron: #b45134;
+      --chat: #0f6e64;
+      --read: #256b49;
+      --mobile: #6f4e96;
+      --ship: #546070;
+      --code-bg: #f2eee4;
+      --code-ink: #1b2838;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
+      --display: "Newsreader", Georgia, serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
+    :root[data-theme="dark"],
     :root[data-studio="dark"] {
       --bg: #0d121a;
       --bg-alt: #131a26;
-      --card: #161f2e;
+      --card: #151c28;
       --ink: #ece8df;
-      --soft: #a4b0c2;
-      --zone: #151e2d;
+      --soft: #a1aebe;
+      --zone: #161f2e;
       --box: #1c273b;
-      --line: #2d3b54;
-      --cob: #5e86ff;
-      --stats: #7ea0ff;
-      --cron: #ff9c5e;
+      --line: #273347;
+      --cob: #68a0ff;
+      --stats: #68a0ff;
+      --cron: #e48264;
       --chat: #42d4c3;
       --read: #4ade80;
-      --mobile: #ff7bd1;
+      --mobile: #b39ddb;
       --ship: #9ea8c4;
-      --code-bg: #1e293d;
+      --code-bg: #1c2638;
       --code-ink: #c6d7f5;
     }
     * { box-sizing: border-box; min-width: 0; }
@@ -72,13 +74,13 @@
 
     /* Unified JB dark-navy site header */
     .site-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 25px;
-      background: var(--navy); padding: 18px max(4vw, 22px); color: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--navy); padding: 14px max(2.5vw, 18px); color: #fff;
       border-bottom: 1px solid #25354b; position: relative;
     }
     .identity {
-      display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff;
-      font-size: 13px; font-weight: 700; letter-spacing: .09em;
+      display: flex; gap: 12px; align-items: center; text-decoration: none; color: #fff;
+      font-size: 13px; font-weight: 700; letter-spacing: .09em; white-space: nowrap;
     }
     .identity:hover { text-decoration: none; }
     .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
@@ -87,14 +89,17 @@
       width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none;
     }
     .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
-    .site-nav { display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
+    .site-nav { display: flex; gap: 8px 11px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 12.5px; padding: 4px 0; white-space: nowrap; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
     .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
-    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 5px 10px; font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .site-nav .nav-theme:hover { border-color: #7eb3ff; color: #fff; }
     .site-nav .nav-theme[aria-pressed="true"] { background: #1e3d6b; border-color: #7eb3ff; color: #fff; }
-    .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
+    .site-nav .nav-chat { background: #1e6ef0; border: 1px solid #6ba6ff; padding: 6px 11px; color: #fff; border-radius: 999px; font: 700 12.5px var(--sans); display: inline-flex; align-items: center; gap: .4rem; }
+    .site-nav .nav-chat[hidden] { display: none; }
+    .site-nav .nav-chat:hover { background: #2f80ff; color: #fff; text-decoration: none; }
+    .site-nav .nav-contact { background: #2d70ce; padding: 7px 11px; color: #fff; border-radius: 6px; }
     .menu-toggle {
       display: none; color: #fff; border: 1px solid #53657b; background: transparent;
       padding: 10px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; min-height: 40px;
@@ -113,22 +118,24 @@
     .scroll { overflow-x: auto; max-width: 100%; }
     section { padding: 38px 0; }
 
-    /* Hero + build-synced telemetry strip */
+    /* Hero + build-synced telemetry strip (matched to Atlas & UCA navy palette) */
     .arch-hero {
-      background: linear-gradient(135deg, #071936 0%, #1240e0 100%);
-      color: #fff; padding: 28px 0 24px; border-bottom: 1px solid #163d94;
+      background: radial-gradient(ellipse at 88% 0, #193e66, transparent 70%), var(--navy);
+      color: #fff; padding: 30px 0 26px; border-bottom: 1px solid #25354b;
     }
+    .arch-back { display: inline-block; font-size: 13px; color: #bdd5f3; margin-bottom: 10px; }
+    .arch-back:hover { color: #fff; }
     .hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; }
     .arch-hero .eyebrow {
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #bed5ff; margin-bottom: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #8cbdf9; margin-bottom: 8px;
     }
     .arch-hero h1 { font-size: clamp(28px, 3.8vw, 42px); color: #fff; letter-spacing: -0.02em; }
-    .arch-hero p { margin-top: 10px; font-size: 16px; color: #e5eeff; max-width: 74ch; line-height: 1.55; }
-    .arch-hero code { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .arch-hero p { margin-top: 10px; font-size: 16px; color: #c7dbf2; max-width: 74ch; line-height: 1.55; }
+    .arch-hero code { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .sync-badge {
-      background: rgba(7, 20, 38, 0.55); border: 1px solid rgba(190, 213, 255, 0.35);
-      border-radius: 8px; padding: 10px 14px; font-size: 12.5px; color: #dce9ff; line-height: 1.45;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 8px; padding: 10px 14px; font-size: 12.5px; color: #b7cde7; line-height: 1.45;
     }
     .sync-badge strong { display: block; color: #fff; font-family: var(--display); font-size: 13.5px; }
 
@@ -147,7 +154,8 @@
       background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10px;
       font-weight: 700; letter-spacing: 0.05em; white-space: nowrap;
     }
-    :root[data-studio="dark"] .pill-live { background: #14532d; color: #bbf7d0; }
+    :root[data-theme="dark"] .pill-live,
+    :root[data-studio="dark"] .pill-live { background: #133b27; color: #86efac; }
     .pillar-card h3 { font-size: 15px; margin-bottom: 4px; }
     .pillar-card p { font-size: 13px; color: var(--soft); line-height: 1.45; }
     @media (max-width: 980px) { .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -208,10 +216,12 @@
     .d { font-size: 12.5px; fill: var(--soft) !important; }
     .on { fill: var(--cob); }
     .ont { fill: #fff !important; font-size: 11.5px; font-weight: 600; }
-    .pl { fill: #fdf2f8; stroke: #d88bbd; stroke-width: 1; }
-    .plt { fill: #9d174d !important; font-size: 11px; font-weight: 600; }
-    :root[data-studio="dark"] .pl { fill: #4a1235; stroke: #db70b8; }
-    :root[data-studio="dark"] .plt { fill: #fbcfe8 !important; }
+    .pl { fill: #f3effa; stroke: #b8a3dc; stroke-width: 1; }
+    .plt { fill: #553c7b !important; font-size: 11px; font-weight: 600; }
+    :root[data-theme="dark"] .pl,
+    :root[data-studio="dark"] .pl { fill: #2f2345; stroke: #a78bfa; }
+    :root[data-theme="dark"] .plt,
+    :root[data-studio="dark"] .plt { fill: #e9d5ff !important; }
 
     .e path { fill: none; stroke: var(--c); stroke-width: 3; transition: stroke-width .15s; }
     .e .hd { fill: var(--c); stroke: none; }
@@ -392,11 +402,12 @@
       <a href="index.html#blueprint">The ideal system</a>
       <a href="index.html#ranking">US today</a>
       <a href="index.html#research">US options</a>
-      <a href="plan.html">UCA Plan</a>
+      <a href="index.html#plan">UCA Plan</a>
       <a href="index.html#financing">Evidence</a>
       <a href="index.html#countries">Countries</a>
       <a href="index.html#about">How we know</a>
       <a href="architecture.html" aria-current="page">Architecture</a>
+      <a class="nav-chat" id="arch-chat-link" href="index.html?chat=1" hidden>Ask the Atlas</a>
       <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
       <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
     </nav>
@@ -405,13 +416,14 @@
   <section class="arch-hero" aria-label="Architecture studio overview">
     <div class="w hero-top">
       <div>
+        <a class="arch-back" id="arch-back-link" href="index.html">← Back to Global Healthcare Atlas</a>
         <div class="eyebrow">SYSTEM ARCHITECTURE SPECIFICATION · GOOGLE CLOUD &amp; FIREBASE · CODE TO EDGE</div>
         <h1>Global Healthcare Atlas &amp; UCA architecture</h1>
         <p>Definitive architectural record of how autonomous evidence verification, <code>UCA — Universal Care for All</code> (<code>/plan</code>), CodeRabbit PR security checks, and <code>Ask the Atlas</code> AI run end-to-end on Google Cloud and Firebase — and why each service was selected for integrity, blast-radius isolation, and predictable cost.</p>
       </div>
       <div class="sync-badge" id="sync-badge">
         <strong>Synced Build Telemetry</strong>
-        <span id="sync-text">55 countries · 5,647 verified claims · 1,790 indicators · 13 reports</span>
+        <span id="sync-text">55 countries · 5,665 verified claims · 1,790 indicators · 13 reports</span>
       </div>
     </div>
   </section>
@@ -420,7 +432,7 @@
     <div class="w pillars-grid">
       <article class="pillar-card">
         <div class="kicker"><span>Evidence Corpus</span><span class="pill-live">Build-Synced</span></div>
-        <h3><span id="stat-countries">55</span> Countries · <span id="stat-claims">5,647</span> Claims</h3>
+        <h3><span id="stat-countries">55</span> Countries · <span id="stat-claims">5,665</span> Claims</h3>
         <p><span id="stat-topics">15</span> topic tables, <span id="stat-reports">13</span> Track B reports, and <span id="stat-inds">1,790</span> official indicators anchored by SHA-256 character hashes.</p>
       </article>
       <article class="pillar-card">
@@ -639,7 +651,7 @@
               </div>
               <div class="spec-card">
                 <h3>Cold Wall Verification</h3>
-                <p><code>scripts/verify_claims.py</code> sends only statement + SHA-256 passage to <code>Gemini Pro</code>; blocks <code>12+</code> word copying; validates all <code>5,647</code> claims and <code>13</code> reports via <code>scripts/validate.py</code>.</p>
+                <p><code>scripts/verify_claims.py</code> sends only statement + SHA-256 passage to <code>Gemini Pro</code>; blocks <code>12+</code> word copying; validates all <code>5,665</code> claims and <code>13</code> reports via <code>scripts/validate.py</code>.</p>
               </div>
               <div class="spec-card">
                 <h3>Telemetry &amp; UCA (/plan)</h3>
@@ -656,7 +668,7 @@
             <div class="spec-grid">
               <div class="spec-card">
                 <h3>Compiled Read-Only Index</h3>
-                <p><code>chatbot/build_index.py</code> compiles verified datasets inside the container into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,647</code> claims, <code>115</code> report sections, and <code>1,790</code> indicators.</p>
+                <p><code>chatbot/build_index.py</code> compiles verified datasets inside the container into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,665</code> claims, <code>115</code> report sections, and <code>1,790</code> indicators.</p>
               </div>
               <div class="spec-card">
                 <h3>Firewall &amp; Conversational Gate</h3>
@@ -718,7 +730,7 @@
       </div>
       <div>
         <strong>Explore the Platform</strong>
-        <a href="index.html">Atlas Home</a> · <a href="plan.html">UCA Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a>
+        <a href="index.html">Atlas Home</a> · <a href="plan.html">UCA Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
@@ -741,7 +753,7 @@
         'sources-api': { badge: 'Sources · $0 APIs', title: 'Official Multilateral Statistics APIs', desc: 'Pulls clean longitudinal series directly from World Bank, WHO GHO, OECD SDMX, and Eurostat public endpoints with zero LLM tokens spent.', files: 'scripts/fetch_indicators.py · config/sources.json', bound: 'Read-only public API pulls; changes open a diff-only GitHub PR.' },
         'sources-med': { badge: 'Sources · Peer-Reviewed', title: 'Medical, Economic & Policy Evidence', desc: 'Fetches peer-reviewed literature and national policy reports across PubMed, Europe PMC, KFF, CBO, and European Observatory HiT profiles.', files: 'scripts/sourcetext.py · data/sources/', bound: 'Enforces 10-year freshness rules and Tier 1-3 institutional source tiers.' },
         'cron': { badge: 'GitHub Actions · $0 AI', title: 'Weekly Official Stats Workflow', desc: 'Deterministic Python runner refreshes 1,790 official indicators weekly and opens a PR only when actual numbers update.', files: '.github/workflows/indicators.yml · scripts/fetch_indicators.py', bound: 'Zero Vertex token spend; runs under read-only repo check gates before merge.' },
-        'repo': { badge: 'Single Source of Truth', title: 'GitHub Master Repository', desc: 'Version-controlled store for all 55 country JSONs, 5,647 cold-verified claims, UCA whitepaper, chatbot, agent, and Terraform code.', files: 'data/ · docs/research/ · site/ · infra/terraform/', bound: 'Direct pushes to main blocked; every PR requires passing tests and review.' },
+        'repo': { badge: 'Single Source of Truth', title: 'GitHub Master Repository', desc: 'Version-controlled store for all 55 country JSONs, 5,665 cold-verified claims, UCA whitepaper, chatbot, agent, and Terraform code.', files: 'data/ · docs/research/ · site/ · infra/terraform/', bound: 'Direct pushes to main blocked; every PR requires passing tests and review.' },
         'ci': { badge: 'Terraform IaC · CI/CD · WIF', title: 'CodeRabbit + GitHub Actions CI + Terraform (9 GCP Modules)', desc: 'Runs Python unit tests, SHA-256 verification, Chromium Playwright smoke checks, Checkov/tflint + CodeRabbit (11 scanners), and Terraform plan/apply via keyless WIF.', files: 'infra/terraform/modules/ · .github/workflows/{site,chat,agent,terraform}.yml', bound: 'Short-lived OIDC tokens only; zero long-lived cloud keys in GitHub Secrets.' },
         'mobile-ci': { badge: 'Planned Mobile Pipeline', title: 'Mobile Build Workflow (Planned Phase)', desc: 'Planned GitHub Actions workflow to compile signed native iOS (TestFlight / App Store) and Android (Play Console) binaries sharing the same API contract.', files: 'Planned mobile workspace / Fastlane CI', bound: 'Deferred cleanly until mobile app development begins ($0 cost today).' },
         'worker': { badge: 'Cloud Run Job · Stage 1', title: 'Autonomous Research Worker', desc: 'Pre-flight checks monthly spend headroom, handles Playwright retrieval for non-CAPTCHA PDFs, and builds ~1.5 KB SQLite FTS5 source hits.', files: 'agent/run.py · agent/Dockerfile · scripts/sourcetext.py', bound: 'Isolated worker identity; opens PRs only, cannot merge to main or promote prod.' },
@@ -811,7 +823,7 @@
           box('sources-med', 36, 332, 'stats', 'Medical & policy', ['PubMed, PMC,', 'KFF, CBO, HiT'], '10-yr evidence window', false, false, 168) +
 
           box('cron', X[0], 118, 'cron', 'Weekly stats workflow', ['fetch_indicators', '.py ($0 runner)'], 'Opens PR on diff only', true) +
-          box('repo', X[1], 118, 'stats cron read chat ship', 'Source of truth', ['GitHub repository'], '5,647 claims · UCA · code', true) +
+          box('repo', X[1], 118, 'stats cron read chat ship', 'Source of truth', ['GitHub repository'], '5,665 claims · UCA · code', true) +
           box('ci', X[2], 118, 'ship', 'PR & deploy gates', ['GitHub Actions,', 'CI & Terraform'], 'CodeRabbit · WIF · 9 modules', true) +
           box('mobile-ci', X[3], 118, 'ship mobile', 'Mobile build pipeline', ['iOS & Android', 'app workflow'], 'Signed store releases', false, true) +
 
@@ -998,7 +1010,7 @@
             ['4 · 12-Word & CI Check', 'idle', 'Removed on repeat verify fail'],
             ['5 · Release Repo', 'pass', 'Blocked before entering Git/UI']
           ],
-          verdict: 'Dropped before merge: unverified >10-yr sources cannot enter the 5,647-claim corpus.'
+          verdict: 'Dropped before merge: unverified >10-yr sources cannot enter the 5,665-claim corpus.'
         }
       };
       function renderSim(key) {
@@ -1067,11 +1079,32 @@
         `<tr>${row.map((cell, i) => `<td data-l="${cols[i]}">${esc(cell)}</td>`).join('')}</tr>`
       ).join('');
 
-      // Mobile nav + Flow studio toggles
+      // Mobile nav + Contextual back link + Flow studio toggles
+      try {
+        const back = document.getElementById('arch-back-link');
+        const last = JSON.parse(sessionStorage.getItem('atlas_last_spa') || 'null');
+        if (back && last && typeof last.hash === 'string') {
+          back.href = last.hash ? `index.html#${last.hash}` : 'index.html';
+          back.textContent = `← Back to ${last.label || 'Global Healthcare Atlas'}`;
+        }
+      } catch (_) {}
       document.querySelector('.menu-toggle')?.addEventListener('click', function () {
         const open = $('arch-nav').classList.toggle('open');
         this.setAttribute('aria-expanded', String(open));
       });
+      (async () => {
+        const chatLink = document.getElementById('arch-chat-link');
+        if (!chatLink) return;
+        let cfg = { enabled: false, endpoint: '' };
+        if (location.protocol !== 'file:') {
+          try {
+            const r = await fetch('data/chat-config.json', { cache: 'no-store' });
+            if (r.ok) cfg = await r.json();
+          } catch (_) {}
+        }
+        const devOverride = location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? localStorage.getItem('atlas_chat_url') : '';
+        if ((devOverride || (cfg.enabled ? cfg.endpoint : '') || '').trim()) chatLink.hidden = false;
+      })();
 
       $('nav').addEventListener('click', e => {
         const b = e.target.closest('button');

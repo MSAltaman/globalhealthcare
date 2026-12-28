@@ -321,6 +321,12 @@ a.ro-step:hover .ro-main { border-color: #2f80ed; }
 .ro-toc a { display: block; padding: 5px 10px; text-decoration: none; color: var(--muted); margin-left: -2px; border-left: 2px solid transparent; line-height: 1.35; }
 .ro-toc a:hover { color: var(--ink); }
 .ro-toc a.on { color: #183d65; border-left-color: #2f80ed; font-weight: 600; }
+.ro-data-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; background: var(--chip); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: .9rem 1.1rem; margin-bottom: 1.5rem; }
+.ro-data-banner strong { display: block; color: var(--ink); font-size: .98rem; }
+.ro-data-banner span { display: block; color: var(--muted); font-size: .86rem; margin-top: .15rem; }
+.ro-data-banner-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ro-data-banner .button { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); padding: 9px 14px; }
+.ro-data-banner .button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 .ro-content { min-width: 0; max-width: 48rem; }
 .ro-figs-top { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; margin-bottom: 1.5rem; }
 .ro-report .research-body h2 { scroll-margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
@@ -384,17 +390,17 @@ a.ro-step:hover .ro-main { border-color: #2f80ed; }
 /* johnbojanski.com shell: header, page hero, home, footer */
 .skip { position: absolute; top: -100px; }
 .skip:focus { top: 10px; left: 15px; background: #fff; padding: 10px; z-index: 50; }
-.site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: var(--navy); padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
-.identity { display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--navy); padding: 14px max(2.5vw, 18px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+.identity { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; white-space: nowrap; }
 .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
 .monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
 .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
-.site-nav { display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
+.site-nav { display: flex; gap: 8px 11px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.site-nav a { color: #d1e0f3; text-decoration: none; font-size: 12.5px; padding: 4px 0; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; }
 .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
-.site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
-.site-nav .nav-chat { background: #1e6ef0; border: 1px solid #6ba6ff; padding: 9px 14px; color: #fff; border-radius: 999px; font: 700 13px var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+.site-nav .nav-contact { background: #2d70ce; padding: 7px 11px; color: #fff; border-radius: 6px; }
+.site-nav .nav-chat { background: #1e6ef0; border: 1px solid #6ba6ff; padding: 6px 11px; color: #fff; border-radius: 999px; font: 700 12.5px var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
 .site-nav .nav-chat:hover { background: #2f80ff; }
 .site-nav .nav-chat[hidden] { display: none; }
 .chat-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem; background: linear-gradient(135deg, #0b223d 0%, #153c69 100%); color: #fff; border: 1px solid #2b5485; border-radius: 12px; padding: 1rem 1.2rem; box-shadow: 0 8px 20px rgba(7, 20, 38, .10); }
@@ -843,7 +849,6 @@ async function renderRanking(index) {
     wrap.innerHTML = tableHTML();
     wrap.querySelector(`button.sort[data-key="${CSS.escape(key)}"]`)?.focus();
   });
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "RANKING" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 const TIERS = { 1: "Official statistics", 2: "Peer-reviewed research", 3: "Government and independent research", 4: "News and explainers" };
@@ -922,7 +927,6 @@ async function renderAbout(index) {
       g.querySelector(".n").textContent = q ? `${shown} of ${total}` : `${total} ${total === 1 ? "source" : "sources"}`;
     });
   });
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "ABOUT" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 const TOPICS = {
@@ -1058,7 +1062,6 @@ async function renderTopic(key, index) {
       <h2>${esc(spec.title)}</h2>
       <div class="model">${esc(spec.intro)}</div>
     </div>${sections}${findings}</article>`;
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 // A report's chart: horizontal bars from config/research_plan.json, each bar a verified claim or a
@@ -1223,8 +1226,15 @@ async function renderPlan(index) {
   }).join("");
 
   const planReport = reports.find(r => r.slug === "us-concrete-plan");
+  const prev = getPrevRoute("plan");
+  const backHtml = prev && prev.hash !== "research"
+    ? `<p class="caption" style="margin:0 0 8px"><a href="#${esc(prev.hash)}">← Back to ${esc(prev.label)}</a> · <a href="#research">All US options</a></p>`
+    : prev && prev.hash === "research"
+      ? `<p class="caption" style="margin:0 0 8px"><a href="#research">← Back to ${esc(prev.label)}</a></p>`
+      : `<p class="caption" style="margin:0 0 8px"><a href="#research">← All US options</a></p>`;
   view.innerHTML = `<article style="display:grid;gap:2.25rem">
     <div class="country-head">
+      ${backHtml}
       <span class="label">US Policy Plan · Evidence Source: Global Healthcare Atlas</span>
       <h2>UCA — Universal Care for All</h2>
       <div class="model">Pre-paid, job-independent universal coverage built on all-payer hospital viability (120%–140% of Medicare), vertical insurer/PBM separation, all-payer drug negotiation, upfront clinician capacity, and direct intersections with Mark Cuban's 10Plan and Cost Plus model—backed by the Global Healthcare Atlas.</div>
@@ -1235,7 +1245,7 @@ async function renderPlan(index) {
         <div><b>4 equity</b><span>citizens · clinicians · firms · govt</span></div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:16px">
-        <a class="button primary" href="plan.html">Open Shareable UCA Whitepaper (/plan) →</a>
+        <a class="button primary" href="plan.html">Open Printable Whitepaper (/plan) →</a>
         <button class="button" type="button" onclick="window.open('plan.html','_blank','noopener')">Print / Save PDF</button>
       </div>
     </div>
@@ -1265,23 +1275,94 @@ async function renderPlan(index) {
   if (body) attachReportEnhancements(body);
 }
 
+const REPORT_EVIDENCE_LINKS = {
+  "trackb-04-drug-prices": {
+    title: "Interactive Drug Price Comparison (8 Countries)",
+    desc: "Compare official US, Canadian, Japanese, French, Australian, UK, Swiss, and Dutch specialty drug list prices monthly, per year, and by US multiple.",
+    links: [{ href: "#drugs", label: "Open Drug Price Comparator →", primary: true }, { href: "#plan", label: "See UCA Plan →" }],
+  },
+  "trackb-01-zero-cost-sharing-feasibility": {
+    title: "Companion Atlas Data",
+    desc: "Explore live OECD/WHO access indicators, skipped care rates, and the 55-country UHC ranking.",
+    links: [{ href: "#access", label: "Explore Access Evidence →", primary: true }, { href: "#ranking", label: "US Ranking →" }],
+  },
+  "trackb-01b-standardization": {
+    title: "Companion Atlas Blueprint & UCA",
+    desc: "See all 13 parts of the ideal health system and how UCA standardizes core rules.",
+    links: [{ href: "#blueprint", label: "13-Part Ideal System →", primary: true }, { href: "#plan", label: "UCA Plan →" }],
+  },
+  "trackb-02-market-structure": {
+    title: "Related Spending Flows",
+    desc: "Inspect how health dollars flow across hospitals, clinics, retail pharmacies, and insurers.",
+    links: [{ href: "#spending", label: "Where the Money Goes →", primary: true }, { href: "#research-trackb-05-money-flows", label: "Track B 05: Money Flows →" }],
+  },
+  "trackb-03-price-level": {
+    title: "Related Spending & Financing Data",
+    desc: "Compare provider-level spending and payment channels across OECD systems.",
+    links: [{ href: "#spending", label: "Where the Money Goes →", primary: true }, { href: "#financing", label: "Who Pays →" }],
+  },
+  "trackb-05-money-flows": {
+    title: "Related Revenue & Spending Charts",
+    desc: "Drill into taxes, payroll shares, private premiums, and US excess spending by sector.",
+    links: [{ href: "#spending", label: "Where the Money Goes →", primary: true }, { href: "#financing", label: "Who Pays →" }],
+  },
+  "trackb-06-financing": {
+    title: "Companion Financing & Cost Growth Data",
+    desc: "Inspect OECD SHA revenue splits and post-UHC spending growth country by country.",
+    links: [{ href: "#financing", label: "Who Pays →", primary: true }, { href: "#growth", label: "Cost Growth Map →" }],
+  },
+  "trackb-07-workforce": {
+    title: "Companion Workforce Comparisons",
+    desc: "Compare doctor/nurse staffing ratios, remuneration, and foreign-trained share across countries.",
+    links: [{ href: "#workforce", label: "Doctors & Nurses Evidence →", primary: true }],
+  },
+  "trackb-08-benefit-scope": {
+    title: "Companion Prevention & Outcomes Data",
+    desc: "Compare preventable mortality, dental/LTC gaps, and health outcomes scores.",
+    links: [{ href: "#prevention", label: "Public Health & Diet →", primary: true }, { href: "#outcomes", label: "Outcomes Breakdown →" }],
+  },
+  "trackb-09-transition-path": {
+    title: "Companion Cost-Growth History & UCA Rollout",
+    desc: "Inspect historical post-UHC cost trajectories and UCA's six-year implementation path.",
+    links: [{ href: "#growth", label: "Cost Growth Map →", primary: true }, { href: "#plan", label: "UCA Plan →" }],
+  },
+  "trackb-10-health-economic-return": {
+    title: "Companion Equity Data & UCA",
+    desc: "See income-quintile unmet need and UCA's four-stakeholder economic compact.",
+    links: [{ href: "#equity", label: "Equity Evidence →", primary: true }, { href: "#plan", label: "UCA Plan →" }],
+  },
+  "aca-subsidy-impact-statement": {
+    title: "Underlying US Verified Data & Plan",
+    desc: "Read the verified US baseline profile and how UCA removes coverage-loss and subsidy-cliff exposure.",
+    links: [{ href: "#usa", label: "US Baseline Profile →", primary: true }, { href: "#plan", label: "UCA Plan →" }],
+  },
+  "us-concrete-plan": {
+    title: "Full Printable Policy Whitepaper",
+    desc: "Open the standalone printable UCA — Universal Care for All whitepaper (/plan).",
+    links: [{ href: "plan.html", label: "Open Printable Whitepaper (/plan) →", primary: true }],
+  },
+};
+
 // One report: a section menu that follows the reading position, the key figures first, citations
 // that show their evidence on hover, the evidence list folded away, and the next investigation.
 function renderReport(view, r, steps) {
   const step = steps.find(s => s.slug === r.slug);
   const i = steps.indexOf(step);
   const prev = i > 0 ? steps[i - 1] : null, next = i >= 0 ? steps[i + 1] : null;
+  const rel = REPORT_EVIDENCE_LINKS[r.slug];
+  const relHtml = rel ? `<div class="ro-data-banner"><div><strong>${esc(rel.title)}</strong><span>${esc(rel.desc)}</span></div><div class="ro-data-banner-actions">${rel.links.map(l => `<a class="button${l.primary ? " primary" : ""}" href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}</div></div>` : "";
   view.innerHTML = `<article class="research ro-report">
     <div class="country-head">
       <span class="label">${esc(r.label)} · ${esc(r.date)}</span>
       <h2>${esc(r.title)}</h2>
       <div class="model">${esc(r.summary)}</div>
-      <p class="caption" style="margin:0"><a href="#research">← All US options</a></p>
+      <p class="caption" style="margin:0"><a href="#research">← All US options</a>${rel ? rel.links.map(l => ` · <a href="${esc(l.href)}">${esc(l.label)}</a>`).join("") : ""}</p>
     </div>
     <div class="ro-layout">
       <nav class="ro-toc" aria-label="Sections"><span class="lbl">In this report</span><ol id="ro-toc"></ol></nav>
       <div class="ro-content">
         ${(step?.highlights || []).length ? `<div class="ro-figs ro-figs-top">${step.highlights.map(h => `<div class="ro-fig"><b>${esc(h.value)}</b><span>${esc(h.label)}</span></div>`).join("")}</div>` : ""}
+        ${relHtml}
         ${step?.chart ? roChart(step.chart, false) : ""}
         <div class="research-body" id="ro-body">${r.html}</div>
         <nav class="next-step" style="margin-top:2rem">
@@ -1391,7 +1472,6 @@ async function renderFinancing(index) {
         <tbody>${rows}</tbody></table></div>
       <p class="caption">Per-person values in purchasing-power-adjusted international dollars. Total, government share and per-person figures from the WHO Global Health Expenditure Database via the World Bank; "government" there includes compulsory social insurance funds but not compulsory private insurance. The last four columns are shares of the OECD revenue totals above, so their definitions differ: OECD treats US employer coverage as compulsory private insurance. Tax subsidies for private insurance, such as the US income-tax exclusion for employer premiums, are revenue a government forgoes and appear in neither source; each profile's financing section reports them.</p>
     </section></article>`;
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "FINANCING" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 // Where the money goes (#spending): OECD System of Health Accounts, by provider and by function,
@@ -1802,6 +1882,7 @@ async function renderDrugs() {
 
   view.innerHTML = `<article style="display:grid;gap:1.6rem">
     <div class="country-head">
+      <p class="caption" style="margin:0 0 6px"><a href="#research-trackb-04-drug-prices">← Read US Drug Prices investigation</a> · <a href="#research">All US options</a></p>
       <span class="label">Drug prices · official price lists · ${esc(data.edition)}</span>
       <h2>What the same specialty drug costs in each country</h2>
       <div class="model">Official public prices for ${new Set(drugs.map(d => d.ingredient)).size} high-priced specialty drugs in ${DP_COUNTRIES.length} countries, converted to US dollars for one patient on the standard adult dose. Confidential discounts exist everywhere and are not included. Germany is left out because its official prices are licensed and cannot be republished.</div>
@@ -1895,7 +1976,6 @@ async function renderDrugs() {
     });
   }
   draw();
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "DRUGS" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 // Fewer sources than this and a profile is listed, but marked as too thin to analyse properly.
@@ -1916,8 +1996,13 @@ async function renderCountry(iso3, index, target) {
   const total = SECTIONS.reduce((n, [k]) => n + (p.sections[k]?.length || 0), 0);
   const statusText = { draft: "Draft", verified: "Verified", needs_review: "Needs review" }[p.status] || p.status;
 
+  const prev = !target ? getPrevRoute(iso3.toLowerCase()) : null;
+  const countryBack = !target
+    ? `<p class="caption" style="margin:0 0 6px"><a href="#countries">← All ${index.length} countries</a>${prev && prev.hash !== "countries" ? ` · <a href="#${esc(prev.hash)}">← Back to ${esc(prev.label)}</a>` : ""}</p>`
+    : "";
   let html = `<article style="display:grid;gap:2.25rem">
     <div class="country-head">
+      ${countryBack}
       <span class="label mono">${esc(p.iso3)}${p.wave === 0 ? " · pilot" : ""}</span>
       <h2>${esc(p.name)}</h2>
       <div class="model">${esc(p.model.label)}</div>
@@ -1956,7 +2041,6 @@ async function renderCountry(iso3, index, target) {
     e.preventDefault();
     document.getElementById("sec-" + a.dataset.jump)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === iso3 ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 // How health outcomes are scored (#outcomes, #outcomes-<iso3>).
@@ -2156,7 +2240,6 @@ async function renderOutcomes(index, preselect) {
     const tr = e.target.closest("tbody tr");
     if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(tr.dataset.iso, true); }
   });
-  document.querySelectorAll("#country-nav a").forEach(a => a.dataset.iso3 === "OUTCOMES" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 
 // The order of the site. Move an entry to reorder the menu, the homepage's "read in order"
@@ -2230,7 +2313,7 @@ async function renderHome(index) {
         <p class="eyebrow">Global Healthcare Atlas · every statement sourced and checked</p>
         <h1>The ideal health system, and how far the US is from it.</h1>
         <p class="intro">No country does everything best. The atlas compares how ${index.length - 1} universal systems and the United States pay for care, keep clinics solvent, and protect everyday families—from World Bank, WHO, OECD, and cold-verified research.</p>
-        <div class="actions"><a class="button primary" href="plan.html">Read UCA Plan →</a><a class="button secondary" href="#${first.hash}">${esc(first.label)}</a><a class="button secondary" href="#ranking">Where the US stands</a></div>
+        <div class="actions"><a class="button primary" href="#plan">Read UCA Plan →</a><a class="button secondary" href="#${first.hash}">${esc(first.label)}</a><a class="button secondary" href="#ranking">Where the US stands</a></div>
       </div>
       <div class="hero-photo-frame">
         <img src="assets/photos/active-family.jpg" alt="Healthy multi-generational family walking together outdoors">
@@ -2250,7 +2333,7 @@ async function renderHome(index) {
         <span>John Bojanski · Empirical Policy &amp; Cloud Reference</span>
       </div>
       <div class="warm-photos">
-        <a class="warm-photo-card" href="plan.html">
+        <a class="warm-photo-card" href="#plan">
           <img src="assets/photos/active-trail.jpg" alt="Active adults jogging along sunlit coastal trail">
           <div class="warm-photo-body">
             <small>For Families &amp; Workers</small>
@@ -2493,13 +2576,43 @@ const PAGES = {
   ABOUT: index => renderAbout(index),
 };
 
+const SPA_HIST = [];
+function routeLabelFor(id, h, index) {
+  if (!h) return "Home";
+  if (id === "COUNTRY") return index.find(r => r.iso3 === h)?.name || h;
+  if (h.startsWith("RESEARCH-") && h.length > 9) {
+    const slug = h.slice(9).toLowerCase();
+    return slug.replace(/^trackb-\d+[a-z]?-/, "").replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  }
+  return STORY.find(s => s.id === id)?.label || h.toLowerCase();
+}
+function getPrevRoute(currHashLower) {
+  for (let k = SPA_HIST.length - 2; k >= 0; k--) {
+    if (SPA_HIST[k].hash !== currHashLower) return SPA_HIST[k];
+  }
+  try {
+    const raw = JSON.parse(sessionStorage.getItem("atlas_prev_spa") || "null");
+    if (raw && raw.hash && raw.hash !== currHashLower) return raw;
+  } catch (_) {}
+  return null;
+}
+
 function decorate(id) {
   const pos = STORY.findIndex(s => s.id === id);
   const entry = STORY[pos];
-  const current = id === "COUNTRY" ? "COUNTRIES" : entry?.group || id;
-  document.querySelectorAll("#site-nav a[data-nav]").forEach(a => a.dataset.nav === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const current = id === "COUNTRY" ? "COUNTRIES" : id === "PLAN" ? "PLAN" : entry?.group || id;
+  document.querySelectorAll("#site-nav a[data-nav]").forEach(a => {
+    const hit = a.dataset.nav === current;
+    hit ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
   const subnav = document.getElementById("subnav");
-  subnav.innerHTML = entry?.group ? `<span class="lbl">${esc(entry.group)}</span>` + STORY.filter(s => s.group === entry.group).map(s => `<a href="#${s.hash}"${s.id === id ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`).join("") : "";
+  if (entry?.group) {
+    const pills = STORY.filter(s => s.group === entry.group).map(s => `<a href="#${s.hash}"${s.id === id ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`);
+    if (entry.group === "US options") pills.push(`<a href="plan.html">Full Printable Whitepaper (/plan)</a>`);
+    subnav.innerHTML = `<span class="lbl">${esc(entry.group)}</span>` + pills.join("");
+  } else {
+    subnav.innerHTML = "";
+  }
   const link = (s, cls, word) => `<a class="${cls}" href="#${s.hash}"><span>${word}</span><strong>${cls === "next" ? esc(s.label) + " →" : "← " + esc(s.label)}</strong></a>`;
   const home = { hash: "", label: "Home" };
   let html = "";
@@ -2528,7 +2641,7 @@ async function start() {
     seen.add(key);
     navLinks.push(`<a href="#${s.hash}" data-nav="${esc(key)}">${esc(s.group || s.menu || s.label)}</a>`);
     if (key === "US options") {
-      navLinks.push(`<a href="plan.html" data-nav="PLAN-DOC">UCA Plan</a>`);
+      navLinks.push(`<a href="#plan" data-nav="PLAN">UCA Plan</a>`);
     }
   }
   navLinks.push(`<a href="architecture.html" data-nav="ARCH">Architecture</a>`);
@@ -2542,10 +2655,19 @@ async function start() {
     const index = await getJSON("data/index.json");
     const route = () => {
       const h = location.hash.replace("#", "").toUpperCase();
+      const rawHash = h.toLowerCase();
       let id = h === "" ? "HOME" : h.startsWith("RESEARCH-") ? "RESEARCH" : h.startsWith("OUTCOMES-") ? "OUTCOMES" : h;
       hero.replaceChildren();
       document.getElementById("subnav").innerHTML = "";
       document.getElementById("next-step").innerHTML = "";
+      const currItem = { hash: rawHash, label: routeLabelFor(id, h, index) };
+      if (!SPA_HIST.length || SPA_HIST[SPA_HIST.length - 1].hash !== currItem.hash) {
+        if (SPA_HIST.length) {
+          try { sessionStorage.setItem("atlas_prev_spa", JSON.stringify(SPA_HIST[SPA_HIST.length - 1])); } catch (_) {}
+        }
+        SPA_HIST.push(currItem);
+      }
+      try { sessionStorage.setItem("atlas_last_spa", JSON.stringify(currItem)); } catch (_) {}
       let job;
       if (PAGES[id]) job = PAGES[id](index, h);
       else if (index.some(r => r.iso3 === h)) { id = "COUNTRY"; job = renderCountry(h, index); }
@@ -2628,6 +2750,7 @@ async function initChat() {
   openBtn.addEventListener("click", () => toggle(true));
   if (navBtn) navBtn.addEventListener("click", () => toggle(true));
   if (bannerBtn) bannerBtn.addEventListener("click", () => toggle(true));
+  if (new URLSearchParams(location.search).get("chat") === "1") toggle(true);
   closeBtn.addEventListener("click", () => toggle(false));
   clearBtn.addEventListener("click", () => { history.length = 0; renderIntro(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) toggle(false); });

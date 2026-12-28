@@ -43,20 +43,28 @@
     body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 25px; background: var(--navy); padding: 18px max(4vw, 22px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
-    .identity { display: flex; gap: 13px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--navy); padding: 14px max(2.5vw, 18px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+    .identity { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; white-space: nowrap; }
     .identity:hover { text-decoration: none; }
     .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
     .monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
     .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
-    .site-nav { display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 13px; padding: 4px 0; white-space: nowrap; }
+    .site-nav { display: flex; gap: 8px 11px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 12.5px; padding: 4px 0; white-space: nowrap; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
     .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
-    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 5px 10px; font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .site-nav .nav-theme:hover { border-color: #7eb3ff; color: #fff; }
     .site-nav .nav-theme[aria-pressed="true"] { background: #1e3d6b; border-color: #7eb3ff; color: #fff; }
-    .site-nav .nav-contact { background: #2d70ce; padding: 11px 15px; color: #fff; border-radius: 6px; }
+    .site-nav .nav-chat { background: #1e6ef0; border: 1px solid #6ba6ff; padding: 6px 11px; color: #fff; border-radius: 999px; font: 700 12.5px var(--sans); display: inline-flex; align-items: center; gap: .4rem; }
+    .site-nav .nav-chat[hidden] { display: none; }
+    .site-nav .nav-chat:hover { background: #2f80ff; color: #fff; text-decoration: none; }
+    .site-nav .nav-contact { background: #2d70ce; padding: 7px 11px; color: #fff; border-radius: 6px; }
+    .subnav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .subnav .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: 6px; font-weight: 700; }
+    .subnav a { font-size: 13px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); text-decoration: none; color: var(--ink); }
+    .subnav a[aria-current="page"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    :root[data-theme="dark"] .subnav a[aria-current="page"] { background: #1e3d6b; border-color: #7eb3ff; }
     :root[data-theme="dark"] .box p, :root[data-theme="dark"] .box li, :root[data-theme="dark"] .ev-box ol { color: #c7d6ee; }
     :root[data-theme="dark"] tr.is-us td { background: #172b4d; color: #fff; }
     :root[data-theme="dark"] th.col-atlas { background: #1c3a6e; color: #fff; }
@@ -118,6 +126,7 @@
     .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
     .caption { font-size: 12.5px; color: var(--muted); margin: 0; }
     .phase { border-left: 3px solid var(--accent); }
+    section.card-sec, details.ev-box { scroll-margin-top: 24px; }
     .toc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px; font-size: 13px; }
     .toc-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
     .toc-bar a { padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--ink); font-weight: 500; }
@@ -155,11 +164,12 @@
       <a href="index.html#blueprint">The ideal system</a>
       <a href="index.html#ranking">US today</a>
       <a href="index.html#research">US options</a>
-      <a href="plan.html" aria-current="page">UCA Plan</a>
+      <a href="index.html#plan" aria-current="page">UCA Plan</a>
       <a href="index.html#financing">Evidence</a>
       <a href="index.html#countries">Countries</a>
       <a href="index.html#about">How we know</a>
       <a href="architecture.html">Architecture</a>
+      <a class="nav-chat" id="plan-chat-link" href="index.html?chat=1#plan" hidden>Ask the Atlas</a>
       <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
       <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
     </nav>
@@ -170,6 +180,7 @@
     <h1>UCA — Universal Care for All</h1>
     <p class="lead">Nothing in healthcare is "free." <strong>UCA (Universal Care for All)</strong> replaces fragmented premiums, medical debt, and billing bureaucracy with predictable, <strong>pre-paid</strong> pooled funding that stays <strong>100% independent of employment</strong>—grounded in verified 55-country evidence from the <strong>Global Healthcare Atlas</strong>. This whitepaper lays out the exact mechanics, dollar-for-dollar financing ledger, statutory rate bands, four-stakeholder protections, a three-way comparison alongside <strong>Bernie Sanders's S. 1506</strong> and <strong>Mark Cuban's 10Plan &amp; Cost Plus Wellness</strong>, and six-year rollout.</p>
     <div class="hero-actions no-print">
+      <a class="btn" id="plan-back-link" href="index.html#plan">← Back to Atlas</a>
       <button class="btn primary" id="print-pdf-btn" type="button">Print / Save Full PDF</button>
       <button class="btn" id="copy-link" type="button">Copy Share Link</button>
       <a class="btn" href="index.html#research">Track B Research Archive →</a>
@@ -183,6 +194,12 @@
   </section>
 
   <main>
+    <nav class="subnav no-print" aria-label="US options navigation">
+      <span class="lbl">US options</span>
+      <a href="index.html#research">How the US could get there</a>
+      <a href="index.html#plan">UCA — Universal Care for All</a>
+      <a href="plan.html" aria-current="page">Full Printable Whitepaper (/plan)</a>
+    </nav>
     <nav class="toc-bar no-print" aria-label="Document sections">
       <span class="toc-lbl">In this document:</span>
       <a href="#sec-myths">1. 55-Country Myth Audit</a>
@@ -193,6 +210,7 @@
       <a href="#sec-cuban">5. 3-Way Plan Comparison</a>
       <a href="#sec-equity">6. Four-Stakeholder Deal</a>
       <a href="#plan-tradeoffs">Pros, Cons &amp; Stakeholders</a>
+      <a href="#sec-medicare-age">Medicare at 50 / 55 Assessment</a>
       <a href="#sec-rollout">7. Years 1–6 Rollout</a>
       <a href="#sec-evidence">8. Verified Evidence</a>
     </nav>
@@ -487,7 +505,8 @@
               <h3>Structural gaps &amp; 2026 ACA cliff exposure</h3>
               <ul>
                 <li><strong>2026 ACA subsidy cliff &amp; tail risk:</strong> Macro per-capita averages (~$1,472/person OOP in 2023 WHO data, excluding premiums) mask severe family tail risk. With enhanced ACA subsidies expired at end-2025, 2026 marketplace tax credits cut off completely past <strong>400% FPL ($62,600 single / $128,600 family of 4)</strong>; <em>KFF</em> projects enrollment dropping from 22.3M to 16.5–17.5M (400%–500% FPL enrollees driving 27% of dropped sign-ups) as average deductibles hit a record <strong>$3,786</strong> (+37%) and federal Marketplace out-of-pocket caps reach <strong>$21,200/family</strong> ($24,000 in 2027) on top of full-price premiums (commonly pushing unsubsidized older family exposure to $45k–$60k).</li>
-                <li><strong>Household cost strain:</strong> In Oct 2026 <em>KFF</em> polling, <strong>28%</strong> of U.S. adults delayed or skipped needed care due to cost (62% uninsured), <strong>22%</strong> struggled with medical bills, and <strong>43%</strong> failed to take prescriptions as directed due to cost.</li>
+                <li><strong>Household cost strain &amp; working uninsured:</strong> In Oct 2026 <em>KFF</em> polling, <strong>28%</strong> of U.S. adults delayed or skipped needed care due to cost (62% uninsured), <strong>22%</strong> struggled with medical bills, and <strong>43%</strong> failed to take prescriptions as directed due to cost. Meanwhile, <strong>85.1%</strong> of uninsured residents lived in households with at least one worker (71% lacking job-based eligibility/offers), <strong>1.2M</strong> remained trapped in the 10-state Medicaid gap, and <strong>3.1M</strong> adults aged 55–64 went uninsured pre-Medicare (44% skipping a doctor visit).</li>
+                <li><strong>2026 employer premiums &amp; Part D / GLP-1 shifts:</strong> Mean employer-sponsored family premiums reached <strong>$28,303</strong> in 2026 ($9,804 single; +5%, outpacing 3.7% wages and 2.7% inflation), with covered workers contributing $7,471 family / $1,672 single and facing $1,955 average single deductibles. In Medicare Part D, the IRA capped 2026 OOP drug costs at <strong>$2,100</strong>, yet MA-PD plans charging drug deductibles jumped from 23% to 82%; only 18% of 200+ worker firms covered obesity GLP-1s while CMS's temporary Bridge logged $885M across 1.1M beneficiaries in 5 months (after $27.5B gross Part D GLP-1 outlays in 2024).</li>
                 <li><strong>Price, wage &amp; vertical distortion:</strong> Commercial hospital markups (254% inpatient / 279% outpatient) and brand Rx net prices (308% of peers) push employer outlays up (+5.6% / $967.4B) and cost workers <strong>$125,340</strong> in cumulative lost wage growth (1988–2019), while ~30% admin excess (25.5% hospital admin) and vertical affiliate spreads (Optum $9.5B, CVS $13.2B, Evernorth $7.2B; 14% MA coding) compound.</li>
                 <li><strong>H.R. 11321 limits:</strong> 325 GME slots represent ~3.4% of 9,541 unmatched 2025 graduates; leaves commercial/ERISA PBM spreads, broad site-neutral cuts, and ACA subsidy expiration unresolved; offsets cost partly by extending the <strong>2% Medicare sequester</strong> four months through Jan 2034 ($12.9B–$13.6B, Sec. 226).</li>
               </ul>
@@ -576,6 +595,43 @@
       </details>
     </section>
 
+    <section class="card-sec" id="sec-medicare-age">
+      <div class="sec-head">
+        <p class="eyebrow dark">Policy Sensitivity Check · Eligibility Age 50 / 55 vs. UCA</p>
+        <h2>Assessment: Lowering Medicare eligibility to age 50 or 55</h2>
+        <p>A recurring congressional proposal lowers Medicare eligibility from 65 to 60, 55, or 50—either automatically or via a voluntary buy-in (like <code>S. 1506</code>'s Years 2–3 ramp from age 55 to 45). Below is how it works, where standalone age-lowering breaks, and how it interacts with <strong>UCA</strong>.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <span class="pill">How It Works</span>
+          <h3>Full extension vs. voluntary buy-in</h3>
+          <ul>
+            <li><strong>Current 55–64 pool:</strong> Across <strong>41.3M</strong> adults ages 55–64, 60% rely on employer coverage, 15% Medicaid, 11% individual/ACA, 5% Medicare disability, and <strong>7% (3.1M) are uninsured</strong> (<em>KFF Dec 2026</em>). Dropping to 50 adds ~20M more adults (ages 50–54).</li>
+            <li><strong>Employer off-ramp:</strong> Per-person monthly spending in employer plans averages <strong>$1,401</strong> for ages 60–64 (<strong>+37%</strong> vs. $1,026 traditional Medicare ages 65–69) and <strong>$1,166</strong> for 55–59 (<strong>+14%</strong>)—and Peterson-KFF cites a nearly <strong>$4,000/yr</strong> per-enrollee drop using Medicare rates.</li>
+            <li><strong>Targeted hardship relief:</strong> Among uninsured 55–64 adults, <strong>70%</strong> carry chronic illness, <strong>44%</strong> skipped a doctor visit all year (vs. 8% insured), <strong>40%</strong> had medical-bill hardship (vs. 19%), and <strong>26%</strong> cut household basics (vs. 13%).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="pill">Why Standalone Proposals Struggle</span>
+          <h3>High deficit, young gaps &amp; hospital squeeze</h3>
+          <ul>
+            <li><strong>Steep deficit per uninsured covered:</strong> Because 93% of 55–64 adults are already insured, taxpayers mainly replace employer/Medicaid outlays. <em>CBO Pub. 57918</em> scored lowering Medicare just to <strong>age 60</strong> at <strong>+$155B federal deficit</strong> (2026–2031; ~$150B hitting Part A) for only <strong>~400,000</strong> fewer uninsured—and age 55/50 scales higher.</li>
+            <li><strong>Misses 19–49 uninsurance:</strong> Adults aged 19–54 face nearly double the uninsurance rate (<strong>12% vs. 7%</strong>), leaving most working uninsured families (85.1%) and the 1.2M Medicaid gap untouched.</li>
+            <li><strong>Hospital margin drop:</strong> Shifting employer-plan cohorts straight to raw 100% Medicare rates lowers average provider pay where hospitals already post <strong>-12.1% Medicare margins</strong> (-1% at efficient hospitals, <em>MedPAC</em>), risking rural clinic strain without a floor.</li>
+          </ul>
+        </div>
+        <div class="box phase">
+          <span class="pill good">Verdict for UCA</span>
+          <h3>Optional accelerator—never a replacement</h3>
+          <ul>
+            <li><strong>Does not replace UCA:</strong> Standalone age 50/55 keeps multi-payer billing fragmentation for under-50 workers, leaves Medicare's overall OOP-cap gap &amp; MA coding spreads (~20% overpayment) intact, and adds zero GME seats.</li>
+            <li><strong>How it can help UCA:</strong> Lowering eligibility (55 → 50) works cleanly as an <strong>optional Years 2–4 phase-in step</strong> <em>inside</em> UCA—breaking pre-65 job-lock and taking the costliest cohort (ages 50–64) off employer plans.</li>
+            <li><strong>3 required UCA guardrails:</strong> Must pair with <strong>(1)</strong> UCA's <strong>120%–140% Medicare all-payer hospital floor</strong> + rural global budgets, <strong>(2)</strong> redirected corporate payroll offsets &amp; the $295.7B tax exclusion instead of unfunded Part A deficits, and <strong>(3)</strong> Year 1–2 GME expansion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="card-sec" id="sec-rollout">
       <div class="sec-head">
         <p class="eyebrow dark">7 · Years 1–6 Phased Legislative &amp; Operational Rollout</p>
@@ -598,7 +654,7 @@
 
   <footer>
     <div><strong>UCA — Universal Care for All</strong> by John Bojanski · Evidence source: Global Healthcare Atlas</div>
-    <div><a href="index.html">Atlas Home</a> · <a href="index.html#plan">Interactive Plan View</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a></div>
+    <div><a href="index.html">Atlas Home</a> · <a href="index.html#plan">Interactive Plan View</a> · <a href="architecture.html">Architecture</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a></div>
   </footer>
 
   <script src="data/bundle.js" onerror="void 0"></script>
@@ -625,16 +681,19 @@
     window.addEventListener("afterprint", () => {
       document.querySelectorAll("details").forEach(d => { if (d.dataset.wasOpen === "0") d.open = false; });
     });
+    document.querySelectorAll(".toc-bar a[href^='#']").forEach(a => {
+      a.addEventListener("click", () => {
+        const target = document.querySelector(a.getAttribute("href"));
+        if (!target) return;
+        const det = target.tagName === "DETAILS" ? target : target.querySelector("details");
+        if (det) det.open = true;
+      });
+    });
     document.getElementById("print-pdf-btn")?.addEventListener("click", () => {
       openAllDetailsForPrint();
       window.print();
     });
     document.getElementById("copy-link")?.addEventListener("click", async () => {
-      document.querySelector(".menu-toggle")?.addEventListener("click", function () {
-        const nav = document.getElementById("plan-nav");
-        const open = nav.classList.toggle("open");
-        this.setAttribute("aria-expanded", String(open));
-      });
       try {
         await navigator.clipboard.writeText(location.href);
         const btn = document.getElementById("copy-link");
@@ -642,7 +701,30 @@
         setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1800);
       } catch (_) {}
     });
+    (() => {
+      const back = document.getElementById("plan-back-link");
+      if (!back) return;
+      try {
+        const last = JSON.parse(sessionStorage.getItem("atlas_last_spa") || "null");
+        if (last && typeof last.hash === "string") {
+          back.href = last.hash ? `index.html#${last.hash}` : "index.html";
+          back.textContent = `← Back to ${last.label || "Atlas"}`;
+        }
+      } catch (_) {}
+    })();
     (async () => {
+      const chatLink = document.getElementById("plan-chat-link");
+      if (chatLink) {
+        let cfg = { enabled: false, endpoint: "" };
+        if (location.protocol !== "file:") {
+          try {
+            const r = await fetch("data/chat-config.json", { cache: "no-store" });
+            if (r.ok) cfg = await r.json();
+          } catch (_) {}
+        }
+        const devOverride = location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("atlas_chat_url") : "";
+        if ((devOverride || (cfg.enabled ? cfg.endpoint : "") || "").trim()) chatLink.hidden = false;
+      }
       document.querySelector(".menu-toggle")?.addEventListener("click", function () {
         const nav = document.getElementById("plan-nav");
         const open = nav.classList.toggle("open");

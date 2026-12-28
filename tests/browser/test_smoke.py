@@ -231,13 +231,13 @@ def test_navigation_crosslinks_and_back_history(browser):
     assert page.locator(".site-header").bounding_box()["height"] <= 96
 
     page.click("#site-nav a[href='#plan']")
-    page.wait_for_selector("#view a[href='#research-trackb-04-drug-prices']", timeout=10_000)
+    page.wait_for_selector("#page-hero a[href='#research-trackb-04-drug-prices']", timeout=10_000)
     page.wait_for_selector("#site-nav a[href='#plan'][aria-current='page']", timeout=10_000)
-    assert "drug prices" in page.inner_text("#view").lower()
+    assert "drug prices" in page.inner_text("#page-hero").lower()
     active_navs = page.locator("#site-nav a[aria-current='page']").all_inner_texts()
     assert active_navs == ["UCA Plan"], f"Expected single active nav on #plan, got {active_navs}"
 
-    page.click("#view a[href='plan.html']")
+    page.click("#page-hero a[href='plan.html']")
     page.wait_for_selector("nav.subnav a[href='plan.html'][aria-current='page']", timeout=10_000)
     assert page.locator(".site-header").bounding_box()["height"] <= 96
     back_href = page.get_attribute("#plan-back-link", "href")
@@ -249,5 +249,5 @@ def test_navigation_crosslinks_and_back_history(browser):
     assert page.locator(".site-header").bounding_box()["height"] <= 96
 
     page.goto(f"{SITE.as_uri()}#drugs", wait_until="domcontentloaded")
-    page.wait_for_selector("#view a[href='#research-trackb-04-drug-prices']", timeout=10_000)
+    page.wait_for_selector("#page-hero a[href='#research-trackb-04-drug-prices']", timeout=10_000)
     assert not errors, errors

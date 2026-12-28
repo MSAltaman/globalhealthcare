@@ -245,6 +245,50 @@
           "checked_on": "2026-11-11",
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         }
+      },
+      {
+        "id": "USA-overview-013",
+        "statement": "In 2024, 85.1% of people lacking health insurance lived in a family with at least one worker, 80.1% were in low-income families, and 63.7% were people of color.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-uninsured-keyfacts-2026",
+        "locator": {
+          "section": "Who is uninsured?",
+          "char_start": 4019,
+          "char_end": 4207,
+          "passage_sha256": "ff7494a9969d534cd2563e669c88105317dbe43607e417231477b2920d817261",
+          "head_sha256": "fd1bb97953c66a064374290e9c946eab24ce2efc513a069fee76de6d92f1494e",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-overview-014",
+        "statement": "Roughly 3.1 million adults aged 55 to 64 (7% of that age group) had no insurance in 2024—a lower uninsurance rate than the 12% share among adults aged 19 to 54—while 15% were covered by Medicaid and 5% already had Medicare due to disability.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-uninsured-55-64-2026",
+        "locator": {
+          "section": "How many adults ages 55-64 are uninsured?",
+          "char_start": 1995,
+          "char_end": 2572,
+          "passage_sha256": "2f062e9b074e44aac7f2ede2d5a9ba4b5daf445826f104d40343b1a635e3ca61",
+          "head_sha256": "68ff4c17f0cf7e338cc1d21bf3df0e30e6524d0e059c35ca1fb2ef563791da33",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "financing": [
@@ -863,6 +907,50 @@
           "checked_on": "2026-11-11",
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         }
+      },
+      {
+        "id": "USA-financing-033",
+        "statement": "Mean annual employer-sponsored insurance premiums in 2026 totaled $28,303 for family policies and $9,804 for single coverage; both rose 5% year over year compared with 3.7% wage growth and 2.7% inflation.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-ehbs-2026",
+        "locator": {
+          "section": "Health Insurance Premiums and Worker Contributions",
+          "char_start": 2816,
+          "char_end": 3142,
+          "passage_sha256": "fa8e6c87ba8e2ce86bb09d1389c0320abf623861167776df0384dc57817c5077",
+          "head_sha256": "be7a7ffb3f6d11dd5e7474dd1b1ad14763983a6495d011b1382c87ba7df8fccc",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-financing-034",
+        "statement": "Mean worker contribution amounts increased in 2026 relative to the prior year, reaching $7,471 for family plans (versus $6,850) and $1,672 for single coverage (versus $1,440).",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-ehbs-2026",
+        "locator": {
+          "section": "Section 6: Worker and Employer Contributions for Premiums",
+          "char_start": 185010,
+          "char_end": 185179,
+          "passage_sha256": "e8313284e0bf53cbd6e8256d38469a25f771bc7113ac0c7693399b4d467f1af2",
+          "head_sha256": "9418b40a0febec6ea68debd2fb81360b3b2cd4edd37fa78d1842b7eb53e859c2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "covered": [
@@ -1014,6 +1102,50 @@
           "checked_on": "2026-11-11",
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         }
+      },
+      {
+        "id": "USA-covered-009",
+        "statement": "In 2026, 18% of employers with 200+ workers covered GLP-1 drugs primarily for weight loss (33% at firms with 5,000+ workers); among firms of 200+ workers providing that coverage in their largest plan, 29% reported a significant effect on prescription drug spending.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "kff-ehbs-2026",
+        "locator": {
+          "section": "GLP-1 Drug Coverage for Weight Loss",
+          "char_start": 18563,
+          "char_end": 19480,
+          "passage_sha256": "b043159db3b195107e13c94b0d588df677c6e22c2275c0eac959e1b75e427323",
+          "head_sha256": "933b0e134303ab440ae31a427889feae166793a018a800c2908c5c4d9463aa91",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-covered-010",
+        "statement": "From July 1 to November 30, 2026, CMS's temporary Medicare GLP-1 Bridge delivered 3.6 million GLP-1 prescriptions for obesity to 1.1 million beneficiaries (compared with a KFF 2023 claims-based estimate of 3.8 million eligible Part D enrollees) at a $245 negotiated price and $50 copay—totaling $885 million over five months ($704 million CMS, $181 million copays).",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "kff-medicare-glp1-bridge-2026",
+        "locator": {
+          "section": "Full text",
+          "char_start": 476,
+          "char_end": 1934,
+          "passage_sha256": "c0b0d031aa2faaa67e65ac54f5d9a0d78b9c9477580f9a08c67710929aa46ebc",
+          "head_sha256": "953b1d77f9c4560e0c6d1314fb4e12b6af23458b9f7e4f73ccda8b35842759f9",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "cost_sharing": [
@@ -1152,6 +1284,72 @@
           "supports": "pass",
           "checked_on": "2026-12-20",
           "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-cost_sharing-008",
+        "statement": "Across 1,937 non-federal public and private employers surveyed in 2026, covered workers in plans carrying a general annual deductible faced a mean single deductible of $1,955.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-ehbs-2026",
+        "locator": {
+          "section": "Summary of Findings",
+          "char_start": 907,
+          "char_end": 1307,
+          "passage_sha256": "08adb64c74120d91ae1949ff0600271e4f301f78d22b6bc848ae83465f6fbe65",
+          "head_sha256": "940b4f6a9a9824a6b10456afc53f23f189ec0440157027ba2d6341d8963ebebe",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-cost_sharing-009",
+        "statement": "Most Part D enrollees in 2026 faced either the standard $615 deductible or a partial amount: the proportion of MA-PD enrollees in plans charging a drug deductible grew from 23% in 2024 to 82% in 2026, while the proportion of PDP enrollees in zero-deductible plans fell from 15% in 2025 to 4% in 2026.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-partd-2026",
+        "locator": {
+          "section": "Highlights for 2026",
+          "char_start": 2886,
+          "char_end": 3360,
+          "passage_sha256": "ad192257e435918953f5eb066de7d8c9516c558283198f92c5b39fee5f660448",
+          "head_sha256": "c158de17d642ac459bf6b4bad0844e3892206c5a3acd5e020a1608bd542692b5",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-cost_sharing-010",
+        "statement": "In 2026, Medicare beneficiaries pay at most $2,100 out of pocket for covered Part D prescriptions, while an Inflation Reduction Act provision eliminates catastrophic-phase cost sharing; during initial coverage, median coinsurance for specialty tier drugs exceeding $950 in 2026 stands at 28% for Medicare Advantage drug plan (MA-PD) enrollees versus 25% for stand-alone prescription drug plan (PDP) enrollees.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "kff-partd-2026",
+        "locator": {
+          "section": "Part D Cost Sharing and Out-of-Pocket Cap",
+          "char_start": 21867,
+          "char_end": 22802,
+          "passage_sha256": "a625da7af74c52b14f30df39eba3ea7230a0db73893fb35f4c64e75d6e6c2eac",
+          "head_sha256": "ecd97dd8d44fd52d3f36441fba22ef56ad25070046c75c71384c4f2aee3363f6",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
         }
       }
     ],
@@ -1485,6 +1683,28 @@
           "checked_on": "2026-12-20",
           "checked_by": "agent"
         }
+      },
+      {
+        "id": "USA-financial_hardship-018",
+        "statement": "In May 2026 KFF polling on adults aged 55–64, uninsured individuals were twice as likely as insured adults to report past-year trouble or inability paying medical bills (40% vs. 19%) and twice as likely to cut spending on food, clothing, or other basic household items for health care expenses (26% vs. 13%).",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-uninsured-55-64-2026",
+        "locator": {
+          "section": "Financial consequences for uninsured adults ages 55-64",
+          "char_start": 10802,
+          "char_end": 11832,
+          "passage_sha256": "4a757704c9d65a0b9ced986cb9ed83749f0f540b400a3d4843a4b3164c5ee513",
+          "head_sha256": "244fc90b7bd90887caee51193fd95f0dcd39134910fe8c5f75d237f984b13045",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-27",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "additional_care": [
@@ -1776,6 +1996,94 @@
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         },
         "data_year": 2025
+      },
+      {
+        "id": "USA-access-014",
+        "statement": "In 2024, 61.7% of uninsured adults aged 18–64 reported lacking coverage because insurance was unaffordable, while 71% of working uninsured adults had no offer of, or eligibility for, employer-sponsored coverage.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-uninsured-keyfacts-2026",
+        "locator": {
+          "section": "Why are people uninsured?",
+          "char_start": 5006,
+          "char_end": 5429,
+          "passage_sha256": "c51ee167a60c6832fd882fb16c0d7cd1adbaa6d563218aff5c09ca9f11212042",
+          "head_sha256": "0567c6fbce9b2adb5b16166912a6fcb2519b552ef8faeb7e0163e3077bbf51ce",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-access-015",
+        "statement": "Across the ten states that have still not expanded Medicaid, roughly 1.2 million uninsured residents fall into a coverage gap—holding incomes above state Medicaid ceilings yet below ACA Marketplace subsidy eligibility—and the 2025 reconciliation law repealed the ARPA financial incentive designed to encourage additional states to expand.",
+        "valence": "weakness",
+        "data_year": 2025,
+        "source_id": "kff-uninsured-gap-2026",
+        "locator": {
+          "section": "Issue Brief",
+          "char_start": 1022,
+          "char_end": 1887,
+          "passage_sha256": "eb7eb4aabeed5866c53cd30b804403dc54bdd06b73390c3a2b311a239f2c2529",
+          "head_sha256": "25f6a6cc3cf8df0b6ed3ef1958ca6661d4481b730146a95fe3a0311597e0eb55",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-access-016",
+        "statement": "KFF analysis of 2024 American Community Survey estimates found uninsurance rates for American Indian or Alaska Native (18.9%) and Hispanic (18.4%) populations exceeded 2.5 times the rate among non-Hispanic White people (6.8%), with higher rates also recorded for Native Hawaiian or Pacific Islander (12.3%) and Black (10.1%) populations and 5.7% among under-65 Asian individuals.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-uninsured-keyfacts-2026",
+        "locator": {
+          "section": "Race and Ethnicity",
+          "char_start": 16378,
+          "char_end": 17174,
+          "passage_sha256": "d588aa1e706824cf2b6ac5725a0456a9d8ffd69e2d0dcb097995f08b0fc1ef8b",
+          "head_sha256": "309d2d71a11f04f8608a3bdfbe8b296f8d9310890992212dbee71405401e9824",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-access-017",
+        "statement": "In 2025 data on adults aged 55–64, 44% of uninsured individuals did not visit a doctor over the past year (more than five times the 8% share among insured adults), 32% of uninsured adults lacked a usual place for care (versus 6% of insured adults), and 34% delayed or went without care or medication due to cost (versus 14%) even though 70% reported at least one chronic condition.",
+        "valence": "weakness",
+        "data_year": 2025,
+        "source_id": "kff-uninsured-55-64-2026",
+        "locator": {
+          "section": "What are the barriers to care and financial consequences for uninsured adults ages 55-64?",
+          "char_start": 8508,
+          "char_end": 9599,
+          "passage_sha256": "57d447ad1b10874d7ed733aadb95f100c6056595bce550a5153b2643423b1c97",
+          "head_sha256": "0378ecb0013ca2bdc5f8582669640fa1fad17a7c652280bc4b2d69644f3fd6a2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "outcomes": [
@@ -2125,6 +2433,72 @@
           "checked_by": "claude-opus-5-5 support review (passage vs. statement, independent cold pass)"
         },
         "data_year": 2024
+      },
+      {
+        "id": "USA-costs-011",
+        "statement": "Gross Medicare Part D spending on GLP-1 medications expanded five-fold from 2019 to $27.5 billion in 2024 amid recent FDA approvals for type 2 diabetes—with semaglutide products over half and Mounjaro nearly a quarter of 2024 gross spending—while assuming 50% rebates across all GLP-1s would place net 2024 spending around $14 billion.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-medicare-glp1-trends-2026",
+        "locator": {
+          "section": "Medicare Part D Gross Spending on GLP-1s",
+          "char_start": 3835,
+          "char_end": 4719,
+          "passage_sha256": "f6406bd87c873d427f33a428c4d3891cccc7c90a4e9381b2849218635e7ae0d8",
+          "head_sha256": "b170e82ebf7bfcd62e80b1e5f5afc8dc0304aad615d88d8422c715b23b8581ef",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-25",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-costs-012",
+        "statement": "Per-person monthly health spending in employer-sponsored plans averaged $1,401 for enrollees aged 60–64—37% higher than traditional Medicare beneficiaries aged 65–69 ($1,026) and 8% higher than beneficiaries aged 70–74 ($1,291)—while employer-plan enrollees aged 55–59 averaged $1,166 monthly, 14% above Medicare ages 65–69.",
+        "valence": "neutral",
+        "data_year": 2024,
+        "source_id": "pkff-medicare-age-2026",
+        "locator": {
+          "section": "People with employer coverage in their late 50s and early 60s have higher health spending",
+          "char_start": 2449,
+          "char_end": 2910,
+          "passage_sha256": "eb75e308516b3efe8241ec649fc3ef28a3a4a9d4634d5c46ce5b871f92eacfa2",
+          "head_sha256": "0af400f627260e5062446dcce84b3ce3c57d6581fe77b7554cc89b3c3c0ec9a4",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-27",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
+      },
+      {
+        "id": "USA-costs-013",
+        "statement": "Substituting Medicare provider payment rates for private-plan rates could cut annual per-enrollee spending among adults aged 55–64 by almost $4,000, based on a 2021 KFF rate-differential analysis.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "pkff-medicare-age-2026",
+        "locator": {
+          "section": "Implications for Lowering the Medicare Eligibility Age",
+          "char_start": 4358,
+          "char_end": 4609,
+          "passage_sha256": "9b560cba92195c3dd09dba87a4931c5e1fb53ab748e9a0f867ab6fc40926b96c",
+          "head_sha256": "71a5639c33251a9768a013df8d30de298ca0e42d77f2b876f64c7eae6fb9364f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-27",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "what_works": [
@@ -3096,6 +3470,28 @@
           "checked_on": "2026-12-22",
           "checked_by": "agent"
         }
+      },
+      {
+        "id": "USA-reforms-022",
+        "statement": "If large numbers of enrollees leave employer coverage to enter Medicare, average provider payment rates could decline—while MedPAC analysis notes hospitals overall lose money on Medicare patients, though relatively efficient hospitals break even at Medicare prices.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "pkff-medicare-age-2026",
+        "locator": {
+          "section": "Implications for Lowering the Medicare Eligibility Age",
+          "char_start": 5713,
+          "char_end": 6018,
+          "passage_sha256": "e13b8c7fdba914bd4d0bd3b052922f21dc49342f861e98442527536c18b0dd68",
+          "head_sha256": "b8badacd6c80e030b20900c91183b2a8cb089318f302847d828c404a0d00204d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2026-12-27",
+          "checked_by": "cold-review-subagent (passage vs. statement, independent cold pass)"
+        }
       }
     ],
     "us_lessons": [
@@ -3814,6 +4210,93 @@
       "year": 2025,
       "url": "https://www.kff.org/affordable-care-act/about-half-of-adults-with-aca-marketplace-coverage-are-small-business-owners-employees-or-self-employed/",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "kff-uninsured-keyfacts-2026",
+      "title": "Key Facts about the Uninsured Population",
+      "publisher": "KFF",
+      "authors": "Jennifer Tolbert, Sammy Cervantes, Clea Bell, Anthony Damico",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/uninsured/key-facts-about-the-uninsured-population/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-uninsured-gap-2026",
+      "title": "How Many Uninsured Are in the Coverage Gap and How Many Could Be Eligible if All States Adopted the Medicaid Expansion?",
+      "publisher": "KFF",
+      "authors": "Sammy Cervantes, Clea Bell, Jennifer Tolbert, Anthony Damico",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/medicaid/how-many-uninsured-are-in-the-coverage-gap-and-how-many-could-be-eligible-if-all-states-adopted-the-medicaid-expansion/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-uninsured-55-64-2026",
+      "title": "A Profile of Adults Ages 55-64 Who Are Uninsured",
+      "publisher": "KFF",
+      "authors": "Sammy Cervantes, Clea Bell",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/uninsured/a-profile-of-adults-ages-55-64-who-are-uninsured/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-ehbs-2026",
+      "title": "2026 Employer Health Benefits Survey",
+      "publisher": "KFF",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-medicare-glp1-bridge-2026",
+      "title": "More Than 1 Million Medicare Beneficiaries Have Used GLP-1s for Obesity Under the Medicare GLP-1 Bridge Since July",
+      "publisher": "KFF",
+      "authors": "Juliette Cubanski",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/quick-insights/more-than-1-million-medicare-beneficiaries-have-used-glp-1s-for-obesity-under-the-medicare-glp-1-bridge-since-july/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-medicare-glp1-trends-2026",
+      "title": "Recent Trends in GLP-1 Use and Spending in Medicare",
+      "publisher": "KFF",
+      "authors": "Juliette Cubanski",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/medicare/recent-trends-in-glp-1-use-and-spending-in-medicare/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "kff-partd-2026",
+      "title": "Medicare Part D Enrollment, Premiums, and Cost Sharing in 2026",
+      "publisher": "KFF",
+      "authors": "Juliette Cubanski, Anthony Damico",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/medicare/medicare-part-d-enrollment-premiums-and-cost-sharing-in-2026/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "pkff-medicare-age-2026",
+      "title": "Employer vs Medicare Spending: Implications for Lowering the Medicare Eligibility Age",
+      "publisher": "Peterson-KFF Health System Tracker",
+      "authors": "Juliette Cubanski, Gary Claxton, Matthew Rae, Cynthia Cox, Anthony Damico",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.healthsystemtracker.org/spending/employer-health-spending-vs-medicare-lowering-the-eligibility-age/",
+      "accessed": "2026-12-27"
     }
   ],
   "rankings": [
@@ -3886,6 +4369,14 @@
     {
       "date": "2026-11-11",
       "note": "Backfill round 3 (USA-r3): financing section brought to the who-pays standard: payroll tax rates and caps (IRS), Medicare income by source (2026 Trustees Report), Part A/B premiums 2026, Medicaid matching and state funding (MACPAC), spending by sponsor 2024 (CMS NHE), employer premiums 2025 (KFF), tax exclusion for employer insurance (Treasury FY2027), OECD classification note. 26 claims added, USA-financing-004 re-sourced to the IRS."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "Ingested 14 claims from 7 KFF 2026 sources (Uninsured Key Facts, Coverage Gap, Adults Ages 55-64, 2026 Employer Health Benefits Survey, Medicare Part D 2026, Medicare GLP-1 Bridge & Trends); all SHA-256 anchored and passed two independent cold support review passes."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Added 4 claims from Peterson-KFF (Dec 21, 2026 Medicare eligibility age spending brief) and KFF ages 55-64 survey (medical bill hardship & household cutbacks); all SHA-256 anchored and passed independent cold support review."
     }
   ],
   "is_baseline": true

@@ -14,7 +14,7 @@ summary: Standard prices have measured savings, mostly in hospital spending and 
 
 ## 1. Short answer
 
-- **Standard prices: measured, but modest and mostly about hospitals.** Old state rate-setting programmes slowed hospital cost growth [[USA-standardization-010]]. [Track B 03](trackb-03-price-level.md) already reports measured results for Maryland's current model and for Oregon's cap on state employee plan payments.
+- **Standard prices: measured, but modest and mostly about hospitals.** Old state rate-setting programmes slowed hospital cost growth [[USA-standardization-010]]. [Track B 03](#research-trackb-03-price-level) already reports measured results for Maryland's current model and for Oregon's cap on state employee plan payments.
 - **Standard billing: the large figures are not independent measurements.** The figure found for savings already achieved is an industry body's own estimate [[USA-standardization-001]]. This run found no government or peer-reviewed evaluation that measures what US billing standards have saved.
 - **The models are much larger than what is left in transaction automation.** The remaining $21 billion that the industry estimate finds [[USA-standardization-001]] is about 8% of the $265 billion in the leading simplification model [[USA-standardization-006]] (atlas arithmetic).
 - **For Track B 01:** its administration range of $0.27-0.48 trillion holds as a range of models. It should not be read as what common billing rules would save while keeping many payers. Section 5 explains why.
@@ -34,7 +34,7 @@ summary: Standard prices have measured savings, mostly in hospital spending and 
 
 - At one academic health system, billing and insurance work cost an estimated $20.49 and 13 minutes for a primary care visit, and $215.10 and 100 minutes for an inpatient surgery [[USA-standardization-004]].
 - Professional billing costs there ran from 3.1% of professional revenue for inpatient surgery to 25.2% for emergency visits [[USA-standardization-005]].
-- Whole-organization administrative cost shares, which cover far more than billing, are in [Track B 05](trackb-05-money-flows.md).
+- Whole-organization administrative cost shares, which cover far more than billing, are in [Track B 05](#research-trackb-05-money-flows).
 
 ### Models of what simplification could save
 
@@ -56,7 +56,7 @@ summary: Standard prices have measured savings, mostly in hospital spending and 
 | State rate setting, 1970s-1980s (historical) | Mandatory hospital rates in several states | Mature programmes slowed hospital cost growth by about 3-4 percentage points a year against unregulated states [[USA-standardization-010]] |
 | Colorado Option | Public option with premium targets, from 2023 | Descriptive study: benchmark silver premiums rose more than in comparison states over 2020-2025 [[USA-standardization-012]] |
 
-**Already measured in [Track B 03](trackb-03-price-level.md)**, with its sources there: Maryland's all-payer model (Medicare spending and hospital margins), the Oregon state employee hospital cap, the Montana state employee plan cap, and the Manhattan Institute's case against Maryland's model. They are not repeated here.
+**Already measured in [Track B 03](#research-trackb-03-price-level)**, with its sources there: Maryland's all-payer model (Medicare spending and hospital margins), the Oregon state employee hospital cap, the Montana state employee plan cap, and the Manhattan Institute's case against Maryland's model. They are not repeated here.
 
 **The other side.**
 
@@ -77,7 +77,7 @@ summary: Standard prices have measured savings, mostly in hospital spending and 
 - A study of actual billing steps found inpatient billing costs from $6 in Canada to $215 for a US inpatient surgical bill [[ALL-standardization-001]].
 - Its authors put most of the savings achieved elsewhere down to more efficient billing processes, and much of it to giving the work to less highly skilled staff [[ALL-standardization-002]].
 - France's second layer of complementary insurers accounts for more than half of its health system management costs [[FRA-standardization-001]].
-- The French and Swiss figures measure different things and should not be ranked against each other. [Track B 05](trackb-05-money-flows.md) reports a comparison of the US and peers on one common OECD measure.
+- The French and Swiss figures measure different things and should not be ranked against each other. [Track B 05](#research-trackb-05-money-flows) reports a comparison of the US and peers on one common OECD measure.
 
 ---
 
@@ -93,7 +93,7 @@ All figures in this section are **atlas arithmetic** unless cited as a source's 
 | All actions in the 2021 model [[USA-standardization-006]] | Model | $265 billion |
 | Single-payer median [[USA-standardization-008]] | Model | 8.8% of health spending |
 
-**What this changes in [Track B 01](trackb-01-zero-cost-sharing-feasibility.md).** Track B 01 counted $0.27-0.48 trillion a year from administration and linked it to one set of billing rules.
+**What this changes in [Track B 01](#research-trackb-01-zero-cost-sharing-feasibility).** Track B 01 counted $0.27-0.48 trillion a year from administration and linked it to one set of billing rules.
 
 - The **high figure belongs to single-payer**. It matches the median of single-payer analyses [[USA-standardization-008]], not of many payers sharing one rulebook.
 - The **low figure is not mainly about common rules**. Most of the $265 billion sits in steps organizations could take themselves [[USA-standardization-007]], which common billing rules would not by themselves bring about.

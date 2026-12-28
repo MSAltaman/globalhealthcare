@@ -139,6 +139,8 @@ def test_standalone_plan_document_renders(browser):
     assert "s. 1506" in page.inner_text("main").lower()
     assert page.locator("#sec-ledger").count() == 1
     assert page.locator("#sec-cuban").count() == 1
+    assert page.locator("#sec-medicare-age").count() == 1
+    assert "50 or 55" in page.inner_text("#sec-medicare-age").lower()
     assert page.locator("#plan-aca-impact").count() == 1
     assert page.locator("#plan-tradeoffs").count() == 1
     assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open && document.getElementById('plan-tradeoffs').open && document.getElementById('plan-aca-impact').open; })()") is True
@@ -167,7 +169,7 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "terraform" in body
     assert "9 gcp modules" in body
     assert "infrastructure as code" in body
-    assert "5,647" in body
+    assert "5,665" in body
     assert "1,790" in body
     assert "iphone app" in body and "android app" in body
     assert "separated service identities" in body
@@ -214,4 +216,38 @@ def test_architecture_page_and_unified_nav(browser, width):
     nav_texts = page.locator("#arch-nav a").all_inner_texts()
     assert "Architecture" in nav_texts and "UCA Plan" in nav_texts and "How we know" in nav_texts
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert not errors, errors
+
+
+def test_navigation_crosslinks_and_back_history(browser):
+    """Verify Track B links, single active nav state on #plan, .toc-bar auto-open on plan.html, and single-row desktop header."""
+    page, errors = open_page(browser, 1280)
+    page.goto(f"{SITE.as_uri()}#research-trackb-01b-standardization", wait_until="domcontentloaded")
+    page.wait_for_selector("#view article", timeout=10_000)
+    assert page.locator("#view a[href$='.md']").count() == 0
+
+    page.goto(f"{SITE.as_uri()}#research-trackb-04-drug-prices", wait_until="domcontentloaded")
+    page.wait_for_selector(".ro-data-banner a[href='#drugs']", timeout=10_000)
+    assert page.locator(".site-header").bounding_box()["height"] <= 96
+
+    page.click("#site-nav a[href='#plan']")
+    page.wait_for_selector("#page-hero a[href='#research-trackb-04-drug-prices']", timeout=10_000)
+    page.wait_for_selector("#site-nav a[href='#plan'][aria-current='page']", timeout=10_000)
+    assert "drug prices" in page.inner_text("#page-hero").lower()
+    active_navs = page.locator("#site-nav a[aria-current='page']").all_inner_texts()
+    assert active_navs == ["UCA Plan"], f"Expected single active nav on #plan, got {active_navs}"
+
+    page.click("#page-hero a[href='plan.html']")
+    page.wait_for_selector("nav.subnav a[href='plan.html'][aria-current='page']", timeout=10_000)
+    assert page.locator(".site-header").bounding_box()["height"] <= 96
+    back_href = page.get_attribute("#plan-back-link", "href")
+    assert "index.html" in (back_href or "")
+    page.click(".toc-bar a[href='#plan-aca-impact']")
+    assert page.locator("#plan-aca-impact").evaluate("el => el.open") is True
+
+    page.goto((ROOT / "site" / "architecture.html").as_uri(), wait_until="domcontentloaded")
+    assert page.locator(".site-header").bounding_box()["height"] <= 96
+
+    page.goto(f"{SITE.as_uri()}#drugs", wait_until="domcontentloaded")
+    page.wait_for_selector("#page-hero a[href='#research-trackb-04-drug-prices']", timeout=10_000)
     assert not errors, errors

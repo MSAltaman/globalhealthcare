@@ -161,6 +161,8 @@ def test_accountability_and_legislation_pages(browser):
     assert "hemsley" in text.lower() and "boudreaux" in text.lower()
     page.click("button[data-acctab='channels']")
     page.wait_for_selector("#acc-panel-channels:not([hidden])", timeout=5_000)
+    assert "1,231" in page.inner_text("#acc-ch-detail")
+    page.click("#acc-ch-buttons button[data-ch='hopd']")
     assert "194%" in page.inner_text("#acc-ch-detail")
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
 

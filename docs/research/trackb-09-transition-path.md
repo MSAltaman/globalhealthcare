@@ -1,7 +1,7 @@
 ---
 title: "The legal and political path, and the order of the transition"
 label: Track B, investigation 9
-date: 2026-12-15
+date: 2027-01-01
 track: "Track B: implementing the best options in the US"
 summary: "Moving the US to universal coverage with all-payer prices and standard billing cannot happen in one step at the state level because ERISA restricts self-funded employer mandates (~67% of employer-covered workers) and no waiver folds traditional Medicare into state administration. Maryland's all-payer hospital global budgets show provider margins can hold steady—yet cutting cost sharing before capping commercial prices, streamlining billing, and protecting rural and clinician pay breaks the fiscal balance."
 ---
@@ -52,6 +52,14 @@ Synthesizing Oregon's three evaluated transition pathways (population phase-in, 
 4. **Buffer rural, safety-net, and primary care supply continuously (Track B 07).** Phased global budgets, primary care minimums, fragile-provider transition aid, and GME residency expansion protect physical capacity before utilization expands.
 
 Peer transitions documented in the atlas's `uhc-history` evidence show both fast single-switch mergers (Taiwan consolidating multiple funds into single-payer NHI in 1995; South Korea reaching universal coverage in 1989) and decade-long staggered extensions (Canada completing hospital + physician coverage across 1957–1972; Costa Rica scaling from 1941 CCSS through 1961 universal declaration and 1973 hospital transfer)—underscoring that multi-payer transitions work only when every tier stays bound by a single benefit floor and standardized payment schedule.
+
+---
+
+## 4b. Partial Opt-In Transitions: Medicare at 50 (`S. 5700`) and the Medigap Underwriting Trap
+
+A targeted federal alternative introduced on November 10, 2026—**`S. 5700` (*Medicare at 50 Act*, 119th Congress)**—creates an optional buy-in (Social Security Act `§ 1899D`) letting citizens and permanent residents aged 50 through 64 purchase full Parts A, B, and D coverage (or an `MA-PD` plan) with Medicare Beneficiary Ombudsman protections [[USA-transition_path-017]]. Monthly premiums equal one-twelfth of estimated annual per-capita benefits and administrative expenses for the 50–64 cohort, funded via a dedicated **Medicare Buy-In Trust Fund** [[USA-transition_path-018]] paired with transferred funds delivering Exchange-equivalent `ACA § 1402` cost-sharing reductions and `IRC § 36B` premium tax credits [[USA-transition_path-019]].
+
+Crucially, `S. 5700` explicitly recognizes why traditional Medicare's uncapped 20% Part B coinsurance creates supplemental insurance fragility. Among nearly 62 million Medicare Part A and B enrollees in 2024, **45% (`27.8 million`)** used traditional Medicare, and **`2.9 million`** lacked any supplemental coverage [[USA-transition_path-021]]. Average **Medigap** supplemental premiums climbed to **`$244/month` (`$2,926/year`) in 2025** (`+7%` over 2024 and `+20%` since 2020), with popular Plan G averaging `$194/month` (`$2,323/year`; `$164` in New Mexico to `$257` in New York) [[USA-transition_path-022]]. Outside a single six-month Part B open-enrollment window at age 65+, a new-enrollee 12-month Medicare Advantage trial, or state-specific guaranteed-issue rules, insurers may apply **medical underwriting** to deny coverage or charge more for pre-existing conditions [[USA-transition_path-024]]—putting **`74%` of Medicare Advantage enrollees (`~20.9 million` people)** at risk of Medigap denial if switching back [[USA-transition_path-023]]. To neutralize that barrier, `S. 5700 § 1899D(h)` substitutes `50` for `65` in `§ 1882(s)` Medigap guaranteed-issue rules at initial enrollment, upon each subsequent reenrollment, and resets those rights cleanly at age `65` [[USA-transition_path-020]]. However, unlike UCA's unified single-tier `$0` essential visit structure, an opt-in buy-in still preserves separate Part A/B/D plus private Medigap policy administration and leaves adults under age 50 inside commercial employer/ACA risk pools.
 
 ---
 

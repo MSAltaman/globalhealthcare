@@ -423,7 +423,7 @@
       </div>
       <div class="sync-badge" id="sync-badge">
         <strong>Synced Build Telemetry</strong>
-        <span id="sync-text">55 countries · 5,665 verified claims · 1,790 indicators · 13 reports</span>
+        <span id="sync-text">55 countries · 5,707 verified claims · 1,790 indicators · 14 reports</span>
       </div>
     </div>
   </section>
@@ -432,7 +432,7 @@
     <div class="w pillars-grid">
       <article class="pillar-card">
         <div class="kicker"><span>Evidence Corpus</span><span class="pill-live">Build-Synced</span></div>
-        <h3><span id="stat-countries">55</span> Countries · <span id="stat-claims">5,665</span> Claims</h3>
+        <h3><span id="stat-countries">55</span> Countries · <span id="stat-claims">5,707</span> Claims</h3>
         <p><span id="stat-topics">15</span> topic tables, <span id="stat-reports">13</span> Track B reports, and <span id="stat-inds">1,790</span> official indicators anchored by SHA-256 character hashes.</p>
       </article>
       <article class="pillar-card">
@@ -651,7 +651,7 @@
               </div>
               <div class="spec-card">
                 <h3>Cold Wall Verification</h3>
-                <p><code>scripts/verify_claims.py</code> sends only statement + SHA-256 passage to <code>Gemini Pro</code>; blocks <code>12+</code> word copying; validates all <code>5,665</code> claims and <code>13</code> reports via <code>scripts/validate.py</code>.</p>
+                <p><code>scripts/verify_claims.py</code> sends only statement + SHA-256 passage to <code>Gemini Pro</code>; blocks <code>12+</code> word copying; validates all <code>5,707</code> claims and <code>14</code> reports via <code>scripts/validate.py</code>.</p>
               </div>
               <div class="spec-card">
                 <h3>Telemetry &amp; UCA (/plan)</h3>
@@ -668,7 +668,7 @@
             <div class="spec-grid">
               <div class="spec-card">
                 <h3>Compiled Read-Only Index</h3>
-                <p><code>chatbot/build_index.py</code> compiles verified datasets inside the container into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,665</code> claims, <code>115</code> report sections, and <code>1,790</code> indicators.</p>
+                <p><code>chatbot/build_index.py</code> compiles verified datasets inside the container into <code>atlas_chat.db</code>: <code>55</code> countries, <code>5,707</code> claims, <code>128</code> report sections, and <code>1,790</code> indicators.</p>
               </div>
               <div class="spec-card">
                 <h3>Firewall &amp; Conversational Gate</h3>
@@ -730,7 +730,7 @@
       </div>
       <div>
         <strong>Explore the Platform</strong>
-        <a href="index.html">Atlas Home</a> · <a href="plan.html">UCA Plan (/plan)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a>
+        <a href="index.html">Atlas Home</a> · <a href="plan.html">UCA Plan (/plan)</a> · <a href="legislation.html">Model Act (/legislation)</a> · <a href="index.html#about">How we know</a> · <a href="https://johnbojanski.com/">johnbojanski.com</a> · <a href="https://www.linkedin.com/in/johnbojanski/">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
@@ -753,7 +753,7 @@
         'sources-api': { badge: 'Sources · $0 APIs', title: 'Official Multilateral Statistics APIs', desc: 'Pulls clean longitudinal series directly from World Bank, WHO GHO, OECD SDMX, and Eurostat public endpoints with zero LLM tokens spent.', files: 'scripts/fetch_indicators.py · config/sources.json', bound: 'Read-only public API pulls; changes open a diff-only GitHub PR.' },
         'sources-med': { badge: 'Sources · Peer-Reviewed', title: 'Medical, Economic & Policy Evidence', desc: 'Fetches peer-reviewed literature and national policy reports across PubMed, Europe PMC, KFF, CBO, and European Observatory HiT profiles.', files: 'scripts/sourcetext.py · data/sources/', bound: 'Enforces 10-year freshness rules and Tier 1-3 institutional source tiers.' },
         'cron': { badge: 'GitHub Actions · $0 AI', title: 'Weekly Official Stats Workflow', desc: 'Deterministic Python runner refreshes 1,790 official indicators weekly and opens a PR only when actual numbers update.', files: '.github/workflows/indicators.yml · scripts/fetch_indicators.py', bound: 'Zero Vertex token spend; runs under read-only repo check gates before merge.' },
-        'repo': { badge: 'Single Source of Truth', title: 'GitHub Master Repository', desc: 'Version-controlled store for all 55 country JSONs, 5,665 cold-verified claims, UCA whitepaper, chatbot, agent, and Terraform code.', files: 'data/ · docs/research/ · site/ · infra/terraform/', bound: 'Direct pushes to main blocked; every PR requires passing tests and review.' },
+        'repo': { badge: 'Single Source of Truth', title: 'GitHub Master Repository', desc: 'Version-controlled store for all 55 country JSONs, 5,707 cold-verified claims, UCA whitepaper, model legislation, chatbot, agent, and Terraform code.', files: 'data/ · docs/research/ · site/ · infra/terraform/', bound: 'Direct pushes to main blocked; every PR requires passing tests and review.' },
         'ci': { badge: 'Terraform IaC · CI/CD · WIF', title: 'CodeRabbit + GitHub Actions CI + Terraform (9 GCP Modules)', desc: 'Runs Python unit tests, SHA-256 verification, Chromium Playwright smoke checks, Checkov/tflint + CodeRabbit (11 scanners), and Terraform plan/apply via keyless WIF.', files: 'infra/terraform/modules/ · .github/workflows/{site,chat,agent,terraform}.yml', bound: 'Short-lived OIDC tokens only; zero long-lived cloud keys in GitHub Secrets.' },
         'mobile-ci': { badge: 'Planned Mobile Pipeline', title: 'Mobile Build Workflow (Planned Phase)', desc: 'Planned GitHub Actions workflow to compile signed native iOS (TestFlight / App Store) and Android (Play Console) binaries sharing the same API contract.', files: 'Planned mobile workspace / Fastlane CI', bound: 'Deferred cleanly until mobile app development begins ($0 cost today).' },
         'worker': { badge: 'Cloud Run Job · Stage 1', title: 'Autonomous Research Worker', desc: 'Pre-flight checks monthly spend headroom, handles Playwright retrieval for non-CAPTCHA PDFs, and builds ~1.5 KB SQLite FTS5 source hits.', files: 'agent/run.py · agent/Dockerfile · scripts/sourcetext.py', bound: 'Isolated worker identity; opens PRs only, cannot merge to main or promote prod.' },
@@ -763,7 +763,7 @@
         'auth': { badge: 'Planned Mobile Auth', title: 'Firebase Authentication (Planned)', desc: 'Future opt-in sign-in for saving custom country watchlists, clinician bookmarks, and personal UCA comparisons (50k MAU free tier).', files: 'Planned mobile auth integration', bound: 'No user PII stored today; zero auth attack surface on the live public web.' },
         'push': { badge: 'Planned Push Alerts', title: 'Firebase Cloud Messaging (Planned)', desc: 'Future push delivery notifying opted-in users when weekly stats crons or major legislation updates land on Atlas.', files: 'Planned FCM topic dispatch', bound: 'Unlimited free mobile/web push delivery; deferred cleanly until app launch.' },
         'chat': { badge: 'Cloud Run · Public AI', title: 'Ask the Atlas AI Container', desc: 'Scale-to-zero Cloud Run API serving read-only compiled SQLite FTS5 behind Origin verification, cryptographic PoW, injection blocks, and Flash-Lite triage.', files: 'chatbot/server.py · chatbot/guardrails.py · chatbot/build_index.py', bound: 'Separated least-privilege runtime identity: zero Git, BigQuery, or research permissions.' },
-        'cdn': { badge: 'Firebase Hosting CDN', title: 'Edge CDN & Unified Proxy', desc: 'Serves pre-built static HTML bundles, Leaflet country maps, UCA (/plan), and public AI traffic cleanly under one origin domain.', files: 'firebase.json · site/index.html · site/plan.html · site/architecture.html', bound: 'Strict security headers, zero dynamic DB exposure, human approval before prod.' },
+        'cdn': { badge: 'Firebase Hosting CDN', title: 'Edge CDN & Unified Proxy', desc: 'Serves pre-built static HTML bundles, Leaflet country maps, UCA (/plan), Model Act (/legislation), and public AI traffic cleanly under one origin domain.', files: 'firebase.json · site/index.html · site/plan.html · site/legislation.html · site/architecture.html', bound: 'Strict security headers, zero dynamic DB exposure, human approval before prod.' },
         'ops': { badge: 'Cloud Governance & IaC', title: '9 Terraform Modules, Identity, Secrets & Spend Stops', desc: 'Declarative Terraform modules (identity, services, atlas, agent, chatbot, bigquery, hosting, dns, monitoring) paired with keyless WIF auth, Secret Manager, CodeRabbit checks, and hard monthly ledgers.', files: 'infra/terraform/modules/{identity,services,atlas,agent,chatbot,bigquery,hosting,dns,monitoring}/', bound: 'Budget alarms pair with hard runtime ledger enforcement so overruns cannot occur.' },
         'ios': { badge: 'Planned Client', title: 'Native iPhone App (Planned)', desc: 'Future Swift/cross-platform mobile app consuming cached JSON bundles, offline UCA whitepaper, and Ask the Atlas Q&A.', files: 'Planned iOS client', bound: 'Shares read-only API boundary; never touches Cloud Run admin or repo state.' },
         'android': { badge: 'Planned Client', title: 'Native Android App (Planned)', desc: 'Future Google Play mobile client synced with Firebase Auth bookmarks and FCM legislation/data alerts.', files: 'Planned Android client', bound: 'Identical read-only API and Origin/App Check boundary.' },
@@ -823,7 +823,7 @@
           box('sources-med', 36, 332, 'stats', 'Medical & policy', ['PubMed, PMC,', 'KFF, CBO, HiT'], '10-yr evidence window', false, false, 168) +
 
           box('cron', X[0], 118, 'cron', 'Weekly stats workflow', ['fetch_indicators', '.py ($0 runner)'], 'Opens PR on diff only', true) +
-          box('repo', X[1], 118, 'stats cron read chat ship', 'Source of truth', ['GitHub repository'], '5,665 claims · UCA · code', true) +
+          box('repo', X[1], 118, 'stats cron read chat ship', 'Source of truth', ['GitHub repository'], '5,707 claims · UCA · code', true) +
           box('ci', X[2], 118, 'ship', 'PR & deploy gates', ['GitHub Actions,', 'CI & Terraform'], 'CodeRabbit · WIF · 9 modules', true) +
           box('mobile-ci', X[3], 118, 'ship mobile', 'Mobile build pipeline', ['iOS & Android', 'app workflow'], 'Signed store releases', false, true) +
 
@@ -1010,7 +1010,7 @@
             ['4 · 12-Word & CI Check', 'idle', 'Removed on repeat verify fail'],
             ['5 · Release Repo', 'pass', 'Blocked before entering Git/UI']
           ],
-          verdict: 'Dropped before merge: unverified >10-yr sources cannot enter the 5,665-claim corpus.'
+          verdict: 'Dropped before merge: unverified >10-yr sources cannot enter the 5,707-claim corpus.'
         }
       };
       function renderSim(key) {

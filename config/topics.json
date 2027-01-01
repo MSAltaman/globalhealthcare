@@ -60,7 +60,7 @@
       ],
       "max_claims_per_country": 5,
       "max_claims_by_section": {
-        "USA": 20
+        "USA": 45
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
@@ -90,7 +90,7 @@
       ],
       "max_claims_per_country": 5,
       "max_claims_by_section": {
-        "USA": 26
+        "USA": 44
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
@@ -147,7 +147,7 @@
       ],
       "max_claims_per_country": 5,
       "max_claims_by_section": {
-        "USA": 20
+        "USA": 45
       },
       "max_cross_country_claims": 10,
       "max_claims_per_run": 25
@@ -263,7 +263,7 @@
       ],
       "max_claims_per_country": 2,
       "max_claims_by_section": {
-        "USA": 16
+        "USA": 24
       },
       "max_cross_country_claims": 4,
       "max_claims_per_run": 20
@@ -294,7 +294,7 @@
       ],
       "max_claims_per_country": 4,
       "max_claims_by_section": {
-        "USA": 16
+        "USA": 24
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 25
@@ -324,7 +324,7 @@
       ],
       "max_claims_per_country": 4,
       "max_claims_by_section": {
-        "USA": 16
+        "USA": 24
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 25
@@ -360,7 +360,7 @@
       ],
       "max_claims_per_country": 4,
       "max_claims_by_section": {
-        "USA": 16
+        "USA": 24
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 25
@@ -391,7 +391,7 @@
       ],
       "max_claims_per_country": 4,
       "max_claims_by_section": {
-        "USA": 16
+        "USA": 24
       },
       "max_cross_country_claims": 6,
       "max_claims_per_run": 24
@@ -451,6 +451,50 @@
     }
   },
   "queue": [
+    {
+      "id": "market-structure-pbm-gpos",
+      "topic": "market-structure",
+      "countries": [
+        "USA"
+      ],
+      "status": "done",
+      "follow_up": true,
+      "note": "Done 2027-01-01: 17 verified claims (USA-market_structure-021..037) covering Elevance/Carelon 10-K, 2026 DEF 14A named executive pay across all 4 conglomerates, House PBM Staff Report offshore GPOs, 2026 FTC Docket 9437 ESI & Caremark consent orders, and PCP consolidation.",
+      "branch": "feat/pbm-gpo-accountability"
+    },
+    {
+      "id": "hidden-pricing-origins",
+      "topic": "price-level",
+      "countries": [
+        "USA"
+      ],
+      "status": "done",
+      "follow_up": true,
+      "note": "Done 2027-01-01: 6 verified claims (USA-price_level-038..043) covering 194% HOPD echocardiogram differentials, chemotherapy office-to-HOPD shifts, $7.5B MedPAC 66-APC alignment savings, 2026 off-campus gaps, vertical surgical referral redirection, and 340B off-campus HOPD growth.",
+      "branch": "feat/hidden-pricing-origins"
+    },
+    {
+      "id": "medicare-50-optin-medigap",
+      "topic": "transition-path",
+      "countries": [
+        "USA"
+      ],
+      "status": "done",
+      "follow_up": true,
+      "note": "Done 2027-01-01: 8 verified claims (USA-transition_path-017..024) covering S. 5700 (Medicare at 50 Act) Sec. 1899D buy-in/Trust Fund/ACA credits/Medigap Sec. 1882(s) reset alongside KFF 2025/2026 Medigap premiums ($244/mo) and 74% MA medical-underwriting denial risk.",
+      "branch": "feat/medicare-50-optin"
+    },
+    {
+      "id": "legislative-watch-2027",
+      "topic": "transition-path",
+      "countries": [
+        "USA"
+      ],
+      "status": "open",
+      "follow_up": true,
+      "note": "Standing 2027 legislative and regulatory watch tracking Congress.gov bills, FTC consent orders, CMS OPPS/PFS rules, and state all-payer / PBM delinking actions.",
+      "branch": "feat/legislative-watch-2027"
+    },
     {
       "id": "public-health-diet-1",
       "topic": "public-health-diet",

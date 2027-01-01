@@ -24,7 +24,7 @@ if not BUNDLE.exists():
     pytest.skip("site data not built; run scripts/build_site_data.py", allow_module_level=True)
 
 WIDTHS = {"desktop": 1280, "phone": 390}
-TOP_PAGES = ["", "blueprint", "ranking", "research", "plan", "financing", "spending", "growth", "access", "workforce", "prevention", "equity", "drugs", "outcomes", "countries", "about"]
+TOP_PAGES = ["", "blueprint", "ranking", "research", "plan", "financing", "spending", "growth", "access", "workforce", "prevention", "equity", "drugs", "procedures", "accountability", "outcomes", "countries", "about"]
 
 
 def country_hashes():
@@ -141,12 +141,38 @@ def test_standalone_plan_document_renders(browser):
     assert page.locator("#sec-cuban").count() == 1
     assert page.locator("#sec-medicare-age").count() == 1
     assert "50 or 55" in page.inner_text("#sec-medicare-age").lower()
+    assert "s. 5700" in page.inner_text("#sec-medicare-age").lower()
+    assert "medigap" in page.inner_text("#sec-medicare-age").lower()
     assert page.locator("#plan-aca-impact").count() == 1
     assert page.locator("#plan-tradeoffs").count() == 1
     assert page.evaluate("(() => { openAllDetailsForPrint(); return document.getElementById('plan-evidence').open && document.getElementById('plan-tradeoffs').open && document.getElementById('plan-aca-impact').open; })()") is True
     assert "uca" in page.inner_text("section.hero").lower() and "uca" in page.inner_text("main").lower()
     nav_texts = page.locator("#plan-nav a").all_inner_texts()
     assert "Architecture" in nav_texts and "UCA Plan" in nav_texts
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert not errors, errors
+
+
+def test_accountability_and_legislation_pages(browser):
+    """Verify #accountability explorer tabs/channels and standalone legislation.html statutory switcher."""
+    page, errors = open_page(browser, 1280)
+    text = visit(page, "accountability")
+    assert "unitedhealth group" in text.lower() and "elevance health" in text.lower()
+    assert "hemsley" in text.lower() and "boudreaux" in text.lower()
+    page.click("button[data-acctab='channels']")
+    page.wait_for_selector("#acc-panel-channels:not([hidden])", timeout=5_000)
+    assert "194%" in page.inner_text("#acc-ch-detail")
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+
+    page.goto((ROOT / "site" / "legislation.html").as_uri(), wait_until="domcontentloaded")
+    page.wait_for_selector("#leg-sec-modular", timeout=10_000)
+    assert "module a" in page.inner_text("main").lower()
+    page.click("button[data-leg-mode='consolidated']")
+    page.wait_for_selector("#leg-sec-consolidated:not([hidden])", timeout=5_000)
+    assert "title vii" in page.inner_text("#leg-sec-consolidated").lower()
+    page.click("button[data-leg-mode='crosswalk']")
+    page.wait_for_selector("#leg-sec-crosswalk:not([hidden])", timeout=5_000)
+    assert "s. 5700" in page.inner_text("#leg-sec-crosswalk").lower()
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
     assert not errors, errors
 
@@ -169,7 +195,7 @@ def test_architecture_page_and_unified_nav(browser, width):
     assert "terraform" in body
     assert "9 gcp modules" in body
     assert "infrastructure as code" in body
-    assert "5,665" in body
+    assert "5,707" in body
     assert "1,790" in body
     assert "iphone app" in body and "android app" in body
     assert "separated service identities" in body
@@ -250,4 +276,12 @@ def test_navigation_crosslinks_and_back_history(browser):
 
     page.goto(f"{SITE.as_uri()}#drugs", wait_until="domcontentloaded")
     page.wait_for_selector("#page-hero a[href='#research-trackb-04-drug-prices']", timeout=10_000)
+
+    page.goto(f"{SITE.as_uri()}#research-trackb-03-price-level", wait_until="domcontentloaded")
+    page.wait_for_selector(".ro-data-banner a[href='#procedures']", timeout=10_000)
+    page.click(".ro-data-banner a[href='#procedures']")
+    page.wait_for_selector("#pr-tbody tr", timeout=10_000)
+    assert "brain mri" in page.inner_text("#pr-take").lower()
+    page.select_option("#pr-sel", "colonoscopy")
+    assert "colonoscopy" in page.inner_text("#pr-take").lower()
     assert not errors, errors

@@ -376,6 +376,8 @@ a.ro-step:hover .ro-main { border-color: #2f80ed; }
 .dp-row .track { height: 1.3rem; position: relative; }
 .dp-row .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
 .dp-row.is-us .track i { background: var(--bad); }
+.dp-row.is-good .track i { background: var(--good); }
+.dp-row.is-warn .track i { background: #c7772c; }
 .dp-row.is-bio .track i { opacity: .55; }
 .dp-row.is-us .name { font-weight: 600; }
 .dp-row .mono { text-align: right; }
@@ -1246,6 +1248,8 @@ async function renderPlan(index) {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:16px">
         <a class="button primary" href="plan.html">Open Printable Whitepaper (/plan) →</a>
+        <a class="button" href="legislation.html">Model Statutory Act (/legislation) →</a>
+        <a class="button" href="#accountability">Corporate &amp; Hidden Pricing →</a>
         <button class="button" type="button" onclick="window.open('plan.html','_blank','noopener')">Print / Save PDF</button>
       </div>
     </div>
@@ -1276,6 +1280,16 @@ async function renderPlan(index) {
 }
 
 const REPORT_EVIDENCE_LINKS = {
+  "trackb-02-market-structure": {
+    title: "Interactive Corporate & Hidden Pricing Matrix",
+    desc: "Compare the Big 4 vertically integrated insurer–PBM–GPO conglomerates, SEC DEF 14A executive pay, 2026 FTC consent decrees, and 5 proven hidden-pricing channels.",
+    links: [{ href: "#accountability", label: "Open Corporate & Hidden Pricing →", primary: true }, { href: "legislation.html", label: "See Model Statutory Act →" }],
+  },
+  "trackb-03-price-level": {
+    title: "Procedure Prices & HOPD Facility-Fee Explorer",
+    desc: "Compare real MRI, colonoscopy, ER visit, and surgery rates alongside hospital acquisition facility-fee markups and MedPAC site-neutral savings.",
+    links: [{ href: "#procedures", label: "Open Procedure Price Comparator →", primary: true }, { href: "#accountability", label: "See Hidden Pricing Channels →" }],
+  },
   "trackb-04-drug-prices": {
     title: "Interactive Drug Price Comparison (8 Countries)",
     desc: "Compare official US, Canadian, Japanese, French, Australian, UK, Swiss, and Dutch specialty drug list prices monthly, per year, and by US multiple.",
@@ -1297,9 +1311,9 @@ const REPORT_EVIDENCE_LINKS = {
     links: [{ href: "#spending", label: "Where the Money Goes →", primary: true }, { href: "#research-trackb-05-money-flows", label: "Track B 05: Money Flows →" }],
   },
   "trackb-03-price-level": {
-    title: "Related Spending & Financing Data",
-    desc: "Compare provider-level spending and payment channels across OECD systems.",
-    links: [{ href: "#spending", label: "Where the Money Goes →", primary: true }, { href: "#financing", label: "Who Pays →" }],
+    title: "Procedure & Hospital Price Comparison",
+    desc: "Compare exact US hospital sticker charges, cash prices, commercial negotiated rates, and Medicare rates across MRIs, CT scans, colonoscopy, and ER visits.",
+    links: [{ href: "#procedures", label: "Open Procedure Price Comparison →", primary: true }, { href: "#spending", label: "Where the Money Goes →" }, { href: "#plan", label: "See UCA Plan →" }],
   },
   "trackb-05-money-flows": {
     title: "Related Revenue & Spending Charts",
@@ -1978,6 +1992,145 @@ async function renderDrugs() {
   draw();
 }
 
+// Procedure prices (#procedures): US Hospital Price Transparency & Transparency in Coverage
+// peer-reviewed medians anchored in data/topics/price-level.json (USA-price_level-027..037).
+const PR_SERVICES = [
+  { id: "mri-brain", name: "Brain MRI (w/ & w/o contrast)", code: "CPT 70553 (hospital)", chg: 4533, cash: 2556, comm: 1749, med: 392, mcaid: 520, claim: "USA-price_level-030", note: "Across 2,630 hospitals (JAMA Netw Open), commercial facility medians reached $1,900 (mean $2,268) vs. ~$398 Medicare." },
+  { id: "ct-pelvis", name: "Pelvic CT scan (with contrast)", code: "Hospital outpatient/inpt", chg: 2606, cash: 1461, comm: 1096, med: 188, mcaid: 290, claim: "USA-price_level-030", note: "Commercial median runs 5.8× Medicare; chargemaster sticker price reaches 13.9× Medicare." },
+  { id: "colonoscopy", name: "Colonoscopy (diagnostic)", code: "CPT 45378", chg: 2994, cash: 1726, comm: 1803, med: 798, mcaid: 627, claim: "USA-price_level-030", note: "Hospital commercial median ($1,803) exceeds discounted cash ($1,726) and runs 2.3× Medicare ($798)." },
+  { id: "knee-scope", name: "Knee arthroscopic cartilage removal", code: "Shoppable surgery", chg: 9999, cash: 5257, comm: 4837, med: 2838, mcaid: 1799, claim: "USA-price_level-032", note: "Chargemaster list price ($9,999) is 3.5× Medicare; commercial ($4,837) is 1.7× Medicare." },
+  { id: "uterine", name: "Uterine & adnexa procedures (nonmalignancy)", code: "Hospital procedure", chg: 38205, cash: 20350, comm: 14682, med: 8411, mcaid: 6960, claim: "USA-price_level-032", note: "Sticker charge tops $38k against an $8,411 Medicare benchmark and $14,682 commercial median." },
+  { id: "er-4", name: "Emergency room visit, Level 4", code: "ED Level 4", chg: 1678, cash: 881, comm: 971, med: 371, mcaid: 279, claim: "USA-price_level-031", note: "Commercial median ($971) runs 2.6× Medicare ($371); sticker charge ($1,678) is 4.5×." },
+  { id: "er-5", name: "Emergency room visit, Level 5", code: "ED Level 5", chg: 2421, cash: 1274, comm: 1319, med: 532, mcaid: 364, claim: "USA-price_level-031", note: "High-acuity ED Level 5 commercial median ($1,319) is 2.5× Medicare ($532)." },
+  { id: "aggregate-14", name: "All 14 studied hospital services (aggregate)", code: "11 shoppable + 3 ED", chg: 1399, cash: 769, comm: 847, med: 335, mcaid: 246, claim: "USA-price_level-031", note: "Across 1,482 Health Service Areas, commercial ($847) and cash ($769) both sit >2.2× Medicare ($335)." },
+];
+const PR_MRI_TIC = [
+  { name: "Brain MRI w/ & w/o contrast", cpt: "CPT 70553", facMean: 1210, facMed: 792, proMean: 619, proMed: 447, combinedMed: 1239 },
+  { name: "Lower back (lumbar spine) MRI w/o contrast", cpt: "CPT 72148", facMean: 920, facMed: 570, proMean: 380, proMed: 278, combinedMed: 848 },
+  { name: "Lower-extremity joint (knee) MRI w/o contrast", cpt: "CPT 73721", facMean: 940, facMed: 582, proMean: 375, proMed: 283, combinedMed: 865 },
+];
+const PR_PAYERS_70553 = [
+  { payer: "Aetna", facMed: 652, proMed: 268 },
+  { payer: "Cigna", facMed: 720, proMed: 433 },
+  { payer: "UnitedHealthcare", facMed: 792, proMed: 469 },
+  { payer: "Blue Cross Blue Shield", facMed: 1107, proMed: 498 },
+];
+const prState = { id: "mri-brain" };
+
+async function renderProcedures() {
+  const view = document.getElementById("view");
+  const topic = await getJSON("data/topics/price-level.json");
+  const claims = Object.fromEntries((topic.sections?.USA || []).map(c => [c.id, c]));
+  const sources = Object.fromEntries((topic.sources || []).map(s => [s.id, s]));
+  const prev = getPrevRoute("procedures");
+  const backHtml = `<p class="caption" style="margin:0 0 6px"><a href="#research-trackb-03-price-level">← Read All-Payer Price Level investigation</a>${prev && prev.hash !== "research-trackb-03-price-level" ? ` · <a href="#${esc(prev.hash)}">← Back to ${esc(prev.label)}</a>` : ""} · <a href="#plan">UCA Plan</a></p>`;
+
+  const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+  const mult = (a, b) => b ? (a / b).toFixed(1) + "×" : "–";
+
+  view.innerHTML = `<article style="display:grid;gap:1.8rem">
+    <div class="country-head">
+      ${backHtml}
+      <span class="label">Procedure prices · CMS transparency &amp; insurer filings</span>
+      <h2>What one procedure costs: sticker price, cash, insurer, and Medicare</h2>
+      <div class="model">In the United States, the same outpatient scan or hospital visit carries four wildly different price tags. For one Brain MRI with and without contrast (<code>CPT 70553</code>), US hospital Health Service Area medians span <strong>$392</strong> under Medicare to <strong>$1,749</strong> under commercial insurance (<strong>$1,900</strong> across 2,630 hospitals), <strong>$2,556</strong> in discounted cash, and <strong>$4,533</strong> on the chargemaster—while across all commercial settings (including freestanding centers), insurer facility medians drop to <strong>$792</strong>.</div>
+    </div>
+
+    <section style="display:grid;gap:.8rem">
+      <div class="dp-controls">
+        <label class="label" for="pr-sel">Procedure</label>
+        <select id="pr-sel">${PR_SERVICES.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.code)})</option>`).join("")}</select>
+      </div>
+      <p class="dp-take" id="pr-take"></p>
+      <div class="dp-chart" id="pr-chart"></div>
+      <p class="caption" style="margin:0">Source: Chang &amp; Psek, <em>BMC Health Services Research</em> (2024), May 2022 hospital Health Service Area (HSA) medians across up to 1,482 HSAs (<code>USA-price_level-030..032</code>). Blue: commercial; orange: cash; red: sticker price; green: Medicare baseline.</p>
+    </section>
+
+    <section style="display:grid;gap:.75rem">
+      <h3 style="font-size:1.45rem">Hospital prices across 14 common services (Chargemaster vs. Cash vs. Commercial vs. Medicare)</h3>
+      <p style="margin:0;max-width:46rem">Click any row to chart the four pricing tiers above. On average across these 14 hospital services, chargemaster prices run 4 to 5 times higher than Medicare and Medicaid (and 164% higher than negotiated prices in regression models), while cash prices average 60% higher than negotiated prices.</p>
+      <div class="rank-table dp-table"><table>
+        <thead><tr><th>Procedure / Service</th><th>Chargemaster</th><th>Cash</th><th>Commercial</th><th>Medicare</th><th>Medicaid</th><th>Comm. / Medicare</th></tr></thead>
+        <tbody id="pr-tbody">${PR_SERVICES.map(s => `<tr class="dp-drug${s.id === prState.id ? " sel" : ""}" data-id="${esc(s.id)}" tabindex="0">
+          <td><strong>${esc(s.name)}</strong><br><small style="color:var(--muted)">${esc(s.code)}</small></td>
+          <td class="mono">${usd(s.chg)}</td>
+          <td class="mono">${usd(s.cash)}</td>
+          <td class="mono"><b>${usd(s.comm)}</b></td>
+          <td class="mono">${usd(s.med)}</td>
+          <td class="mono">${usd(s.mcaid)}</td>
+          <td class="mono"><b>${mult(s.comm, s.med)}</b></td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <section style="display:grid;gap:.75rem">
+      <h3 style="font-size:1.45rem">Why MRI bills depend on facility fees &amp; insurer contracts (2023 Transparency in Coverage)</h3>
+      <p style="margin:0;max-width:46rem">Hospital transparency data reflects hospital-based care, where facility charges dominate. When 2023 insurer Transparency-in-Coverage files (12.7 million professional points and 239,969 facility points across BCBS, United, Cigna, and Aetna) include both hospital and non-hospital sites, commercial medians fall—yet facility fee variation remains 3 to 6 times larger than radiologist professional fee variation.</p>
+      <div class="rank-table"><table>
+        <thead><tr><th style="text-align:left">2023 Commercial Imaging (All Sites Combined)</th><th>Facility median (mean)</th><th>Physician / prof. median (mean)</th><th>Combined median</th></tr></thead>
+        <tbody>${PR_MRI_TIC.map(r => `<tr>
+          <td style="text-align:left"><strong>${esc(r.name)}</strong> <span class="mono" style="color:var(--muted)">${esc(r.cpt)}</span></td>
+          <td class="mono">${usd(r.facMed)} <small style="color:var(--muted)">(${usd(r.facMean)})</small></td>
+          <td class="mono">${usd(r.proMed)} <small style="color:var(--muted)">(${usd(r.proMean)})</small></td>
+          <td class="mono"><b>${usd(r.combinedMed)}</b></td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+      <div class="rank-table"><table>
+        <thead><tr><th style="text-align:left">Brain MRI (CPT 70553) · 2023 Medians by Insurer</th><th>Facility allowed median</th><th>Professional allowed median</th><th>Combined median</th></tr></thead>
+        <tbody>${PR_PAYERS_70553.map(p => `<tr>
+          <td style="text-align:left"><strong>${esc(p.payer)}</strong></td>
+          <td class="mono">${usd(p.facMed)}</td>
+          <td class="mono">${usd(p.proMed)}</td>
+          <td class="mono"><b>${usd(p.facMed + p.proMed)}</b></td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+      <p class="caption" style="margin:0">Note on transparency data limits: A Peterson-KFF audit of 4,140 acute-care hospitals found unstandardized machine-readable files mix episode rates, per-diems, and percent-of-charge multipliers—for instance, 78 hospitals posted hip/knee negotiated rates over $100,000 while 78 posted rates under $1,000 (<code>USA-price_level-037</code>).</p>
+    </section>
+
+    <section class="about" style="gap:.8rem">
+      <h3>Verified sources powering this comparison</h3>
+      <ol>${["mri-jama-2023", "proc14-bmc-2024", "imaging-has-2025", "proc14-medcare-2022", "kff-transparency-2024"].map(sid => {
+        const s = sources[sid];
+        if (!s) return "";
+        return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>. ${esc(s.publisher)} (${esc(s.year)}).</li>`;
+      }).join("")}</ol>
+      <p class="caption" style="margin:0">Linked verified claims in <code>data/topics/price-level.json</code>: ${["027","028","029","030","031","032","033","034","035","036","037"].map(n => {
+        const id = "USA-price_level-" + n;
+        const ok = claims[id]?.verification?.supports === "pass";
+        return `<code>${id}</code>${ok ? " ✓" : ""}`;
+      }).join(" · ")}</p>
+    </section>
+  </article>`;
+
+  const sel = document.getElementById("pr-sel");
+  const draw = () => {
+    const s = PR_SERVICES.find(x => x.id === prState.id) || PR_SERVICES[0];
+    sel.value = s.id;
+    document.getElementById("pr-tbody").querySelectorAll("tr.dp-drug").forEach(tr => tr.classList.toggle("sel", tr.dataset.id === s.id));
+    document.getElementById("pr-take").innerHTML = `<strong>${esc(s.name)}:</strong> Commercial insurance pays <b>${usd(s.comm)}</b> (${mult(s.comm, s.med)} Medicare's <b>${usd(s.med)}</b>), cash bills run <b>${usd(s.cash)}</b> (${mult(s.cash, s.med)}), and hospital sticker price reaches <b>${usd(s.chg)}</b> (${mult(s.chg, s.med)}). <span style="color:var(--muted);font-size:.95rem">${esc(s.note)}</span>`;
+    const tiers = [
+      { label: "Hospital chargemaster (list)", val: s.chg, cls: "is-us", tag: mult(s.chg, s.med) + " Medicare" },
+      { label: "Discounted cash / self-pay", val: s.cash, cls: "is-warn", tag: mult(s.cash, s.med) + " Medicare" },
+      { label: "Commercial negotiated", val: s.comm, cls: "", tag: mult(s.comm, s.med) + " Medicare" },
+      { label: "Medicare benchmark", val: s.med, cls: "is-good", tag: "1.0× baseline" },
+      { label: "Medicaid benchmark", val: s.mcaid, cls: "is-bio", tag: mult(s.mcaid, s.med) + " Medicare" },
+    ];
+    const max = Math.max(...tiers.map(t => t.val), 1);
+    document.getElementById("pr-chart").innerHTML = tiers.map(t => `<div class="dp-row ${t.cls}">
+      <span class="name">${esc(t.label)} <small>(${esc(t.tag)})</small></span>
+      <span class="track"><i style="width:${Math.max(2, t.val / max * 100).toFixed(1)}%"></i></span>
+      <span class="mono">${usd(t.val)}</span>
+    </div>`).join("");
+  };
+  sel.addEventListener("change", () => { prState.id = sel.value; draw(); });
+  document.getElementById("pr-tbody").querySelectorAll("tr.dp-drug").forEach(tr => {
+    const go = () => { prState.id = tr.dataset.id; draw(); document.getElementById("pr-take").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    tr.addEventListener("click", go);
+    tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
+  });
+  draw();
+}
+
 // Fewer sources than this and a profile is listed, but marked as too thin to analyse properly.
 const MIN_SOURCES = 5;
 const limitedNote = n => `Limited evidence: this profile rests on ${n} source${n === 1 ? "" : "s"}, fewer than the ${MIN_SOURCES} the atlas needs to analyse a system properly. Its statements are verified, but treat the picture as incomplete until more sources are added.`;
@@ -2242,6 +2395,168 @@ async function renderOutcomes(index, preselect) {
   });
 }
 
+// Corporate accountability & hidden pricing origins (#accountability), built solely from anchored SEC 10-K/DEF 14A,
+// House PBM Staff Report, 2026 Federal Register FTC Docket 9437 Consent Orders, MedPAC, and PMC studies.
+let accTab = "corps";
+let accChannel = "pbm-gpo";
+const ACC_CORPS = [
+  {
+    id: "unh", name: "UnitedHealth Group", ticker: "UNH",
+    segmentRev: "$270.6B Optum ($168.0B affiliated; -$168.0B eliminations out of $447.6B)",
+    opEarn: "$9.5B Optum ($7.2B Optum Rx, $2.6B Insight, -$278M Health) vs. $9.4B UHC",
+    pbmGpo: "Optum Rx · Emisar Pharma Services (Ireland) · >80% Big 3 PBM tier",
+    execs: "Stephen Hemsley (CEO, $60.94M; $60.00M options) · Timothy Noel (UHC CEO, $20.20M) · Patrick Conway, M.D. (Optum CEO, $19.92M) · Wayne DeVeydt (CFO, $14.58M)",
+    enforcement: "FTC Docket No. 9437 litigation continuing; pays Optum providers +17% relative (+61% high-share); ASC buys +11.0% prices; ~$250M MA coding rise (working paper)",
+    sources: ["10-K", "DEF 14A", "House PBM", "Health Affairs", "Brown WP"],
+  },
+  {
+    id: "cvs", name: "CVS Health", ticker: "CVS",
+    segmentRev: "$71.6B internal revenue eliminated on consolidation",
+    opEarn: "$7.2B Health Services + $6.0B Pharmacy/Wellness vs. $2.9B Health Care Benefits",
+    pbmGpo: "CVS Caremark · Zinc Health Services (U.S.) · Cordavis (Dublin, Ireland biosimilars)",
+    execs: "J. David Joyner (Pres. & CEO, $21.21M) · Prem S. Shah (EVP & Group Pres., $13.38M) · Steven H. Nelson (EVP & Aetna Pres., $11.59M) · Tilak Mandadi ($10.98M)",
+    enforcement: "2026 FTC Docket No. 9437 Proposed Order (91 FR 50536): keeps Zinc in U.S., Aetna fully insured POS net-cost mandate, $25/$50/$75 insulin cap, cost-plus community Rx",
+    sources: ["10-K", "DEF 14A", "91 FR 50536", "House PBM"],
+  },
+  {
+    id: "ci", name: "The Cigna Group", ticker: "CI",
+    segmentRev: "Evernorth Health Services + Cigna Healthcare (multi-segment)",
+    opEarn: "$7.2B Evernorth adjusted operating income vs. $4.2B Cigna Healthcare ($9.9B total)",
+    pbmGpo: "Express Scripts · Ascent Health Services (Switzerland → reshored to U.S.) · Quallent (Cayman Islands)",
+    execs: "David M. Cordani (Chair & CEO, $22.87M; Exec Chair Jul 2026) · Brian C. Evanko (Pres., COO & incoming CEO, $10.00M) · Eric P. Palmer (Former Evernorth CEO, $12.27M)",
+    enforcement: "2026 FTC Docket No. 9437 Proposed Order (91 FR 6640): reshores Ascent to U.S., low-WAC formulary parity, Cigna fully insured POS mandate, ends list-price fee links in std offering",
+    sources: ["10-K", "DEF 14A", "91 FR 6640", "House PBM"],
+  },
+  {
+    id: "elv", name: "Elevance Health", ticker: "ELV",
+    segmentRev: "$167.09B Health Benefits · $43.40B CarelonRx ($18.92B affil.) · $28.32B Carelon Services ($21.18B affil.) · -$41.69B elim. ($197.58B total)",
+    opEarn: "$3.38B Carelon ($2.42B CarelonRx 5.6% margin, $0.96B Services 3.4%) vs. $4.16B Health Benefits (2.5%, -170 bp)",
+    pbmGpo: "CarelonRx · Carelon Services (affiliated revenues booked at cost or management fair-value estimate)",
+    execs: "Gail Boudreaux (Pres. & CEO, $22.58M) · Mark Kaye (EVP & CFO, $7.99M) · Peter Haytaian (EVP Carelon & CarelonRx, $7.10M) · Felicia Norwood ($7.07M)",
+    enforcement: "Internal Carelon growth (+20.7% CarelonRx, +57.7% Services) and affiliated eliminations (+42.3% to $41.69B) contrasted against declining commercial insurance margins",
+    sources: ["10-K Note 20", "DEF 14A"],
+  },
+];
+
+const ACC_CHANNELS = [
+  {
+    id: "pbm-gpo", title: "1 · PBM Captive GPOs, Spread Pricing & List Inflation",
+    stat: ">80% share · 1,231 rural closures",
+    mechanism: "CVS Caremark, Express Scripts, and Optum Rx control over 80% of the PBM market. Express Scripts and Optum Rx formed offshore GPOs (Ascent in Switzerland, Emisar in Ireland) alongside offshore sourcing vehicles (Quallent Cayman Islands, Cordavis Dublin), insulating rebate and admin-fee flows while under-reimbursing independent rural pharmacies (1,231 closures, 2003–2018).",
+    evidence: "2026 FTC Docket No. 9437 consent orders compel Ascent reshoring to the U.S., mandate Zinc stay in the U.S., bar disadvantaging low-WAC drugs on standard formularies, cap Caremark insulin at $25/$50/$75 per claim, and bind Cigna & Aetna fully insured plans—yet leave external ERISA opt-outs intact.",
+    remedy: "UCA PBM Separation & Clean-Flow Act: bans spread pricing and rebate guarantees nationwide (no ERISA loophole), prohibits insurer–PBM–pharmacy steering, and enforces NADAC + dispensing fee transparency.",
+  },
+  {
+    id: "transfer", title: "2 · Intersegment Transfer Pricing & MLR Bypass",
+    stat: "$168B UHG · $71.6B CVS · $41.7B ELV",
+    mechanism: "Federal MLR rules cap insurer profit/overhead as a share of premiums—yet integrated conglomerates book pharmacy and clinic sales to their own insurance arms at management's estimate of fair value before consolidating eliminations ($168.0B at UHG, $71.6B at CVS, $41.69B at Elevance), concentrating higher operating margins inside CarelonRx (5.6%), Optum (4.6%–13.5%), and Evernorth.",
+    evidence: "Health Affairs price-transparency analysis shows UnitedHealthcare pays Optum providers 17% more relative to competitors (+61% where UHC holds >=25% share), shifting regulated premium dollars into unregulated subsidiary margins.",
+    remedy: "UCA Transfer-Pricing & Structural Firewall Act: requires public entity-level cost-accounting, bans captive-affiliate rate differentials, and counts related-party margin above peer benchmarks against insurer MLR ceilings.",
+  },
+  {
+    id: "hopd", title: "3 · Hospital Acquisitions & HOPD Facility Fees",
+    stat: "194% echo gap · +10.7% PCP price",
+    mechanism: "When hospitals buy independent clinics, the exact same visit or scan is re-billed as a Hospital Outpatient Department (HOPD) service adding a separate hospital facility fee. Across 198,097 primary care physicians (2009–2022), hospital affiliation doubled from 25.2% to 47.9% (+$14.91 / +10.7% commercial visit price) while PE-affiliated PCPs charged +7.8% more.",
+    evidence: "MedPAC found Medicare pays 194% more in an HOPD than a freestanding office for a transthoracic echocardiogram (2023); chemotherapy volume dropped 14.2% in offices while jumping 21.0% in HOPDs (2015–2021). Post-employment surgical referrals shifted +5.0 pp (arthroscopy) and +6.8 pp (colonoscopy) to HOPDs with zero clinical quality gain, while 340B hospitals grew off-campus HOPD share from 18.2% to 24.1%.",
+    remedy: "UCA Site-Neutral & All-Payer Band Act: aligns ambulatory Medicare and commercial fees across HOPDs, ASCs, and offices (saving $7.5B in Medicare across 66 APCs alone) while closing pre-2015 off-campus exemptions.",
+  },
+  {
+    id: "ma-coding", title: "4 · Medicare Advantage Upcoding & Pharmacy Steering",
+    stat: "+14% coding ($76B) · 37.1% steered",
+    mechanism: "Insurer-owned medical groups capture intensive diagnosis codes inside Medicare Advantage risk adjustment, inflating federal capitation without added clinical care; simultaneously, integrated Part D plans steer patients toward affiliated retail and specialty pharmacies.",
+    evidence: "MedPAC projected MA payments 14% (~$76B) above traditional Medicare in 2026 ($22B uncompensated coding excess after statutory 5.9% cut), noting HHS OIG found 70% of audited high-risk MA diagnoses lacked chart support; JAMA Health Forum showed 37.1% of Part D specialty drug spend flows through Cigna, CVS, Humana, and UHG pharmacies.",
+    remedy: "UCA Payment & Network Parity Rule: replaces risk-score upcoding arbitrage with audited encounter parity and prohibits differential copay or mandatory internal pharmacy steering.",
+  },
+  {
+    id: "chargemaster", title: "5 · Opaque Chargemasters & Contracted Spreads",
+    stat: "164% list gap · 4.4x MRI spread",
+    mechanism: "Unregulated hospital list charges anchor percentage-of-charge escalators, out-of-network surprise leverage, and huge commercial allowed-rate variance for identical commodity imaging and procedures.",
+    evidence: "Medical Care regression across 14 common services found chargemaster list prices averaged 164% above negotiated rates and cash averaged 60% above negotiated; Health Affairs Scholar showed identical contrast brain MRIs varied 4.4x across hospitals and $652–$1,107 across Big 4 insurers.",
+    remedy: "UCA All-Payer Rate Band (120%–140% Medicare) + Standardized Electronic Claims Portal: abolishes arbitrary list-price escalators and guarantees 100% prompt settlement across all sites.",
+  },
+];
+
+function renderAccountability() {
+  const view = document.getElementById("view");
+  const prev = getPrevRoute("accountability");
+  const backHtml = prev
+    ? `<p class="caption" style="margin:0 0 8px"><a href="#${esc(prev.hash)}">← Back to ${esc(prev.label)}</a> · <a href="#research-trackb-02-market-structure">Full Track B 02 Report</a></p>`
+    : `<p class="caption" style="margin:0 0 8px"><a href="#research-trackb-02-market-structure">← Track B 02 Market Structure Report</a> · <a href="#procedures">Procedure Prices</a></p>`;
+
+  const renderCorprows = () => ACC_CORPS.map(c => `<tr>
+    <td><strong>${esc(c.name)}</strong><span class="yr mono">${esc(c.ticker)} · ${esc(c.sources.join(", "))}</span></td>
+    <td style="text-align:left">${esc(c.segmentRev)}<span class="yr">${esc(c.opEarn)}</span></td>
+    <td style="text-align:left">${esc(c.pbmGpo)}</td>
+    <td style="text-align:left;font-size:.86rem">${esc(c.execs)}</td>
+    <td style="text-align:left;font-size:.86rem">${esc(c.enforcement)}</td>
+  </tr>`).join("");
+
+  const renderChannelView = () => {
+    const ch = ACC_CHANNELS.find(x => x.id === accChannel) || ACC_CHANNELS[0];
+    return `<div class="om-box" style="display:grid;gap:.85rem">
+      <div class="om-headline"><span class="om-big" style="font-size:1.35rem">${esc(ch.title)}</span><span class="om-chip w2">${esc(ch.stat)}</span></div>
+      <div style="display:grid;gap:.65rem;font-size:.94rem">
+        <p style="margin:0"><strong>How pricing gets hidden:</strong> ${esc(ch.mechanism)}</p>
+        <p style="margin:0"><strong>Verified primary proof:</strong> ${esc(ch.evidence)}</p>
+        <p class="om-why" style="border-left-color:var(--good)"><strong>Statutory UCA Fix:</strong> ${esc(ch.remedy)} — <a href="legislation.html">Read model bill text →</a></p>
+      </div>
+    </div>`;
+  };
+
+  view.innerHTML = `<article style="display:grid;gap:2.2rem">
+    <div class="country-head">
+      ${backHtml}
+      <span class="label">Corporate Accountability &amp; Hidden Pricing Origins · SEC, FTC &amp; Peer-Reviewed</span>
+      <h2>Who sets hidden US prices—and where the markups originate</h2>
+      <div class="model">Every entity, intercompany elimination, offshore GPO, named executive officer total compensation figure, and facility-fee markup below comes from SHA-256 anchored public records: FY2025 SEC Form 10-K and 2026 DEF 14A proxy statements, Federal Register FTC Docket No. 9437 Consent Orders, the 2024 House PBM Staff Report, MedPAC, and peer-reviewed claims studies.</div>
+      <div class="hero-proof" style="margin-top:16px;padding-top:14px">
+        <div><b>&gt;80%</b><span>US PBM market in Big 3</span></div>
+        <div><b>$281B+</b><span>annual intercompany eliminations (UHG+CVS+ELV)</span></div>
+        <div><b>194%</b><span>HOPD vs office echo Medicare gap</span></div>
+        <div><b>47.9%</b><span>PCPs now hospital-affiliated (vs 25.2%)</span></div>
+      </div>
+    </div>
+
+    <div class="sp-controls" role="tablist" aria-label="Accountability explorer view">
+      <button type="button" class="button${accTab === "corps" ? " primary" : ""}" data-acctab="corps">Big 4 Conglomerates, GPOs &amp; Leadership</button>
+      <button type="button" class="button${accTab === "channels" ? " primary" : ""}" data-acctab="channels">5 Channels Where Hidden Pricing Originates</button>
+      <a class="button" href="legislation.html">Read Model Statutory Bills →</a>
+    </div>
+
+    <section id="acc-panel-corps"${accTab === "corps" ? "" : " hidden"} style="display:grid;gap:1rem">
+      <div class="section-intro">
+        <p class="eyebrow on-light">Primary SEC Form 10-K, 2026 DEF 14A &amp; FTC Records</p>
+        <h2>Insurer–PBM–GPO Integration &amp; 2025 Named Executive Pay</h2>
+        <p>Unlike commercial rate sheets kept behind NDAs, publicly traded vertically integrated carriers must report intersegment eliminations, subsidiary operating margins, and top executive compensation under SEC Item 402 and Schedule 14A rules.</p>
+      </div>
+      <div class="rank-table"><table style="min-width:54rem">
+        <thead><tr><th style="text-align:left">Corporation</th><th style="text-align:left">2025 Segment Scale &amp; Margin Shift</th><th style="text-align:left">PBM, Captive GPO &amp; Offshore Units</th><th style="text-align:left">2025 Named Executives (DEF 14A Total)</th><th style="text-align:left">2026 Regulatory &amp; Empirical Record</th></tr></thead>
+        <tbody>${renderCorprows()}</tbody>
+      </table></div>
+      <p class="caption">Note: Executive compensation figures report Total Compensation column from 2026 SEC DEF 14A Summary Compensation Tables covering FY2025 (including stock/option grant-date fair values such as UHG CEO Stephen Hemsley's $60,000,024 cliff-vesting option award). Segment dollars follow Form 10-K Note segment tables.</p>
+    </section>
+
+    <section id="acc-panel-channels"${accTab === "channels" ? "" : " hidden"} style="display:grid;gap:1rem">
+      <div class="section-intro">
+        <p class="eyebrow on-light">Empirical Deconstruction · Follow the Dollar</p>
+        <h2>Five verified channels driving opaque US healthcare markups</h2>
+        <p>Select each channel below to inspect how hidden spreads and facility fees enter the system—and the exact statutory clause in our Model Act that shuts it down.</p>
+      </div>
+      <div class="sp-controls" id="acc-ch-buttons">${ACC_CHANNELS.map(ch => `<button type="button" class="button${accChannel === ch.id ? " primary" : ""}" data-ch="${esc(ch.id)}">${esc(ch.title)}</button>`).join("")}</div>
+      <div id="acc-ch-detail">${renderChannelView()}</div>
+    </section>
+  </article>`;
+
+  view.querySelectorAll("[data-acctab]").forEach(btn => btn.addEventListener("click", () => {
+    accTab = btn.dataset.acctab;
+    renderAccountability();
+  }));
+  view.querySelectorAll("[data-ch]").forEach(btn => btn.addEventListener("click", () => {
+    accChannel = btn.dataset.ch;
+    renderAccountability();
+  }));
+}
+
 // The order of the site. Move an entry to reorder the menu, the homepage's "read in order"
 // cards and every page's Previous/Next links. Entries with the same "group" share one menu
 // item and a row of tabs on their pages.
@@ -2258,6 +2573,8 @@ const STORY = [
   { id: "PREVENTION", hash: "prevention", label: "Public health & diet", group: "Evidence", blurb: "Preventable mortality, healthy life expectancy, obesity, smoking and food rules." },
   { id: "EQUITY", hash: "equity", label: "Equity", group: "Evidence", blurb: "Income-quintile gaps in skipped care and unmet need, plus geographic and racial disparities." },
   { id: "DRUGS", hash: "drugs", label: "Drug prices", group: "Evidence", blurb: "What the same specialty medicine costs in each country, from official price lists." },
+  { id: "PROCEDURES", hash: "procedures", label: "Procedure prices", group: "Evidence", blurb: "What an MRI, colonoscopy, ER visit, or surgery bills at sticker price, cash, commercial insurance, and Medicare." },
+  { id: "ACCOUNTABILITY", hash: "accountability", label: "Corporate & hidden pricing", group: "Evidence", blurb: "Big 4 insurer–PBM–GPO conglomerates, SEC named executive pay, FTC 2026 consent decrees, and HOPD facility fees." },
   { id: "OUTCOMES", hash: "outcomes", label: "Outcomes", group: "Evidence", blurb: "How health outcomes are scored, measure by measure, for every country." },
   { id: "COUNTRIES", hash: "countries", label: "Countries", blurb: "Every country profile: what the system provides, what it costs, what works and what doesn't." },
   { id: "ABOUT", hash: "about", label: "How we know", blurb: "How every statement is checked, and every source the atlas uses." },
@@ -2571,6 +2888,8 @@ const PAGES = {
   PREVENTION: index => renderTopic("PREVENTION", index),
   EQUITY: index => renderTopic("EQUITY", index),
   DRUGS: () => renderDrugs(),
+  PROCEDURES: () => renderProcedures(),
+  ACCOUNTABILITY: () => renderAccountability(),
   OUTCOMES: (index, h) => renderOutcomes(index, h.slice(9)),
   COUNTRIES: index => renderCountries(index),
   ABOUT: index => renderAbout(index),
@@ -2608,7 +2927,10 @@ function decorate(id) {
   const subnav = document.getElementById("subnav");
   if (entry?.group) {
     const pills = STORY.filter(s => s.group === entry.group).map(s => `<a href="#${s.hash}"${s.id === id ? ' aria-current="page"' : ""}>${esc(s.label)}</a>`);
-    if (entry.group === "US options") pills.push(`<a href="plan.html">Full Printable Whitepaper (/plan)</a>`);
+    if (entry.group === "US options") {
+      pills.push(`<a href="plan.html">Full Printable Whitepaper (/plan)</a>`);
+      pills.push(`<a href="legislation.html">Model Statutory Act (/legislation)</a>`);
+    }
     subnav.innerHTML = `<span class="lbl">${esc(entry.group)}</span>` + pills.join("");
   } else {
     subnav.innerHTML = "";

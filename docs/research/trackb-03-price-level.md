@@ -40,6 +40,32 @@ MedPAC names lower average wages as one reason for-profit hospitals earn more [[
 
 **Cost or market power?** RAND found no statistically significant link between a hospital's share of public-payer patients and the prices it charged commercial plans, which does not support the view that high commercial prices make up for public underpayment [[USA-price_level-008]]. CBO reached the same view: high commercial prices are typically not cost shifting, and come mainly from providers' market power and buyers' limited price sensitivity [[USA-price_level-011]].
 
+## 2b. Procedure-level prices: sticker charge, cash, commercial, and Medicare
+
+Hospital-wide averages (like `254%` of Medicare) hide how starkly pricing tiers diverge for one routine visit or scan. Across peer-reviewed analyses of federal **Hospital Price Transparency** disclosures and insurer **Transparency in Coverage (TiC)** files, an identical service carries radically different prices depending on who pays and where it is performed ([Open interactive Procedure Price Comparison](#procedures)).
+
+**What one Brain MRI (`CPT 70553`, with and without contrast) shows across payers:**
+- **Hospital chargemaster (list price):** `$4,533` Health Service Area (HSA) median (`IQR $3,195–$6,198`) [[USA-price_level-030]]. Across 2,630 disclosing hospitals, overall total charge-to-Medicare-allowable-cost markups averaged `438%` (median `373%`) [[USA-price_level-027]].
+- **Hospital discounted cash / self-pay:** `$2,556` HSA median (`IQR $1,581–$3,794`) [[USA-price_level-030]] — higher than commercial insurance in many markets; pooled hospital-adjusted regressions across 14 common services found cash prices averaged `60%` above negotiated rates while list prices averaged `164%` above negotiated rates [[USA-price_level-036]].
+- **Hospital commercial negotiated:** `$1,749` HSA median [[USA-price_level-030]], and `$1,900` hospital median (mean `$2,268`; IQR `$1,024–$3,197`) across 2,630 acute-care hospitals, contracting with a median of 11 commercial plans [[USA-price_level-027]] [[USA-price_level-028]].
+- **All-setting commercial negotiated (hospitals + freestanding clinics combined, 2023 TiC data):** Across Blue Cross Blue Shield, United, Cigna, and Aetna (`12.7M` professional and `239,969` facility points), facility medians dropped to `$792` (mean `$1,210`) alongside `$447` radiologist professional fees (mean `$619`) for brain MRI `70553`, `$570` / `$278` for lumbar spine MRI `72148`, and `$582` / `$283` for knee/lower-joint MRI `73721` [[USA-price_level-033]] [[USA-price_level-034]]. Even within the same MRI code, facility fees varied by payer (`$652` at Aetna, `$720` at Cigna, `$792` at UnitedHealthcare, `$1,107` at BCBS) and showed `3 to 6 times` higher coefficients of variation than professional fees [[USA-price_level-033]] [[USA-price_level-035]].
+- **Medicare benchmark:** `$392` HSA median [[USA-price_level-030]] and approximately `$398` national median hospital technical rate [[USA-price_level-028]].
+
+**Hospital HSA medians across common procedures (May 2022 disclosures, USD):**
+
+| Service / Procedure | Chargemaster | Cash | Commercial | Medicare | Medicaid | Claim |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Brain MRI (w/ & w/o contrast)** | `$4,533` | `$2,556` | `$1,749` | `$392` | `$520` | [[USA-price_level-030]] |
+| **Pelvic CT (with contrast)** | `$2,606` | `$1,461` | `$1,096` | `$188` | `$290` | [[USA-price_level-030]] |
+| **Colonoscopy** | `$2,994` | `$1,726` | `$1,803` | `$798` | `$627` | [[USA-price_level-030]] |
+| **Knee arthroscopic cartilage removal** | `$9,999` | `$5,257` | `$4,837` | `$2,838` | `$1,799` | [[USA-price_level-032]] |
+| **Uterine & adnexa procedures (nonmalignancy)** | `$38,205` | `$20,350` | `$14,682` | `$8,411` | `$6,960` | [[USA-price_level-032]] |
+| **Emergency visit, Level 4** | `$1,678` | `$881` | `$971` | `$371` | `$279` | [[USA-price_level-031]] |
+| **Emergency visit, Level 5** | `$2,421` | `$1,274` | `$1,319` | `$532` | `$364` | [[USA-price_level-031]] |
+| **Aggregate across all 14 hospital services** | `$1,399` | `$769` | `$847` | `$335` | `$246` | [[USA-price_level-031]] |
+
+Across those 14 services, chargemaster medians averaged `4 to 5 times` Medicare and Medicaid rates (ranging from `2.6 times` Medicare for 30-minute new patient visits to `18 times` for kidney blood panels), while cash medians averaged `~55%` of list price yet over twice Medicare [[USA-price_level-029]]. **Caveat on raw transparency files:** Peterson-KFF found unstandardized hospital machine-readable files frequently mix bundled case rates, per-diem rates, and percentage multipliers—for example, `78` hospitals posted hip/knee replacement negotiated rates above `$100,000` (`31 of 33` over `$1 million` at two hospitals) while `78` posted rates below `$1,000` [[USA-price_level-037]].
+
 ## 3. Where prices have been capped or set for all payers
 
 | Where | Level | What happened | Type | Claim |
@@ -121,8 +147,21 @@ None of the four peer countries pays hospitals by negotiation with many competin
 - **Peer-country price levels relative to Medicare** exist only for a few procedures (knee and hip replacement) [[ALL-price_level-004]] [[ALL-price_level-005]].
 - **France's current hospital deficit:** a DREES figure for 2024 failed the support review twice on wording and was dropped. The French picture rests on the 2023 system review.
 - **No peer-country source found a strength for the Netherlands or Switzerland** on hospital finances specifically.
+- **Hospital-to-freestanding and payer-level MRI dispersion:** Procedure-level estimates (`USA-price_level-027`..`037`) rely on published CMS transparency & TiC studies from 2021–2023 contract years rather than live hospital MRF feeds, which Peterson-KFF notes suffer from unstandardized unit and bundle definitions [[USA-price_level-037]].
 - CBO's November 2026 report on price caps was not retried successfully in the follow-up; the 2022 CBO report was used instead.
 
 ## 10. Next question
 
 The next most consequential question is still **Track B 04, drug prices**. Hospital and physician prices now have an evidence-based range. Drugs are the other large price gap Track B 01 identified, and the peer countries here all negotiate them centrally. The follow-up on dollar savings and Maryland's rate level (trackb-03b) is now in sections 3-5.
+
+
+---
+
+## 2c. Hidden Pricing Origins: HOPD Facility Fees, 340B Shifts, and Site-Neutral Savings
+
+Primary Medicare claims and MedPAC evaluations identify a core structural source of hidden outpatient price inflation: when hospital systems acquire independent clinics or re-route referrals to Hospital Outpatient Departments (HOPDs), identical care incurs separate hospital facility charges:
+
+- **Massive HOPD price differentials (measured):** The June 2023 Report to the Congress noted that in 2023 Medicare pays **194% more** for a transthoracic echocardiogram with image documentation when billed in a HOPD than when furnished in a freestanding office [[USA-price_level-038]]. Between 2015 and 2021, chemotherapy administration volume declined **14.2%** inside freestanding clinician offices, where payment rates are usually lowest, while expanding **21.0%** inside HOPDs, where payment rates are usually highest [[USA-price_level-039]].
+- **Vertical employment redirects surgical referrals (measured):** Hospital employment of physician practices shifted patient use away from ambulatory surgical centers (ASCs) toward HOPDs by **5.0 percentage points (`8.2%` relative)** for arthroscopy and **6.8 percentage points (`9.3%` relative)** for colonoscopy, lifting Medicare payments roughly `2%` across surgical procedures received by patients attributed to newly integrated primary care providers and lengthening travel distances with no meaningful change in clinical quality measures [[USA-price_level-042]].
+- **340B loopholes outpace partial site-neutrality (measured):** Between Q1 2016 and Q4 2022, `340B` hospitals raised the share of outpatient services delivered in off-campus HOPDs from **`18.2%` to `24.1%`**, whereas non-`340B` hospitals edged from `16.6%` to `18.3%` and for-profit hospitals slipped from `8.0%` to `7.5%` [[USA-price_level-043]].
+- **Billions in uncaptured site-neutral savings:** Existing off-campus site-neutral policies lowered 2024 FFS Medicare outpatient payments by `$1.2 billion`, with CMS estimating another `$290 million` from 2026 expansion [[USA-price_level-041]]. Broader alignment across ambulatory settings for `66` selected APCs would have cut 2021 Medicare OPPS outlays by **`$6.0 billion`** and beneficiary cost sharing by **`$1.5 billion`** (`$7.5 billion` total) [[USA-price_level-040]], even before applying site-neutral ceilings across commercial contracts (`279%` outpatient commercial markups) and on-campus clinic services [[USA-price_level-041]].

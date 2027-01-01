@@ -26,12 +26,13 @@ import re
 import sqlite3
 import sys
 import unicodedata
+from urllib.parse import urlparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "sources"
 
-USER_AGENT = "GlobalHealthcareAtlas/0.1 (research; +https://github.com/MSAltaman/globalhealthcare)"
+USER_AGENT = "GlobalHealthcareAtlas/0.1 (research; john@johnbojanski.com; +https://github.com/MSAltaman/globalhealthcare)"
 
 _REPLACEMENTS = {
     "‘": "'", "’": "'", "‚": "'", "‛": "'",
@@ -308,7 +309,12 @@ def fetch(source_id: str, url: str, timeout: int = 60) -> str:
     ct = ""
     tried_pw = False
     try:
-        resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+        host = urlparse(url).netloc.lower()
+        if host == "sec.gov" or host.endswith(".sec.gov"):
+            headers = {"User-Agent": "GlobalHealthcareAtlas john@johnbojanski.com"}
+        else:
+            headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"}
+        resp = requests.get(url, headers=headers, timeout=timeout)
         if resp.status_code in (403, 429) or _looks_blocked_html(resp.content, resp.headers.get("content-type", "")):
             tried_pw = True
             fb = _fetch_with_playwright(url, timeout=timeout)

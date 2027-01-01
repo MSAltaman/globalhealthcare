@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCA Model Act — Modular Bills &amp; Consolidated Statutory Text</title>
+  <meta name="description" content="Draft statutory text for Universal Care for All (UCA): three modular pass-first healthcare reform bills (PBM/GPO reshoring, HOPD site-neutrality & 120-140% all-payer rate band, GME & Age 50+ transition bridge) and the seven-title Consolidated UCA Model Act." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <script src="assets/theme.js"></script>
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --surface: #ffffff;
+      --ink: #1b2838;
+      --muted: #546070;
+      --rule: #e1dbd0;
+      --accent: #1d5bb8;
+      --navy: #071426;
+      --chip: #f2eee4;
+      --good: #256b49;
+      --warn: #8c5a08;
+      --bad: #a6402d;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d121a;
+      --surface: #151c28;
+      --ink: #ece8df;
+      --muted: #a1aebe;
+      --rule: #273347;
+      --accent: #68a0ff;
+      --navy: #060d18;
+      --chip: #1c2638;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--serif); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--navy); padding: 14px max(2.5vw, 18px); color: #fff; border-bottom: 1px solid #25354b; position: relative; }
+    .identity { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .09em; white-space: nowrap; }
+    .identity:hover { text-decoration: none; }
+    .identity small { display: block; font-size: 10px; letter-spacing: .02em; font-weight: 400; color: #abc3df; margin-top: 6px; }
+    .monogram { font-size: 24px; letter-spacing: -.07em; border: 1px solid #5685c7; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; position: relative; flex: none; }
+    .monogram > span { width: 8px; height: 8px; background: #5ca5ff; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+    .site-nav { display: flex; gap: 8px 11px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .site-nav a { color: #d1e0f3; text-decoration: none; font-size: 12.5px; padding: 4px 0; white-space: nowrap; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; text-decoration: none; }
+    .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #5ca5ff; }
+    .site-nav .nav-theme { background: rgba(255, 255, 255, .08); border: 1px solid #486387; color: #e4eeff; border-radius: 999px; padding: 5px 10px; font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .site-nav .nav-contact { background: #2d70ce; padding: 7px 11px; color: #fff; border-radius: 6px; }
+    .menu-toggle { display: none; color: #fff; border: 1px solid #53657b; background: transparent; padding: 10px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+    @media (max-width: 980px) {
+      .menu-toggle { display: block; }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0b2037; padding: 22px; flex-direction: column; align-items: flex-start; gap: 14px; z-index: 20; }
+      .site-nav.open { display: flex; }
+      .identity small { display: none; }
+    }
+    .hero { background: radial-gradient(ellipse at 88% 0, #193e66, transparent 70%), var(--navy); color: #fff; padding: 42px max(24px, calc((100% - 1100px) / 2)) 36px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8cbdf9; margin: 0 0 10px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 14px; max-width: 860px; }
+    .hero p.lead { font-size: 16.5px; color: #c7dbf2; max-width: 840px; margin: 0 0 20px; line-height: 1.55; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font: 600 13px var(--sans); cursor: pointer; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hero-actions .btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.24); color: #fff; }
+    .hero-actions .btn.primary { background: #2977e6; border-color: #5ca2ff; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; }
+    .metric b { display: block; font: 700 21px var(--mono); color: #fff; }
+    .metric span { font-size: 12.5px; color: #b7cde7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 64px; display: grid; gap: 32px; }
+    .subnav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .subnav .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: 6px; font-weight: 700; }
+    .subnav a { font-size: 13px; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); }
+    .subnav a[aria-current="page"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    :root[data-theme="dark"] .subnav a[aria-current="page"] { background: #1e3d6b; border-color: #7eb3ff; }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mode-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .card-sec { display: grid; gap: 14px; }
+    .card-sec[hidden] { display: none; }
+    .eyebrow.dark { color: var(--accent); margin-bottom: 2px; }
+    .sec-head h2 { font-size: clamp(22px, 2.5vw, 28px); margin: 4px 0 6px; color: var(--ink); }
+    .sec-head p { margin: 0; color: var(--muted); max-width: 860px; }
+    .statute { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 10px; padding: 20px 22px; display: grid; gap: 12px; }
+    .statute h3 { margin: 0; font-size: 19px; color: var(--ink); }
+    .statute .meta-tag { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+    .sec-clause { border-top: 1px solid var(--rule); padding-top: 10px; }
+    .sec-clause strong { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+    .sec-clause p { margin: 4px 0 0; font-size: 14px; }
+    .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 700px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    thead th { background: var(--chip); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .cite-chip { display: inline-block; font: 600 11px var(--mono); background: var(--chip); color: var(--accent); padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+    footer { background: #06101f; color: #bfd1e8; font-size: 12.5px; padding: 24px max(24px, calc((100% - 1100px) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: #9fc4f2; }
+    @media print {
+      :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --chip: #eef3f9; --rule: #cbd5e1; }
+      .site-header, .hero-actions, .subnav, .mode-bar, .no-print { display: none !important; }
+      .card-sec[hidden] { display: grid !important; }
+      body { background: #fff; font-size: 10pt; color: #111; }
+      .hero { background: #071426 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="identity" href="index.html" aria-label="Global Healthcare Atlas home"><span class="monogram">JB<span></span></span><span>JOHN BOJANSKI<small>Global Healthcare Atlas</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="leg-nav" aria-expanded="false">Menu</button>
+    <nav id="leg-nav" class="site-nav" aria-label="Atlas">
+      <a href="index.html#blueprint">The ideal system</a>
+      <a href="index.html#ranking">US today</a>
+      <a href="index.html#research">US options</a>
+      <a href="index.html#plan" aria-current="page">UCA Plan</a>
+      <a href="index.html#financing">Evidence</a>
+      <a href="index.html#countries">Countries</a>
+      <a href="index.html#about">How we know</a>
+      <a href="architecture.html">Architecture</a>
+      <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
+      <a class="nav-contact" href="https://johnbojanski.com/">johnbojanski.com ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Draft Statutory Text · Grounded in Verified Atlas Evidence</p>
+    <h1>Universal Care for All (UCA) Model Act</h1>
+    <p class="lead">Can verified international and US cost-control evidence be translated into enactable law? Below is both a <strong>modular three-bill "pass-first" package</strong> (closing PBM/offshore GPO loopholes, HOPD facility fees, and residency caps immediately) and the <strong>consolidated seven-title UCA Model Act</strong> establishing permanent, job-independent pre-paid coverage.</p>
+    <div class="hero-actions no-print">
+      <a class="btn" href="plan.html">← UCA Whitepaper (/plan)</a>
+      <button class="btn primary" id="leg-print-btn" type="button">Print / Save Full Statutory PDF</button>
+      <a class="btn" href="index.html#accountability">Corporate &amp; Hidden Pricing →</a>
+      <a class="btn" href="index.html#research-uca-model-legislation">Cited Report View →</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>3 Modular Bills</b><span>Enactable piecemeal in regular order or reconciliation</span></div>
+      <div class="metric"><b>7 Consolidated Titles</b><span>Full lifetime resident entitlement decoupled from employment</span></div>
+      <div class="metric"><b>Zero ERISA Gaps</b><span>Closes self-insured PBM spread &amp; FTC opt-out carve-outs</span></div>
+      <div class="metric"><b>PAYGO Safeguard</b><span>Redirects $295.7B/yr tax exclusion; bans permanent deficit funding</span></div>
+    </div>
+  </section>
+
+  <main>
+    <nav class="subnav no-print" aria-label="US options navigation">
+      <span class="lbl">US options</span>
+      <a href="index.html#research">How the US could get there</a>
+      <a href="index.html#plan">UCA — Universal Care for All</a>
+      <a href="plan.html">Full Printable Whitepaper (/plan)</a>
+      <a href="legislation.html" aria-current="page">Model Statutory Act (/legislation)</a>
+    </nav>
+
+    <div class="mode-bar no-print" role="tablist" aria-label="Legislative text view">
+      <button type="button" class="btn" data-leg-mode="modular" aria-pressed="true">Part I · 3 Modular "Pass-First" Bills</button>
+      <button type="button" class="btn" data-leg-mode="consolidated" aria-pressed="false">Part II · Consolidated UCA Model Act (Titles I–VII)</button>
+      <button type="button" class="btn" data-leg-mode="crosswalk" aria-pressed="false">Part III · Statutory Crosswalk (UCA vs. S. 1506 vs. S. 5700)</button>
+    </div>
+
+    <section class="card-sec" id="leg-sec-modular">
+      <div class="sec-head">
+        <p class="eyebrow dark">Part I · Standalone Enactable Bills (Immediate Cost &amp; Transparency Relief)</p>
+        <h2>Three Modular Bills That Work Independently or Together</h2>
+        <p>Even before enacting universal resident pooling, Congress can strip opaque middleman rents out of the $5.3T system using targeted statutory text closing loopholes confirmed by FTC consent orders, SEC 10-K filings, and MedPAC.</p>
+      </div>
+
+      <article class="statute">
+        <span class="meta-tag">Module A · Pharmaceutical Intermediaries &amp; Supply Chain</span>
+        <h3>Pharmacy Benefit Integrity, Domestic GPO Reshoring &amp; Clean Pricing Act</h3>
+        <div class="sec-clause">
+          <strong>Sec. 101 · Universal Ban on Spread Pricing &amp; Rebate Guarantees (ERISA Title I Amendment)</strong>
+          <p>Prohibits every PBM serving Medicare Part D, Medicaid managed care, FEHB, ACA, or commercial group plans (including self-funded ERISA plans) from billing plan sponsors more than actual pharmacy reimbursement, or demanding guaranteed minimum rebates—eliminating client opt-out carve-outs left open in 2026 FTC Docket No. 9437 settlements.<span class="cite-chip">USA-market_structure-028..030</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 102 · Domestic GPO Residency &amp; Delinking</strong>
+          <p>Requires any PBM-owned group purchasing organization or rebate aggregator serving U.S. health plans (e.g., Ascent Health Services, Zinc Health Services, Emisar Pharma Services) to incorporate and maintain audited books inside the United States, and bans manufacturer compensation calculated on Wholesale Acquisition Cost (WAC).<span class="cite-chip">USA-market_structure-025</span><span class="cite-chip">USA-market_structure-031</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 103 · Point-of-Sale Net Price Ceiling &amp; Low-WAC Formulary Parity</strong>
+          <p>Caps member deductibles and coinsurance at contracted rate net of rebates and bans disadvantaging low-WAC generic/biosimilar versions on commercial formularies.<span class="cite-chip">USA-market_structure-032</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 104 · Community Pharmacy Floor &amp; Anti-Steering Rule</strong>
+          <p>Mandates NADAC (or actual acquisition invoice) plus dispensing-fee minimums for independent retail pharmacies and bars differential member copays steering patients exclusively to conglomerate-owned pharmacies.<span class="cite-chip">USA-market_structure-019</span><span class="cite-chip">USA-market_structure-027</span></p>
+        </div>
+      </article>
+
+      <article class="statute">
+        <span class="meta-tag">Module B · Hospital Acquisitions, HOPD Facility Fees &amp; All-Payer Caps</span>
+        <h3>Ambulatory Site-Neutrality, All-Payer Rate Band &amp; Transfer-Pricing Act</h3>
+        <div class="sec-clause">
+          <strong>Sec. 201 · Repeal of Off-Campus Exemptions &amp; Facility-Fee Prohibition</strong>
+          <p>Applies Physician Fee Schedule / ASC equivalent payment across all hospital outpatient departments (on-campus clinic visits and previously exempted pre-2015 off-campus sites), ending 194% HOPD pricing gaps and 340B off-campus acquisition arbitrage.<span class="cite-chip">USA-price_level-038..043</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 202 · Phased All-Payer Rate Band (120%–140% Medicare) &amp; Rural Global Budgets</strong>
+          <p>Transitions commercial hospital and ambulatory prices down from 254%–279% Medicare markups into a statutory 120%–140% all-payer band while raising sub-cost public base rates and offering Maryland-style prospective rural global budgets.<span class="cite-chip">USA-transition_path-008</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 203 · Intersegment Transfer-Pricing &amp; MLR Integrity Firewall</strong>
+          <p>Requires vertically integrated insurers (UNH/Optum, CVS/Caremark, Cigna/Evernorth, Elevance/Carelon) to book affiliated internal sales at audited cost rather than management fair-value estimates and counts affiliate rate markups above unaffiliated community benchmarks against insurer Medical Loss Ratios.<span class="cite-chip">USA-market_structure-003</span><span class="cite-chip">USA-market_structure-022</span></p>
+        </div>
+      </article>
+
+      <article class="statute">
+        <span class="meta-tag">Module C · Workforce, Electronic Settlement &amp; Age 50+ Bridge</span>
+        <h3>Residency Capacity, Single Electronic Rail &amp; Pre-Paid Age 50+ Bridge Act</h3>
+        <div class="sec-clause">
+          <strong>Sec. 301 · Uncap Medicare GME Residency Slots Upfront</strong>
+          <p>Eliminates statutory 1997 residency ceilings to absorb unmatched medical graduates (9,541 in 2025) ahead of universal utilization gains, prioritizing primary care and rural training sites.</p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 302 · National Unified Electronic Claims Portal &amp; Administrative Relief</strong>
+          <p>Establishes a mandatory single federal claims schema, credentialing directory, and 30-day electronic settlement standard across all payers before fee reductions compress revenue.<span class="cite-chip">USA-transition_path-006..007</span></p>
+        </div>
+        <div class="sec-clause">
+          <strong>Sec. 303 · Pre-Paid Age 50–64 Buy-In with Embedded OOP Cap (S. 5700 Upgrade)</strong>
+          <p>Allows optional age 50–64 Medicare entry with Exchange-equivalent premium/CSR credits, while embedding a hard native out-of-pocket cap and $0 primary care tier inside the core benefit—removing dependency on $2,926/yr private Medigap policies and underwriting traps until universal rollout completes.<span class="cite-chip">USA-transition_path-017..024</span></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card-sec" id="leg-sec-consolidated" hidden>
+      <div class="sec-head">
+        <p class="eyebrow dark">Part II · Consolidated Seven-Title Act</p>
+        <h2>Universal Care for All (UCA) Model Act — Statutory Architecture</h2>
+        <p>Full statutory outline consolidating federal–state waivers, ERISA preemption modernization, all-payer hospital stability, and pre-paid resident enrollment across a strict six-year phased activation.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Statutory Mandate &amp; Enforceable Rule</th>
+              <th>Numerical Guardrail &amp; Empirical Precedent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Title I · Entitlement</strong></td>
+              <td>Establishes permanent, automatic resident coverage for medical, hospital, maternity, behavioral, and Rx care, completely severed from employment or marital status.</td>
+              <td class="mono">100% resident pool; eliminates 8.2% uninsured &amp; COBRA/redetermination churn.</td>
+            </tr>
+            <tr>
+              <td><strong>Title II · Benefit Floor</strong></td>
+              <td>Sets $0 point-of-care visit bills for essential primary, preventive, inpatient, and specialist care plus income-scaled OOP cap (superseding separate Medigap policies); phases dental &amp; LTC in Years 5–6.</td>
+              <td class="mono">$0.43T–$0.56T household OOP shifted upfront; $189.2B dental / $389.3B LTC phased.</td>
+            </tr>
+            <tr>
+              <td><strong>Title III · Pre-Paid Fund</strong></td>
+              <td>Pools federal/state health appropriations, redirected $295.7B/yr employer tax exclusion, and progressive payroll/income contributions (with wage pass-through); bans perpetual deficit financing.</td>
+              <td class="mono">-$0.6T savings to +$0.3T net on $5.3T envelope; statutory PAYGO lock (CBO/OMB).</td>
+            </tr>
+            <tr>
+              <td><strong>Title IV · All-Payer Pricing</strong></td>
+              <td>Enacts Module B rate band (120%–140% Medicare), global rural hospital budgets, site-neutral ambulatory fees, and all-payer IRA drug price negotiation.</td>
+              <td class="mono">Protects -12.1% Medicare hospital margins &amp; 8.6% clinician income share; 22%–44% Rx cuts.</td>
+            </tr>
+            <tr>
+              <td><strong>Title V · Regulated Carriers</strong></td>
+              <td>Preserves licensed insurers as regulated plan administrators or supplementary carriers (51/55 peer model) under strict &lt;3% admin caps and Module A/Sec. 203 vertical firewalls.</td>
+              <td class="mono">Targets ~30% US admin excess ($1,055/person vs. $193 OECD peer average).</td>
+            </tr>
+            <tr>
+              <td><strong>Title VI · Legal Alignment</strong></td>
+              <td>Modernizes ERISA § 514 preemption and streamlines Medicaid § 1115 / ACA § 1332 / Medicare state consolidation waivers to eliminate Oregon SB 1089 legal roadblocks.</td>
+              <td class="mono">Closes the ~67% self-funded ERISA exemption and Medicare waiver gap.</td>
+            </tr>
+            <tr>
+              <td><strong>Title VII · Six-Year Rollout</strong></td>
+              <td>Enacts Years 1–2 GME + single claims portal + Modules A/B before Years 3–4 rate band &amp; Age 50+ bridge, culminating in Years 5–6 universal pre-paid launch + 1% displaced admin-worker fund.</td>
+              <td class="mono">Strict order prevents uncoupled demand shock &amp; clinic bottlenecks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-sec" id="leg-sec-crosswalk" hidden>
+      <div class="sec-head">
+        <p class="eyebrow dark">Part III · Legislative Comparison</p>
+        <h2>Statutory Crosswalk: UCA Model Act vs. S. 1506 vs. S. 5700</h2>
+        <p>How UCA bridges the practical viability gap between partial Medicare buy-ins (S. 5700) and immediate single-payer prohibition (S. 1506).</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Statutory Feature</th>
+              <th>UCA Model Act</th>
+              <th>S. 1506 (Medicare for All)</th>
+              <th>S. 5700 (Medicare at 50 Act)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eligible Population</strong></td>
+              <td>All U.S. residents (automatic, lifetime, job-independent).</td>
+              <td>All U.S. residents (4-year transition from age &lt;19 and 55→45).</td>
+              <td>Voluntary opt-in exclusively for non-Medicare adults aged 50–64.</td>
+            </tr>
+            <tr>
+              <td><strong>Private Insurance &amp; Medigap</strong></td>
+              <td>Licensed regulated administrators + supplementary allowed; native OOP cap makes Medigap unnecessary.</td>
+              <td>Bans duplicative private insurance outright (Sec. 107).</td>
+              <td>Preserves dual-policy Medigap structure; substitutes age 50 for 65 guaranteed-issue rules (Sec. 1899D(h)).</td>
+            </tr>
+            <tr>
+              <td><strong>Hospital &amp; Physician Pay</strong></td>
+              <td>120%–140% Medicare floor + rural global budgets + site-neutral ambulatory parity.</td>
+              <td>Institutional global budgets (Sec. 611) + fee schedule; bans provider profit (Sec. 615).</td>
+              <td>Standard Medicare FFS / MA-PD rates (risks margin squeeze without floor).</td>
+            </tr>
+            <tr>
+              <td><strong>PBMs &amp; Offshore GPOs</strong></td>
+              <td>Full spread ban, mandatory U.S. GPO residency, cost-plus pharmacy floor, ERISA coverage.</td>
+              <td>Single HHS formulary &amp; direct price negotiation replace commercial PBMs.</td>
+              <td>Standard Medicare Part D PBM rules only (no commercial/ERISA PBM reform).</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue &amp; Fiscal Anchor</strong></td>
+              <td>Redirected $295.7B/yr tax exclusion + payroll/tax pool + statutory PAYGO ceiling.</td>
+              <td>Taxes unspecified in Sec. 701 (+$25T–$35T 10-yr federal shift per CRFB).</td>
+              <td>Per-capita age 50–64 premiums + transferred Exchange tax/CSR credits into Buy-In Trust Fund.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Universal Care for All (UCA) Model Act</strong> · Evidence Source: Global Healthcare Atlas</div>
+    <div><a href="plan.html">UCA Whitepaper</a> · <a href="index.html#accountability">Corporate &amp; Hidden Pricing</a> · <a href="index.html">Atlas Home</a> · <a href="architecture.html">Architecture</a></div>
+  </footer>
+
+  <script>
+    (() => {
+      document.getElementById("leg-print-btn")?.addEventListener("click", () => window.print());
+      document.querySelector(".menu-toggle")?.addEventListener("click", function () {
+        const nav = document.getElementById("leg-nav");
+        const open = nav.classList.toggle("open");
+        this.setAttribute("aria-expanded", String(open));
+      });
+      const btns = document.querySelectorAll("[data-leg-mode]");
+      const secs = {
+        modular: document.getElementById("leg-sec-modular"),
+        consolidated: document.getElementById("leg-sec-consolidated"),
+        crosswalk: document.getElementById("leg-sec-crosswalk"),
+      };
+      btns.forEach(btn => btn.addEventListener("click", () => {
+        const mode = btn.dataset.legMode;
+        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        Object.entries(secs).forEach(([k, el]) => { if (el) el.hidden = k !== mode; });
+      }));
+    })();
+  </script>
+</body>
+</html>

@@ -468,6 +468,389 @@
           "checked_by": "claude-opus support review (passage vs. statement)"
         },
         "data_year": 2025
+      },
+      {
+        "id": "USA-market_structure-021",
+        "statement": "In Note 20 of its 2025 Form 10-K segment table, Elevance Health reported Health Benefits operating revenue of $167,094, CarelonRx of $43,400 ($18,917 affiliated), Carelon Services of $28,316 ($21,175 affiliated), eliminations of $(41,689), and $197,584 consolidated total; Carelon earned $3,378 in operating gain versus $4,158 in Health Benefits ($7,199 total).",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "elv-10k-2025",
+        "locator": {
+          "table": "Note 20: Segment financial data, 2025",
+          "page": 126,
+          "char_start": 582246,
+          "char_end": 583034,
+          "passage_sha256": "73610d1c7aa4da009999e92a363963b299b74b7b5af91da4eefd493ef89b714b",
+          "head_sha256": "bfc6babc44e04f73a3205e011d2ad414ba1fb7b0f5644928f591c17fd480fd7a",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-022",
+        "statement": "Elevance Health's Form 10-K explains that affiliated operating revenues represent revenues or costs for services provided to subsidiaries by CarelonRx and Carelon Services (plus certain international administrative services), recorded at cost or management's estimate of fair market value prior to elimination in consolidated financial statements.",
+        "valence": "weakness",
+        "data_year": 2025,
+        "source_id": "elv-10k-2025",
+        "locator": {
+          "section": "Note 20: Segment accounting basis",
+          "char_start": 579949,
+          "char_end": 580349,
+          "passage_sha256": "dfec7b5a5bc27bd69d116faf6689df164a132fc974ba84fd437006327149df5f",
+          "head_sha256": "d8eaeab03efa99ea647738275d337ff1ea7873f04655cbce7972e3778588bb85",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-023",
+        "statement": "In Elevance Health's reportable segment results for 2025, Health Benefits operating margin dropped 170 basis points from 2024 to 2.5% (a 33.4% decline in operating gain), while CarelonRx achieved a 5.6% operating margin and Carelon Services earned 3.4%.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "elv-10k-2025",
+        "locator": {
+          "table": "Reportable Segments Results of Operations",
+          "page": 54,
+          "char_start": 323474,
+          "char_end": 324618,
+          "passage_sha256": "8de2b1595d513af9466c47e46c52eccf64865bc4c9e78588f334dd70b7e98624",
+          "head_sha256": "433d21e7a79b888b6bfbbc6cb6880e6a4e2811b4a2f73e96a46693d3322f6d59",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-024",
+        "statement": "A 2024 staff report (\"The Role of Pharmacy Benefit Managers in Prescription Drug Markets\") stated that the top three PBMs—CVS Caremark, Cigna Express Scripts, and UnitedHealth Group's Optum Rx—control over 80% of the market while integrating vertically across health insurers, pharmacies, and providers.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "house-oversight-pbm-2024",
+        "locator": {
+          "section": "Executive Summary",
+          "page": 3,
+          "char_start": 4253,
+          "char_end": 4511,
+          "passage_sha256": "14ec0953cffed5ae3a996b8c64fd07aeb3a86d5db2f735163a8be82617940eeb",
+          "head_sha256": "291556f1d40a7fa299c20e9b33750dee4f95909149a9e4c96c3bd904382230d8",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-025",
+        "statement": "The 2024 PBM staff report documented that Express Scripts formed Ascent Health Services in Switzerland and Optum Rx formed Emisar Pharma Services in Ireland; cited reports indicated Ascent was likely formed for tax efficiency and GPO safe-harbor admin-fee collection, experts noted Emisar insulated Optum Rx from rebate regulation, and the report stated both entities appeared aimed at limiting transparency and avoiding rebate rules.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "house-oversight-pbm-2024",
+        "locator": {
+          "section": "Rebates and Fees: Foreign business entities",
+          "page": 34,
+          "char_start": 78451,
+          "char_end": 79531,
+          "passage_sha256": "1fcff7af83cf5d813d4946bcaa7ac75dee975f9767e3446c0937497fe8e852bf",
+          "head_sha256": "dec95ca65de41259f8d2c465a010e8805d9eed2f2f1d66221c18b742d0ed809d",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-026",
+        "statement": "The 2024 PBM staff report noted that Cigna formed wholly owned Cayman Islands subsidiary Quallent Pharmaceuticals in 2021 to source select pharmaceuticals from FDA-approved manufacturers, while CVS Health created Dublin-based Cordavis in the year prior to the 2024 report to commercialize and/or coproduce biosimilars for the U.S. pharmaceutical market.",
+        "valence": "neutral",
+        "data_year": "2021-2023",
+        "source_id": "house-oversight-pbm-2024",
+        "locator": {
+          "section": "Rebates and Fees: Foreign business entities",
+          "page": 35,
+          "char_start": 80075,
+          "char_end": 80516,
+          "passage_sha256": "a7e4fd191ff25e1938f39837eaa7a947a0ecbf08459e02aee947d31ea58dc9d2",
+          "head_sha256": "75fe0ac2dcfa059018bce50ccd0d19e991367164095ab9a5f40b28de7284acfa",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-027",
+        "statement": "The 2024 PBM staff report, citing Rural Policy Research Institute findings, stated that reimbursements below drug acquisition cost drove 1,231 rural independent pharmacy closures between 2003 and 2018—leaving 630 rural communities without any retail pharmacy—alongside roughly 6% of independent pharmacies closing nationwide during 2010–2018.",
+        "valence": "weakness",
+        "data_year": "2003-2018",
+        "source_id": "house-oversight-pbm-2024",
+        "locator": {
+          "section": "Spread Pricing: Impacts on Pharmacies",
+          "page": 23,
+          "char_start": 50178,
+          "char_end": 51392,
+          "passage_sha256": "d18913499056c39e7a708ed6597407511c8acc7fba6d34adb39597b86369e4fd",
+          "head_sha256": "37223797e2ae00b877e944bc9c05df16861e8a10e7334d66fda51859a8d33714",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-028",
+        "statement": "Under the 2026 Docket No. 9437 Proposed Order for Express Scripts, Inc., et al. (ESI), ESI agreed not to disadvantage low-WAC drug versions on standard formularies, to provide standard offerings ensuring net-cost member ceilings and paths off spread pricing and rebate guarantees, to delink manufacturer compensation from list prices in its standard offering, to include certain retail community pharmacy standard-offering terms, and to reshore Ascent from Switzerland to the United States.",
+        "valence": "strength",
+        "data_year": 2026,
+        "source_id": "fr-esi-ascent-2026",
+        "locator": {
+          "section": "I. Introduction / Summary of Proposed Order",
+          "char_start": 8379,
+          "char_end": 9499,
+          "passage_sha256": "d0c18d719a1eeeaea61b55c193e0d57d79b8fb873e8acb7476561c17c73673fb",
+          "head_sha256": "aebfc961e454d7aca62120556a562fe0a457c649ec70e01e03647942ea872572",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-029",
+        "statement": "In the 2026 Express Scripts Proposed Order, Section II requires all Cigna fully insured health plans to adopt the specified patient out-of-pocket protections without opting out, whereas other plan sponsors may adopt customized plans after receiving notice of the standard offering and acknowledging receipt in writing.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "fr-esi-ascent-2026",
+        "locator": {
+          "section": "IV. Proposed Order Section II & XI",
+          "char_start": 14313,
+          "char_end": 15053,
+          "passage_sha256": "6be506483e85259d3330f3ac3abcea699c44b1f965f5f305f25dcc4dbae487fe",
+          "head_sha256": "0fae5ea1c953aecfe569998a0006d7fc344ab88b58948103bb9ad6b54fde8d90",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-030",
+        "statement": "Under the 2026 proposed Docket No. 9437 consent order for Caremark and Zinc Health Services, Caremark agreed to cease disadvantaging low-WAC versions on standard formularies, provide a standard offering ensuring members receive their share of rebates at the point of sale, provide a standard offering giving sponsors an option to transition off spread pricing and rebate guarantees, institute an insulin Copay Certainty Program, and delink manufacturer fees from list prices in its standard offering.",
+        "valence": "strength",
+        "data_year": 2026,
+        "source_id": "fr-caremark-zinc-2026",
+        "locator": {
+          "section": "I. Introduction (Provisions 1-6)",
+          "char_start": 8003,
+          "char_end": 9161,
+          "passage_sha256": "3af554cba7fe7d92219eb2f7a4257c5776cbb8426505a4f892d6bafa7310baf8",
+          "head_sha256": "aebfc961e454d7aca62120556a562fe0a457c649ec70e01e03647942ea872572",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-031",
+        "statement": "The 2026 proposed Docket No. 9437 order also commits Caremark to keep its group purchasing organization Zinc operating inside the United States, permit network pharmacies to work with pharmacy hub service providers, include certain terms in its standard offering to retail community pharmacies, and increase transparency for plan sponsors.",
+        "valence": "strength",
+        "data_year": 2026,
+        "source_id": "fr-caremark-zinc-2026",
+        "locator": {
+          "section": "I. Introduction (Provisions 7-11)",
+          "char_start": 9162,
+          "char_end": 9557,
+          "passage_sha256": "e0fdae248f521116c018b1bd1a70f199b874064a142f1dd917bf1a44de275624",
+          "head_sha256": "de2f83caffa14e3619fc2695bf0163592a264974a4319d63c908aded7d4cc8db",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-032",
+        "statement": "Section IV of the 2026 proposed Caremark order requires Caremark to establish a Copay Certainty Program capping members' insulin out-of-pocket expenses per prescription claim at $25 for 0–34 days' supply, $50 for 35–68 days' supply, and $75 for 69 or more days' supply.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "fr-caremark-zinc-2026",
+        "locator": {
+          "section": "IV. Proposed Order Section IV",
+          "char_start": 15891,
+          "char_end": 16186,
+          "passage_sha256": "cf7a2fe85c0ba8ca9a728795de14cb38571271b0243191ca5a20d5b2eb3c994b",
+          "head_sha256": "a2ab7285b29c052d9193992aa3fc2c9159cc7c3277d30cdc437b7c37cab063e2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-033",
+        "statement": "UnitedHealth Group's 2026 Proxy Statement Summary Compensation Table reports 2025 Total compensation of $60,938,062 for CEO Stephen Hemsley (including $60,000,024 in Option Awards), $20,201,746 for UnitedHealthcare CEO Timothy Noel, $19,922,610 for Optum CEO Patrick Conway, M.D., and $14,582,684 for CFO Wayne DeVeydt.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "unh-def14a-2026",
+        "locator": {
+          "table": "2025 Summary Compensation Table",
+          "char_start": 188986,
+          "char_end": 189941,
+          "passage_sha256": "c74a679dac54277db28c428302e97c13f398e5a84c68f79291ed4d133baacfd6",
+          "head_sha256": "e7b232a7fdfdaf01cec8f2e631a809a23884213c22878cda84eac6294f08bc85",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-034",
+        "statement": "CVS Health's 2026 Proxy Statement Summary Compensation Table reports 2025 Total compensation of $21,214,084 for President and CEO J. David Joyner, $13,379,210 for EVP and Group President Prem S. Shah, $11,587,110 for EVP and Aetna President Steven H. Nelson, $10,977,716 for Executive Vice President, Ventures and Chief Experience and Technology Officer Tilak Mandadi, and $9,420,508 for EVP and CFO Brian O. Newman.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "cvs-def14a-2026",
+        "locator": {
+          "table": "Summary Compensation Table",
+          "page": 77,
+          "char_start": 271508,
+          "char_end": 272650,
+          "passage_sha256": "733d219ae945647f7a97eaf1ad21c6a70c21db6f83c34d19261401e3792a13e3",
+          "head_sha256": "839d60b33c3d4c3013dbb54a304dee1d28e1c4824d85083b88e416055db798b6",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-035",
+        "statement": "The Cigna Group's 2026 Proxy Statement reports 2025 total compensation of $22,866,134 for Chair and CEO David M. Cordani, $9,998,401 for President and COO Brian C. Evanko, and $4,691,526 for EVP and CFO Ann M. Dennison.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "ci-def14a-2026",
+        "locator": {
+          "table": "2025 Summary Compensation Table",
+          "page": 87,
+          "char_start": 289359,
+          "char_end": 290190,
+          "passage_sha256": "6300de2ac2d7bbaca8146992422b2e7095eb3247292096f6964a9e6494f31988",
+          "head_sha256": "3590d82441b37bc2a1a83830b95e2d5ce81a3fc5e4261ef1a49760e6004d11e5",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-036",
+        "statement": "Elevance Health's 2026 Proxy Statement reports 2025 total compensation of $22,582,314 for President and CEO Gail Boudreaux, $7,992,077 for EVP and CFO Mark Kaye, $7,098,488 for Carelon and CarelonRx President Peter Haytaian, $7,073,965 for EVP Felicia Norwood, and $6,661,911 for EVP Morgan Kendrick.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "elv-def14a-2026",
+        "locator": {
+          "table": "Summary Compensation Table",
+          "page": 58,
+          "char_start": 196890,
+          "char_end": 198240,
+          "passage_sha256": "48791d865b26c51bc4387018ef852fdbbbccd7eeeac4c4e76394c736082f64de",
+          "head_sha256": "1fd6d19039b162baf55b641b9c9688bff50f003a238d48518c5928e5c7da7a2c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-market_structure-037",
+        "statement": "In a study covering 198,097 primary care physicians between 2009 and 2022, hospital affiliation jumped from 25.2% to 47.9% and private equity affiliation reached 1.5%, while office-visit negotiated prices were $14.91 (10.7%) higher for hospital-affiliated physicians and $9.56 (7.8%) higher for PE-affiliated physicians than for independent doctors (P < .001).",
+        "valence": "weakness",
+        "data_year": "2009-2022",
+        "source_id": "pmc-primarycare-price-2025",
+        "locator": {
+          "section": "Abstract: Results",
+          "char_start": 5981,
+          "char_end": 6508,
+          "passage_sha256": "ec1bdb924279bc103ae3a65eb54defd21b90abf76e294d0d8c88f655c062a738",
+          "head_sha256": "4244df8322c052eef5736b5e96983d07bdb5fd03a41a2ea1ad8a7e6353d81d1c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
       }
     ],
     "NLD": [
@@ -1030,6 +1413,106 @@
       "funding_note": "Perspective article (opinion, not a study) by authors at Panaxea B.V., a health consultancy.",
       "accessed": "2026-12-09",
       "content_sha256": "46312887fb0e207089edb92224463b57ac2ec16db9b1bb3c13502d8ccd1bd916"
+    },
+    {
+      "id": "elv-10k-2025",
+      "title": "Elevance Health, Inc. Form 10-K for fiscal year 2025",
+      "publisher": "Elevance Health, Inc. (SEC EDGAR)",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+      "funding_note": "Company's own annual SEC Form 10-K filing; segment figures are as reported by the company.",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "house-oversight-pbm-2024",
+      "title": "The Role of Pharmacy Benefit Managers in Prescription Drug Markets (Staff Report)",
+      "publisher": "U.S. House Committee on Oversight and Accountability",
+      "tier": 1,
+      "type": "government",
+      "year": 2024,
+      "url": "https://oversight.house.gov/wp-content/uploads/2024/07/PBM-Report-FINAL-with-Redactions.pdf",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "fr-esi-ascent-2026",
+      "title": "Express Scripts, Inc., et al.; Analysis of Agreement Containing Consent Order To Aid Public Comment (Docket No. 9437, 91 FR 6640)",
+      "publisher": "Federal Trade Commission / Federal Register",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.federalregister.gov/documents/2026/02/12/2026-02844/express-scripts-inc-et-al-analysis-of-agreement-containing-consent-order-to-aid-public-comment",
+      "text_url": "https://www.federalregister.gov/documents/full_text/html/2026/02/12/2026-02844.html",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "fr-caremark-zinc-2026",
+      "title": "Caremark and Zinc Health Services; Analysis of Proposed Agreement Containing Consent Order To Aid Public Comment (Docket No. 9437, 91 FR 50536)",
+      "publisher": "Federal Trade Commission / Federal Register",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.federalregister.gov/documents/2026/08/05/2026-15913/caremark-and-zinc-health-services-analysis-of-proposed-agreement-containing-consent-order-to-aid",
+      "text_url": "https://www.federalregister.gov/documents/full_text/html/2026/08/05/2026-15913.html",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "unh-def14a-2026",
+      "title": "UnitedHealth Group Incorporated 2026 Notice of Annual Meeting and Proxy Statement (DEF 14A)",
+      "publisher": "UnitedHealth Group (SEC EDGAR)",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/731766/000110465926046125/tm261387-6_def14a.htm",
+      "funding_note": "Company's own SEC Schedule 14A proxy filing disclosing 2025 named executive compensation.",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "cvs-def14a-2026",
+      "title": "CVS Health Corporation 2026 Proxy Statement (DEF 14A)",
+      "publisher": "CVS Health (SEC EDGAR)",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/64803/000130817926000201/cvs014969-def14a.htm",
+      "funding_note": "Company's own SEC Schedule 14A proxy filing disclosing 2025 named executive compensation.",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "ci-def14a-2026",
+      "title": "The Cigna Group 2026 Notice of Annual Meeting and Proxy Statement (DEF 14A)",
+      "publisher": "The Cigna Group (SEC EDGAR)",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/1739940/000173994026000023/ci-20260312.htm",
+      "funding_note": "Company's own SEC Schedule 14A proxy filing disclosing 2025 named executive compensation.",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "elv-def14a-2026",
+      "title": "Elevance Health, Inc. 2026 Proxy Statement (DEF 14A)",
+      "publisher": "Elevance Health, Inc. (SEC EDGAR)",
+      "tier": 3,
+      "type": "other",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000031/elv-20260326.htm",
+      "funding_note": "Company's own SEC Schedule 14A proxy filing disclosing 2025 named executive compensation.",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "pmc-primarycare-price-2025",
+      "title": "Growth of Private Equity and Hospital Consolidation in Primary Care and Price Implications",
+      "publisher": "JAMA Health Forum",
+      "authors": "Singh Y, Radhakrishnan N, Adler L, Whaley C",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "doi": "10.1001/jamahealthforum.2024.4935",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11742525/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11742525",
+      "accessed": "2027-01-01"
     }
   ],
   "changelog": [

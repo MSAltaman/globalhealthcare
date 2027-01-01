@@ -103,12 +103,12 @@ def test_investigation_report_references(tmp_path, monkeypatch):
 
 def test_section_limit_override(tmp_path):
     doc = {"id": "market-structure", "title": "T", "question": "Q?", "status": "draft", "updated": "2026-12-09",
-           "sections": {"USA": [claim(f"USA-market_structure-0{i:02d}") for i in range(1, 22)]},
+           "sections": {"USA": [claim(f"USA-market_structure-{i:03d}") for i in range(1, 47)]},
            "sources": [SOURCE]}
     p = tmp_path / "market-structure.json"
     p.write_text(json.dumps(doc), encoding="utf-8")
     errors, _ = validate.check_topic(p)
-    assert any("over the topic's limit of 20" in e for e in errors)
+    assert any("over the topic's limit of 45" in e for e in errors)
 
 
 def test_relocate_finds_a_moved_passage_and_rejects_a_changed_one():

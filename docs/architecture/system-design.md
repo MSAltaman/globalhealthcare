@@ -55,7 +55,7 @@ flowchart LR
 
 Every posted number, year, chart bar, highlight, and prose statement on the site traces mechanically to either:
 1. A deterministic API series (`scripts/fetch_indicators.py`, `scripts/fetch_drug_prices.py`, `scripts/score.py`), or
-2. A dual-verified claim (`data/countries/*.json`, `data/topics/*.json`) anchored to a normalized primary source passage via SHA-256 fingerprint and cold-reviewed in isolation (`5,665` verified claims across `55` country profiles and `15` topic studies as of December 2026).
+2. A dual-verified claim (`data/countries/*.json`, `data/topics/*.json`) anchored to a normalized primary source passage via SHA-256 fingerprint and cold-reviewed in isolation (`5,707` verified claims across `55` country profiles and `15` topic studies as of January 2027).
 
 Autonomy lives in **deterministic Python and CI orchestration**, not in multi-tier LLM hierarchies. LLMs only perform tasks that genuinely require language understanding: query triage, faithful paraphrasing from compact retrieved passages, isolated cold support verification, report synthesis, and grounded visitor Q&A.
 
@@ -93,7 +93,7 @@ All features (`site/index.html`, `site/plan.html`, Track B reports, and `chatbot
   * **Stage 2 (`gemini-3.8-flash` async):** Parallel drafting with `anchor.py` SHA-256 offsets + `validate.py` / `verify_claims.py`.
   * **Stage 3 (`gemini-3.1-pro`):** Isolated cold check + Track B report synthesis + PR `"Veer Check"` digest.
 * **Ask the Atlas Advocacy Chatbot (`chatbot/` on Cloud Run Service `atlas-chat`):**
-  * Compiles verified data into read-only SQLite FTS5 `atlas_chat.db` inside `chatbot/Dockerfile` (`55` countries, `5,665` claims, `115` report sections, `1,790` indicators).
+  * Compiles verified data into read-only SQLite FTS5 `atlas_chat.db` inside `chatbot/Dockerfile` (`55` countries, `5,707` claims, `128` report sections, `1,790` indicators).
   * Defended by `$0` deterministic input/injection guards (`900` chars), HMAC-SHA256 PoW challenges, strict `Origin` checks, IP/session rate limits (`8/min`, `40/hr`, `25/session`), `gemini-3.1-flash-lite` topic firewall + context-resolved query rewriting, bounded `10`-year Europe PMC counterargument checks (`$4/mo`, `300/mo`), `gemini-3.8-flash` conversational synthesis (`$10/mo`), `$0` retrieval-only fallback, and `FlagNotifier` author alerts (`<=5/day`).
 * **CodeRabbit PR Code Review & Security Governance:**
   * Active across `MSAltaman/globalhealthcare` on GitHub PRs (`auto_review: true`, `auto_incremental_review: true`) and connected inside Antigravity via the `coderabbit_coderabbit` MCP server (`autofix`, `coderabbit-secure`, `coderabbit-config`).

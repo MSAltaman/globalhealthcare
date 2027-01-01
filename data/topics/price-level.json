@@ -4,7 +4,7 @@
   "question": "At what all-payer payment level, set as a percentage of Medicare, do US hospitals and physician practices stay financially viable, and how much spending does that free up compared with today's commercial prices?",
   "blueprint_part": 8,
   "status": "verified",
-  "updated": "2026-12-22",
+  "updated": "2026-12-30",
   "indicators": [],
   "sections": {
     "USA": [
@@ -562,6 +562,384 @@
           "supports": "pass",
           "checked_on": "2026-12-22",
           "checked_by": "agent"
+        }
+      },
+      {
+        "id": "USA-price_level-027",
+        "statement": "Across 2,630 disclosing hospitals, negotiated commercial prices within hospitals for brain MRI averaged $2,268 (median $1,900; IQR $1,024-$3,197), while total hospital charge-to-Medicare-allowable-cost markups averaged 438% (median 373%; IQR 252% to 543%).",
+        "valence": "weakness",
+        "data_year": 2022,
+        "source_id": "mri-jama-2023",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 5070,
+          "char_end": 6219,
+          "passage_sha256": "7b5cf3635e4e9cd1dfe0d4a296a41520e658eb49ab8cf6ffc83f8a2428faa81c",
+          "head_sha256": "8aabccad1c442b725cb424a1cd02931b4ba7993b22c0ca3af645c1d7c48d36bc",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-028",
+        "statement": "In the same study of 2,630 price-disclosing hospitals, the national median Medicare rate for brain MRI was roughly $398, disclosing hospitals held contracts with a median of 11 commercial plans (mean 16), and state, referral-region, and health-system factors accounted for 16%, 23%, and 36% of added price variation.",
+        "valence": "neutral",
+        "data_year": 2022,
+        "source_id": "mri-jama-2023",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 7306,
+          "char_end": 8695,
+          "passage_sha256": "e5585687e56f5bc73b148a88aa2ae61b7cf144c795bd304fa721977e79ecc4b4",
+          "head_sha256": "fcec53e402e1b408028cbb766aa45a2be42a2e56e822d65a22318af8da277395",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-029",
+        "statement": "Across Health Service Areas, median HSA-level hospital chargemaster prices ran 4 to 5 times higher than Medicare and Medicaid prices on average (from about 2.6 times Medicare for 30-minute new patient visits to 18 times Medicare for kidney blood panels), while median cash prices equaled about 55% of chargemaster rates yet remained over twice Medicare rates.",
+        "valence": "weakness",
+        "data_year": 2022,
+        "source_id": "proc14-bmc-2024",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 13722,
+          "char_end": 14339,
+          "passage_sha256": "929795598fbd22d7542323e4132cef58ddf30eac87188dfcfa1dea022970a9fd",
+          "head_sha256": "b152a658af20bd80845f27cc6582cab299de931f28384f05615d0402c6668662",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-030",
+        "statement": "May 2022 Health Service Area medians in US hospital disclosures stood at $4,533 (chargemaster), $2,556 (cash), $1,749 (commercial), $392 (Medicare), and $520 (Medicaid) for brain MRI before and after contrast; $2,994, $1,726, $1,803, $798, and $627 for colonoscopy; and $2,606, $1,461, $1,096, $188, and $290 for pelvic CT with contrast.",
+        "valence": "weakness",
+        "data_year": 2022,
+        "source_id": "proc14-bmc-2024",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 14340,
+          "char_end": 15338,
+          "passage_sha256": "e7e62b35bcfbd5a69df775e92dfe1b5efba31b24ee7458f840383189ae2ad218",
+          "head_sha256": "cc37b2f5feebf151bb3c9eae13966458c62543f08a0600f828cf635afc76da91",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-031",
+        "statement": "In the same May 2022 dataset, Health Service Area medians were $1,678 (chargemaster), $881 (cash), $971 (commercial), $371 (Medicare), and $279 (Medicaid) for Level 4 emergency visits; $2,421, $1,274, $1,319, $532, and $364 for Level 5 emergency visits; and $1,399, $769, $847, $335, and $246 aggregated across all 14 studied medical services.",
+        "valence": "neutral",
+        "data_year": 2022,
+        "source_id": "proc14-bmc-2024",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 16307,
+          "char_end": 16697,
+          "passage_sha256": "476832180fc5dae9408e68651fc6afccbfe633ab215f595b2e86e37b27698c04",
+          "head_sha256": "2a53394a81f0c96f0a28a1f547e39985a7bd0d975e8df83014c503069c354cce",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-032",
+        "statement": "May 2022 HSA-level hospital medians for knee arthroscopic cartilage removal reached $9,999 (chargemaster), $5,257 (cash), $4,837 (commercial), $2,838 (Medicare), and $1,799 (Medicaid), while nonmalignant uterine and adnexa procedures had medians of $38,205, $20,350, $14,682, $8,411, and $6,960.",
+        "valence": "neutral",
+        "data_year": 2022,
+        "source_id": "proc14-bmc-2024",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 14581,
+          "char_end": 14919,
+          "passage_sha256": "b869d87d3f8a17198867c336e66cb679ba388e1b16a2c34dcb69bb6b48488c61",
+          "head_sha256": "16e9d02c0a7aad7c85702a4cee809f51049f88e902307f9556ad4b19b9401c42",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-033",
+        "statement": "Analyzing 2023 Transparency-in-Coverage negotiated rates across Blue Cross Blue Shield, United, Cigna, and Aetna covering 12.7 million professional fee points and 239,969 facility fee points for 30 imaging studies, researchers found facility fee coefficients of variation were often 3 to 6 times higher than professional components.",
+        "valence": "weakness",
+        "data_year": 2023,
+        "source_id": "imaging-has-2025",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 1957,
+          "char_end": 2745,
+          "passage_sha256": "82a4d773bcb09719aac94bd557c9687bc07ff09f6abd6c9b8a54710c54f49628",
+          "head_sha256": "ac05e32a100d67c591dfdce56b2e50860a4d62edd55b08ac2431013423d67e0a",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-034",
+        "statement": "Across all four major commercial insurers combined in 2023, median negotiated allowed amounts were $792 (facility; mean $1,210) and $447 (professional; mean $619) for brain MRI with and without contrast (CPT 70553), $570 and $278 for lower back (lumbar spine) MRI without contrast (CPT 72148), and $582 and $283 for lower-extremity joint MRI without contrast (CPT 73721).",
+        "valence": "neutral",
+        "data_year": 2023,
+        "source_id": "imaging-has-2025",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 12075,
+          "char_end": 12410,
+          "passage_sha256": "5dbbe4f746496d31569012923ab7504024e5b704f81120fd9796266dc475e425",
+          "head_sha256": "b4229cf5aa6e6942f9ee26b27477393fae262ebefec0d1d59994bcf7b1fa105f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-035",
+        "statement": "Across the four major commercial insurers in 2023, median facility allowed rates for brain MRI with and without contrast (CPT 70553) ranged from $652 at Aetna and $720 at Cigna to $792 at UnitedHealthcare and $1,107 at Blue Cross Blue Shield, alongside median professional rates spanning $268 at Aetna to $498 at Blue Cross Blue Shield.",
+        "valence": "neutral",
+        "data_year": 2023,
+        "source_id": "imaging-has-2025",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 21959,
+          "char_end": 22487,
+          "passage_sha256": "1c1eae86968c81214525a9ea9037f84dc634ab69ebd6b514923acc411a21a883",
+          "head_sha256": "b4229cf5aa6e6942f9ee26b27477393fae262ebefec0d1d59994bcf7b1fa105f",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-036",
+        "statement": "In regression models adjusting for hospital characteristics across 14 common services under federal transparency rules, hospital list prices averaged 164% above negotiated prices (95% CI: 159% to 166%) and cash prices averaged 60% above negotiated prices (95% CI: 58% to 63%).",
+        "valence": "weakness",
+        "data_year": 2021,
+        "source_id": "proc14-medcare-2022",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 14874,
+          "char_end": 15122,
+          "passage_sha256": "5f18790b68d0db9930b5be1ee1971dccef549a2cf11abd97c2fc38616373a42c",
+          "head_sha256": "94e3a3a82336064ff3f433c4489d47f42959612746293bcda2fde182178330c0",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-037",
+        "statement": "Examining hospital price transparency filings for hip and knee replacements, Peterson-KFF found unstandardized machine-readable files mixed total rates, per-diem figures, percent-of-charge multipliers, and extreme outliers—with 78 hospitals listing at least one negotiated rate over $100,000 (two hospitals accounted for 31 of 33 over $1 million) and 78 listing at least one under $1,000 (46 under $500).",
+        "valence": "neutral",
+        "data_year": 2022,
+        "source_id": "kff-transparency-2024",
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "agent"
+        },
+        "locator": {
+          "section": "Full text",
+          "char_start": 14367,
+          "char_end": 15370,
+          "passage_sha256": "b81f98d360a9f8c02aa5496ff6a965be5a600bbdac1ad9389973f94beed63897",
+          "head_sha256": "8e0dfc82a508c0bcd2ddd780e1e33fd679d6e20ae0877fb095ef7c7208abd445",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        }
+      },
+      {
+        "id": "USA-price_level-038",
+        "statement": "The June 2023 Report to the Congress noted that in 2023 Medicare pays 194% more for a transthoracic echocardiogram with image documentation when billed in a HOPD than when furnished in a freestanding office.",
+        "valence": "weakness",
+        "data_year": 2023,
+        "source_id": "medpac-2023-jun-ch8",
+        "locator": {
+          "section": "Chapter 8: Aligning fee-for-service payment rates across ambulatory settings",
+          "page": 7,
+          "char_start": 9749,
+          "char_end": 9903,
+          "passage_sha256": "ca2ddb56a19fea18a153a76fc0cec271a27c4f1c18c7476857934105541d268f",
+          "head_sha256": "ac952eec49d8094e71d7fe4a384a1824169b23524bf8f1dfa98997b6302543c1",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-price_level-039",
+        "statement": "Between 2015 and 2021, chemotherapy administration volume declined 14.2% inside freestanding clinician offices, where payment rates are usually lowest, while expanding 21.0% inside HOPDs, where payment rates are usually highest.",
+        "valence": "weakness",
+        "data_year": "2015-2021",
+        "source_id": "medpac-2023-jun-ch8",
+        "locator": {
+          "section": "Chapter 8 summary",
+          "page": 3,
+          "char_start": 1112,
+          "char_end": 1423,
+          "passage_sha256": "f8b79c94166319a3b7b493eb7ab41de74070569536fa36ae143a2ff4f7373dc7",
+          "head_sha256": "1250ea674fc3bcd82fe4a80782b237cc6993639bfefcac8ad9d8fc2ffecfae6e",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-price_level-040",
+        "statement": "The June 2023 Report to the Congress calculated that aligning Medicare payment rates across ambulatory settings for 66 APCs in 2021 would have cut Medicare OPPS outlays by $6.0 billion and beneficiary cost sharing by $1.5 billion.",
+        "valence": "neutral",
+        "data_year": 2021,
+        "source_id": "medpac-2023-jun-ch8",
+        "locator": {
+          "section": "Chapter 8 model results",
+          "page": 16,
+          "char_start": 44935,
+          "char_end": 45115,
+          "passage_sha256": "9a66c4a8eb02e67904cf66fa8ad9f6466b0131fb5b5ad205f7465e0b2e817e99",
+          "head_sha256": "4c57006d0489274ede315971606e66c856c56f12282db7601b9cf25483340237",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-price_level-041",
+        "statement": "The March 2026 Report to the Congress on Medicare Payment Policy noted that existing off-campus site-neutral policies lowered 2024 FFS Medicare outpatient payments by $1.2 billion and cited CMS estimates of an extra $290 million in savings from 2026 expansion, while identifying clinic services in on-campus locations and additional hospital outpatient services in off-campus locations as further opportunities.",
+        "valence": "neutral",
+        "data_year": "2024-2026",
+        "source_id": "medpac-2026-ch3",
+        "locator": {
+          "section": "Chapter 3: Medicare should move toward site-neutral payments",
+          "page": 6,
+          "char_start": 8122,
+          "char_end": 8823,
+          "passage_sha256": "b83bf7da1839bc6e99aead254fc29399357da0af93a61a8652b0c42dbdbd9e5b",
+          "head_sha256": "4d5499b237c7460cb538166e79c0bf63351e97a0128f05f23247611defffd116",
+          "head_len": 32,
+          "extracted_with": "pypdf 6.17.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-price_level-042",
+        "statement": "Hospital employment of physician practices shifted patient use away from ASCs toward HOPDs by 5.0 percentage points (8.2% relative) for arthroscopy and 6.8 percentage points (9.3% relative) for colonoscopy, lifting Medicare payments roughly 2% across surgical procedures received by patients attributed to newly integrated primary care providers and increasing travel distance without meaningful changes in clinical quality measures.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "pmc-vertint-referrals-2024",
+        "locator": {
+          "section": "Abstract / Results",
+          "char_start": 8930,
+          "char_end": 9808,
+          "passage_sha256": "876a3d1b5539af72b7fb9b4562d68838d830176dec255b9533ae49fc0cc7e52b",
+          "head_sha256": "793428cf642913eeaeb55d6dad1c681ef804497c7ae5b131b71809cc8f984f0c",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-price_level-043",
+        "statement": "Between Q1 2016 and Q4 2022, 340B hospitals raised the share of outpatient services delivered in off-campus HOPDs from 18.2% to 24.1%, while non-340B hospitals edged from 16.6% to 18.3% and for-profit hospitals slipped from 8.0% to 7.5%.",
+        "valence": "neutral",
+        "data_year": "2016-2022",
+        "source_id": "pmc-siteneutral-2026",
+        "locator": {
+          "section": "Results",
+          "char_start": 21065,
+          "char_end": 21574,
+          "passage_sha256": "44e8b5b6bfdfbd793b4a57f2ef8f6d34d10bfd7ab277269396b26b8235ecaf66",
+          "head_sha256": "ac850d8ae008d0a67ce4e4300c31e078c171d1e6aca5d57f07fcddae2073f8bf",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
         }
       }
     ],
@@ -1290,6 +1668,117 @@
       "year": 2025,
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "mri-jama-2023",
+      "title": "Factors Associated With Hospital Commercial Negotiated Price for Magnetic Resonance Imaging of Brain",
+      "publisher": "JAMA Network Open",
+      "authors": "Jiang JX, Malhotra A, Bai G",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2023,
+      "doi": "10.1001/jamanetworkopen.2023.3875",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10031386/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10031386",
+      "funding_note": "Supported by Arnold Ventures and PatientRightsAdvocate.org; observational analysis of 2,630 disclosing hospitals and Medicare cost reports.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "proc14-bmc-2024",
+      "title": "The relationship between community social risk factors and regional hospital-reported cash, negotiated, and chargemaster prices for 14 common services",
+      "publisher": "BMC Health Services Research",
+      "authors": "Chang E, Psek W",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "doi": "10.1186/s12913-024-10762-1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918866/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10918866",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "imaging-has-2025",
+      "title": "Commercial price variation for common imaging studies",
+      "publisher": "Health Affairs Scholar",
+      "authors": "Philips AP, Whaley C",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2025,
+      "doi": "10.1093/haschl/qxaf092",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097484/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12097484",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "proc14-medcare-2022",
+      "title": "Hospital Price Transparency in the United States: An Examination of Chargemaster, Cash, and Negotiated, Price Variation for 14 Common Procedures",
+      "publisher": "Medical Care",
+      "authors": "Linde S, Egede LE",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2022,
+      "doi": "10.1097/MLR.0000000000001761",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464687/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9464687",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "kff-transparency-2024",
+      "title": "Ongoing challenges with hospital price transparency",
+      "publisher": "Peterson-KFF Health System Tracker",
+      "authors": "Lo J, Claxton G, Wager E, Cox C, Amin K",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2023,
+      "url": "https://www.healthsystemtracker.org/brief/ongoing-challenges-with-hospital-price-transparency/",
+      "funding_note": "Peterson Center on Healthcare and KFF partnership; nonpartisan.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "medpac-2023-jun-ch8",
+      "title": "Report to the Congress: Medicare and the Health Care Delivery System, June 2023. Chapter 8: Aligning fee-for-service payment rates across ambulatory settings",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2023,
+      "url": "https://www.medpac.gov/wp-content/uploads/2023/06/Jun23_Ch8_MedPAC_Report_To_Congress_SEC.pdf",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "medpac-2026-ch3",
+      "title": "Report to the Congress: Medicare Payment Policy, March 2026. Chapter 3: Hospital inpatient and outpatient services",
+      "publisher": "Medicare Payment Advisory Commission (MedPAC)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "pmc-siteneutral-2026",
+      "title": "Changes in Service Delivery Following Site-Neutral Payment Reforms by Hospital 340B Status",
+      "publisher": "Medical Care Research and Review",
+      "authors": "Scanlon DP, Odouard IC, Thome JC, Buntin MB",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2026,
+      "doi": "10.1177/10775587261453476",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13740177/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13740177",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "pmc-vertint-referrals-2024",
+      "title": "The effects of physician vertical integration on referral patterns, patient welfare, and market dynamics",
+      "publisher": "Journal of Public Economics",
+      "authors": "Whaley CM, Zhao X",
+      "tier": 2,
+      "type": "peer_reviewed",
+      "year": 2024,
+      "doi": "10.1016/j.jpubeco.2024.105175",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11296566/",
+      "text_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11296566",
+      "accessed": "2027-01-01"
     }
   ],
   "changelog": [
@@ -1304,6 +1793,10 @@
     {
       "date": "2026-12-11",
       "note": "Queue item trackb-03b: 4 USA claims (private insurance spending on hospital and physician services; Maryland rate level and spending) from 2 new sources. The Opus review failed 1 claim (USA-price_level-022, stance wording in the statement); it passed after a rewrite."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Procedure-level pricing expansion: added 11 USA claims (USA-price_level-027 through USA-price_level-037) from 5 peer-reviewed/KFF sources comparing hospital chargemaster, cash, commercial negotiated (hospital vs all-setting and insurer-specific), and Medicare benchmark prices for brain/spine/knee MRI, colonoscopy, CT, knee arthroscopy, and ER visits."
     }
   ]
 }

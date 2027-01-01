@@ -359,6 +359,182 @@
           "checked_on": "2026-12-22",
           "checked_by": "agent"
         }
+      },
+      {
+        "id": "USA-transition_path-017",
+        "statement": "S. 5700 (Medicare at 50 Act), in Section 1899D(a), establishes eligibility at ages 50 through 64 and entitles enrollees to the same benefits and protections as individuals entitled to Part A and enrolled in Parts B and D, including enrolling in an MA-PD plan and accessing the Medicare Beneficiary Ombudsman.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "s5700-medicare50-2026",
+        "locator": {
+          "section": "Sec. 1899D(a) Option and Eligibility",
+          "char_start": 1570,
+          "char_end": 2248,
+          "passage_sha256": "6465e08d345ecf123877620b5de5ddd830b82fe1826d7b4ffcdd0ac38816903a",
+          "head_sha256": "5d523d758aae0b58ab117b2bbfa5739463f77ef105a2446e619a96732b174b3b",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-018",
+        "statement": "Under S. 5700 Section 1899D(c), monthly premiums equal one-twelfth of the Secretary's estimated average annual per-capita benefits and administrative expenses payable under Parts A, B, and D (or Part C as applicable) for enrollees covered by this section.",
+        "valence": "neutral",
+        "data_year": 2026,
+        "source_id": "s5700-medicare50-2026",
+        "locator": {
+          "section": "Sec. 1899D(c)-(d) Premiums and Trust Fund",
+          "char_start": 3563,
+          "char_end": 4591,
+          "passage_sha256": "345b4c58de59ce0fd5358eedd21bdf3a8b6c261dee0fb81446347017e3584961",
+          "head_sha256": "d5a4b31bf54025e1f1f4b1eeae5255f0cf7a798d58803468cd5609b7756f8eb2",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-019",
+        "statement": "S. 5700 transfers funds to the Medicare Buy-In Trust Fund strictly to lower premiums and cost-sharing—delivering financial assistance substantially similar to Exchange qualified health plans—for enrollees who would qualify for ACA Section 1402 cost-sharing reductions and IRC Section 36B premium assistance.",
+        "valence": "strength",
+        "data_year": 2026,
+        "source_id": "s5700-medicare50-2026",
+        "locator": {
+          "section": "Sec. 1899D(f) Eligibility for Financial Assistance",
+          "char_start": 6688,
+          "char_end": 7798,
+          "passage_sha256": "9c9d50e73f926b9db4b40eedc391814b72b1c813f3f780566d7f7fb58ebc4283",
+          "head_sha256": "2c170f69f50fc0dab5629fc7ca25d5345bf9e7d7cd6b1a40d77f85e2ab89bf53",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-020",
+        "statement": "S. 5700 Section 1899D(h) applies four paragraphs of Section 1882(s) Medigap guaranteed-issue rules by substituting 50 for 65 upon initial enrollment, reapplying age 50 status at each subsequent reenrollment after disenrolling as if never previously enrolled in a Medicare supplemental policy, and resetting at age 65 as if the section had not been enacted.",
+        "valence": "strength",
+        "data_year": 2026,
+        "source_id": "s5700-medicare50-2026",
+        "locator": {
+          "section": "Sec. 1899D(h) Guaranteed Issue of Medigap Policies",
+          "char_start": 12801,
+          "char_end": 13701,
+          "passage_sha256": "1d056ed936154697fbf8a18adaad48494098dc94f826a4a05e4b85d374eb5ddf",
+          "head_sha256": "f01b1cdf99f4dfcf298064021dcc6bb76e30f5a96289d8bf761c8565faa7d4c4",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-021",
+        "statement": "In 2024, out of almost 62 million Medicare Part A and B enrollees, 45% (27.8 million) used traditional Medicare, while 2.9 million traditional Medicare beneficiaries carried no additional coverage.",
+        "valence": "weakness",
+        "data_year": 2024,
+        "source_id": "kff-medigap-facts-2025",
+        "locator": {
+          "section": "Overview of Medigap",
+          "char_start": 4826,
+          "char_end": 5279,
+          "passage_sha256": "c1efadc5627527acc4ad100bd564a75f5d39954e43626e054ae008a45539106f",
+          "head_sha256": "eaea540ee0501d33f997ea4d1b8ab495712ba4979caa9e2741ccca1906b02f7d",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-022",
+        "statement": "KFF found Medigap supplemental premiums averaged $244 monthly ($2,926 annually) across existing policyholders in 2025—up 7% over 2024 and 20% since 2020—with Plan G averaging $194 per month ($2,323 annually), spanning $164 in New Mexico to $257 in New York.",
+        "valence": "neutral",
+        "data_year": 2025,
+        "source_id": "kff-medigap-facts-2025",
+        "locator": {
+          "section": "Key Takeaways",
+          "char_start": 3739,
+          "char_end": 4228,
+          "passage_sha256": "72927eb64321259c95dc36e8ec7f2f0a8a22a8eeac1baa21079eb26e3e636644",
+          "head_sha256": "be516135e3d9ec928021c3602aba68129a8f8fd429926ced9fd94cb63a9e7af8",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-023",
+        "statement": "Analysis of Medicare Advantage encounter data found that 74% of full-year 2023 Medicare Advantage enrollees (roughly 20.9 million people) carried a pre-existing condition that could trigger a Medigap policy denial.",
+        "valence": "weakness",
+        "data_year": 2023,
+        "source_id": "kff-medigap-denial-2024",
+        "locator": {
+          "section": "Findings",
+          "char_start": 5556,
+          "char_end": 5819,
+          "passage_sha256": "93837eb506ab04789a4353d09df8eee114d10d710ac4758edbf8a2a8d01518d5",
+          "head_sha256": "09dde9276ef33202d9118a47d358e69671e001f0d00c5c7d989cd40c5e43c125",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
+      },
+      {
+        "id": "USA-transition_path-024",
+        "statement": "Outside a single six-month Medigap open enrollment window triggered when beneficiaries 65 or older initially sign up for Part B, a new-enrollee 12-month Medicare Advantage trial period, and other specified circumstances or state guaranteed-issue opportunities, Medigap insurers may apply medical underwriting—charging higher premiums or denying coverage for pre-existing conditions.",
+        "valence": "weakness",
+        "data_year": 2026,
+        "source_id": "kff-medigap-denial-2024",
+        "locator": {
+          "section": "Introduction: Federal Medigap guaranteed issue rules",
+          "char_start": 1791,
+          "char_end": 2560,
+          "passage_sha256": "efbfb0e706f82a7c94cc547bf3b809e06bce1cc2cfd8388da09c35dba0d5849c",
+          "head_sha256": "f1ed72530f93db5fa3c41fd96c9d889cc0d9e92b1706acbe0220ecd3f013a844",
+          "head_len": 32,
+          "extracted_with": "beautifulsoup4 4.15.0"
+        },
+        "verification": {
+          "passage_found": "pass",
+          "supports": "pass",
+          "checked_on": "2027-01-01",
+          "checked_by": "cold review (b7d1cd5a)"
+        }
       }
     ]
   },
@@ -438,6 +614,40 @@
       "year": 2025,
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm",
       "accessed": "2026-12-22"
+    },
+    {
+      "id": "s5700-medicare50-2026",
+      "title": "S. 5700: Medicare at 50 Act (119th Congress, As Introduced)",
+      "publisher": "U.S. Congress (GovInfo / U.S. Government Publishing Office)",
+      "tier": 1,
+      "type": "government",
+      "year": 2026,
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5700is/html/BILLS-119s5700is.htm",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "kff-medigap-facts-2025",
+      "title": "Key Facts About Medigap Enrollment and Premiums for Medicare Beneficiaries",
+      "publisher": "KFF",
+      "authors": "Freed M, Ochieng N, Cubanski J",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/medicare/key-facts-about-medigap-enrollment-and-premiums-for-medicare-beneficiaries/",
+      "funding_note": "Nonpartisan health policy research organization (NAIC and CMS MCBS 2024/2025 analysis).",
+      "accessed": "2027-01-01"
+    },
+    {
+      "id": "kff-medigap-denial-2024",
+      "title": "Nearly Three-Quarters of Medicare Advantage Enrollees Could be Denied a Medigap Policy Due to a Pre-Existing Condition",
+      "publisher": "KFF",
+      "authors": "Freed M, Fuglesten Biniek J, Ochieng N, Cubanski J, Sroczynski N",
+      "tier": 3,
+      "type": "independent_research",
+      "year": 2026,
+      "url": "https://www.kff.org/medicare/nearly-three-quarters-of-medicare-advantage-enrollees-could-be-denied-a-medigap-policy-due-to-a-pre-existing-condition/",
+      "funding_note": "Nonpartisan health policy research organization (supported in part by Arnold Ventures; 2023 MA encounter data analysis).",
+      "accessed": "2027-01-01"
     }
   ],
   "changelog": [
